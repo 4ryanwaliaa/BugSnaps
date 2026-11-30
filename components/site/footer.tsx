@@ -36,6 +36,10 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
     {
       heading: "Products",
       links: [
+        { label: "Free website security check", href: "/free-website-security-check" },
+        { label: "Security headers checker", href: "/security-headers-checker" },
+        { label: "SPF & DMARC checker", href: "/spf-dmarc-checker" },
+        { label: "SSL certificate checker", href: "/ssl-certificate-checker" },
         { label: "MyPentest", href: routes.product },
         { label: "MyRecon", href: "/myrecon" },
         { label: "EndpointRadar", href: "/endpointradar" },

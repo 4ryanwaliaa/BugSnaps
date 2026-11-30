@@ -55,9 +55,9 @@ export function HomeHero() {
 
           <div className="rise mt-9" style={delay(0.7)}>
             <p className="mb-3 pl-1 text-sm font-medium text-foreground">
-              Enter your website to start a free scan
+              Enter your website for a free instant security check
             </p>
-            <ScanForm className="max-w-[34rem]" />
+            <ScanForm className="max-w-[34rem]" mode="instant" />
             <ScanTrustPoints className="pl-1" />
           </div>
 

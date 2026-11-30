@@ -16,7 +16,7 @@ const links: NavLink[] = [
   { href: "/myrecon", label: "MyRecon" },
   { href: "/services", label: "Services" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/compare", label: "Compare" },
+  { href: "/free-website-security-check", label: "Free check" },
   { href: "/resources", label: "Resources" },
 ];
 
