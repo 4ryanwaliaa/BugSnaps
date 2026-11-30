@@ -4,48 +4,49 @@ import { Check, CreditCard, LockOpen, Mail, RotateCcw, ScanSearch, ShieldCheck, 
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { PricingPlans } from "@/components/mypentest/plan-cards";
 import {
-  FALLBACK_PLANS,
-  INTERNATIONAL_USD_CENTS,
   SERVICE_PRICING,
-  UNLOCK_PRICE_INR,
-  formatPrice,
+  SUBSCRIPTION,
   getPlans,
 } from "@/lib/plans";
 import { CONTACT_EMAIL, ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
 import { routes } from "@/lib/mypentest";
 import { visitorRegion } from "@/lib/region";
 
-const plusInr = FALLBACK_PLANS.find((p) => p.id === "plus")?.price ?? 0;
-const plusUsd = `US$${(INTERNATIONAL_USD_CENTS.plus / 100).toFixed(2)}`;
+const monthlyInr = `₹${(SUBSCRIPTION.inr / 100).toLocaleString("en-IN")}`;
+const monthlyUsd = `US$${(SUBSCRIPTION.usdCents / 100).toFixed(2)}`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Penetration Testing Pricing | MyPentest Plans",
-  description: `Start a 7-day free trial: 2 website scans with every finding shown, no card. Then Plus: 2 full pentests for ${formatPrice(plusInr, "INR")} (${plusUsd}). One-time payments.`,
+  description: `Try MyPentest free for 7 days: 2 website scans with every finding shown. Then ${monthlyInr} / ${monthlyUsd} a month for 10 scans. Cancel anytime.`,
   path: "/pricing",
 });
 
-function buildSteps(plusPrice: string) {
+function buildSteps(monthly: string) {
   return [
     {
       icon: ScanSearch,
       title: "Start a 7-day free trial",
-      text: "Prove you own the domain and MyPentest maps and tests it. 2 scans in your first 7 days, no card needed.",
+      text: "Approve the payment with UPI Autopay or a card (Razorpay, in India) or PayPal. Nothing is charged for 7 days.",
     },
     {
       icon: Timer,
       title: "See everything it found",
-      text: "Every finding in full during the trial, critical and high included, with evidence and fixes.",
+      text: "2 scans during the trial, with every finding in full, critical and high included, with evidence and fixes.",
     },
     {
       icon: LockOpen,
-      title: "Buy only when you need more",
-      text: `After the trial, Plus adds 2 scans for ${plusPrice} and Operator adds 10. One-time payments, no expiry.`,
+      title: "Keep testing every month",
+      text: `On day 7, ${monthly} is charged automatically, then every month, for 10 scans a month. Cancel before then and you're never charged.`,
     },
   ];
 }
 
 const PROMISES = [
-  { icon: RotateCcw, title: "No subscription", text: "Pay once. Nothing renews, nothing to cancel. Scan packs never expire." },
+  {
+    icon: RotateCcw,
+    title: "Cancel anytime",
+    text: "One click on the Plans page stops future charges. Cancel in the trial and you're never charged; cancel later and you keep the month you paid for.",
+  },
   {
     icon: ShieldCheck,
     title: "Refund if it fails",
@@ -55,7 +56,7 @@ const PROMISES = [
   {
     icon: CreditCard,
     title: "Checkout you know",
-    text: "Razorpay in India (UPI, cards, netbanking), PayPal elsewhere. We never see your card details.",
+    text: "Razorpay in India (UPI Autopay, cards), PayPal elsewhere. We never see your card details.",
   },
   {
     icon: Timer,
@@ -67,15 +68,23 @@ const PROMISES = [
 const FAQ = [
   {
     q: "How does the 7-day free trial work?",
-    a: "A new account gets 2 scans in the 7 days after its first scan, with every finding shown in full, critical and high included. Each scan covers up to 200 URLs and 500 discovered pages. There is no card and nothing to cancel: when the trial ends, you simply buy a scan pack if you want more scans.",
+    a: `Start the trial on the Plans page and approve the recurring payment: Razorpay (UPI Autopay or card, in ₹) in India, PayPal (in US$) elsewhere. Nothing is charged for 7 days, and you get 2 scans with every finding shown in full. On day 7, ${monthlyInr} (or ${monthlyUsd}) is charged automatically, then every month, until you cancel. Each account gets one trial.`,
   },
   {
-    q: "What's the difference between an unlock and Plus?",
-    a: "An unlock shows the hidden findings in a report from the older free plan, which counted critical and high findings without detailing them. Plus adds 2 full scans with no cap on discovered pages: run one after you fix things to confirm the fixes worked.",
+    q: "Will I be charged automatically after the trial?",
+    a: "Yes. That is how the trial works: the first charge happens on day 7 without asking again, and then every month. The Plans page shows the exact date. Cancel before then and nothing is charged. Razorpay may hold a small refundable amount when you set up the mandate, to check it works.",
   },
   {
-    q: "Is it a subscription?",
-    a: "No. Every purchase is a one-time payment. Nothing renews automatically, and unused scans stay on your account with no expiry.",
+    q: "How do I cancel?",
+    a: "Open Plans in MyPentest and press Cancel. Future charges stop at once at Razorpay or PayPal. Cancel during the trial and you're never charged; cancel after a payment and you keep your scans until the end of that month. You can also cancel the mandate from your UPI app or your PayPal account.",
+  },
+  {
+    q: "What do I get each month?",
+    a: "10 scans a month with every finding shown, no cap on URLs or discovered pages (each scan runs up to one hour), and PDF, HTML, Markdown, JSON and SARIF downloads. Unused scans don't carry over to the next month.",
+  },
+  {
+    q: "Is there still a free option?",
+    a: "Yes. A free account can run 1 scan with no card. It shows medium and low findings in full and counts critical and high ones, so you know whether the trial is worth it.",
   },
   {
     q: "Will a scan break my site?",
@@ -83,7 +92,7 @@ const FAQ = [
   },
   {
     q: "What if my payment goes through but something breaks?",
-    a: "Don't pay again. Reload the billing page and it confirms the payment, or email us the payment ID. If a report you paid to unlock is gone, the payment becomes a full scan automatically.",
+    a: "Don't pay again. Reload the Plans page and it re-checks the subscription with Razorpay or PayPal, or email us the payment ID.",
   },
 ];
 
@@ -91,10 +100,9 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   // Razorpay in ₹ for visitors in India, PayPal in US$ elsewhere (Vercel's
   // country header); ?region= is the visitor's own correction and wins.
   const [plans, region] = await Promise.all([getPlans(), searchParams.then((p) => visitorRegion(p.region))]);
-  const plusPrice = region === "in" ? formatPrice(plusInr, "INR") : plusUsd;
-  const steps = buildSteps(plusPrice);
+  const monthly = region === "in" ? monthlyInr : monthlyUsd;
+  const steps = buildSteps(monthly);
   const faqItems = FAQ.map(({ q, a }) => ({ question: q, answer: a }));
-  const operatorInr = FALLBACK_PLANS.find((p) => p.id === "operator")?.price ?? 149900;
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -103,17 +111,12 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
     operatingSystem: "Web",
     url: `${SITE_URL}/pricing`,
     description:
-      "Automated web application penetration testing with a 7-day free trial (2 scans, every finding shown) and one-time INR and USD scan packs.",
+      "Automated web application penetration testing: 1 free scan, or a 7-day free trial followed by a monthly subscription in INR or USD.",
     publisher: { "@id": ORG_ID },
     offers: [
-      { "@type": "Offer", name: "MyPentest 7-day free trial", price: "0", priceCurrency: "INR", description: "2 scans in the first 7 days with every finding shown, up to 200 URLs and 500 discovered pages each." },
-      { "@type": "Offer", name: "MyPentest 7-day free trial", price: "0", priceCurrency: "USD", description: "2 scans in the first 7 days with every finding shown, up to 200 URLs and 500 discovered pages each." },
-      { "@type": "Offer", name: "MyPentest Report Unlock", price: (UNLOCK_PRICE_INR / 100).toFixed(0), priceCurrency: "INR", description: "Unlock critical and high findings in an existing free report." },
-      { "@type": "Offer", name: "MyPentest Report Unlock", price: (INTERNATIONAL_USD_CENTS.unlock / 100).toFixed(2), priceCurrency: "USD", description: "Unlock critical and high findings in an existing free report." },
-      { "@type": "Offer", name: "MyPentest Plus", price: (plusInr / 100).toFixed(0), priceCurrency: "INR", description: "2 full scans with no URL cap or expiry." },
-      { "@type": "Offer", name: "MyPentest Plus", price: (INTERNATIONAL_USD_CENTS.plus / 100).toFixed(2), priceCurrency: "USD", description: "2 full scans with no URL cap or expiry." },
-      { "@type": "Offer", name: "MyPentest Operator", price: (operatorInr / 100).toFixed(0), priceCurrency: "INR", description: "10 full scans with no URL cap or expiry." },
-      { "@type": "Offer", name: "MyPentest Operator", price: (INTERNATIONAL_USD_CENTS.operator / 100).toFixed(2), priceCurrency: "USD", description: "10 full scans with no URL cap or expiry." },
+      { "@type": "Offer", name: "MyPentest Free", price: "0", priceCurrency: "INR", description: "1 scan per account with medium and low findings in full. No card." },
+      { "@type": "Offer", name: "MyPentest Monthly", price: (SUBSCRIPTION.inr / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled." },
+      { "@type": "Offer", name: "MyPentest Monthly", price: (SUBSCRIPTION.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled." },
     ],
   };
 
@@ -124,8 +127,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <PageHeader
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
-        title="MyPentest pricing: 7-day free trial and one-time packs."
-        lead={`Start with a 7-day free trial: 2 scans of your website with every finding shown, no card. Then get Plus for 2 full pentests at ${plusPrice}, or Operator for 10. One-time payments. Nothing renews.`}
+        title="MyPentest pricing: 7-day free trial, then monthly."
+        lead={`Try it free for 7 days: 2 scans of your website with every finding shown. Then ${monthly} a month for 10 scans, charged automatically until you cancel. Or run 1 free scan with no card.`}
       />
 
       <Section labelledBy="plans-title">
@@ -134,9 +137,9 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </h2>
         <PricingPlans plans={plans} region={region} />
         <p className="mx-auto mt-6 max-w-6xl text-[13px] text-muted-2">
-          The free plan includes one scan per account, up to 200 URLs and 500 discovered pages. Paid scans have no plan
-          cap on URLs or pages; each scan still runs for at most one hour. India checkout is in ₹, international
-          checkout in US$.
+          The free plan includes one scan per account, up to 200 URLs and 500 discovered pages. Trial scans keep those
+          limits; paid monthly scans have no plan cap on URLs or pages, and each scan runs for at most one hour. India
+          checkout is in ₹ through Razorpay, international checkout in US$ through PayPal.
         </p>
       </Section>
 
@@ -144,7 +147,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         <SectionTitle
           id="how-title"
           eyebrow="How paying works"
-          title="You only pay once you've seen there's a problem."
+          title="Try it for a week before the first charge."
         />
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, i) => (
@@ -218,6 +221,12 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-white transition-colors hover:bg-accent"
           >
             Start your free scan
+          </a>{" "}
+          <a
+            href={routes.billing}
+            className="ml-2 inline-flex h-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-6 text-sm font-medium transition-colors hover:border-white/20"
+          >
+            Start 7-day free trial
           </a>
         </p>
       </Section>

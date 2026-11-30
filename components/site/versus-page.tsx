@@ -264,7 +264,7 @@ export function VersusPageView({ them, plans }: { them: Competitor; plans: Plan[
                 </li>
               ))}
             </ul>
-            <p className="mt-4 text-[13px] text-muted-2">Paid through Razorpay in INR or PayPal in USD. Nothing renews automatically.</p>
+            <p className="mt-4 text-[13px] text-muted-2">7-day free trial, then monthly through Razorpay in INR or PayPal in USD. Cancel anytime.</p>
             <Link href="/pricing" className="mt-4 inline-flex items-center gap-1.5 text-sm text-accent hover:underline">
               Full pricing
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

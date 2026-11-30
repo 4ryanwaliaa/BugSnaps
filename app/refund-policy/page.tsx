@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Refund and Cancellation Policy",
   description:
-    "MyPentest payments are one-time with no subscription. If a paid scan fails on our side or an unlocked report is unavailable, get a rescan or refund.",
+    "MyPentest Monthly renews monthly after a 7-day free trial until you cancel. Cancel anytime; if a paid scan fails on our side, get a rescan or refund.",
   path: "/refund-policy",
 });
 
@@ -17,25 +17,35 @@ export default function RefundPolicyPage() {
       <section>
         <h2>The short version</h2>
         <p className="mt-3">
-          You pay once. Nothing renews and nothing is charged again. If what you paid for doesn&apos;t work because of
-          us, you get it again or you get your money back.
+          MyPentest Monthly is a subscription. After a 7-day free trial it is charged automatically every month until
+          you cancel, and you can cancel at any time in one click. Cancel during the trial and you are never charged. If
+          what you paid for doesn&apos;t work because of us, you get it again or you get your money back.
         </p>
       </section>
       <section>
         <h2>What you can buy</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>
-            <strong>Report unlock</strong>: shows the critical and high findings a free scan counted but didn&apos;t
-            detail, in that same report.
+            <strong>MyPentest Monthly</strong>: ₹999 a month through Razorpay (India) or US$9.99 a month through PayPal
+            (elsewhere), for 10 scans a month with every finding shown. It starts with a 7-day free trial (2 scans,
+            one trial per account). On day 7 the first monthly charge is taken automatically, without asking again, and
+            then on the same date every month. Razorpay may place a small refundable authorisation when you set up the
+            mandate.
           </li>
           <li>
-            <strong>Scan packs</strong> (Plus, Operator): a number of full scans that never expire. A pack bought from
-            a free report also unlocks that report.
+            <strong>Earlier purchases</strong>: scan packs (Plus, Operator) and report unlocks are no longer sold. Scans
+            left from a pack you bought stay on your account until you use them.
           </li>
         </ul>
+      </section>
+      <section>
+        <h2>Cancelling</h2>
         <p className="mt-3">
-          There is no subscription and no automatic renewal, so there is nothing to cancel. Unused scans stay on your
-          account.
+          Cancel from the Plans page in MyPentest at any time. Cancelling stops every future charge at Razorpay or
+          PayPal straight away. If you cancel during the free trial, you are never charged and keep your trial scans
+          until the trial ends. If you cancel after a monthly payment, you keep that month&apos;s scans until the end of
+          the month you paid for; that month is not refunded unless one of the cases below applies. You can also cancel
+          the mandate from your UPI app or your PayPal account. Unused monthly scans don&apos;t carry over.
         </p>
       </section>
       <section>
@@ -52,6 +62,10 @@ export default function RefundPolicyPage() {
           </li>
           <li>
             <strong>You were charged twice</strong> for the same purchase: we refund the duplicate in full.
+          </li>
+          <li>
+            <strong>You were charged after cancelling</strong> (for example, a renewal that went through while a
+            cancellation was being processed): we refund that charge in full.
           </li>
         </ul>
         <p className="mt-3">

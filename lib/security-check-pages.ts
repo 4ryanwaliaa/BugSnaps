@@ -50,13 +50,13 @@ export const TOOL_PAGES: ToolPage[] = [
     steps: [
       { title: "Enter your domain", text: "No account, no card. We never need a password or access to your server for this check." },
       { title: "Read your grade", text: "Every issue shows the evidence we saw, why it matters and how to fix it." },
-      { title: "Go deeper for free", text: "The passive check can't see inside your app. A 7-day MyPentest trial tests logins, APIs and injection, free." },
+      { title: "Go deeper for free", text: "The passive check can't see inside your app. A free MyPentest scan tests logins, APIs and injection." },
     ],
     faqs: [
       {
         question: "Is this website security check really free?",
         answer:
-          "Yes. The instant check is free with no sign-up and no limit beyond a few checks per minute to keep it fair. The deeper MyPentest scan comes with a 7-day free trial: 2 scans with every finding shown, no card. After that, scan packs are optional.",
+          "Yes. The instant check is free with no sign-up and no limit beyond a few checks per minute to keep it fair. The deeper MyPentest scan offers 1 free scan with no card, or a 7-day free trial with 2 scans and every finding shown, then an optional monthly plan.",
       },
       {
         question: "Is it legal to check any website?",

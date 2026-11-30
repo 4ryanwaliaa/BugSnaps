@@ -293,8 +293,8 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
       <p className="text-[15px] font-semibold text-foreground">This only checked the outside of {domain}.</p>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
         Many breaches start inside the app - broken logins, leaky APIs, injection, other users&apos; data. A MyPentest scan tests those
-        safely after you prove you own the domain. New accounts get a 7-day free trial: 2 scans with every finding shown, critical
-        included. No card needed.
+        safely after you prove you own the domain. Run 1 free scan with no card, or start a 7-day free trial for 2 scans with every finding
+        shown, critical included.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a
@@ -302,7 +302,7 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
           onClick={() => trackEvent("security_check_full_scan_click", {})}
           className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-white hover:bg-accent"
         >
-          Start the 7-day free trial <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Run a free pentest scan <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
         <a href={routes.exampleReport} className="text-sm text-accent hover:underline">
           See what a full report looks like
