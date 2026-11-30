@@ -20,10 +20,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const faqs = [
-  { question: "How do I check if my email was in a data breach?", answer: "Type the address into the checker. It searches Have I Been Pwned’s database of public breaches and lists each breach, when it happened and which kinds of data were exposed, such as passwords or phone numbers." },
+  { question: "How do I check if my email was in a data breach?", answer: "Type the address into the checker. It searches LeakCheck’s database of known breaches and lists each breach, when it happened and which kinds of data were exposed with the address, such as passwords or phone numbers." },
   { question: "Can I see my leaked password or phone number?", answer: "No, and nobody else can either. BugSnaps doesn’t hold breach data and never shows leaked values. You don’t need the old password to fix the problem: change it on the breached service and anywhere you reused it. You can check a password you use now with the password check, which never sends the password itself." },
   { question: "Why do I have to sign in for the full report?", answer: "The full report links your email to more detail, including your public profile. To stop strangers from profiling someone, it is only built for the email you sign in with, after Google sign-in or email verification proves the address is yours." },
-  { question: "My email isn’t in any breach. Am I safe?", answer: "A clean result means no breach known to Have I Been Pwned lists the address. Some breaches are never made public. Keep two-step verification on for your email and use a different password for each site." },
+  { question: "My email isn’t in any breach. Am I safe?", answer: "A clean result means no breach in LeakCheck’s database lists the address. Some breaches are never made public. Keep two-step verification on for your email and use a different password for each site." },
 ];
 
 const tiers = [
@@ -75,13 +75,13 @@ export default function EmailBreachCheckPage() {
           <div className="rounded-3xl border border-emerald-400/15 bg-gradient-to-br from-emerald-400/[.07] to-transparent p-7 sm:p-9">
             <ShieldCheck className="h-6 w-6 text-emerald-300" aria-hidden="true" />
             <h2 id="privacy-title" className="mt-6 text-3xl font-semibold tracking-tight">Built to protect you, not to snoop.</h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-400">Anyone can see which breaches an address is in, as on Have I Been Pwned. Anything more personal, like your public profile and full breach details, only opens for the email you sign in with. We never show leaked passwords, numbers or addresses to anyone, including you.</p>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-400">Anyone can see which breaches an address is in, except breaches of sensitive sites such as dating or adult sites. Those, and anything more personal, like your public profile and full breach details, only opens for the email you sign in with. We never show leaked passwords, numbers or addresses to anyone, including you.</p>
           </div>
           <div className="rounded-3xl border border-violet-400/15 bg-gradient-to-br from-violet-400/[.07] to-transparent p-7 sm:p-9">
             <LockKeyhole className="h-6 w-6 text-violet-300" aria-hidden="true" />
             <h3 className="mt-6 text-2xl font-semibold tracking-tight">What we send, and where</h3>
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-zinc-400">
-              <li>The email you check goes to Have I Been Pwned for the search. We don’t store it.</li>
+              <li>LeakCheck gets only a scrambled hash of the email you check, never the address. We don’t store it.</li>
               <li>Its domain goes to Cloudflare DNS to read the SPF and DMARC records.</li>
               <li>For the full report, a hash of your email goes to Gravatar.</li>
               <li>The password check sends only the first 5 characters of a hash, never the password.</li>

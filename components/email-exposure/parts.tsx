@@ -20,6 +20,10 @@ const RISK_CHIP = {
 
 export function formatDate(value: string | null) {
   if (!value) return "Unknown";
+  if (/^\d{4}-\d{2}$/.test(value)) {
+    const month = new Date(`${value}-01T00:00:00Z`);
+    return Number.isNaN(month.getTime()) ? value : month.toLocaleDateString("en-IN", { year: "numeric", month: "short", timeZone: "UTC" });
+  }
   const date = new Date(`${value.slice(0, 10)}T00:00:00Z`);
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
@@ -47,7 +51,9 @@ export function SummaryCard({ email, summary }: { email: string; summary: Exposu
       </div>
       <dl className="grid grid-cols-2 text-sm sm:grid-cols-4">
         <Stat label="Breaches" value={String(summary.breachCount)} />
-        <Stat label="With passwords" value={String(summary.passwordsExposed)} />
+        {summary.passwordsExposed === null
+          ? <Stat label="Password leaked" value={summary.passwordLeaked ? "Yes" : "No"} />
+          : <Stat label="With passwords" value={String(summary.passwordsExposed)} />}
         <Stat label="First breach" value={summary.firstBreach ? formatDate(summary.firstBreach) : "None"} />
         <Stat label="Latest breach" value={summary.latestBreach ? formatDate(summary.latestBreach) : "None"} />
       </dl>
@@ -72,12 +78,13 @@ export function BreachHeader({ breach }: { breach: Breach }) {
         <p className="font-semibold text-zinc-100">{breach.title}</p>
         <p className="mt-0.5 text-xs text-zinc-500">
           {breach.domain ? <span className="break-all">{breach.domain} · </span> : null}
-          {formatDate(breach.breachDate)} · {breach.pwnCount.toLocaleString("en-IN")} accounts
+          {breach.breachDate ? formatDate(breach.breachDate) : "Date not reported"}
+          {breach.pwnCount > 0 ? ` · ${breach.pwnCount.toLocaleString("en-IN")} accounts` : null}
         </p>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
-          {!breach.verified && <Flag>Unverified</Flag>}
+          {breach.verified === false && <Flag>Unverified</Flag>}
           {breach.fabricated && <Flag>Likely fabricated</Flag>}
-          {breach.spamList && <Flag>Spam list</Flag>}
+          {breach.spamList && <Flag>Combined list</Flag>}
           {breach.malware && <Flag>Malware</Flag>}
           {breach.stealerLog && <Flag>Stealer log</Flag>}
         </div>
@@ -131,11 +138,11 @@ export function DomainCard({ facts }: { facts: DomainFacts }) {
   );
 }
 
-export function Attribution() {
+/** LeakCheck's one condition for its free API is a visible "Powered by LeakCheck" link. */
+export function Attribution({ source }: { source: { name: string; url: string } }) {
   return (
     <p className="text-xs leading-relaxed text-zinc-500">
-      Breach data from <a href="https://haveibeenpwned.com" className="text-zinc-300 underline-offset-2 hover:underline" rel="noopener">Have I Been Pwned</a>, licensed under{" "}
-      <a href="https://creativecommons.org/licenses/by/4.0/" className="text-zinc-300 underline-offset-2 hover:underline" rel="noopener">CC BY 4.0</a>. A clean result doesn’t prove an address was never exposed.
+      Powered by <a href={source.url} className="text-zinc-300 underline-offset-2 hover:underline" rel="noopener">{source.name}</a>. A clean result doesn’t prove an address was never exposed.
     </p>
   );
 }

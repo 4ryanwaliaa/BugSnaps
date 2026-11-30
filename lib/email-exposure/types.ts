@@ -3,27 +3,31 @@
  *
  * Two levels of detail, and the line between them is the whole safety model:
  *
- *  - The public lookup (anyone, any address) returns what Have I Been Pwned
- *    shows publicly: breach names, dates and the *kinds* of data exposed.
+ *  - The public lookup (anyone, any address) returns breach names, dates and
+ *    the *kinds* of data exposed, leaving out sensitive sites (adult, dating).
  *  - The full report is only ever built for the address in the caller's own
  *    verified Firebase sign-in. The API never accepts an address for it, so
  *    nobody can pull a full report on someone else's email.
  *
  * No route ever returns leaked values (passwords, numbers, addresses). BugSnaps
- * does not hold breach data; it asks HIBP, which does not hand values out either.
+ * does not hold breach data; it asks LeakCheck (lib/email-exposure/leakcheck.ts),
+ * which does not hand values out to us either.
  */
 
 export interface Breach {
   name: string;
   title: string;
   domain: string;
-  /** YYYY-MM-DD, when the breach happened (as reported). */
+  /** YYYY-MM-DD or YYYY-MM, when the breach happened (as reported); "" if unknown. */
   breachDate: string;
-  /** YYYY-MM-DD, when HIBP loaded it. */
+  /** YYYY-MM-DD, when the source loaded it; "" if unknown. */
   addedDate: string;
+  /** Accounts in the breach; 0 when the source doesn't say. */
   pwnCount: number;
+  /** Kinds of data this breach exposed; empty when the source only reports them per address. */
   dataClasses: string[];
-  verified: boolean;
+  /** null when the source doesn't say whether the breach was verified. */
+  verified: boolean | null;
   fabricated: boolean;
   spamList: boolean;
   malware: boolean;
@@ -54,7 +58,10 @@ export interface ExposureSummary {
   dataTypes: { name: string; count: number }[];
   firstBreach: string | null;
   latestBreach: string | null;
-  passwordsExposed: number;
+  /** How many breaches included a password, or null when the source can't say per breach. */
+  passwordsExposed: number | null;
+  /** Whether any record for the address included a password. */
+  passwordLeaked: boolean;
   /** Plain sentence explaining why the level is what it is. */
   reason: string;
 }
@@ -78,7 +85,9 @@ export interface LookupResult {
   breaches: Breach[];
   summary: ExposureSummary;
   domain: DomainFacts | null;
-  source: { name: "Have I Been Pwned"; url: "https://haveibeenpwned.com" };
+  source: { name: string; url: string };
+  /** Breaches on sensitive sites left out of the public lookup (shown only in the owner's report). */
+  hiddenSensitive: number;
 }
 
 export interface PublicProfile {
@@ -108,7 +117,7 @@ export interface ActionItem {
 export interface FullReport extends Omit<LookupResult, "breaches"> {
   breaches: DetailedBreach[];
   pastes: Paste[] | null;
-  /** null when the HIBP plan in use does not include paste search. */
+  /** Why pastes is null (the data source has no paste search). */
   pastesNote: string | null;
   profile: PublicProfile;
   actions: ActionItem[];

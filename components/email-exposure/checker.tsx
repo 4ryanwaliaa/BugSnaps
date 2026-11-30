@@ -59,7 +59,7 @@ export function ExposureChecker() {
           <input id="exposure-email" type="email" inputMode="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="min-h-12 min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-4 text-base text-zinc-100 placeholder:text-zinc-600 focus:border-cyan-300/50 focus:outline-none sm:text-sm" />
           <button disabled={busy} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 text-sm font-semibold text-[#061015] hover:bg-cyan-200 disabled:opacity-60">{busy ? "Checking…" : <>Check for breaches <ScanSearch className="h-4 w-4" aria-hidden="true" /></>}</button>
         </div>
-        <p className="mt-3 flex gap-2 text-xs leading-relaxed text-zinc-500"><LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" /> We don’t store the address. It’s sent to Have I Been Pwned for the search, and its domain to Cloudflare DNS.</p>
+        <p className="mt-3 flex gap-2 text-xs leading-relaxed text-zinc-500"><LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" /> We don’t store the address. Only a scrambled hash of it is sent to LeakCheck for the search, and its domain to Cloudflare DNS.</p>
         {error && <p role="alert" className="mt-3 rounded-xl border border-amber-400/25 bg-amber-400/[.06] p-3.5 text-sm text-amber-100">{error}</p>}
       </form>
 
@@ -88,7 +88,7 @@ export function ExposureChecker() {
                 {result.breaches.map((b) => (
                   <li key={b.name} className="py-4 first:pt-0 last:pb-0">
                     <BreachHeader breach={b} />
-                    <div className="mt-3 flex flex-wrap gap-1.5 sm:pl-[3.25rem]">{b.dataClasses.map((d) => <DataChip key={d} name={d} />)}</div>
+                    {b.dataClasses.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5 sm:pl-[3.25rem]">{b.dataClasses.map((d) => <DataChip key={d} name={d} />)}</div>}
                   </li>
                 ))}
               </ul>
@@ -104,7 +104,8 @@ export function ExposureChecker() {
           </section>
 
           {result.domain && <DomainCard facts={result.domain} />}
-          <Attribution />
+          {result.hiddenSensitive > 0 && <p className="text-xs leading-relaxed text-zinc-500">{result.hiddenSensitive} more {result.hiddenSensitive === 1 ? "breach is" : "breaches are"} on sensitive sites (such as dating or adult sites). To protect people, those only appear in the owner’s own full report.</p>}
+          <Attribution source={result.source} />
         </div>
       )}
 

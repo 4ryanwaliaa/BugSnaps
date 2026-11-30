@@ -69,7 +69,7 @@ export const products: Product[] = [
     status: "beta",
     cta: "Check your email",
     capabilities: [
-      "Breach lookup powered by Have I Been Pwned",
+      "Breach lookup powered by LeakCheck",
       "Password leak check that never sends your password",
       "SPF and DMARC check for the email's domain",
       "Owner-only premium report with a fix list",

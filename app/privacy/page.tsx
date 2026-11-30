@@ -90,10 +90,11 @@ export default function PrivacyPage() {
       <section>
         <h2>Email Breach Check</h2>
         <p className="mt-3">
-          When you check an email address, our server sends it to Have I Been Pwned to search public data breaches,
-          and sends its domain to Cloudflare’s DNS resolver to read the domain’s mail and anti-spoofing records. We do
-          not store the address or the results, and we do not log the address. Have I Been Pwned handles the search
-          under its own <a href="https://haveibeenpwned.com/Privacy" className="text-accent hover:underline">privacy policy</a>.
+          When you check an email address, our server turns it into a SHA-256 hash and sends the first 24 characters
+          of that hash to LeakCheck to search known data breaches; the address itself is not sent. It also sends the
+          domain to Cloudflare’s DNS resolver to read the domain’s mail and anti-spoofing records. We do not store the
+          address or the results, and we do not log the address. LeakCheck handles the search under its own{" "}
+          <a href="https://leakcheck.io/privacy" className="text-accent hover:underline">privacy policy</a>.
           The password check runs in your browser: the password is hashed on your device and only the first five
           characters of that hash are sent to Have I Been Pwned’s Pwned Passwords service. The password itself is never sent.
         </p>

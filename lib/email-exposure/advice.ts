@@ -61,25 +61,41 @@ function hasPasswords(breach: Breach) {
   return breach.dataClasses.some((item) => /^passwords?$/i.test(item.trim()));
 }
 
-/** A readable level with the reason spelled out; the rule is simple on purpose. */
-export function summarize(all: Breach[]): ExposureSummary {
-  // HIBP-flagged fabricated breaches stay listed but don't drive the level.
+/**
+ * A readable level with the reason spelled out; the rule is simple on purpose.
+ * `accountData` is for sources that report the kinds of data per address, not
+ * per breach (LeakCheck): then no count per breach is claimed.
+ */
+export function summarize(all: Breach[], accountData?: string[]): ExposureSummary {
+  // Breaches flagged as fabricated stay listed but don't drive the level.
   const breaches = all.filter((b) => !b.fabricated);
-  const counts = new Map<string, number>();
-  for (const breach of breaches) for (const item of new Set(breach.dataClasses)) counts.set(item, (counts.get(item) ?? 0) + 1);
-  const dataTypes = [...counts.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  let dataTypes: { name: string; count: number }[];
+  let passwordsExposed: number | null;
+  let passwordLeaked: boolean;
+  if (accountData) {
+    dataTypes = breaches.length ? accountData.map((name) => ({ name, count: 0 })).sort((a, b) => RISK_ORDER[riskFor(a.name)] - RISK_ORDER[riskFor(b.name)] || a.name.localeCompare(b.name)) : [];
+    passwordsExposed = null;
+    passwordLeaked = dataTypes.some((item) => /^passwords?$/i.test(item.name));
+  } else {
+    const counts = new Map<string, number>();
+    for (const breach of breaches) for (const item of new Set(breach.dataClasses)) counts.set(item, (counts.get(item) ?? 0) + 1);
+    dataTypes = [...counts.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    passwordsExposed = breaches.filter(hasPasswords).length;
+    passwordLeaked = passwordsExposed > 0;
+  }
   const dates = breaches.map((b) => b.breachDate).filter(Boolean).sort();
-  const passwordsExposed = breaches.filter(hasPasswords).length;
   const highRisk = dataTypes.filter((item) => riskFor(item.name) === "high");
   const recent = dates.length ? Date.now() - Date.parse(dates[dates.length - 1]) < 1000 * 60 * 60 * 24 * 365 * 2 : false;
 
   let level: ExposureLevel = "none";
-  let reason = "No public breach includes this address. That doesn't prove it was never exposed, only that no breach known to Have I Been Pwned lists it.";
+  let reason = "No known breach includes this address. That doesn't prove it was never exposed, only that no breach in the database we search lists it.";
   if (breaches.length) {
-    if (passwordsExposed > 0 || highRisk.length > 0) {
+    if (passwordLeaked || highRisk.length > 0) {
       level = "high";
-      reason = passwordsExposed > 0
-        ? `Passwords were exposed in ${passwordsExposed} ${passwordsExposed === 1 ? "breach" : "breaches"}. Any password used on those services, or reused elsewhere, should be treated as known to attackers.`
+      reason = passwordLeaked
+        ? passwordsExposed
+          ? `Passwords were exposed in ${passwordsExposed} ${passwordsExposed === 1 ? "breach" : "breaches"}. Any password used on those services, or reused elsewhere, should be treated as known to attackers.`
+          : `A password linked to this address was exposed in at least one of these ${breaches.length === 1 ? "breaches" : `${breaches.length} breaches`}. Any password used on those services, or reused elsewhere, should be treated as known to attackers.`
         : `Sensitive data (${highRisk.map((item) => item.name.toLowerCase()).join(", ")}) was exposed.`;
     } else if (breaches.length >= 3 || recent) {
       level = "medium";
@@ -91,15 +107,26 @@ export function summarize(all: Breach[]): ExposureSummary {
       reason = "Only contact-type details were exposed, and not recently. Expect some spam; no password was included.";
     }
   }
-  return { level, breachCount: breaches.length, dataTypes, firstBreach: dates[0] ?? null, latestBreach: dates[dates.length - 1] ?? null, passwordsExposed, reason };
+  return { level, breachCount: breaches.length, dataTypes, firstBreach: dates[0] ?? null, latestBreach: dates[dates.length - 1] ?? null, passwordsExposed, passwordLeaked, reason };
 }
+
+const RISK_ORDER: Record<Risk, number> = { high: 0, medium: 1, low: 2 };
 
 const PRIORITY_ORDER: Record<ActionItem["priority"], number> = { now: 0, soon: 1, later: 2 };
 
-/** One deduplicated, ordered to-do list built from every breach's data classes. */
-export function actionPlan(all: Breach[], extra: ActionItem[] = []): ActionItem[] {
+/**
+ * One deduplicated, ordered to-do list built from every breach's data classes,
+ * or from the address's `accountData` when the source reports data per address.
+ */
+export function actionPlan(all: Breach[], extra: ActionItem[] = [], accountData?: string[]): ActionItem[] {
   const breaches = all.filter((b) => !b.fabricated);
   const items = new Map<string, ActionItem>();
+  if (accountData && breaches.length) {
+    for (const dataClass of accountData) {
+      const action = guidanceFor(dataClass).action;
+      if (action && !items.has(action.id)) items.set(action.id, { ...action, because: [] });
+    }
+  }
   for (const breach of breaches) {
     for (const dataClass of breach.dataClasses) {
       const action = guidanceFor(dataClass).action;

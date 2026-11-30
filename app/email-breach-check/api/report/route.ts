@@ -3,7 +3,7 @@ import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { AccessError, accessFor } from "@/lib/email-exposure/access";
 import { actionPlan, summarize } from "@/lib/email-exposure/advice";
 import { domainFacts } from "@/lib/email-exposure/email-facts";
-import { HibpError, detailedBreachesFor, pastesFor } from "@/lib/email-exposure/hibp";
+import { BreachLookupError, LEAKCHECK_SOURCE, lookupBreaches } from "@/lib/email-exposure/leakcheck";
 import { gravatarProfile } from "@/lib/email-exposure/profile";
 import type { ActionItem, FullReport } from "@/lib/email-exposure/types";
 
@@ -30,7 +30,7 @@ function limited(request: Request) {
 }
 
 function handle(error: unknown) {
-  if (error instanceof AccessError || error instanceof HibpError) return fail(error.status, error.message);
+  if (error instanceof AccessError || error instanceof BreachLookupError) return fail(error.status, error.message);
   return fail(500, "The report couldn't be built. Nothing was stored.");
 }
 
@@ -55,9 +55,9 @@ export async function POST(request: Request) {
     if (!access.premium) return NextResponse.json({ access, error: access.reason }, { status: 402, headers: NO_STORE });
 
     const email = access.email;
-    const [breaches, pastes, profile, domain] = await Promise.all([
-      detailedBreachesFor(email),
-      pastesFor(email),
+    // The owner sees every breach, sensitive sites included.
+    const [found, profile, domain] = await Promise.all([
+      lookupBreaches(email, { includeSensitive: true }),
       gravatarProfile(email),
       domainFacts(email).catch(() => null),
     ]);
@@ -66,21 +66,20 @@ export async function POST(request: Request) {
     if (profile.found && (profile.location || profile.links.length || profile.verifiedAccounts.length)) {
       extra.push({ id: "gravatar", priority: "soon", title: "Review what your public Gravatar profile shows", detail: "Anyone with your email address can look up this profile. Remove your location, links or accounts you don't want tied to your email at gravatar.com.", because: [] });
     }
-    if (pastes.pastes?.length) {
-      extra.push({ id: "pastes", priority: "soon", title: "Change passwords for anything that may have been in the pasted lists", detail: "Pastes are dumps of data posted publicly, often lists of email-and-password pairs. If you don't know which account a paste came from, change the password on your email account first, then your most important accounts.", because: [] });
-    }
 
+    const breaches = found.breaches.map((b) => ({ ...b, description: "", disclosureUrl: null }));
     const report: FullReport = {
       email,
       checkedAt: new Date().toISOString(),
       breaches,
-      summary: summarize(breaches),
+      summary: summarize(breaches, found.accountData),
       domain,
-      source: { name: "Have I Been Pwned", url: "https://haveibeenpwned.com" },
-      pastes: pastes.pastes,
-      pastesNote: pastes.note,
+      source: { ...LEAKCHECK_SOURCE },
+      hiddenSensitive: 0,
+      pastes: null,
+      pastesNote: "Paste search isn't part of the breach database we use.",
       profile,
-      actions: actionPlan(breaches, extra),
+      actions: actionPlan(breaches, extra, found.accountData),
     };
     return NextResponse.json({ access, report }, { headers: NO_STORE });
   } catch (error) {

@@ -228,18 +228,29 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
       <SummaryCard email={report.email} summary={report.summary} />
       <ActionPlan actions={report.actions} uid={uid} />
 
+      {report.summary.dataTypes.length > 0 && (
+        <section aria-labelledby="leaked-title" className={panel}>
+          <p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">What leaked</p>
+          <h3 id="leaked-title" className="mt-2 text-lg font-semibold text-white">What leaked with your email, and what it means</h3>
+          <ul className="mt-4 space-y-2">
+            {report.summary.dataTypes.map((t) => <li key={t.name} className="flex flex-col gap-1 text-sm leading-relaxed text-zinc-300 sm:flex-row sm:items-start sm:gap-3"><DataChip name={t.name} count={t.count} /><span className="sm:pt-0.5">{guidanceFor(t.name).meaning}</span></li>)}
+          </ul>
+          <p className="mt-3 text-xs text-zinc-500">These are the kinds of data found across all the breaches below, not the values.</p>
+        </section>
+      )}
+
       {report.breaches.length > 0 && (
         <section aria-labelledby="detail-title" className={panel}>
-          <p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Breach by breach</p>
-          <h3 id="detail-title" className="mt-2 text-lg font-semibold text-white">What happened, and what it means for you</h3>
+          <p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Breach by breach · newest first</p>
+          <h3 id="detail-title" className="mt-2 text-lg font-semibold text-white">Every breach that includes your email ({report.breaches.length})</h3>
           <ul className="mt-4 space-y-3">
             {report.breaches.map((b) => (
               <li key={b.name} className="rounded-xl border border-white/[.07] bg-white/[.02] p-4 sm:p-5">
                 <BreachHeader breach={b} />
                 {b.description && <p className="mt-3 text-sm leading-relaxed text-zinc-300">{b.description}</p>}
-                <ul className="mt-3 space-y-1.5">
+                {b.dataClasses.length > 0 && <ul className="mt-3 space-y-1.5">
                   {b.dataClasses.map((d) => <li key={d} className="flex flex-col gap-1 text-xs leading-relaxed text-zinc-400 sm:flex-row sm:items-start sm:gap-2"><DataChip name={d} /><span className="sm:pt-1">{guidanceFor(d).meaning}</span></li>)}
-                </ul>
+                </ul>}
                 {b.disclosureUrl && <a href={b.disclosureUrl} rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:underline">The company’s own notice <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></a>}
               </li>
             ))}
@@ -247,13 +258,12 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
         </section>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-2">
-        <section aria-labelledby="paste-title" className={panel}>
+      <div className={`grid gap-5 ${report.pastes === null ? "" : "lg:grid-cols-2"}`}>
+        {report.pastes !== null && <section aria-labelledby="paste-title" className={panel}>
           <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Pastes</p><h3 id="paste-title" className="mt-2 text-base font-semibold text-white">Public dumps that list your email</h3></div><FileWarning className="h-5 w-5 text-amber-300/80" aria-hidden="true" /></div>
-          {report.pastes === null ? <p className="mt-3 text-sm text-zinc-400">{report.pastesNote}</p>
-            : report.pastes.length === 0 ? <p className="mt-3 flex gap-2 text-sm text-zinc-300"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" /> No known pastes include your email.</p>
+          {report.pastes.length === 0 ? <p className="mt-3 flex gap-2 text-sm text-zinc-300"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" /> No known pastes include your email.</p>
               : <ul className="mt-3 divide-y divide-white/[.06]">{report.pastes.map((p) => <li key={`${p.source}-${p.id}`} className="py-2.5 text-sm"><p className="text-zinc-200">{p.title ?? "Untitled paste"}</p><p className="mt-0.5 text-xs text-zinc-500">{p.source} · {p.date ? formatDate(p.date) : "date unknown"} · {p.emailCount.toLocaleString("en-IN")} emails</p></li>)}</ul>}
-        </section>
+        </section>}
 
         <section aria-labelledby="profile-title" className={panel}>
           <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Public profile</p><h3 id="profile-title" className="mt-2 text-base font-semibold text-white">What a stranger sees on Gravatar</h3></div><UserRound className="h-5 w-5 text-violet-300/80" aria-hidden="true" /></div>
@@ -278,7 +288,7 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
 
       {report.domain && <DomainCard facts={report.domain} />}
       <div className={`${panel} flex gap-3`}><ClipboardList className="mt-0.5 h-5 w-5 shrink-0 text-cyan-300" aria-hidden="true" /><p className="text-sm leading-relaxed text-zinc-400">This report never shows leaked passwords, numbers or addresses. BugSnaps doesn’t hold breach data, and nobody needs the old values to fix the problem: change the password, turn on two-step verification, and work through the list above.</p></div>
-      <Attribution />
+      <Attribution source={report.source} />
     </div>
   );
 }

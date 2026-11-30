@@ -2,14 +2,14 @@ import { NextResponse } from "next/server";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { summarize } from "@/lib/email-exposure/advice";
 import { domainFacts, normalizeEmail } from "@/lib/email-exposure/email-facts";
-import { HibpError, breachesFor } from "@/lib/email-exposure/hibp";
+import { BreachLookupError, LEAKCHECK_SOURCE, lookupBreaches } from "@/lib/email-exposure/leakcheck";
 import type { LookupResult } from "@/lib/email-exposure/types";
 
 /*
- * Public breach lookup: any address, no sign-in. Returns only what Have I Been
- * Pwned shows publicly (breach names, dates, kinds of data), plus the domain's
- * public DNS facts. The address is not logged or stored; it is sent to HIBP for
- * the search and its domain to Cloudflare DNS.
+ * Public breach lookup: any address, no sign-in. Returns breach names, dates and
+ * the kinds of data exposed, minus sensitive sites (adult, dating), plus the
+ * domain's public DNS facts. The address is not logged or stored; LeakCheck gets
+ * only a truncated SHA-256 hash of it, and Cloudflare DNS gets its domain.
  *
  * POST so the address never lands in a URL, access log or browser history.
  */
@@ -38,18 +38,19 @@ export async function POST(request: Request) {
   if (!email) return fail(400, "Enter a complete email address, like name@example.com.");
 
   try {
-    const [breaches, domain] = await Promise.all([breachesFor(email), domainFacts(email).catch(() => null)]);
+    const [found, domain] = await Promise.all([lookupBreaches(email), domainFacts(email).catch(() => null)]);
     const result: LookupResult = {
       email,
       checkedAt: new Date().toISOString(),
-      breaches,
-      summary: summarize(breaches),
+      breaches: found.breaches,
+      summary: summarize(found.breaches, found.accountData),
       domain,
-      source: { name: "Have I Been Pwned", url: "https://haveibeenpwned.com" },
+      source: { ...LEAKCHECK_SOURCE },
+      hiddenSensitive: found.hiddenSensitive,
     };
     return NextResponse.json(result, { headers: NO_STORE });
   } catch (error) {
-    if (error instanceof HibpError) return fail(error.status, error.message, error.retryAfter ? { "Retry-After": String(error.retryAfter) } : {});
+    if (error instanceof BreachLookupError) return fail(error.status, error.message, error.retryAfter ? { "Retry-After": String(error.retryAfter) } : {});
     return fail(500, "The check couldn't be completed. Nothing was stored.");
   }
 }
