@@ -30,6 +30,16 @@ export type Cycle = "monthly" | "yearly";
  * table); in the app, its prices replace these.
  */
 export const INTERNATIONAL_USD_CENTS: Record<string, number> = { plus: 499, operator: 1499, unlock: 299, monthly: 999 };
+
+/**
+ * Email Breach Check full report: its own 30-day pass, separate from the
+ * MyPentest plans so buying it never replaces a pentest plan. The engine owns
+ * the charge (plan id below in plans.json) and records it as an add-on
+ * entitlement (docs/email-exposure/engine.md). It does not renew on its own.
+ */
+export const EMAIL_EXPOSURE_PLAN_ID = "email_exposure";
+export const EMAIL_EXPOSURE_PRICE_INR = 9_900;
+export const EMAIL_EXPOSURE_PERIOD_DAYS = 30;
 export const INTERNATIONAL_PLUS_USD_CENTS = INTERNATIONAL_USD_CENTS.plus;
 
 /** Unlocking one free report's hidden findings: ₹299 (paise). The engine owns the charge. */

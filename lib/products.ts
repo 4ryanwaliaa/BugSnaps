@@ -59,6 +59,23 @@ export const products: Product[] = [
     ],
   },
   {
+    id: "email-exposure",
+    name: "Email Breach Check",
+    tagline: "See if your email was leaked, then fix it",
+    summary:
+      "Check which data breaches include an email and what kinds of data leaked. Sign in with your own email for a full report and a step-by-step fix list.",
+    href: "/email-breach-check",
+    external: false,
+    status: "beta",
+    cta: "Check your email",
+    capabilities: [
+      "Breach lookup powered by Have I Been Pwned",
+      "Password leak check that never sends your password",
+      "SPF and DMARC check for the email's domain",
+      "Owner-only premium report with a fix list",
+    ],
+  },
+  {
     id: "endpointradar",
     name: "EndpointRadar",
     tagline: "Free Windows endpoint security assessment",

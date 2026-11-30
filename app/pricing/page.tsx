@@ -4,8 +4,11 @@ import { Check, CreditCard, LockOpen, Mail, RotateCcw, ScanSearch, ShieldCheck, 
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { PricingPlans } from "@/components/mypentest/plan-cards";
 import {
+  EMAIL_EXPOSURE_PERIOD_DAYS,
+  EMAIL_EXPOSURE_PRICE_INR,
   SERVICE_PRICING,
   SUBSCRIPTION,
+  formatPrice,
   getPlans,
 } from "@/lib/plans";
 import { CONTACT_EMAIL, ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
@@ -141,6 +144,21 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           limits; paid monthly scans have no plan cap on URLs or pages, and each scan runs for at most one hour. India
           checkout is in ₹ through Razorpay, international checkout in US$ through PayPal.
         </p>
+      </Section>
+
+      <Section labelledBy="email-plan-title" className="border-t border-white/[0.05]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 rounded-2xl border border-white/[0.08] bg-surface/40 p-6 sm:p-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Separate plan</p>
+            <h2 id="email-plan-title" className="mt-3 text-2xl font-semibold tracking-tight">Email Breach Check full report: {formatPrice(EMAIL_EXPOSURE_PRICE_INR, "INR")} for {EMAIL_EXPOSURE_PERIOD_DAYS} days</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              The breach check is free for any email. The full report for your own verified email explains every breach,
+              gives you a fix list in order and shows what your public profile reveals. It&apos;s separate from MyPentest
+              plans, paid in ₹, and doesn&apos;t renew on its own.
+            </p>
+          </div>
+          <Link href="/email-breach-check" className="site-button site-button-secondary min-h-12 px-5 text-sm">Check your email</Link>
+        </div>
       </Section>
 
       <Section labelledBy="how-title" className="border-t border-white/[0.05]">

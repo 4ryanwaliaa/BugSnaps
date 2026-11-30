@@ -88,6 +88,24 @@ export default function PrivacyPage() {
         </p>
       </section>
       <section>
+        <h2>Email Breach Check</h2>
+        <p className="mt-3">
+          When you check an email address, our server sends it to Have I Been Pwned to search public data breaches,
+          and sends its domain to Cloudflare’s DNS resolver to read the domain’s mail and anti-spoofing records. We do
+          not store the address or the results, and we do not log the address. Have I Been Pwned handles the search
+          under its own <a href="https://haveibeenpwned.com/Privacy" className="text-accent hover:underline">privacy policy</a>.
+          The password check runs in your browser: the password is hashed on your device and only the first five
+          characters of that hash are sent to Have I Been Pwned’s Pwned Passwords service. The password itself is never sent.
+        </p>
+        <p className="mt-3">
+          The full report is built only for the verified email address of your BugSnaps account (Firebase Authentication).
+          To build it, our server also sends a SHA-256 hash of that address to Gravatar to see what its public profile shows,
+          and asks the MyPentest engine whether your account has an active Email Breach Check pass. Payment for the pass is handled by Razorpay, as for MyPentest plans. The report is shown in your browser and not stored by us; ticks
+          on its fix list are saved only in your browser’s local storage. BugSnaps does not hold breach data and never shows
+          leaked passwords, phone numbers or other leaked values.
+        </p>
+      </section>
+      <section>
         <h2>EndpointRadar</h2>
         <p className="mt-3">
           The local import workspace reads files in the current browser tab. The optional managed workspace

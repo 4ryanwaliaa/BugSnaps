@@ -33,6 +33,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/ssl-certificate-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-30" },
   { path: "/mypentest", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-08" },
   { path: "/endpointradar", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-26" },
+  { path: "/email-breach-check", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-30" },
   { path: "/myrecon", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-30" },
   { path: "/free-ai-pentesting", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-01" },
   { path: "/website-pentesting-ai", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-23" },
