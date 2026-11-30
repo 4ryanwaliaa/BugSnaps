@@ -28,7 +28,7 @@ export const MYPENTEST_CELLS: Record<FeatureId,Cell> = {
  hosted:{v:"yes",note:"Browser workflow at bugsnaps.in"},
  freeStart:{v:"yes",note:"7-day trial with 2 full scans, critical and high findings included"},
  noLlmKey:{v:"yes",note:"No personal model key for scanning"},
- pricePublic:{v:"yes",note:"MyPentest Monthly is billed monthly after a 7-day free trial; current prices appear below"},
+ pricePublic:{v:"yes",note:"MyPentest Monthly is ₹999 / US$9.99 a month after a 7-day free trial; current prices appear below"},
  webDast:{v:"yes",note:`Discovery and ${CHECKS} defined checks, subject to scan mode and reachable endpoints`},
  authTesting:{v:"partial",note:"Supported logins and supplied test accounts; cross-user checks need suitable accounts and reachable records"},
  apiTesting:{v:"partial",note:"Discovered REST, GraphQL and OpenAPI surfaces; discovery and permissions limit coverage"},

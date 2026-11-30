@@ -6,7 +6,7 @@ import { ScanForm } from "@/components/mypentest/scan-form";
 import { SketchUnderline } from "@/components/ui/sketch-underline";
 import { BOUNDARIES } from "@/lib/mypentest/content";
 import { routes } from "@/lib/mypentest";
-import { LaunchOfferText } from "@/components/site/cyber-monday";
+import { LAUNCH_OFFER } from "@/lib/plans";
 
 /*
  * Homepage pieces that ask the visitor to run a scan. Every claim here comes
@@ -107,7 +107,7 @@ export function HomeScanClosing() {
             </h2>
             <SketchUnderline className="mx-auto mt-2 h-7 w-40" />
             <p className="mt-4 text-[17px] leading-relaxed text-muted">
-              <LaunchOfferText />
+              {LAUNCH_OFFER.detail}
             </p>
             <ScanForm className="mt-8 text-left" />
             <ScanTrustPoints className="justify-center text-left" />

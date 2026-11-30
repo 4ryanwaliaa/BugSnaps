@@ -29,14 +29,7 @@ export type Cycle = "monthly" | "yearly";
  * India. The engine owns the amount actually charged (its PayPal price
  * table); in the app, its prices replace these.
  */
-export const INTERNATIONAL_USD_CENTS: Record<string, number> = {
-  plus: 499,
-  operator: 1499,
-  unlock: 299,
-  get monthly() {
-    return monthlyPrices().usdCents;
-  },
-};
+export const INTERNATIONAL_USD_CENTS: Record<string, number> = { plus: 499, operator: 1499, unlock: 299, monthly: 999 };
 
 /**
  * Email Breach Check full report: its own 30-day pass, separate from the
@@ -356,13 +349,13 @@ export async function getPlans(): Promise<Plan[]> {
             planFrom(id, value as Record<string, unknown>, FALLBACK_PLANS.find((p) => p.id === id)),
           );
         const free = plans.find((p) => p.id === "free");
-        if (free) return [free, monthlyPlan()];
+        if (free) return [free, MONTHLY_PLAN];
       }
     }
   } catch {
     // The fallback below is the answer; a pricing page never renders empty.
   }
-  return [FALLBACK_PLANS[0], monthlyPlan()];
+  return [FALLBACK_PLANS[0], MONTHLY_PLAN];
 }
 
 /**
@@ -536,80 +529,27 @@ export function cheapestShowing(plans: Plan[], severity: Severity): Plan | null 
 
 /**
  * MyPentest Monthly, as the engine sells it (scanner web/subscriptions.py):
- * a 7-day free trial with 2 scans that show every finding, then the monthly
- * price (Razorpay in ₹, PayPal in US$) for 10 scans, charged automatically until
+ * a 7-day free trial with 2 scans that show every finding, then ₹999 (Razorpay)
+ * or US$9.99 (PayPal) a month for 10 scans, charged automatically until
  * cancelled. Starting the trial needs a UPI Autopay / card mandate or a PayPal
  * approval; that is what lets the provider charge on day 7. Separately, a free
  * account can still run 1 scan (medium and low findings) with no card.
  */
-/**
- * Cyber Monday sale. A subscription started before `endsAt` is charged the
- * sale price and keeps it on every renewal (the provider plan is created at
- * that amount). From `endsAt` the engine starts new subscriptions at the
- * regular price - scanner web/subscriptions.py SALE_ENDS_MS is the same
- * instant - so the struck-through regular price is what a new customer really
- * pays after the sale. Prices are read when a page renders, never frozen at
- * build time.
- */
-export const CYBER_MONDAY_SALE = {
-  name: "Cyber Monday sale",
-  /** 7 December 2026, 23:59:59 IST. */
-  endsAt: Date.UTC(2026, 11, 7, 18, 29, 59),
-  endsLabel: "7 December",
-  sale: { inr: 99_900, usdCents: 999 },
-  regular: { inr: 142_900, usdCents: 1_429 },
-} as const;
-
-export function saleActive(now = Date.now()): boolean {
-  return now < CYBER_MONDAY_SALE.endsAt;
-}
-
-/** Percent off the regular price, from the two prices (30). */
-export const SALE_PERCENT_OFF = Math.round((1 - CYBER_MONDAY_SALE.sale.inr / CYBER_MONDAY_SALE.regular.inr) * 100);
-
-/** The monthly price a new subscription starts at right now. */
-export function monthlyPrices(now = Date.now()): { inr: number; usdCents: number } {
-  return saleActive(now) ? CYBER_MONDAY_SALE.sale : CYBER_MONDAY_SALE.regular;
-}
-
-/** The regular monthly price to strike through, or null when no sale runs. */
-export function saleRegularPrice(currency: string, now = Date.now()): number | null {
-  if (!saleActive(now)) return null;
-  return currency === "USD" ? CYBER_MONDAY_SALE.regular.usdCents : CYBER_MONDAY_SALE.regular.inr;
-}
-
-export function monthlyLabels(now = Date.now()): { inr: string; usd: string } {
-  const p = monthlyPrices(now);
-  return { inr: `₹${(p.inr / 100).toLocaleString("en-IN")}`, usd: `US$${(p.usdCents / 100).toFixed(2)}` };
-}
-
 export const SUBSCRIPTION = {
   trialDays: 7,
   trialScans: 2,
   scansPerMonth: 10,
-  get inr() {
-    return monthlyPrices().inr;
-  },
-  get usdCents() {
-    return monthlyPrices().usdCents;
-  },
-};
+  inr: 99_900,
+  usdCents: 999,
+} as const;
 
 export const LAUNCH_OFFER = {
   headline: `${SUBSCRIPTION.trialDays}-day free trial`,
-  get detail() {
-    const { inr, usd } = monthlyLabels();
-    const sale = saleActive() ? ` (${CYBER_MONDAY_SALE.name}, ${SALE_PERCENT_OFF}% off until ${CYBER_MONDAY_SALE.endsLabel})` : "";
-    return `Start a ${SUBSCRIPTION.trialDays}-day free trial: ${SUBSCRIPTION.trialScans} scans with every finding shown, critical included. Then ${inr} / ${usd} a month${sale} for ${SUBSCRIPTION.scansPerMonth} scans, charged automatically until you cancel. Or run 1 free scan with no card.`;
-  },
+  detail: `Start a ${SUBSCRIPTION.trialDays}-day free trial: ${SUBSCRIPTION.trialScans} scans with every finding shown, critical included. Then ₹999 / US$9.99 a month for ${SUBSCRIPTION.scansPerMonth} scans, charged automatically until you cancel. Or run 1 free scan with no card.`,
 };
 
-/** The subscription as a pricing card, priced when it's read. */
-export function monthlyPlan(): Plan {
-  return { ...MONTHLY_PLAN_BASE, price: SUBSCRIPTION.inr };
-}
-
-const MONTHLY_PLAN_BASE: Plan = {
+/** The subscription as a pricing card. */
+export const MONTHLY_PLAN: Plan = {
   id: "monthly",
   order: 1,
   title: "MyPentest Monthly",
