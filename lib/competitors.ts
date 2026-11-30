@@ -26,7 +26,7 @@ export const FEATURES: { id: FeatureId; label: string; group: string }[] = [
 ];
 export const MYPENTEST_CELLS: Record<FeatureId,Cell> = {
  hosted:{v:"yes",note:"Browser workflow at bugsnaps.in"},
- freeStart:{v:"yes",note:"One trial assessment; detailed high and critical findings need a paid plan"},
+ freeStart:{v:"yes",note:"7-day trial with 2 full scans, critical and high findings included"},
  noLlmKey:{v:"yes",note:"No personal model key for scanning"},
  pricePublic:{v:"yes",note:"Plus is a one-time scan pack with no expiry; current prices appear below"},
  webDast:{v:"yes",note:`Discovery and ${CHECKS} defined checks, subject to scan mode and reachable endpoints`},

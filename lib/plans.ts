@@ -336,13 +336,13 @@ export async function getPlans(): Promise<Plan[]> {
           .map(([id, value]) =>
             planFrom(id, value as Record<string, unknown>, FALLBACK_PLANS.find((p) => p.id === id)),
           );
-        if (plans.some((p) => p.id === "free")) return plans.filter((p) => p.public).sort((a, b) => a.order - b.order);
+        if (plans.some((p) => p.id === "free")) return plans.filter((p) => p.public).sort((a, b) => a.order - b.order).map(withTrial);
       }
     }
   } catch {
     // The fallback below is the answer; a pricing page never renders empty.
   }
-  return FALLBACK_PLANS.filter((p) => p.public);
+  return FALLBACK_PLANS.filter((p) => p.public).map(withTrial);
 }
 
 /**
@@ -454,7 +454,11 @@ export function windowLabel(days: number): string {
 
 export function scansLabel(plan: { scans: number | null; scanWindowDays: number; price?: number; periodDays?: number; lifetimeScans?: boolean; scanPack?: boolean }): string {
   if (plan.scanPack) return `${plan.scans} detailed scans per pack, no expiry`;
-  if (plan.lifetimeScans) return "1 free scan per account, once only";
+  if (plan.lifetimeScans) {
+    return !plan.price && plan.scans && plan.scans > 1
+      ? `${plan.scans} scans in your first ${TRIAL.days} days, every finding shown`
+      : "1 free scan per account, once only";
+  }
   if (plan.scans === null) return "Unlimited scans";
   if (plan.price && plan.periodDays && isSingleScan({ ...plan, price: plan.price, periodDays: plan.periodDays })) {
     return `One full scan, to use within ${plan.periodDays} days`;
@@ -512,11 +516,35 @@ export function cheapestShowing(plans: Plan[], severity: Severity): Plan | null 
   );
 }
 
+/**
+ * The free trial, as the MyPentest engine enforces it (hosted.py TRIAL_PLAN,
+ * SCAN_TRIAL_DAYS): a new account's first 7 days, counted from its first
+ * scan, include 2 scans that show every severity. Then the account is on
+ * Free, whose one scan the trial already used, so more scans need a pack.
+ */
+export const TRIAL = { days: 7, scans: 2 } as const;
+
 export const LAUNCH_OFFER = {
-  headline: "Free plan",
-  detail:
-    "Start on the free plan - no credit card. Upgrade when you need more scans, or critical and high findings in full.",
+  headline: `${TRIAL.days}-day free trial`,
+  detail: `Start a ${TRIAL.days}-day free trial - no credit card. You get ${TRIAL.scans} scans with every finding shown, critical included. Buy a scan pack when you need more.`,
 };
+
+/** The free plan's card, shown as the trial it starts with. */
+function withTrial(plan: Plan): Plan {
+  if (plan.id !== "free") return plan;
+  return {
+    ...plan,
+    title: "Free trial",
+    description: `${TRIAL.scans} automated pentests in your first ${TRIAL.days} days on a site you own, with every finding shown, critical included. No credit card, nothing renews.`,
+    scans: TRIAL.scans,
+    severities: [...SEVERITIES],
+    perks: [
+      "Every finding in full, critical and high included",
+      "Evidence, CVSS and remediation for every finding",
+      `The ${TRIAL.days} days start at your first scan`,
+    ],
+  };
+}
 
 /** Consultancy engagements are quoted per scope, never listed as a price. */
 export const SERVICE_PRICING = {

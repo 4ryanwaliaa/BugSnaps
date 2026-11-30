@@ -105,7 +105,7 @@ export const ROWS: Row[] = [
     dimension: "Cost model",
     values: {
       scanner: "Subscription or per-asset licence.",
-      mypentest: "1 free scan per account (200 targets); Unlock ₹299 / US$2.99; Plus ₹499 / US$4.99 (2 scans); Operator ₹1,499 / US$14.99 (10 scans).",
+      mypentest: "7-day free trial: 2 full scans (200 targets each); Unlock ₹299 / US$2.99; Plus ₹499 / US$4.99 (2 scans); Operator ₹1,499 / US$14.99 (10 scans).",
       manual: "Per engagement.",
       bugsnaps: "Fixed quote per scope, in writing before work starts.",
     },

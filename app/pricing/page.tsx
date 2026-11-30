@@ -16,32 +16,30 @@ import { routes } from "@/lib/mypentest";
 import { visitorRegion } from "@/lib/region";
 
 const plusInr = FALLBACK_PLANS.find((p) => p.id === "plus")?.price ?? 0;
-const unlockInr = formatPrice(UNLOCK_PRICE_INR, "INR");
-const unlockUsd = `US$${(INTERNATIONAL_USD_CENTS.unlock / 100).toFixed(2)}`;
 const plusUsd = `US$${(INTERNATIONAL_USD_CENTS.plus / 100).toFixed(2)}`;
 
 export const metadata: Metadata = pageMetadata({
   title: "Penetration Testing Pricing | MyPentest Plans",
-  description: `Scan your website free. Unlock serious findings for ${unlockInr} (${unlockUsd}), or get Plus: 2 full pentests for ${formatPrice(plusInr, "INR")} (${plusUsd}). One-time payments only.`,
+  description: `Start a 7-day free trial: 2 website scans with every finding shown, no card. Then Plus: 2 full pentests for ${formatPrice(plusInr, "INR")} (${plusUsd}). One-time payments.`,
   path: "/pricing",
 });
 
-function buildSteps(unlockPrice: string) {
+function buildSteps(plusPrice: string) {
   return [
     {
       icon: ScanSearch,
-      title: "Scan free",
-      text: "Prove you own the domain and MyPentest maps and tests it. No card needed.",
+      title: "Start a 7-day free trial",
+      text: "Prove you own the domain and MyPentest maps and tests it. 2 scans in your first 7 days, no card needed.",
     },
     {
       icon: Timer,
-      title: "See what it found",
-      text: "Medium and low findings in full. Critical and high ones are counted, so you know they're there.",
+      title: "See everything it found",
+      text: "Every finding in full during the trial, critical and high included, with evidence and fixes.",
     },
     {
       icon: LockOpen,
-      title: "Unlock only if it matters",
-      text: `The unlock appears only when your scan found something serious. ${unlockPrice} shows it all, with fixes.`,
+      title: "Buy only when you need more",
+      text: `After the trial, Plus adds 2 scans for ${plusPrice} and Operator adds 10. One-time payments, no expiry.`,
     },
   ];
 }
@@ -68,12 +66,12 @@ const PROMISES = [
 
 const FAQ = [
   {
-    q: "What if the free scan finds nothing serious?",
-    a: "Then you don't pay anything. The unlock is only offered when the scan counted critical or high findings, so you never pay to open an empty report. Your medium and low findings are already shown in full.",
+    q: "How does the 7-day free trial work?",
+    a: "A new account gets 2 scans in the 7 days after its first scan, with every finding shown in full, critical and high included. Each scan covers up to 200 URLs and 500 discovered pages. There is no card and nothing to cancel: when the trial ends, you simply buy a scan pack if you want more scans.",
   },
   {
     q: "What's the difference between an unlock and Plus?",
-    a: "An unlock shows the hidden findings in the report you already have. Plus, bought from that report, unlocks it too and adds 2 full scans: run one after you fix things to confirm the fixes worked.",
+    a: "An unlock shows the hidden findings in a report from the older free plan, which counted critical and high findings without detailing them. Plus adds 2 full scans with no cap on discovered pages: run one after you fix things to confirm the fixes worked.",
   },
   {
     q: "Is it a subscription?",
@@ -93,9 +91,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   // Razorpay in ₹ for visitors in India, PayPal in US$ elsewhere (Vercel's
   // country header); ?region= is the visitor's own correction and wins.
   const [plans, region] = await Promise.all([getPlans(), searchParams.then((p) => visitorRegion(p.region))]);
-  const unlockPrice = region === "in" ? unlockInr : unlockUsd;
   const plusPrice = region === "in" ? formatPrice(plusInr, "INR") : plusUsd;
-  const steps = buildSteps(unlockPrice);
+  const steps = buildSteps(plusPrice);
   const faqItems = FAQ.map(({ q, a }) => ({ question: q, answer: a }));
   const operatorInr = FALLBACK_PLANS.find((p) => p.id === "operator")?.price ?? 149900;
   const softwareJsonLd = {
@@ -106,11 +103,11 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
     operatingSystem: "Web",
     url: `${SITE_URL}/pricing`,
     description:
-      "Automated web application penetration testing with one free scan and one-time INR and USD scan packs.",
+      "Automated web application penetration testing with a 7-day free trial (2 scans, every finding shown) and one-time INR and USD scan packs.",
     publisher: { "@id": ORG_ID },
     offers: [
-      { "@type": "Offer", name: "MyPentest Free", price: "0", priceCurrency: "INR", description: "1 free scan per account, up to 200 URLs and 500 discovered pages." },
-      { "@type": "Offer", name: "MyPentest Free", price: "0", priceCurrency: "USD", description: "1 free scan per account, up to 200 URLs and 500 discovered pages." },
+      { "@type": "Offer", name: "MyPentest 7-day free trial", price: "0", priceCurrency: "INR", description: "2 scans in the first 7 days with every finding shown, up to 200 URLs and 500 discovered pages each." },
+      { "@type": "Offer", name: "MyPentest 7-day free trial", price: "0", priceCurrency: "USD", description: "2 scans in the first 7 days with every finding shown, up to 200 URLs and 500 discovered pages each." },
       { "@type": "Offer", name: "MyPentest Report Unlock", price: (UNLOCK_PRICE_INR / 100).toFixed(0), priceCurrency: "INR", description: "Unlock critical and high findings in an existing free report." },
       { "@type": "Offer", name: "MyPentest Report Unlock", price: (INTERNATIONAL_USD_CENTS.unlock / 100).toFixed(2), priceCurrency: "USD", description: "Unlock critical and high findings in an existing free report." },
       { "@type": "Offer", name: "MyPentest Plus", price: (plusInr / 100).toFixed(0), priceCurrency: "INR", description: "2 full scans with no URL cap or expiry." },
@@ -127,8 +124,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <PageHeader
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
-        title="MyPentest pricing: free scan and one-time packs."
-        lead={`Run a free scan of your website. If it finds something serious, unlock the details for ${unlockPrice}, or get Plus to unlock it and run 2 full pentests for ${plusPrice}. One-time payments. Nothing renews.`}
+        title="MyPentest pricing: 7-day free trial and one-time packs."
+        lead={`Start with a 7-day free trial: 2 scans of your website with every finding shown, no card. Then get Plus for 2 full pentests at ${plusPrice}, or Operator for 10. One-time payments. Nothing renews.`}
       />
 
       <Section labelledBy="plans-title">

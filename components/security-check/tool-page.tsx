@@ -76,8 +76,8 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
             Broken login and password reset flows, one user reading another user&apos;s data (IDOR/BOLA), SQL injection, cross-site scripting, exposed admin
             panels and leaky API endpoints are all invisible from DNS and headers. Finding those needs active testing, which is only safe and legal on a
             site you own.{" "}
-            <Link href="/mypentest" className="text-accent hover:underline">MyPentest</Link> does that after you verify ownership with a DNS record, and your
-            first scan is free.
+            <Link href="/mypentest" className="text-accent hover:underline">MyPentest</Link> does that after you verify ownership with a DNS record, and new
+            accounts get a 7-day free trial with 2 scans.
           </p>
         </div>
       </Section>

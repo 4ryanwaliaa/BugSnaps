@@ -72,7 +72,7 @@ export function HomeHero() {
           </p>
 
           <p className="rise mt-6 pl-1 font-mono text-[12px] tracking-wide text-muted-2" style={delay(0.92)}>
-            {LAUNCH_OFFER.headline} · One full trial assessment · Only tests domains you prove you own
+            {LAUNCH_OFFER.headline} · 2 scans, every finding shown · Only tests domains you prove you own
           </p>
         </div>
 
