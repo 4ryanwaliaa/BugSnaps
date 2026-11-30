@@ -5,6 +5,9 @@ import { VERSUS_PREFIX, competitor, competitors, versusPath } from "@/lib/compet
 import { getPlans } from "@/lib/plans";
 import { pageMetadata } from "@/lib/site";
 
+// Re-rendered hourly: the monthly price changes when the Cyber Monday sale ends.
+export const revalidate = 3600;
+
 /*
  * /compare/mypentest-vs-<competitor>. The category comparisons have their own
  * folders beside this one and take precedence; only the slugs listed in
