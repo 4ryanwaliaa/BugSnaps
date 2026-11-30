@@ -3,7 +3,7 @@ import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { AccessError, accessFor } from "@/lib/email-exposure/access";
 import { actionPlan, summarize } from "@/lib/email-exposure/advice";
 import { domainFacts } from "@/lib/email-exposure/email-facts";
-import { BreachLookupError, LEAKCHECK_SOURCE, lookupBreaches } from "@/lib/email-exposure/leakcheck";
+import { BreachLookupError, LEAKCHECK_SOURCE, emailHash, lookupBreaches } from "@/lib/email-exposure/leakcheck";
 import { gravatarProfile } from "@/lib/email-exposure/profile";
 import type { ActionItem, FullReport } from "@/lib/email-exposure/types";
 
@@ -76,6 +76,7 @@ export async function POST(request: Request) {
       domain,
       source: { ...LEAKCHECK_SOURCE },
       hiddenSensitive: 0,
+      queriedHash: emailHash(email),
       pastes: null,
       pastesNote: "Paste search isn't part of the breach database we use.",
       profile,

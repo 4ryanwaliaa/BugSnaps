@@ -26,7 +26,7 @@ export function PasswordCheck() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Password check</p>
-          <h3 id="password-title" className="mt-2 text-base font-semibold text-white">Has a password you use leaked?</h3>
+          <h2 id="password-title" className="mt-2 text-base font-semibold text-white">Has a password you use leaked?</h2>
         </div>
         <KeyRound className="h-5 w-5 text-violet-300/80" aria-hidden="true" />
       </div>

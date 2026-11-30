@@ -9,7 +9,8 @@ import { api } from "@/lib/mypentest/api";
 import { openCheckout } from "@/lib/mypentest/checkout";
 import { EMAIL_EXPOSURE_PERIOD_DAYS, EMAIL_EXPOSURE_PLAN_ID, EMAIL_EXPOSURE_PRICE_INR, formatPrice } from "@/lib/plans";
 import type { AccessState, ActionItem, FullReport as Report } from "@/lib/email-exposure/types";
-import { Attribution, BreachHeader, DataChip, DomainCard, SummaryCard, formatDate, panel } from "./parts";
+import { Attribution, BreachHeader, DataChip, DomainCard, formatDate, panel } from "./parts";
+import { ExposureDashboard, LeakTimeline } from "./visuals";
 
 const API = "/email-breach-check/api/report";
 
@@ -225,7 +226,8 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
         <div><p className="font-mono text-[10px] uppercase tracking-[.18em] text-cyan-300">Full report · {new Date(report.checkedAt).toLocaleString("en-IN")}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Your email exposure report</h2></div>
         <div className="flex flex-wrap gap-2"><button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-4 text-sm text-zinc-200 hover:bg-white/5"><Printer className="h-4 w-4" aria-hidden="true" /> Print or save PDF</button><SignOut /></div>
       </div>
-      <SummaryCard email={report.email} summary={report.summary} />
+      <ExposureDashboard email={report.email} summary={report.summary} breaches={report.breaches} />
+      <LeakTimeline breaches={report.breaches} />
       <ActionPlan actions={report.actions} uid={uid} />
 
       {report.summary.dataTypes.length > 0 && (

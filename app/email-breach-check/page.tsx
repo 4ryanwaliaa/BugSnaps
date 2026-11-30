@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
-import { Fingerprint, KeyRound, LockKeyhole, Mail, ShieldCheck, UserRoundSearch } from "lucide-react";
-import { SketchUnderline } from "@/components/ui/sketch-underline";
+import { EyeOff, Fingerprint, Hash, KeyRound, LockKeyhole, Mail, ShieldCheck, UserRoundSearch } from "lucide-react";
 import { Breadcrumbs, JsonLd, Section, SiteShell } from "@/components/site/page-parts";
+import { ExposureChecker } from "@/components/email-exposure/checker";
+import { HeroFeed, HeroTicker } from "@/components/email-exposure/hero-feed";
 import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
 import { EMAIL_EXPOSURE_PERIOD_DAYS, EMAIL_EXPOSURE_PRICE_INR, formatPrice } from "@/lib/plans";
 
 const PRICE = formatPrice(EMAIL_EXPOSURE_PRICE_INR, "INR");
-
-const ExposureChecker = dynamic(
-  () => import("@/components/email-exposure/checker").then((m) => m.ExposureChecker),
-  { loading: () => <div className="min-h-[220px] rounded-3xl border border-white/10 bg-[#0d1419]/80 p-6 text-sm text-zinc-400">Loading the email checker…</div> },
-);
 
 export const metadata: Metadata = pageMetadata({
   title: "Email Breach Check: Has My Email Been Leaked?",
@@ -26,6 +21,12 @@ const faqs = [
   { question: "My email isn’t in any breach. Am I safe?", answer: "A clean result means no breach in LeakCheck’s database lists the address. Some breaches are never made public. Keep two-step verification on for your email and use a different password for each site." },
 ];
 
+const promises = [
+  { icon: EyeOff, text: "Your email is never stored" },
+  { icon: Hash, text: "Searched by hash, not by address" },
+  { icon: ShieldCheck, text: "Leaked values are never shown" },
+];
+
 const tiers = [
   { icon: Mail, title: "Free breach check", detail: "Any email: which breaches it’s in, when they happened, and what kinds of data leaked.", tone: "text-cyan-300 border-cyan-400/20 bg-cyan-400/10" },
   { icon: KeyRound, title: "Safe password check", detail: "See if a password you use has leaked. Only 5 characters of its hash leave your browser.", tone: "text-violet-300 border-violet-400/20 bg-violet-400/10" },
@@ -36,23 +37,33 @@ export default function EmailBreachCheckPage() {
   return (
     <SiteShell>
       <JsonLd data={faqJsonLd(faqs)} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "BugSnaps Email Exposure Check", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${SITE_URL}/email-breach-check`, description: "Check whether an email address appears in public data breaches and get a fix list for your own address.", featureList: ["Data breach lookup by email (Have I Been Pwned)", "Exposed data types per breach", "k-anonymity password leak check", "Email domain SPF and DMARC check", "Owner-only full report with action plan"], publisher: { "@id": ORG_ID }, offers: [{ "@type": "Offer", name: "Free breach check", price: "0", priceCurrency: "INR" }, { "@type": "Offer", name: "Full report, 30-day pass", price: (EMAIL_EXPOSURE_PRICE_INR / 100).toFixed(0), priceCurrency: "INR" }] }} />
-      <div className="relative isolate overflow-hidden border-b border-white/[.07] bg-[#080e11]">
-        <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-[-10%] h-[520px] w-[620px] rounded-full bg-cyan-500/[.10] blur-[140px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-[-10%] h-[340px] w-[450px] rounded-full bg-violet-500/[.08] blur-[120px]" />
-        <div className="relative mx-auto max-w-5xl px-5 pt-24 pb-12 sm:px-8 sm:pt-28 sm:pb-16 lg:px-10">
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "BugSnaps Email Exposure Check", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${SITE_URL}/email-breach-check`, description: "Check whether an email address appears in public data breaches and get a fix list for your own address.", featureList: ["Data breach lookup by email (LeakCheck)", "Exposed data types per breach", "k-anonymity password leak check", "Email domain SPF and DMARC check", "Owner-only full report with action plan"], publisher: { "@id": ORG_ID }, offers: [{ "@type": "Offer", name: "Free breach check", price: "0", priceCurrency: "INR" }, { "@type": "Offer", name: "Full report, 30-day pass", price: (EMAIL_EXPOSURE_PRICE_INR / 100).toFixed(0), priceCurrency: "INR" }] }} />
+      <div className="relative isolate overflow-hidden border-b border-white/[.07] bg-[#070c0f]">
+        <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-70" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-40 right-[-8%] h-[560px] w-[680px] rounded-full bg-cyan-500/[.13] blur-[150px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-[-10%] left-[-12%] h-[420px] w-[520px] rounded-full bg-violet-600/[.12] blur-[130px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute right-[30%] top-[40%] hidden h-[260px] w-[260px] rounded-full bg-rose-500/[.07] blur-[110px] lg:block" />
+        <div className="relative mx-auto max-w-6xl px-5 pt-24 pb-14 sm:px-8 sm:pt-28 sm:pb-20 lg:px-10">
           <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: "Email Breach Check", path: "/email-breach-check" }]} />
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 sm:mt-10">
-            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[.07] px-3 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-cyan-300"><UserRoundSearch className="h-4 w-4" aria-hidden="true" /> Email Exposure Check · by BugSnaps</p>
-            <span className="rounded-full border border-white/10 bg-white/[.035] px-3 py-2 text-xs text-zinc-300">Free check <span className="mx-1.5 text-zinc-600">·</span> Full report {PRICE} for 30 days</span>
+          <div className="mt-8 sm:mt-10">
+            <ExposureChecker
+              intro={
+                <>
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <p className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/[.08] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[.18em] text-cyan-300"><UserRoundSearch className="h-3.5 w-3.5" aria-hidden="true" /> Email Breach Check</p>
+                    <span className="rounded-full border border-white/10 bg-white/[.035] px-3 py-1.5 text-xs text-zinc-300">Free check <span className="mx-1.5 text-zinc-600">·</span> Full report {PRICE} for 30 days</span>
+                  </div>
+                  <h1 className="mt-6 max-w-2xl text-[2.6rem] font-semibold leading-[1.02] tracking-[-.045em] text-zinc-50 sm:text-6xl lg:text-[4.1rem]">Has your email been <span className="ebc-shimmer-text">leaked?</span></h1>
+                  <p className="mt-5 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg">Scan any email against a database of known data breaches. See every breach it’s in, when it happened and what leaked. Then fix it, step by step.</p>
+                  <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+                    {promises.map(({ icon: Icon, text }) => <li key={text} className="flex items-center gap-1.5 text-xs text-zinc-400"><Icon className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />{text}</li>)}
+                  </ul>
+                  <HeroTicker />
+                </>
+              }
+              aside={<HeroFeed />}
+            />
           </div>
-          <div className="pb-8 pt-7 sm:pb-10 sm:pt-8">
-            <h1 className="max-w-3xl text-[2.3rem] font-semibold leading-[1.06] tracking-[-.04em] text-zinc-50 sm:text-5xl lg:text-[3.4rem]">Has your email been <span className="text-cyan-300">leaked?</span></h1>
-            <SketchUnderline className="mt-3 h-8 w-48" />
-            <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-400 sm:text-lg">See which data breaches include your email and what leaked with it. Then fix it, step by step.</p>
-          </div>
-          <ExposureChecker />
         </div>
       </div>
 
@@ -60,11 +71,12 @@ export default function EmailBreachCheckPage() {
         <p className="font-mono text-xs uppercase tracking-[.2em] text-cyan-400">What you get</p>
         <h2 id="tiers-title" className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">Find out what leaked. Then fix it.</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {tiers.map(({ icon: Icon, title, detail, tone }) => (
-            <article key={title} className="rounded-2xl border border-white/[.08] bg-gradient-to-b from-white/[.045] to-white/[.015] p-6">
-              <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${tone}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
-              <h3 className="mt-6 text-lg font-semibold">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">{detail}</p>
+          {tiers.map(({ icon: Icon, title, detail, tone }, i) => (
+            <article key={title} className={`group relative overflow-hidden rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7 ${i === 2 ? "ebc-ring bg-[#0b1318]" : "border border-white/[.08] bg-gradient-to-b from-white/[.045] to-white/[.015] hover:border-white/[.16]"}`}>
+              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-6 font-mono text-[7rem] font-bold leading-none text-white/[.035] transition-colors group-hover:text-white/[.06]">{i + 1}</span>
+              <span className={`relative inline-flex h-11 w-11 items-center justify-center rounded-xl border ${tone}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
+              <h3 className="relative mt-6 text-lg font-semibold">{title}</h3>
+              <p className="relative mt-3 text-sm leading-relaxed text-zinc-400">{detail}</p>
             </article>
           ))}
         </div>

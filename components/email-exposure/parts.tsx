@@ -1,16 +1,9 @@
 /* Presentational pieces shared by the public checker and the full report. */
-import { AlertTriangle, CheckCircle2, CircleHelp, ShieldAlert, ShieldCheck, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, CircleHelp, XCircle } from "lucide-react";
 import { riskFor } from "@/lib/email-exposure/advice";
-import type { Breach, CheckState, DomainFacts, ExposureSummary } from "@/lib/email-exposure/types";
+import type { Breach, CheckState, DomainFacts } from "@/lib/email-exposure/types";
 
 export const panel = "rounded-2xl border border-white/[.08] bg-gradient-to-b from-white/[.045] to-white/[.015] p-5 sm:p-6";
-
-const LEVEL = {
-  none: { label: "No known breaches", tone: "border-emerald-400/25 bg-emerald-400/[.06]", icon: "text-emerald-300 border-emerald-400/25 bg-emerald-400/10", Icon: ShieldCheck },
-  low: { label: "Low exposure", tone: "border-cyan-400/25 bg-cyan-400/[.05]", icon: "text-cyan-300 border-cyan-400/25 bg-cyan-400/10", Icon: ShieldCheck },
-  medium: { label: "Medium exposure", tone: "border-amber-400/25 bg-amber-400/[.05]", icon: "text-amber-300 border-amber-400/25 bg-amber-400/10", Icon: ShieldAlert },
-  high: { label: "High exposure", tone: "border-rose-400/25 bg-rose-400/[.06]", icon: "text-rose-300 border-rose-400/25 bg-rose-400/10", Icon: ShieldAlert },
-} as const;
 
 const RISK_CHIP = {
   high: "border-rose-400/30 bg-rose-400/10 text-rose-200",
@@ -34,39 +27,6 @@ export function DataChip({ name, count }: { name: string; count?: number }) {
       {name}
       {count !== undefined && count > 1 && <span className="font-mono text-[10px] opacity-70">×{count}</span>}
     </span>
-  );
-}
-
-export function SummaryCard({ email, summary }: { email: string; summary: ExposureSummary }) {
-  const level = LEVEL[summary.level];
-  return (
-    <section aria-label="Exposure summary" className={`overflow-hidden rounded-2xl border ${level.tone}`}>
-      <div className="flex min-w-0 gap-4 p-5 sm:p-6">
-        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border ${level.icon}`}><level.Icon className="h-5 w-5" aria-hidden="true" /></span>
-        <div className="min-w-0">
-          <p className="break-all font-mono text-[11px] text-zinc-400">{email}</p>
-          <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">{level.label}</h3>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-300">{summary.reason}</p>
-        </div>
-      </div>
-      <dl className="grid grid-cols-2 text-sm sm:grid-cols-4">
-        <Stat label="Breaches" value={String(summary.breachCount)} />
-        {summary.passwordsExposed === null
-          ? <Stat label="Password leaked" value={summary.passwordLeaked ? "Yes" : "No"} />
-          : <Stat label="With passwords" value={String(summary.passwordsExposed)} />}
-        <Stat label="First breach" value={summary.firstBreach ? formatDate(summary.firstBreach) : "None"} />
-        <Stat label="Latest breach" value={summary.latestBreach ? formatDate(summary.latestBreach) : "None"} />
-      </dl>
-    </section>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="border-t border-white/[.07] px-5 py-3.5 sm:px-6">
-      <dt className="text-xs text-zinc-500">{label}</dt>
-      <dd className="mt-1 font-semibold text-zinc-100">{value}</dd>
-    </div>
   );
 }
 

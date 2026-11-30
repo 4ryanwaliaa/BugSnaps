@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
 import { summarize } from "@/lib/email-exposure/advice";
 import { domainFacts, normalizeEmail } from "@/lib/email-exposure/email-facts";
-import { BreachLookupError, LEAKCHECK_SOURCE, lookupBreaches } from "@/lib/email-exposure/leakcheck";
+import { BreachLookupError, LEAKCHECK_SOURCE, emailHash, lookupBreaches } from "@/lib/email-exposure/leakcheck";
 import type { LookupResult } from "@/lib/email-exposure/types";
 
 /*
@@ -47,6 +47,7 @@ export async function POST(request: Request) {
       domain,
       source: { ...LEAKCHECK_SOURCE },
       hiddenSensitive: found.hiddenSensitive,
+      queriedHash: emailHash(email),
     };
     return NextResponse.json(result, { headers: NO_STORE });
   } catch (error) {

@@ -88,6 +88,8 @@ export interface LookupResult {
   source: { name: string; url: string };
   /** Breaches on sensitive sites left out of the public lookup (shown only in the owner's report). */
   hiddenSensitive: number;
+  /** The exact value sent to the breach database: a 24-character SHA-256 prefix, never the address. */
+  queriedHash: string;
 }
 
 export interface PublicProfile {
