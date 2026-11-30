@@ -8,6 +8,7 @@ import { EXAMPLE_REPORT } from "@/lib/mypentest/example";
 import { theatreData } from "@/lib/mypentest/theatre";
 import { routes } from "@/lib/mypentest";
 import { LAUNCH_OFFER } from "@/lib/plans";
+import { CyberMondayPill } from "@/components/site/cyber-monday";
 
 const delay = (seconds: number) => ({ ["--d" as string]: `${seconds}s` });
 
@@ -74,6 +75,7 @@ export function HomeHero() {
           <p className="rise mt-6 pl-1 font-mono text-[12px] tracking-wide text-muted-2" style={delay(0.92)}>
             {LAUNCH_OFFER.headline} · 2 scans, every finding shown · Only tests domains you prove you own
           </p>
+          <CyberMondayPill className="rise mt-3 ml-1" />
         </div>
 
         <div className="rise relative min-w-0" style={delay(0.35)}>

@@ -26,8 +26,9 @@ export default function RefundPolicyPage() {
         <h2>What you can buy</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>
-            <strong>MyPentest Monthly</strong>: ₹999 a month through Razorpay (India) or US$9.99 a month through PayPal
-            (elsewhere), for 10 scans a month with every finding shown. It starts with a 7-day free trial (2 scans,
+            <strong>MyPentest Monthly</strong>: billed monthly in ₹ through Razorpay (India) or in US$ through PayPal, at
+            the price shown when you subscribe, for 10 scans a month with every finding shown. Your subscription keeps
+            that price when it renews. It starts with a 7-day free trial (2 scans,
             one trial per account). On day 7 the first monthly charge is taken automatically, without asking again, and
             then on the same date every month. Razorpay may place a small refundable authorisation when you set up the
             mandate.

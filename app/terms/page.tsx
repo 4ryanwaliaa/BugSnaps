@@ -34,7 +34,7 @@ export default function TermsPage() {
         <h2>MyPentest: the service</h2>
         <p className="mt-3">
           MyPentest has a free plan and paid plans, with the prices, usage limits and inclusions shown on the pricing
-          page. MyPentest Monthly is a subscription billed through Razorpay (in India) or PayPal (elsewhere): after a
+          page. MyPentest Monthly is a subscription billed through Razorpay (in ₹, India) or PayPal (in US$): after a
           7-day free trial it renews automatically every month at the price shown when you subscribed until you cancel,
           which you can do at any time from the Plans page. Cancellations and refunds follow our{" "}
           <a href="/refund-policy">refund and cancellation policy</a>. MyPentest runs non-destructive checks, but no

@@ -105,7 +105,7 @@ export const ROWS: Row[] = [
     dimension: "Cost model",
     values: {
       scanner: "Subscription or per-asset licence.",
-      mypentest: "1 free scan (200 targets); 7-day free trial with 2 scans, then ₹999 / US$9.99 a month for 10 scans, cancel anytime.",
+      mypentest: "1 free scan (200 targets); 7-day free trial with 2 scans, then MyPentest Monthly for 10 scans a month (price on the pricing page), cancel anytime.",
       manual: "Per engagement.",
       bugsnaps: "Fixed quote per scope, in writing before work starts.",
     },
@@ -187,7 +187,7 @@ export const comparePages: ComparePage[] = [
       {
         heading: "The gap between tests",
         paragraphs: [
-          "Most organisations test once or twice a year, and ship many times in between. Every release in that gap is untested. Start with 1 free MyPentest scan per account, then MyPentest Monthly (7-day free trial, then ₹999 / US$9.99 a month for 10 scans) to catch regressions between engagements so manual testing focuses on what only a person finds.",
+          "Most organisations test once or twice a year, and ship many times in between. Every release in that gap is untested. Start with 1 free MyPentest scan per account, then MyPentest Monthly (7-day free trial, then 10 scans a month) to catch regressions between engagements so manual testing focuses on what only a person finds.",
         ],
       },
       {

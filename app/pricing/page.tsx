@@ -6,23 +6,28 @@ import { PricingPlans } from "@/components/mypentest/plan-cards";
 import {
   EMAIL_EXPOSURE_PERIOD_DAYS,
   EMAIL_EXPOSURE_PRICE_INR,
+  CYBER_MONDAY_SALE,
+  SALE_PERCENT_OFF,
   SERVICE_PRICING,
   SUBSCRIPTION,
   formatPrice,
   getPlans,
+  monthlyLabels,
+  saleActive,
 } from "@/lib/plans";
 import { CONTACT_EMAIL, ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
 import { routes } from "@/lib/mypentest";
 import { visitorRegion } from "@/lib/region";
 
-const monthlyInr = `₹${(SUBSCRIPTION.inr / 100).toLocaleString("en-IN")}`;
-const monthlyUsd = `US$${(SUBSCRIPTION.usdCents / 100).toFixed(2)}`;
-
-export const metadata: Metadata = pageMetadata({
-  title: "Penetration Testing Pricing | MyPentest Plans",
-  description: `Try MyPentest free for 7 days: 2 website scans with every finding shown. Then ${monthlyInr} / ${monthlyUsd} a month for 10 scans. Cancel anytime.`,
-  path: "/pricing",
-});
+// Prices are read per request: the Cyber Monday price ends on a date.
+export async function generateMetadata(): Promise<Metadata> {
+  const { inr, usd } = monthlyLabels();
+  return pageMetadata({
+    title: "Penetration Testing Pricing | MyPentest Plans",
+    description: `Try MyPentest free for 7 days: 2 website scans with every finding shown. Then ${inr} / ${usd} a month for 10 scans. Cancel anytime.`,
+    path: "/pricing",
+  });
+}
 
 function buildSteps(monthly: string) {
   return [
@@ -68,10 +73,18 @@ const PROMISES = [
   },
 ];
 
-const FAQ = [
+function buildFaq(monthlyInr: string, monthlyUsd: string) {
+  const sale = saleActive()
+    ? [{
+        q: "How does the Cyber Monday sale work?",
+        a: `Until ${CYBER_MONDAY_SALE.endsLabel}, MyPentest Monthly is ${monthlyInr} (or ${monthlyUsd}) a month instead of ${formatPrice(CYBER_MONDAY_SALE.regular.inr, "INR")} (or US$${(CYBER_MONDAY_SALE.regular.usdCents / 100).toFixed(2)}), ${SALE_PERCENT_OFF}% off. Start your trial by then and your subscription stays at that price every month for as long as you keep it. Subscriptions started after the sale are charged the regular price.`,
+      }]
+    : [];
+  return [
+  ...sale,
   {
     q: "How does the 7-day free trial work?",
-    a: `Start the trial on the Plans page and approve the recurring payment: Razorpay (UPI Autopay or card, in ₹) in India, PayPal (in US$) elsewhere. Nothing is charged for 7 days, and you get 2 scans with every finding shown in full. On day 7, ${monthlyInr} (or ${monthlyUsd}) is charged automatically, then every month, until you cancel. Each account gets one trial.`,
+    a: `Start the trial on the Plans page and approve the recurring payment: Razorpay (UPI Autopay or card, in ₹) in India, or PayPal (in US$) anywhere, India included. Nothing is charged for 7 days, and you get 2 scans with every finding shown in full. On day 7, ${monthlyInr} (or ${monthlyUsd}) is charged automatically, then every month, until you cancel. Each account gets one trial.`,
   },
   {
     q: "Will I be charged automatically after the trial?",
@@ -97,15 +110,21 @@ const FAQ = [
     q: "What if my payment goes through but something breaks?",
     a: "Don't pay again. Reload the Plans page and it re-checks the subscription with Razorpay or PayPal, or email us the payment ID.",
   },
-];
+  ];
+}
 
 export default async function PricingPage({ searchParams }: { searchParams: Promise<{ region?: string | string[] }> }) {
   // Razorpay in ₹ for visitors in India, PayPal in US$ elsewhere (Vercel's
   // country header); ?region= is the visitor's own correction and wins.
   const [plans, region] = await Promise.all([getPlans(), searchParams.then((p) => visitorRegion(p.region))]);
+  const { inr: monthlyInr, usd: monthlyUsd } = monthlyLabels();
   const monthly = region === "in" ? monthlyInr : monthlyUsd;
+  const onSale = saleActive();
+  const regular = region === "in"
+    ? formatPrice(CYBER_MONDAY_SALE.regular.inr, "INR")
+    : `US$${(CYBER_MONDAY_SALE.regular.usdCents / 100).toFixed(2)}`;
   const steps = buildSteps(monthly);
-  const faqItems = FAQ.map(({ q, a }) => ({ question: q, answer: a }));
+  const faqItems = buildFaq(monthlyInr, monthlyUsd).map(({ q, a }) => ({ question: q, answer: a }));
   const softwareJsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -118,8 +137,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
     publisher: { "@id": ORG_ID },
     offers: [
       { "@type": "Offer", name: "MyPentest Free", price: "0", priceCurrency: "INR", description: "1 scan per account with medium and low findings in full. No card." },
-      { "@type": "Offer", name: "MyPentest Monthly", price: (SUBSCRIPTION.inr / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled." },
-      { "@type": "Offer", name: "MyPentest Monthly", price: (SUBSCRIPTION.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled." },
+      { "@type": "Offer", name: "MyPentest Monthly", price: (SUBSCRIPTION.inr / 100).toFixed(0), priceCurrency: "INR", ...(onSale ? { priceValidUntil: "2026-12-07" } : {}), description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled." },
+      { "@type": "Offer", name: "MyPentest Monthly", price: (SUBSCRIPTION.usdCents / 100).toFixed(2), priceCurrency: "USD", ...(onSale ? { priceValidUntil: "2026-12-07" } : {}), description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled." },
     ],
   };
 
@@ -131,8 +150,17 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
         title="MyPentest pricing: 7-day free trial, then monthly."
-        lead={`Try it free for 7 days: 2 scans of your website with every finding shown. Then ${monthly} a month for 10 scans, charged automatically until you cancel. Or run 1 free scan with no card.`}
+        lead={`Try it free for 7 days: 2 scans of your website with every finding shown. Then ${monthly} a month for 10 scans${onSale ? ` (${CYBER_MONDAY_SALE.name}: ${SALE_PERCENT_OFF}% off the regular ${regular})` : ""}, charged automatically until you cancel. Or run 1 free scan with no card.`}
       />
+      {onSale && (
+        <div className="mx-auto -mt-2 mb-2 w-full max-w-6xl px-6 lg:px-8">
+          <p className="rounded-2xl border border-coral/40 bg-coral/10 px-4 py-3 text-center text-[14px] leading-relaxed text-foreground">
+            <strong className="text-coral">{CYBER_MONDAY_SALE.name}: {SALE_PERCENT_OFF}% off.</strong>{" "}
+            {monthly}/month instead of <span className="line-through text-muted">{regular}</span> until{" "}
+            {CYBER_MONDAY_SALE.endsLabel}. Start your trial by then and your subscription stays at {monthly} a month.
+          </p>
+        </div>
+      )}
 
       <Section labelledBy="plans-title">
         <h2 id="plans-title" className="sr-only">
@@ -142,7 +170,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         <p className="mx-auto mt-6 max-w-6xl text-[13px] text-muted-2">
           The free plan includes one scan per account, up to 200 URLs and 500 discovered pages. Trial scans keep those
           limits; paid monthly scans have no plan cap on URLs or pages, and each scan runs for at most one hour. India
-          checkout is in ₹ through Razorpay, international checkout in US$ through PayPal.
+          checkout is in ₹ through Razorpay, or in US$ through PayPal; international checkout is in US$ through PayPal.
         </p>
       </Section>
 
@@ -221,7 +249,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <Section labelledBy="faq-title" className="border-t border-white/[0.05]">
         <SectionTitle id="faq-title" eyebrow="FAQ" title="Questions people ask before paying." />
         <div className="mt-8 divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-surface">
-          {FAQ.map(({ q, a }) => (
+          {faqItems.map(({ question: q, answer: a }) => (
             <details key={q} className="group px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
                 <h3>{q}</h3>
