@@ -45,7 +45,7 @@ export default function EmailBreachCheckPage() {
           <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: "Email Breach Check", path: "/email-breach-check" }]} />
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 sm:mt-10">
             <p className="inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/[.07] px-3 py-2 font-mono text-[10px] uppercase tracking-[.18em] text-cyan-300"><UserRoundSearch className="h-4 w-4" aria-hidden="true" /> Email Exposure Check · by BugSnaps</p>
-            <span className="rounded-full border border-white/10 bg-white/[.035] px-3 py-2 text-xs text-zinc-300">Free check <span className="mx-1.5 text-zinc-600">·</span> Full report {PRICE}/month</span>
+            <span className="rounded-full border border-white/10 bg-white/[.035] px-3 py-2 text-xs text-zinc-300">Free check <span className="mx-1.5 text-zinc-600">·</span> Full report {PRICE} for 30 days</span>
           </div>
           <div className="pb-8 pt-7 sm:pb-10 sm:pt-8">
             <h1 className="max-w-3xl text-[2.3rem] font-semibold leading-[1.06] tracking-[-.04em] text-zinc-50 sm:text-5xl lg:text-[3.4rem]">Has your email been <span className="text-cyan-300">leaked?</span></h1>

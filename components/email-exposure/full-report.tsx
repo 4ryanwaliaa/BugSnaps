@@ -157,7 +157,7 @@ function Locked({ access, onRefresh }: { access: AccessState; onRefresh: () => v
     <section className="max-w-2xl overflow-hidden rounded-2xl border border-cyan-300/25 bg-gradient-to-br from-cyan-300/[.08] via-transparent to-violet-400/[.07] p-5 sm:p-7" aria-labelledby="locked-title">
       <Lock className="h-6 w-6 text-cyan-200" aria-hidden="true" />
       <p className="mt-4 font-mono text-[10px] uppercase tracking-[.16em] text-cyan-300">Signed in as <span className="normal-case tracking-normal">{access.email}</span> · verified</p>
-      <h2 id="locked-title" className="mt-2 text-xl font-semibold text-white">Open your full report for {price} a month</h2>
+      <h2 id="locked-title" className="mt-2 text-xl font-semibold text-white">Open your full report: {price} for 30 days</h2>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">{access.reason} One payment gives you {EMAIL_EXPOSURE_PERIOD_DAYS} days of full reports for this email. It doesn’t renew on its own, and it’s separate from MyPentest plans.</p>
       <div className="mt-5 flex flex-wrap gap-2">
         <button type="button" onClick={() => void buy()} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#061015] hover:bg-zinc-200 disabled:opacity-60"><CreditCard className="h-4 w-4" aria-hidden="true" /> {busy ? "Opening checkout…" : `Pay ${price}`}</button>
