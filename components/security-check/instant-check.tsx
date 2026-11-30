@@ -180,7 +180,7 @@ export function InstantSecurityCheck({
               <span className="text-4xl font-semibold leading-none">{report.grade}</span>
               <span className="mt-1 font-mono text-[11px]">{report.score}/100</span>
             </div>
-            <div className="min-w-0 flex-1">
+            <div className="min-w-[11rem] flex-1">
               <p className="font-mono text-xs uppercase tracking-[0.16em] text-muted-2">Passive check result</p>
               <h2 className="mt-1 break-words text-2xl font-semibold tracking-tight">{report.domain}</h2>
               <p className="mt-1 text-sm text-muted">
@@ -292,7 +292,7 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
     <div className={cn("rounded-2xl border border-accent/25 bg-gradient-to-br from-primary/[0.14] to-transparent p-5", className)}>
       <p className="text-[15px] font-semibold text-foreground">This only checked the outside of {domain}.</p>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
-        Most real breaches come from inside the app - broken logins, leaky APIs, injection, other users&apos; data. A MyPentest scan tests those
+        Many breaches start inside the app - broken logins, leaky APIs, injection, other users&apos; data. A MyPentest scan tests those
         safely after you prove you own the domain. Your first scan is free with no card: medium and low findings are shown in full, and critical
         and high ones are counted so you know whether to dig deeper.
       </p>

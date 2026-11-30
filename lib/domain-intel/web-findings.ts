@@ -12,6 +12,22 @@ const SIX_MONTHS = 15_552_000;
 /** Server/X-Powered-By values that name a version number. */
 const VERSIONED = /\d+\.\d+/;
 
+/**
+ * Whether the policy lets inline <script> run: 'unsafe-inline' in script-src
+ * (or default-src when there is no script-src), without a nonce, hash or
+ * 'strict-dynamic' in that same directive - browsers ignore 'unsafe-inline'
+ * when one of those is present. style-src is irrelevant here.
+ */
+function scriptsAllowInline(csp: string): boolean {
+  const directives = new Map(
+    csp.split(";").map((part) => part.trim().split(/\s+/)).filter((t) => t[0]).map((t) => [t[0].toLowerCase(), t.slice(1)] as const),
+  );
+  const sources = directives.get("script-src") ?? directives.get("default-src");
+  if (!sources) return false;
+  const lower = sources.map((v) => v.toLowerCase());
+  return lower.includes("'unsafe-inline'") && !lower.some((v) => v.startsWith("'nonce-") || /^'sha(256|384|512)-/.test(v) || v === "'strict-dynamic'");
+}
+
 export function buildWebFindings(web: WebProfile, domain: string) {
   const findings: Finding[] = [];
   const passes: Pass[] = [];
@@ -128,7 +144,7 @@ export function buildWebFindings(web: WebProfile, domain: string) {
       evidence: h["content-security-policy-report-only"] ? "Only a report-only policy is sent, which blocks nothing" : "Content-Security-Policy header not sent",
       remediation: "Start with a report-only policy, fix what it reports, then enforce it.",
     });
-  } else if (/'unsafe-inline'/.test(csp) && /script-src|default-src/.test(csp) && !/'nonce-|'strict-dynamic'/.test(csp)) {
+  } else if (scriptsAllowInline(csp)) {
     findings.push({
       id: "hdr-csp-unsafe-inline",
       severity: "low",
@@ -193,7 +209,7 @@ export function buildWebFindings(web: WebProfile, domain: string) {
   /* --- information disclosure ------------------------------------------- */
 
   const banners = ["server", "x-powered-by", "x-aspnet-version", "x-aspnetmvc-version"]
-    .filter((name) => h[name] && (name !== "server" || VERSIONED.test(h[name])))
+    .filter((name) => h[name] && VERSIONED.test(h[name]))
     .map((name) => `${name}: ${h[name]}`);
   if (banners.length) {
     findings.push({

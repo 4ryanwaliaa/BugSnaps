@@ -16,7 +16,7 @@
 import dns from "node:dns";
 import http from "node:http";
 import https from "node:https";
-import type { LookupFunction } from "node:net";
+import net, { type LookupFunction } from "node:net";
 import type { TLSSocket } from "node:tls";
 import { isPublicAddress } from "./dns";
 
@@ -115,6 +115,12 @@ function readTls(socket: TLSSocket): TlsInfo {
 }
 
 function requestOnce(url: URL): Promise<RawResponse> {
+  // Node skips the custom lookup for IP literals, so a redirect to
+  // http://127.0.0.1/ or http://[::1]/ would bypass publicLookup. Judge
+  // literals here, and only ever connect to the default web ports.
+  const host = url.hostname.replace(/^\[|\]$/g, "");
+  if (net.isIP(host) && !isConnectable(host)) return Promise.reject(new BlockedAddress("non-public address"));
+  if (url.port && url.port !== "80" && url.port !== "443") return Promise.reject(new BlockedAddress("non-standard port"));
   return new Promise((resolve, reject) => {
     const isHttps = url.protocol === "https:";
     const lib = isHttps ? https : http;
