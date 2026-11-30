@@ -68,7 +68,11 @@ async function currentPass(token: string): Promise<Pass> {
     const response = await fetch(new URL("api/billing", engine), { headers: { authorization: `Bearer ${token}` }, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(8_000) });
     if (!response.ok) return { known: false };
     const data = (await response.json()) as { addons?: { email_exposure?: { expires_at?: unknown } | null } };
-    const expires = data.addons?.email_exposure?.expires_at;
+    // The engine leaves `addons` out when it couldn't read them: that is
+    // "unknown", not "never bought", so the user isn't told to pay again.
+    const record = data.addons?.email_exposure;
+    if (!record || typeof record !== "object" || !("expires_at" in record)) return { known: false };
+    const expires = record.expires_at;
     return { known: true, expiresAt: typeof expires === "string" && !Number.isNaN(Date.parse(expires)) ? expires : null };
   } catch {
     return { known: false };
