@@ -12,6 +12,7 @@ import { HomeWhy } from "@/components/home/why";
 import { HomeResearch } from "@/components/home/research";
 import { HomeSafety, HomeScanClosing, HomeScanPrompt } from "@/components/home/scan-start";
 import { LegacyHashRedirect } from "@/components/home/legacy-hash-redirect";
+import { AllToolsBundleCard } from "@/components/pricing";
 import { imageObjectJsonLd, pageMetadata } from "@/lib/site";
 import { recentAdvisoryPosts } from "@/lib/articles/recent-advisories";
 
@@ -75,15 +76,42 @@ export default function Home() {
           id="choose-security-check"
           eyebrow="Pick a starting point"
           title="Choose the security check for your task."
-          lead="Testing a website you own, reviewing an API, and inspecting an unexpected link need different workflows. Start with the tool or service that matches your scope."
+          lead="Testing a website you own, inspecting suspicious links, auditing Windows endpoints with EDR telemetry, or researching a public footprint need dedicated workflows. Start with the tool that fits your scope."
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { path: "/mypentest", title: "Website vulnerability scanner", text: "Run automated web application checks on a verified domain. Review evidence, severity and remediation within your plan limits." },
+            { path: "/mypentest", title: "MyPentest web & API scanner (Main)", text: "Run automated web application checks on a verified domain. Review evidence, severity and remediation within your plan limits." },
+            { path: "/phishing-detector", title: "PhishLens phishing link checker", text: "Inspect a suspicious URL for warning signs in your browser, without opening the destination. Results are signals, not a safety verdict." },
+            { path: "/endpointradar", title: "EndpointRadar (EDR) for Windows", text: "Run open-source Python EDR telemetry (LOLBins, sockets, persistence, FIM) and Windows posture checks, then review reports in your browser." },
+            { path: "/myrecon", title: "MyRecon OSINT & digital footprint", text: "Research public username leads, breach exposure, WHOIS, DNS, and IP context on web and Android for authorized reviews." },
             { path: "/api-security-testing", title: "API security testing for REST and GraphQL", text: "Scope a manual review of BOLA, IDOR, authentication and tenant boundaries with authorized test accounts." },
-            { path: "/phishing-detector", title: "Free phishing link checker", text: "Inspect a suspicious URL for warning signs in your browser, without opening the destination. Results are signals, not a safety verdict." },
-            { path: "/endpointradar", title: "Windows security posture assessment", text: "Use EndpointRadar for read-only endpoint checks and review imported device reports in a browser workspace." },
+            { path: "/open-source", title: "Open-source EDR & community CLI", text: "Inspect Apache-2.0 source code and run local Python/Node community editions for EndpointRadar EDR, PhishLens, MyRecon, and MyPentest." },
           ].map((item) => <LinkCard key={item.path} {...item} />)}
+        </div>
+      </Section>
+
+      <Section labelledBy="suite-bundle-title" className="border-t border-white/5 bg-surface/30">
+        <SectionTitle
+          id="suite-bundle-title"
+          eyebrow="Pricing, trials & open source"
+          title="Start a 7-day free trial or bundle all four tools."
+          lead="Try MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon individually with a 7-day local preview, combine all four in the discounted All-Tools Bundle, or run our Apache-2.0 community tooling."
+          className="mb-10"
+        />
+        <AllToolsBundleCard region="intl" allowRegionToggle={true} headingLevel="h3" />
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+          <Link href="/pricing" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
+            View per-tool pricing &amp; 7-day trials <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link href="/solutions" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
+            Browse all security solutions <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link href="/open-source" className="font-medium text-muted hover:text-foreground">
+            Open-source EndpointRadar EDR
+          </Link>
+          <Link href="/community" className="font-medium text-muted hover:text-foreground">
+            Community editions &amp; contributing
+          </Link>
         </div>
       </Section>
 

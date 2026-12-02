@@ -4,6 +4,10 @@ import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, Check, Database, Globe, Key, ShieldAlert } from "lucide-react";
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { LocalProductVideo } from "@/components/site/local-product-video";
+import { ProductPricingStrip } from "@/components/pricing";
+import { TOOL_PRICING_PLANS } from "@/lib/plans";
+import { visitorRegion } from "@/lib/region";
 import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
 import { newAssessmentUrl } from "@/lib/mypentest";
 
@@ -51,10 +55,10 @@ const softwareJsonLd = {
   description:
     "Open-source intelligence research for public usernames, breach exposure, domains, DNS and IPs.",
   publisher: { "@id": ORG_ID },
-  offers: [
-    { "@type": "Offer", name: "Free Web & Android OSINT Tool", price: "0", priceCurrency: "USD" },
-    { "@type": "Offer", name: "Free Web & Android OSINT Tool", price: "0", priceCurrency: "INR" },
-  ],
+  offers: TOOL_PRICING_PLANS.myrecon.tiers.flatMap((tier) => [
+    { "@type": "Offer", name: tier.name, price: (tier.usdCents / 100).toFixed(tier.usdCents === 0 ? 0 : 2), priceCurrency: "USD" },
+    { "@type": "Offer", name: tier.name, price: String(tier.inrPaise / 100), priceCurrency: "INR" },
+  ]),
 };
 
 const capabilities = [
@@ -103,7 +107,13 @@ const workflow = [
   },
 ];
 
-export default function MyReconPage() {
+export default async function MyReconPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ region?: string }>;
+}) {
+  const params = searchParams ? await searchParams : undefined;
+  const region = await visitorRegion(params?.region);
   return (
     <SiteShell>
       <JsonLd data={softwareJsonLd} />
@@ -136,6 +146,39 @@ export default function MyReconPage() {
       </PageHeader>
 
       <MyReconPromo />
+
+      <Section labelledBy="myrecon-video-title" className="border-t border-white/[0.05]">
+        <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-center">
+          <div>
+            <SectionTitle
+              id="myrecon-video-title"
+              eyebrow="Product walkthrough"
+              title="See MyRecon across web and Android."
+              lead="Watch the 43-second vertical overview of username leads, email breach exposure checks, and digital footprint research."
+            />
+            <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium">
+              <Link href="/community" className="text-accent hover:underline">
+                MyRecon Community CLI (scope, TLS, headers &amp; DNS)
+              </Link>
+              <Link href="/open-source" className="text-muted hover:text-foreground">
+                Open-source packages
+              </Link>
+            </div>
+          </div>
+          <LocalProductVideo productId="myrecon" />
+        </div>
+      </Section>
+
+      <Section labelledBy="myrecon-pricing-title" className="border-t border-white/[0.05] bg-surface/40">
+        <SectionTitle
+          id="myrecon-pricing-title"
+          eyebrow="Pricing & 7-day trial"
+          title="Free web & Android access, MyRecon Pro & 7-day trial."
+          lead="Use MyRecon free under standard limits, or start a 7-day preview of MyRecon Pro with up to 250 daily lookups and JSON/CSV exports."
+          className="mb-8"
+        />
+        <ProductPricingStrip productId="myrecon" region={region} allowRegionToggle={true} headingLevel="h3" />
+      </Section>
 
       <Section labelledBy="capabilities-title">
         <SectionTitle
@@ -246,6 +289,7 @@ export default function MyReconPage() {
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <Link href="/guides/how-to-corroborate-public-username-search-results" className="text-accent hover:underline">Corroborate username search results</Link>
           <Link href="/guides/what-to-do-after-a-breach-exposure-result" className="text-accent hover:underline">Respond to a breach exposure result</Link>
+          <Link href="/community" className="text-accent hover:underline">Run MyRecon Community CLI locally</Link>
         </div>
       </Section>
       <CtaBand

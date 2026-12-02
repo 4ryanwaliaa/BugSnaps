@@ -9,7 +9,7 @@ const path = "/website-security-checklist";
 export const metadata: Metadata = pageMetadata({
   title: "Website Security Checklist Before Launch",
   description:
-    "Use this pre-launch website security checklist for HTTPS, admin access, backups and alerts. Download a free CSV to record checks and sign off on a release.",
+    "Pre-launch website security checklist for HTTPS, admin access, backups and alerts. Download a free CSV to record checks and sign off releases.",
   path,
 });
 

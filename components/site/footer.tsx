@@ -36,17 +36,18 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
     {
       heading: "Products",
       links: [
-        { label: "MyPentest", href: routes.product },
-        { label: "MyRecon", href: "/myrecon" },
-        { label: "EndpointRadar", href: "/endpointradar" },
+        { label: "MyPentest (Main)", href: routes.product },
         { label: "PhishLens", href: "/phishing-detector" },
+        { label: "EndpointRadar (EDR)", href: "/endpointradar" },
+        { label: "MyRecon", href: "/myrecon" },
         { label: "Free AI Pentesting", href: "/free-ai-pentesting" },
         { label: "Website Pentesting AI", href: "/website-pentesting-ai" },
         { label: "AI Pentest Platform", href: "/ai-penetration-testing" },
         { label: "How to use MyPentest", href: "/mypentest/how-to-use" },
         { label: "Example report", href: routes.exampleReport },
         { label: "All products", href: "/products" },
-        { label: "Pricing", href: "/pricing" },
+        { label: "Pricing & 7-day trials", href: "/pricing" },
+        { label: "All-Tools Bundle", href: "/pricing#bundle-title" },
       ],
     },
     {
@@ -67,6 +68,8 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
       heading: "Company",
       links: [
         { label: "About", href: "/about" },
+        { label: "Open source", href: "/open-source" },
+        { label: "Community", href: "/community" },
         { label: "Why try BugSnaps", href: "/why-bugsnaps" },
         { label: "Security improvements", href: "/improvements" },
         { label: "Security & trust", href: "/security" },
@@ -100,6 +103,7 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
         { label: "Start a free scan", href: routes.newAssessment },
         { label: "Example report", href: routes.exampleReport },
         { label: "Plans and pricing", href: "/pricing" },
+        { label: "All-Tools Bundle & Trials", href: "/pricing#bundle-title" },
         { label: "Your assessments", href: routes.app },
       ],
     },
@@ -110,9 +114,12 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
         { label: "Security & trust", href: "/security" },
         { label: "Security readiness", href: "/security-readiness" },
         { label: "Manual pentesting", href: "/penetration-testing" },
+        { label: "PhishLens", href: "/phishing-detector" },
+        { label: "EndpointRadar (EDR)", href: "/endpointradar" },
         { label: "MyRecon", href: "/myrecon" },
-        { label: "EndpointRadar", href: "/endpointradar" },
         { label: "Free AI Pentest", href: "/free-ai-pentesting" },
+        { label: "Open source", href: "/open-source" },
+        { label: "Community", href: "/community" },
         { label: "All products", href: "/products" },
         { label: "Blog", href: "/blog" },
         { label: "Security resources", href: "/resources" },
@@ -178,7 +185,7 @@ function Brand({ brand, hardLinks }: { brand: FooterBrand; hardLinks: boolean })
           <Logo />
         </Link>
         <p className="mt-4 max-w-[15rem] text-sm leading-relaxed text-muted">
-          Penetration testing, automated and expert-led.
+          Automated pentesting with MyPentest, plus PhishLens, EndpointRadar (EDR), MyRecon, and expert-led testing.
         </p>
       </>
     );

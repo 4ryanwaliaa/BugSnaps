@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, Code2, Database, Braces } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { LocalProductVideo } from "@/components/site/local-product-video";
+import { ProductPricingStrip } from "@/components/pricing";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -43,7 +45,7 @@ export default function ApiPenetrationTestingPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
         crumbs={[
-          { name: "Solutions", path: "/services" },
+          { name: "Solutions", path: "/solutions" },
           { name: "API Penetration Testing", path: "/solutions/api-penetration-testing" },
         ]}
         eyebrow="API Security"
@@ -119,6 +121,36 @@ export default function ApiPenetrationTestingPage() {
               <li><Link href="/blog/bola-idor-vulnerability-prevention-guide" className="hover:underline">BOLA/IDOR prevention guide</Link></li>
             </ul>
           </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="demo-title" className="border-t border-white/[0.05]">
+        <SectionTitle
+          id="demo-title"
+          eyebrow="MyPentest Walkthrough"
+          title="See DNS-verified automated penetration testing in action."
+          lead="Watch how MyPentest verifies domain ownership, executes 56 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
+        />
+        <div className="mt-8">
+          <LocalProductVideo productId="mypentest" />
+        </div>
+      </Section>
+
+      <Section labelledBy="pricing-title" className="border-t border-white/[0.05] bg-surface/35">
+        <SectionTitle
+          id="pricing-title"
+          eyebrow="MyPentest Plans"
+          title="Start free, then scale with one-time scan packs or the All-Tools Bundle."
+          lead="Free tier includes 1 scan/month (up to 15 URLs). Upgrade with Plus, Operator, or bundle all four BugSnaps tools with a 7-day trial."
+        />
+        <div className="mt-8">
+          <ProductPricingStrip
+            productId="mypentest"
+            region="intl"
+            allowRegionToggle={true}
+            includeBundleLink={true}
+            headingLevel="h3"
+          />
         </div>
       </Section>
 

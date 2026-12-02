@@ -5,6 +5,7 @@ import { SECURITY_GUIDES, guidePath } from "@/lib/security-guides";
 import { SECURITY_USE_CASES, useCasePath } from "@/lib/security-use-cases";
 import { ALTERNATIVE_PAGES, alternativePath } from "@/lib/alternatives";
 import { competitors, versusPath } from "@/lib/competitors";
+import { PROMO_HUB_PATH, PROMO_PAGES, promoPath } from "@/lib/promo-pages";
 import { posts } from "@/lib/blog";
 import { SITEMAP_PAGES } from "@/lib/sitemap-pages";
 import { pageMetadata } from "@/lib/site";
@@ -63,14 +64,18 @@ const names = new Map<string, string>([
   ["/compare/mypentest-vs-ai-assistants", "MyPentest vs ChatGPT, Claude and AI Automation"],
   ["/security", "Security & Trust: Data and Infrastructure"],
   ["/security-readiness", "Security Readiness: Scope and Evidence"],
+  [PROMO_HUB_PATH, "Security Solutions Hub"],
   ["/solutions/saas-penetration-testing", "SaaS Penetration Testing"],
   ["/solutions/fintech-penetration-testing", "Fintech Penetration Testing"],
   ["/solutions/startup-penetration-testing", "Startup Penetration Testing"],
   ["/solutions/soc2-penetration-testing", "SOC 2 Penetration Testing"],
   ["/solutions/api-penetration-testing", "API Penetration Testing"],
+  ...PROMO_PAGES.map((p): [string, string] => [promoPath(p.slug), p.h1]),
   ["/myrecon", "MyRecon: OSINT & Attack Surface Intelligence"],
-  ["/endpointradar", "EndpointRadar: Windows Endpoint Security Posture"],
+  ["/endpointradar", "EndpointRadar (EDR): Windows EDR Telemetry & Posture"],
   ["/phishing-detector", "PhishLens: Free Phishing Link Assessment"],
+  ["/open-source", "Open-Source Security & EDR Tools"],
+  ["/community", "Security Community & Local Tool Editions"],
   ["/free-ai-pentesting", "Free AI Penetration Testing"],
   ["/website-pentesting-ai", "AI Website Penetration Testing"],
   ["/ai-penetration-testing", "AI Penetration Testing Platform"],

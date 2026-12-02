@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   title: "About BugSnaps: Automated & Expert Pentesting",
   absoluteTitle: true,
   description:
-    "BugSnaps builds MyPentest, PhishLens, EndpointRadar, and MyRecon, and runs CEH-led penetration tests grounded in verifiable evidence.",
+    "BugSnaps builds MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon, and runs CEH-led penetration tests grounded in verifiable evidence.",
   path: "/about",
 });
 
@@ -19,7 +19,7 @@ const PRINCIPLES = [
   },
   {
     title: "Evidence over hype",
-    body: "Founded by CEH-certified tester Aryan Walia, we ship four live tools, publish security.txt, and maintain open-source EndpointRadar—with zero fabricated metrics or logos.",
+    body: "Founded by CEH-certified tester Aryan Walia, we ship four live tools, publish security.txt, and maintain open-source EndpointRadar (EDR)—with zero fabricated metrics or logos.",
   },
   {
     title: "Safe by default",
@@ -34,7 +34,7 @@ export default function AboutPage() {
         data={aboutPageJsonLd({
           name: "About BugSnaps",
           description:
-            "BugSnaps builds MyPentest, PhishLens, EndpointRadar, and MyRecon, and runs CEH-led penetration tests grounded in verifiable evidence.",
+            "BugSnaps builds MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon, and runs CEH-led penetration tests grounded in verifiable evidence.",
         })}
       />
       <JsonLd data={personJsonLd()} />
@@ -42,7 +42,7 @@ export default function AboutPage() {
         crumbs={[{ name: "About", path: "/about" }]}
         eyebrow="About"
         title="A penetration-testing company that builds its own tools."
-        lead="BugSnaps combines CEH-led offensive security engagements with four live tools built in-house: MyPentest for web & API pentesting, PhishLens for link inspection, open-source EndpointRadar for Windows posture, and MyRecon for OSINT."
+        lead="BugSnaps combines CEH-led offensive security engagements with four live tools built in-house: MyPentest (flagship) for web & API pentesting, PhishLens for link inspection, open-source EndpointRadar (EDR) for endpoint telemetry and Windows posture, and MyRecon for OSINT."
       />
 
       <Section labelledBy="story-title">
@@ -64,8 +64,10 @@ export default function AboutPage() {
           </ul>
           <p>
             BugSnaps also builds <Link href="/phishing-detector">PhishLens</Link> for browser-first suspicious URL review,
-            open-source <Link href="/endpointradar">EndpointRadar</Link> (Python 3.10+ Windows posture scanner), and{" "}
-            <a href={MYRECON_URL}>MyRecon</a> at myrecon.xyz for OSINT research.
+            open-source <Link href="/endpointradar">EndpointRadar (EDR)</Link> (Apache-2.0 Python 3.9+ EDR telemetry and
+            Windows posture tooling), and <Link href="/myrecon">MyRecon</Link> (and{" "}
+            <a href={MYRECON_URL}>myrecon.xyz</a>) for OSINT research, alongside our{" "}
+            <Link href="/open-source">open-source</Link> and <Link href="/community">community editions</Link>.
           </p>
 
           <h2>Who&apos;s behind it</h2>

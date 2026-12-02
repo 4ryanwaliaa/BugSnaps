@@ -5,7 +5,11 @@ import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "@/components/site/content-link";
 import { ArrowDown, ArrowUpRight, Binary, Eye, LockKeyhole, ScanSearch, ShieldAlert, Sparkles, Waypoints } from "lucide-react";
-import { Breadcrumbs, JsonLd, Section, SiteShell } from "@/components/site/page-parts";
+import { Breadcrumbs, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { LocalProductVideo } from "@/components/site/local-product-video";
+import { ProductPricingStrip } from "@/components/pricing";
+import { TOOL_PRICING_PLANS } from "@/lib/plans";
+import { visitorRegion } from "@/lib/region";
 import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
 
 const PhishLensWorkspace = dynamic(
@@ -38,11 +42,22 @@ const layers = [
   { icon: Binary, label: "03", title: "Keep the evidence", detail: "Review the signals and their limits, then export a report that omits the complete URL and its query.", color: "text-violet-300", surface: "border-violet-400/20 bg-violet-400/10" },
 ];
 
-export default function PhishingDetectorPage() {
+const phishlensOffers = TOOL_PRICING_PLANS.phishlens.tiers.flatMap((tier) => [
+  { "@type": "Offer", name: tier.name, price: (tier.usdCents / 100).toFixed(tier.usdCents === 0 ? 0 : 2), priceCurrency: "USD" },
+  { "@type": "Offer", name: tier.name, price: String(tier.inrPaise / 100), priceCurrency: "INR" },
+]);
+
+export default async function PhishingDetectorPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ region?: string }>;
+}) {
+  const params = searchParams ? await searchParams : undefined;
+  const region = await visitorRegion(params?.region);
   return (
     <SiteShell>
       <JsonLd data={faqJsonLd(faqs)} />
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "PhishLens", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${SITE_URL}/phishing-detector`, description: "A free tool for investigating suspicious links.", featureList: ["Local URL lexical and Punycode inspection", "Batch URL review up to 100 links", "Optional Cloudflare DNS and PhishDestroy domain context", "Redacted evidence report export"], publisher: { "@id": ORG_ID }, offers: [{ "@type": "Offer", price: "0", priceCurrency: "USD" }, { "@type": "Offer", price: "0", priceCurrency: "INR" }] }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "PhishLens", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${SITE_URL}/phishing-detector`, description: "A browser-first tool for investigating suspicious links, with team triage and an offline community CLI.", featureList: ["Local URL lexical and Punycode inspection", "Batch URL review up to 100 links", "Optional Cloudflare DNS and PhishDestroy domain context", "Redacted evidence report export"], publisher: { "@id": ORG_ID }, offers: phishlensOffers }} />
       <div className="relative isolate overflow-hidden border-b border-white/[.07] bg-[#080e11]">
         <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
         <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-[-10%] h-[520px] w-[620px] rounded-full bg-emerald-500/[.11] blur-[140px]" />
@@ -96,6 +111,39 @@ export default function PhishingDetectorPage() {
           <div className="flex flex-col justify-between rounded-3xl border border-violet-400/15 bg-gradient-to-br from-violet-400/[.07] to-transparent p-7 sm:p-9"><div><Sparkles className="h-6 w-6 text-violet-300" aria-hidden="true" /><p className="mt-6 font-mono text-xs uppercase tracking-[.2em] text-violet-300">Stay a step ahead</p><h3 className="mt-4 text-2xl font-semibold tracking-tight">When in doubt, go directly.</h3><p className="mt-4 text-sm leading-relaxed text-zinc-400">PhishLens does not visit the destination, follow redirects, inspect page content, or verify domain ownership. If a message is unexpected, contact the sender through a known channel or navigate to the service using an address you already trust.</p></div><div className="mt-7 flex flex-wrap gap-x-6 gap-y-3"><a href="https://github.com/4ryanwalia/Phishing-detection" className="inline-flex items-center gap-2 text-sm font-medium text-violet-300 hover:text-violet-200">Original research <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href="/privacy" className="inline-flex items-center gap-2 text-sm font-medium text-violet-300 hover:text-violet-200">Privacy policy <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></div></div>
         </div>
       </Section>
+      <Section labelledBy="phishlens-video-title" className="border-t border-white/[0.07] bg-[#0d1115]">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <div>
+            <SectionTitle
+              id="phishlens-video-title"
+              eyebrow="Product walkthrough"
+              title="See PhishLens inspect a suspicious link locally."
+              lead="Watch how PhishLens checks hostname structure, Punycode labels, and batch URLs in your browser without opening the destination."
+            />
+            <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium">
+              <Link href="/community" className="text-emerald-300 hover:underline">
+                PhishLens Community CLI (.eml &amp; offline URLs)
+              </Link>
+              <Link href="/open-source" className="text-zinc-300 hover:text-white">
+                Explore Apache-2.0 source
+              </Link>
+            </div>
+          </div>
+          <LocalProductVideo productId="phishlens" />
+        </div>
+      </Section>
+
+      <Section labelledBy="phishlens-pricing-title" className="border-t border-white/[0.07]">
+        <SectionTitle
+          id="phishlens-pricing-title"
+          eyebrow="Pricing & 7-day trial"
+          title="Free browser inspection, Team Pro & 7-day trial."
+          lead="Inspect up to 100 links per batch free with no account, or preview PhishLens Team Pro triage workflows for 7 days."
+          className="mb-8"
+        />
+        <ProductPricingStrip productId="phishlens" region={region} allowRegionToggle={true} headingLevel="h3" />
+      </Section>
+
       <Section labelledBy="url-guide-title" className="border-t border-white/[.07]">
         <h2 id="url-guide-title" className="text-2xl font-semibold">Investigate without opening the link.</h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400">Learn how to interpret an address, verify an unexpected request and respond if you have already interacted with it.</p>
@@ -104,6 +152,7 @@ export default function PhishingDetectorPage() {
           <Link href="/guides/phishing-click-incident-triage" className="hover:underline">What to do after clicking a phishing link</Link>
           <Link href="/compare/phishing-link-checkers" className="hover:underline">Compare link checkers</Link>
           <Link href="/benchmarks/phishing-link-checker" className="hover:underline">See PhishLens benchmark results</Link>
+          <Link href="/community" className="hover:underline">Run PhishLens Community CLI offline</Link>
         </div>
       </Section>
       <ProductReading productId="phishlens" />

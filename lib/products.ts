@@ -20,36 +20,29 @@ export interface Product {
   cta: string;
   /** Short, factual capability list for the /products page. */
   capabilities: string[];
+  category?: string;
+  isCoreProduct?: boolean;
+  isMainTool?: boolean;
+  isFlagship?: boolean;
+  openSourceHref?: "/open-source" | "/community";
 }
 
 export const products: Product[] = [
   {
-    id: "phishlens",
-    name: "PhishLens",
-    tagline: "Free phishing link assessment",
-    summary:
-      "Inspect a link for common warning signs in your browser and understand what to check before opening it.",
-    href: "/phishing-detector",
-    external: false,
-    status: "available",
-    cta: "Check a link free",
-    capabilities: [
-      "Check URL structure for common warning signs",
-      "See the signals behind the assessment",
-      "Links are assessed locally in your browser",
-      "No account or payment required",
-    ],
-  },
-  {
     id: "mypentest",
     name: "MyPentest",
-    tagline: "Automated penetration testing",
+    tagline: "Flagship automated web & API penetration testing",
     summary:
       "Maps your web app's attack surface, then tests it: exposed secrets, broken access control, injection, session flaws and known vulnerabilities, with evidence, CVSS scores and fixes.",
     href: "/mypentest",
     external: false,
     status: "beta",
     cta: "Start free",
+    category: "Web & API Penetration Testing",
+    isCoreProduct: true,
+    isMainTool: true,
+    isFlagship: true,
+    openSourceHref: "/community",
     capabilities: [
       "Attack-surface discovery from your domain",
       "56 checks across web, API, auth and configuration",
@@ -59,20 +52,44 @@ export const products: Product[] = [
     ],
   },
   {
-    id: "endpointradar",
-    name: "EndpointRadar",
-    tagline: "Free Windows endpoint security assessment",
+    id: "phishlens",
+    name: "PhishLens",
+    tagline: "Free phishing link assessment & triage",
     summary:
-      "Run a point-in-time Windows security scan, then review firewall, antivirus and update findings in the free browser workspace.",
+      "Inspect a link for common warning signs in your browser and understand what to check before opening it.",
+    href: "/phishing-detector",
+    external: false,
+    status: "available",
+    cta: "Check a link free",
+    category: "Phishing Link & Triage Security",
+    isCoreProduct: true,
+    openSourceHref: "/community",
+    capabilities: [
+      "Check URL structure for common warning signs",
+      "See the signals behind the assessment",
+      "Links are assessed locally in your browser",
+      "No account or payment required for local checks",
+    ],
+  },
+  {
+    id: "endpointradar",
+    name: "EndpointRadar (EDR)",
+    tagline: "Open-source Windows EDR telemetry & endpoint posture",
+    summary:
+      "Inspect running processes for LOLBin activity, audit listening sockets, startup persistence, and SHA-256 file integrity, and review Windows Defender, firewall, and patch posture in the free browser workspace.",
     href: "/endpointradar",
     external: false,
     status: "beta",
-    cta: "Open EndpointRadar",
+    cta: "Explore EndpointRadar EDR",
+    category: "Windows EDR & Endpoint Posture",
+    isCoreProduct: true,
+    openSourceHref: "/open-source",
     capabilities: [
-      "Import a report or explore a sample in your browser",
-      "Filter results and review remediation guidance",
-      "Compare up to 100 imported scan records in the free workspace",
-      "Run the Windows command-line scanner locally",
+      "Deterministic LOLBin process rules mapped to MITRE ATT&CK",
+      "Listening TCP/UDP socket-to-PID mapping and startup persistence audit",
+      "SHA-256 file integrity checks and Windows Defender, firewall, and patch posture",
+      "Compare up to 100 imported JSON scan records in the free browser workspace",
+      "Apache-2.0 Python CLI (open-source/endpointradar-edr/) and agentless WinRM mode",
     ],
   },
   {
@@ -85,6 +102,9 @@ export const products: Product[] = [
     external: false,
     status: "available",
     cta: "Explore MyRecon",
+    category: "OSINT & Digital Footprint Research",
+    isCoreProduct: true,
+    openSourceHref: "/community",
     capabilities: [
       "Username search across platforms",
       "Email and breach intelligence",
@@ -154,3 +174,8 @@ export function product(id: string): Product {
   if (!found) throw new Error(`Unknown product ${id}`);
   return found;
 }
+
+export const CORE_PRODUCT_IDS = ["mypentest", "phishlens", "endpointradar", "myrecon"] as const;
+export type CoreProductId = (typeof CORE_PRODUCT_IDS)[number];
+
+export const coreProducts: Product[] = CORE_PRODUCT_IDS.map((id) => product(id));

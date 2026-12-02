@@ -74,6 +74,28 @@ export function HomeHero() {
           <p className="rise mt-6 pl-1 font-mono text-[12px] tracking-wide text-muted-2" style={delay(0.92)}>
             {LAUNCH_OFFER.headline} · One full trial assessment · Only tests domains you prove you own
           </p>
+
+          <div className="rise mt-5 flex flex-wrap items-center gap-2 pl-1 text-xs text-muted" style={delay(0.98)}>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-2">BugSnaps suite:</span>
+            <Link href="/mypentest" className="rounded-full border border-accent/35 bg-accent/10 px-2.5 py-1 text-foreground hover:border-accent/60">
+              MyPentest (Flagship)
+            </Link>
+            <Link href="/phishing-detector" className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 hover:border-white/25 hover:text-foreground">
+              PhishLens
+            </Link>
+            <Link href="/endpointradar" className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 hover:border-white/25 hover:text-foreground">
+              EndpointRadar (EDR)
+            </Link>
+            <Link href="/myrecon" className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 hover:border-white/25 hover:text-foreground">
+              MyRecon
+            </Link>
+            <Link href="/pricing#bundle-title" className="rounded-full border border-coral/30 bg-coral/10 px-2.5 py-1 text-coral hover:border-coral/50">
+              7-day trials &amp; bundle
+            </Link>
+            <Link href="/open-source" className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 hover:border-white/25 hover:text-foreground">
+              Open source
+            </Link>
+          </div>
         </div>
 
         <div className="rise relative min-w-0" style={delay(0.35)}>

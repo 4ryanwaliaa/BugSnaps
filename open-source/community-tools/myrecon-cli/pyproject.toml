@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "myrecon-community"
+version = "0.1.0"
+description = "Local Apache-2.0 MyRecon scope guard, TLS certificate inspector, HTTP security header grader, and DNS helper."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "BugSnaps (Aryan Walia)", email = "aryan@bugsnaps.in" },
+]
+dependencies = []
+
+[project.scripts]
+myrecon-cli = "myrecon_community.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

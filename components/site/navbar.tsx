@@ -8,15 +8,19 @@ import { Logo } from "@/components/site/logo";
 import { newAssessmentUrl } from "@/lib/mypentest";
 import { cn } from "@/lib/utils";
 
-type NavLink = { href: string; label: string; external?: boolean };
+type NavLink = { href: string; label: string; external?: boolean; flagship?: boolean };
 
 const links: NavLink[] = [
   { href: "/products", label: "Products" },
-  { href: "/mypentest", label: "MyPentest" },
+  { href: "/mypentest", label: "MyPentest", flagship: true },
+  { href: "/phishing-detector", label: "PhishLens" },
+  { href: "/endpointradar", label: "EndpointRadar" },
   { href: "/myrecon", label: "MyRecon" },
-  { href: "/services", label: "Services" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/services", label: "Services" },
   { href: "/compare", label: "Compare" },
+  { href: "/open-source", label: "Open Source" },
+  { href: "/community", label: "Community" },
   { href: "/resources", label: "Resources" },
 ];
 
@@ -77,7 +81,7 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <nav aria-label="Main" className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6 lg:px-8">
+      <nav aria-label="Main" className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-3 px-6 lg:px-8">
         <Link href="/" aria-label="BugSnaps - home" className="shrink-0">
           <Logo />
         </Link>
@@ -90,7 +94,7 @@ export function Navbar() {
                   href={link.href}
                   target="_blank"
                   rel="noopener"
-                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm text-muted transition-colors hover:text-foreground xl:px-3"
+                  className="inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-[13px] text-muted transition-colors hover:text-foreground 2xl:px-2.5"
                 >
                   {link.label}
                   <ArrowUpRight className="h-3.5 w-3.5 text-muted-2" aria-hidden="true" />
@@ -100,11 +104,16 @@ export function Navbar() {
                 <Link
                   href={link.href}
                   aria-current={isActive(link.href) ? "page" : undefined}
+                  title={link.flagship ? "MyPentest — flagship web & API pentesting tool" : undefined}
                   className={cn(
-                    "whitespace-nowrap rounded-full px-2.5 py-2 text-sm transition-colors hover:text-foreground xl:px-3",
+                    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-[13px] transition-colors hover:text-foreground 2xl:px-2.5",
                     isActive(link.href) ? "text-foreground" : "text-muted",
+                    link.flagship && "font-medium text-foreground/95",
                   )}
                 >
+                  {link.flagship && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                  )}
                   {link.label}
                 </Link>
               )}
@@ -113,12 +122,12 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <Link href="/contact" className="whitespace-nowrap rounded-full px-2.5 py-2 text-sm text-muted transition-colors hover:text-foreground">
+          <Link href="/contact" className="whitespace-nowrap rounded-full px-2 py-2 text-[13px] text-muted transition-colors hover:text-foreground">
             Contact
           </Link>
           <a
             href={newAssessmentUrl()}
-            className="site-button site-button-primary min-h-11 shrink-0 px-4 text-sm"
+            className="site-button site-button-primary min-h-10 shrink-0 px-3.5 text-[13px]"
           >
             Run MyPentest free
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -166,9 +175,14 @@ export function Navbar() {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   aria-current={isActive(link.href) ? "page" : undefined}
-                  className="flex items-center rounded-xl px-4 py-3.5 text-[16px] font-medium text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground aria-[current=page]:text-foreground"
+                  className="flex items-center justify-between rounded-xl px-4 py-3.5 text-[16px] font-medium text-muted transition-colors hover:bg-white/[0.04] hover:text-foreground aria-[current=page]:text-foreground"
                 >
-                  {link.label}
+                  <span>{link.href === "/endpointradar" ? "EndpointRadar (EDR)" : link.label}</span>
+                  {"flagship" in link && link.flagship && (
+                    <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-accent">
+                      Flagship
+                    </span>
+                  )}
                 </Link>
               )}
             </li>

@@ -3,6 +3,7 @@ import { competitors, versusPath } from "@/lib/competitors";
 import { SECURITY_GUIDES, guidePath } from "@/lib/security-guides";
 import { SECURITY_USE_CASES, useCasePath } from "@/lib/security-use-cases";
 import { ALTERNATIVE_PAGES, alternativePath } from "@/lib/alternatives";
+import { PROMO_HUB_PATH, PROMO_PAGES, promoPath } from "@/lib/promo-pages";
 
 /*
  * Every indexable page on the site, in one list. The sitemap is generated from
@@ -38,6 +39,8 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/mypentest/php2shell", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-10-28" },
   { path: "/products", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-11-01" },
   { path: "/pricing", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-08" },
+  { path: "/open-source", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-01" },
+  { path: "/community", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-01" },
 
   // Services
   { path: "/services", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-10-08" },
@@ -50,11 +53,18 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/continuous-penetration-testing", changeFrequency: "weekly", priority: 0.8, lastModified: "2026-10-08" },
 
   // Solutions
+  { path: PROMO_HUB_PATH, changeFrequency: "weekly", priority: 0.85, lastModified: "2026-12-01" },
   { path: "/solutions/saas-penetration-testing", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-10-08" },
   { path: "/solutions/fintech-penetration-testing", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-10-08" },
   { path: "/solutions/startup-penetration-testing", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-01" },
   { path: "/solutions/soc2-penetration-testing", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-10-08" },
   { path: "/solutions/api-penetration-testing", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-10-08" },
+  ...PROMO_PAGES.map((p): { path: string; changeFrequency: "monthly"; priority: number; lastModified: string } => ({
+    path: promoPath(p.slug),
+    changeFrequency: "monthly",
+    priority: 0.75,
+    lastModified: p.updated,
+  })),
 
   // Comparisons
   { path: "/us-vs-competitors", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-08" },

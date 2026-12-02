@@ -7,14 +7,14 @@ export const ENDPOINT_FOUNDATION_GUIDES: SecurityGuide[] = [
     title: "Free agentless EDR vs Windows security assessment",
     description: "Compare free EDR, agentless endpoint scans and Windows security assessments. Learn what each can detect, what setup requires and where EndpointRadar fits.",
     category: "Endpoint security",
-    answer: "EDR helps investigate and respond to suspicious endpoint activity; an agentless security assessment checks selected settings and exposure at a point in time. EndpointRadar is a free, read-only Windows posture scanner, not an EDR or a substitute for continuous detection and response.",
+    answer: "EndpointRadar (EDR) combines open-source Python EDR telemetry—LOLBin process rules mapped to MITRE ATT&CK, listening socket-to-PID mapping, startup persistence audits, and SHA-256 file integrity checks—with agentless WinRM or local Windows posture inspection. Because it collects point-in-time user-space or WinRM telemetry rather than running a continuous kernel-mode driver, teams needing 24/7 kernel isolation can pair it with platform EDR controls.",
     updated: "2026-11-01",
     sections: [
       {
         title: "What are you trying to find?",
         paragraphs: [
-          "Choose EDR when you need to investigate suspicious activity and take response actions. For example, Microsoft describes Defender for Endpoint as collecting behavioral telemetry, generating alerts and offering response actions such as device isolation in supported plans. Coverage, licensing and response options vary by product.",
-          "Choose an endpoint security assessment when the immediate question is whether a machine's configuration matches its intended baseline: is the firewall enabled, which antivirus provider is visible, and what listening ports or software need review? A scan records observations at collection time; it does not show everything that happened between scans. Many organizations need both capabilities."
+          "Choose continuous kernel-level EDR when you need 24/7 behavioral blocking and device isolation across endpoints. For example, Microsoft describes Defender for Endpoint as collecting behavioral telemetry, generating alerts and offering response actions such as device isolation in supported plans. Coverage, licensing and response options vary by product.",
+          "Choose point-in-time EDR telemetry and endpoint security posture inspection when you want to inspect live LOLBin process command lines, listening sockets, startup persistence, file integrity drift, firewall profiles, antivirus state, and installed software without installing a permanent kernel driver. A snapshot records observations at collection time, and many organizations pair it with continuous platform controls."
         ],
         source: 0,
       },
@@ -22,34 +22,34 @@ export const ENDPOINT_FOUNDATION_GUIDES: SecurityGuide[] = [
         title: "Does free EDR mean agentless EDR?",
         paragraphs: [
           "No. Free describes the price or available edition; agentless describes how a product collects information. A free EDR can require a sensor on each endpoint. For example, Aurora Lite is a free EDR agent whose publisher says it uses the open-source rule set and does not include central management. Check current licensing, supported operating systems and limits before choosing any tool.",
-          "An agentless scan avoids installing a persistent endpoint agent, but it still needs an execution or collection method. Depending on the tool, that may mean authorized remote credentials, network access and a management protocol; it does not automatically provide continuous behavioral telemetry or response. Ask the vendor exactly what runs on a target and when."
+          "An agentless collection run avoids installing a persistent endpoint agent, but it still needs an execution or collection method. Depending on the tool, that may mean authorized remote credentials, network access and a management protocol; point-in-time collection does not automatically provide continuous background blocking. Ask the vendor exactly what runs on a target and when."
         ],
         source: 1,
       },
       {
         title: "Where EndpointRadar fits",
         paragraphs: [
-          "EndpointRadar is an open-source Windows posture scanner. Run its scanner on an authorized Windows machine to examine available antivirus state, firewall profiles, visible update information, listening ports, services and installed software. Its free browser workspace can import scan records for review; the website cannot scan a device on its own. A report helps prioritize follow-up but cannot prove a system is uncompromised.",
-          "For a remote assessment, EndpointRadar supports an agentless WinRM mode: it stages temporary scanner files and executes them on the target rather than installing a persistent endpoint service. The target needs Python and configured remote access; the scanning host needs the remote dependency and authorized credentials. Use a protected management channel and follow the current setup documentation. The optional managed workspace has a separate enrolled Windows helper; its automated scheduling remains unverified for production monitoring."
+          "EndpointRadar (EDR) is BugSnaps' open-source Windows EDR telemetry and endpoint posture package (open-source/endpointradar-edr/, Apache-2.0). Run it on an authorized host to evaluate running processes against LOLBin rules mapped to MITRE ATT&CK, map listening TCP/UDP sockets to process IDs, audit startup and scheduled persistence, verify SHA-256 file integrity baselines, and inspect Windows Defender, firewall profiles, updates, and installed software. Its free browser workspace imports JSON scan records alongside SARIF 2.1.0 exports; the website cannot scan a device on its own.",
+          "For a remote assessment, EndpointRadar supports an agentless WinRM mode: it stages temporary collector files and executes them on the target rather than installing a persistent endpoint service. The target needs Python and configured remote access; the scanning host needs the remote dependency and authorized credentials. Use a protected management channel and follow the current setup documentation. The optional managed workspace has a separate enrolled Windows helper; its automated scheduling remains unverified for production monitoring."
         ],
         source: 2,
       },
       {
         title: "Choose the right tool for the job",
         paragraphs: [
-          "For a one-time review, start with the asset owner, an approved baseline and the specific machines in scope. Record scan time, missing permissions and unknown results; validate a reported issue against the actual device and policy before assigning a fix. Repeat the check after an approved change.",
-          "For threat detection and response, evaluate an EDR's sensor requirements, supported systems, alert visibility, investigation workflow and actual response actions. Test a safe detection and the response workflow in an authorized environment. Assess whether the free edition includes the capabilities, retention and management your team needs."
+          "For a point-in-time EDR telemetry and posture review, start with the asset owner, an approved baseline and the specific machines in scope. Record scan time, missing permissions and unknown results; validate a reported finding against the actual device and policy before assigning a fix. Repeat the check after an approved change.",
+          "For 24/7 kernel isolation and response, evaluate an EDR's sensor requirements, supported systems, alert visibility, investigation workflow and actual response actions. Test a safe detection and the response workflow in an authorized environment. Assess whether the free edition includes the capabilities, retention and management your team needs."
         ],
         checklist: [
-          "Need to check firewall, antivirus state or visible software? Start with a posture assessment.",
-          "Need activity alerts, investigation and containment? Evaluate EDR and a response process.",
-          "Need both? Use assessment findings alongside EDR, keeping each tool's coverage and limitations clear."
+          "Need point-in-time LOLBin, socket, persistence, FIM, and Windows posture inspection? Run EndpointRadar (EDR).",
+          "Need 24/7 kernel-level isolation and continuous alerting? Pair with platform EDR and an incident response process.",
+          "Need both? Use EndpointRadar (EDR) telemetry alongside continuous controls, keeping each tool's coverage and limits clear."
         ],
       },
     ],
-    limitations: "A posture scan is a snapshot, not a malware scan, continuous monitoring or proof of compliance. Visibility depends on permissions, the machine and collection method; unknown results require investigation. EDR products also differ in coverage and cannot guarantee every threat will be detected.",
+    limitations: "Point-in-time EDR telemetry and posture snapshots show observed state at collection time rather than 24/7 kernel-driver blocking or proof of compliance. Visibility depends on permissions, the machine and collection method; unknown results require investigation.",
     faqs: [
-      { question: "Is EndpointRadar a free EDR?", answer: "No. EndpointRadar is a free Windows security posture scanner. It can help review selected settings and exposures, but it does not provide continuous EDR threat detection or automated containment." },
+      { question: "Is EndpointRadar a free open-source EDR?", answer: "Yes. EndpointRadar (EDR) provides an Apache-2.0 open-source Python EDR and Windows posture package (LOLBin process rules mapped to MITRE ATT&CK, listening socket-to-PID mapping, startup persistence audits, SHA-256 file integrity checks, and Defender/firewall/update inspection) alongside a free browser workspace for up to 100 scan records. Because it runs as a point-in-time user-space or WinRM collector rather than a continuous kernel-mode driver, teams needing 24/7 kernel isolation can pair it with platform controls or EndpointRadar EDR Pro." },
       { question: "Is an agentless endpoint scan completely software-free?", answer: "Not necessarily. Agentless generally means no persistent endpoint agent is installed. EndpointRadar's WinRM mode stages and runs scanner files on the target and requires Python, remote access and authorized credentials." },
       { question: "Can I use an endpoint scanner with EDR?", answer: "Yes. A posture scan can help review settings and exposure while EDR supports detection, investigation and response. Confirm coverage and permissions for each product separately." },
       { question: "Does a clean scan mean a device is safe?", answer: "No. A scan covers selected observations at a particular time and may report unknowns. It cannot rule out compromise or assess every vulnerability." },

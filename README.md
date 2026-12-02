@@ -1,41 +1,102 @@
 # BugSnaps - Find. Fix. Fortify.
 
-The BugSnaps website (bugsnaps.in): the company, its products - **MyPentest**
-(automated penetration testing, hosted here at `/mypentest`) and **MyRecon**
-(reconnaissance, its own site at myrecon.xyz) - and its expert-led services.
+The BugSnaps platform and website (`bugsnaps.in`), spanning four core security products—**MyPentest** (flagship automated web and API penetration testing at `/mypentest`), **PhishLens** (local phishing URL inspection at `/phishing-detector`), **EndpointRadar (EDR)** (endpoint detection, telemetry, and Windows posture assessment at `/endpointradar`), and **MyRecon** (OSINT and digital footprint reconnaissance at `/myrecon` and `myrecon.xyz`)—alongside expert-led security assessments and local **Apache-2.0** open-source and community tooling.
+
+> **Local-only repository state (R6):** All open-source packages, community tools, documentation, and site changes in this workspace are prepared strictly locally. No packages have been published to PyPI or npm, and no changes have been pushed to external git remotes or live production deployments.
+
+## Products
+
+1. **MyPentest (`/mypentest`)** — Flagship automated web application and API penetration testing engine with 56 checks (32 passive + 24 safe-active), account-bound DNS TXT authorization, CVSS 3.1 reporting, and JSON/Markdown/HTML/SARIF 2.1.0 report exports.
+2. **PhishLens (`/phishing-detector`)** — Browser-local phishing link inspector that checks defanged URLs, Punycode/IDN labels, homoglyphs, brand lookalikes, embedded redirects, and message mismatch without connecting to the submitted destination.
+3. **EndpointRadar (EDR) (`/endpointradar`)** — Windows endpoint posture scanner, local browser workspace (`/endpointradar/app`), and local open-source Python EDR telemetry engine (`open-source/endpointradar-edr/`) covering process command-line LOLBin rules, listening sockets, persistence checks, file integrity monitoring, and OS security posture.
+4. **MyRecon (`/myrecon`)** — OSINT and digital footprint research platform (`myrecon.xyz` and Android) for domain, DNS, WHOIS, IP, and exposure investigations within authorized scope.
+
+## Open-source & community tooling (`Apache-2.0`, strictly local)
+
+Licensed under the **Apache License, Version 2.0** (`LICENSE`, `Copyright 2026 BugSnaps (Aryan Walia)`). Dedicated website pages live at `/open-source` (`app/open-source/page.tsx`) and `/community` (`app/community/page.tsx`), backed by shared metadata in `lib/open-source.ts`.
+
+### 1. `open-source/endpointradar-edr/` — EndpointRadar EDR (Python `>=3.9`, stdlib-only)
+
+Local cross-platform EDR telemetry and host posture package (`psutil` strictly optional; compatible with Python 3.9+ and 3.13+):
+
+- **Process & LOLBin detection (`process_monitor.py`, `rules.py`)**: Enumerates live processes and command lines (Windows CIM `Win32_Process` + `tasklist` fallback; POSIX `ps`/`/proc`) and evaluates deterministic MITRE ATT&CK-mapped rules.
+- **Network posture (`network_posture.py`)**: Maps listening TCP/UDP sockets to PIDs (`netstat`, `ss`, `lsof`, `/proc/net/tcp`), classifies loopback vs. wildcard binds, and flags risky exposed services.
+- **Persistence & FIM (`persistence.py`, `file_integrity.py`)**: Audits Run/RunOnce keys, Startup folders, scheduled tasks, cron/autostart/LaunchAgents, and computes SHA-256 baselines and drift diffs.
+- **Host posture & exporters (`host_posture.py`, `exporters.py`)**: Collects Defender/AV, Tamper Protection, Firewall profiles, patch age, Secure Boot, and drive encryption posture, exporting JSON compatible with `/endpointradar/app` and `run-agent.ps1` as well as **SARIF 2.1.0**.
+
+```powershell
+# Run EndpointRadar EDR directly from local source without installing or publishing
+python open-source/endpointradar-edr/src/endpointradar_edr scan --format json --no-save --quiet --output scan.json
+python open-source/endpointradar-edr/src/endpointradar_edr scan --format sarif --output scan.sarif
+python -m unittest discover -s open-source/endpointradar-edr/tests -v
+
+# Or invoke as a module via PYTHONPATH (PowerShell / Bash)
+$env:PYTHONPATH = "open-source/endpointradar-edr/src"
+python -m endpointradar_edr scan --format text
+```
+
+### 2. `open-source/community-tools/` — Community Editions (`Apache-2.0`, strictly local)
+
+- **`phishlens-cli/`** (`phishlens_community`, Python `>=3.9`, stdlib-only): Local URL defanging, RFC 3492 Punycode decoding, mixed-script homoglyph and brand typo inspection, plus offline RFC 5322 `.eml` header authentication (`Authentication-Results`, `From` vs. `Return-Path`/`Reply-To` alignment).
+- **`myrecon-cli/`** (`myrecon_community`, Python `>=3.9`, stdlib-only): Authorized scope validator (domain/CIDR allowlist + private/reserved IP guard), TLS certificate inspector (`ssl` + `socket`), HTTP security header and CSP grader, and DNS record lookup.
+- **`mypentest-community/`** (`mypentest-community`, private Node ESM package, zero external npm dependencies): Local scope validator, MyPentest JSON & SARIF 2.1.0 report severity/confidence gate helper, HMAC-SHA256 webhook signature verifier with replay-window protection, and a local reference gate workflow example (`ci/local-ci-gate-example.yml`).
+
+```powershell
+# Run community CLIs and tests directly from local source (Python 3.9+ / 3.13+ and Node 20+)
+python open-source/community-tools/phishlens-cli/src/phishlens_community inspect-url "hxxps://paypa1[.]com@evil.example/login" --format json
+python -m unittest discover -s open-source/community-tools/phishlens-cli/tests -v
+
+python open-source/community-tools/myrecon-cli/src/myrecon_community check-scope --target https://app.example.com --allow example.com
+python -m unittest discover -s open-source/community-tools/myrecon-cli/tests -v
+
+node --test open-source/community-tools/mypentest-community/tests/*.test.mjs
+```
 
 ## Defensive security resources
 
 Follow the [BugSnaps defensive security feed](https://bugsnaps.in/resources/atom.xml) in an Atom reader.
 
+- [Open-source security & EDR tools](https://bugsnaps.in/open-source) documents the Apache-2.0 EndpointRadar EDR package and local community packages.
+- [Security community & local tool editions](https://bugsnaps.in/community) covers local community workflows, contribution tracks, and responsible testing rules.
 - [PhishLens link checker](https://bugsnaps.in/phishing-detector) reviews suspicious URL text locally in the browser.
 - [Phishing link checker comparison](https://bugsnaps.in/compare/phishing-link-checkers) explains the evidence and data-sharing tradeoffs for five tools.
 - [Phishing link checker benchmark](https://bugsnaps.in/benchmarks/phishing-link-checker) publishes the offline evaluation method and aggregate results.
 - [Website security checklist](https://bugsnaps.in/website-security-checklist) includes a release evidence template for HTTPS, access, backups, and monitoring.
-- [EndpointRadar](https://bugsnaps.in/endpointradar) reviews Windows security settings and evidence.
+- [EndpointRadar](https://bugsnaps.in/endpointradar) provides EndpointRadar EDR documentation, posture scanning, and the local browser workspace.
 - [Windows Event Viewer evidence worksheet](https://bugsnaps.in/guides/windows-endpoint-evidence-handling) includes a downloadable CSV and a worked example for documenting file-share events.
 - [Windows Security Protection History](https://bugsnaps.in/guides/windows-security-protection-history) explains where to find recent alerts and what details to share with IT.
 
-## Stack
+## Stack & local website development
 
 - **Next.js 15** (App Router) + **TypeScript**, statically rendered except the MyPentest API proxy
-- **Tailwind CSS v4** - design tokens in `app/globals.css`
-- **Firebase Auth + Realtime Database** (client SDK, lazy-loaded) - MyPentest sign-in; essential account controls only
+- **Tailwind CSS v4** — design tokens in `app/globals.css`
+- **Firebase Auth + Realtime Database** (client SDK, lazy-loaded) — MyPentest sign-in; essential account controls only
 - **Lucide** icons; Framer Motion only on `/personal`
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build
+npm run dev                 # http://localhost:3000
+npx tsc --noEmit            # TypeScript check
+npm run lint                # ESLint check
+npm run build               # Production build
+npm run check:guides        # Guide inventory check
+node scripts/check-assessments.cjs
+node scripts/check-payments.cjs
+node scripts/check-seo.cjs --base http://localhost:3000
+node scripts/e2e-seo/run-all.cjs --base http://localhost:3000
 ```
 
 ## Where things live
 
 | What | File |
 | --- | --- |
+| Root open-source license (`Apache-2.0`) | `LICENSE` |
 | Site URL, org details, metadata builder, JSON-LD helpers | `lib/site.ts` |
-| Product line (nav, footer, /products, homepage) | `lib/products.ts` |
-| **Pricing and plans - the only place prices/limits are defined** | `lib/plans.ts` |
+| Product line (nav, footer, `/products`, homepage) | `lib/products.ts` |
+| **Pricing and plans — the only place prices/limits are defined** | `lib/plans.ts` |
+| Open-source & community catalog metadata | `lib/open-source.ts` |
+| Local EndpointRadar EDR Python package | `open-source/endpointradar-edr/` |
+| Local community tools (PhishLens, MyRecon, MyPentest) | `open-source/community-tools/` |
 | Indexable pages → sitemap | `lib/routes.ts` (+ blog posts from `lib/blog.ts`) |
 | Service pages content | `lib/services.ts` → `components/site/service-page.tsx` |
 | Comparison pages content | `lib/compare.ts` → `components/site/compare-page.tsx` |
@@ -45,15 +106,17 @@ npm run build    # production build
 
 ## Pages
 
-`/` (short homepage) · `/mypentest` · `/mypentest/example-report` · `/products` ·
-`/pricing` · `/services` · `/penetration-testing` · `/web-application-pentesting` ·
+`/` (short homepage) · `/mypentest` · `/mypentest/example-report` · `/phishing-detector` ·
+`/endpointradar` · `/myrecon` · `/products` · `/pricing` · `/open-source` · `/community` ·
+`/services` · `/penetration-testing` · `/web-application-pentesting` ·
 `/api-security-testing` · `/network-pentesting` · `/compare` (+3 comparisons) ·
-`/blog` (+posts) · `/about` · `/contact` · `/careers` · `/personal` · legal pages.
+`/blog` (+posts) · `/guides` · `/about` · `/contact` · `/careers` · `/personal` · legal pages.
 
-The signed-in app is `/mypentest/app` (dashboard), `/mypentest/app/new`
+The signed-in MyPentest app is `/mypentest/app` (dashboard), `/mypentest/app/new`
 (target → DNS verification → configure → start) and
 `/mypentest/app/assessment?id=…` (live progress, attack surface, report,
-exports). It is `noindex`, `X-Robots-Tag: noindex`, and disallowed in robots.txt.
+exports). Private routes (`/mypentest/app/*`, `/endpointradar/app`, `/endpointradar/managed`,
+`/phishing-detector/team/*`) are `noindex`, `X-Robots-Tag: noindex`, and disallowed in `robots.txt`.
 
 Old homepage anchors (`/#services`, `/#pricing`, `/#contact` …) are forwarded
 to their new pages in the browser (`components/home/legacy-hash-redirect.tsx`).
@@ -84,8 +147,8 @@ Every indexable page uses `pageMetadata()` for a unique title, description,
 canonical (`https://bugsnaps.in/...`), Open Graph and Twitter card.
 Structured data: Organization + WebSite (layout), SoftwareApplication (MyPentest),
 Service (service pages), FAQPage (only where a visible FAQ exists),
-Article (blog), BreadcrumbList (inner pages), ItemList (products).
-`www.bugsnaps.in` permanently redirects to `bugsnaps.in` (`next.config.ts`) - don't also configure the opposite redirect in Vercel, or they will loop.
+Article (blog), BreadcrumbList (inner pages), ItemList / CollectionPage (`/products`, `/open-source`, `/community`).
+`www.bugsnaps.in` permanently redirects to `bugsnaps.in` (`next.config.ts`) — don't also configure the opposite redirect in Vercel, or they will loop.
 
 MyRecon backlinks: see `docs/MYRECON-BACKLINKS.md`.
 

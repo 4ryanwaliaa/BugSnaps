@@ -208,7 +208,7 @@ export const ENDPOINT_OPERATIONS_GUIDES: SecurityGuide[] = [
   {
     slug: "windows-endpoint-evidence-handling",
     title: "Windows Event Viewer Evidence Worksheet (CSV)",
-    description: "Download a Windows Event Viewer evidence worksheet. Record event IDs, record numbers, timestamps and what you verified while preserving the original logs.",
+    description: "Download a Windows Event Viewer evidence worksheet to record event IDs, timestamps, and verified findings while preserving original logs.",
     category: "Endpoint security",
     published: "2026-10-28",
     updated: "2026-11-26",

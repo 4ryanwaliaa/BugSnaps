@@ -1,4 +1,4 @@
-import { inspectInput } from "./phishlens-review";
+import { inspectInput } from "./phishlens-input";
 import type { AnalysisResult } from "./phishing-detector";
 
 /**

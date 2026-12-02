@@ -10,9 +10,15 @@ export const metadata: Metadata = {
 
 const LINKS = [
   { href: "/", label: "Home" },
-  { href: "/mypentest", label: "MyPentest" },
+  { href: "/products", label: "All products" },
+  { href: "/mypentest", label: "MyPentest (Main)" },
+  { href: "/phishing-detector", label: "PhishLens" },
+  { href: "/endpointradar", label: "EndpointRadar (EDR)" },
+  { href: "/myrecon", label: "MyRecon" },
+  { href: "/pricing", label: "Pricing & 7-day trials" },
+  { href: "/open-source", label: "Open source" },
+  { href: "/community", label: "Community" },
   { href: "/services", label: "Services" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];

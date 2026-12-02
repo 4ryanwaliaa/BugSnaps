@@ -168,7 +168,7 @@ export const ENDPOINT_ADVANCED_GUIDES: SecurityGuide[] = [
   guide({
     slug: "windows-smartscreen-warning-review",
     title: "Investigate Microsoft Defender SmartScreen warnings",
-    description: "Review SmartScreen policy and a suspicious download warning, verify the publisher independently and handle possible false positives.",
+    description: "Review SmartScreen policy and suspicious download warnings, verify the publisher independently, and handle possible false positives.",
     answer: "Treat a SmartScreen warning as a signal to investigate the file or address, verify the expected source through a trusted channel, and follow the organization's process for suspicious downloads or false positives.",
     sections: [
       { title: "Preserve the context", paragraphs: ["Record the application name, source, time, device and warning category without opening the file. Ask whether the download was expected and whether a trusted software owner requested it. Do not paste authentication links or sensitive internal addresses into an unapproved third-party service."] },

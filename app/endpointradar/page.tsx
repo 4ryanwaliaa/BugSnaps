@@ -5,6 +5,10 @@ import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, ArrowUpRight, FileJson, Laptop, LockKeyhole, Radar, ShieldCheck } from "lucide-react";
 import { Breadcrumbs, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { LocalProductVideo } from "@/components/site/local-product-video";
+import { ProductPricingStrip } from "@/components/pricing";
+import { TOOL_PRICING_PLANS } from "@/lib/plans";
+import { visitorRegion } from "@/lib/region";
 import { ORG_ID, absoluteUrl, faqJsonLd, pageMetadata } from "@/lib/site";
 
 const endpointRadarPath = "/endpointradar";
@@ -13,10 +17,15 @@ const endpointRadarRepository = "https://github.com/4ryanwalia/EndpointRadar";
 const endpointRadarId = `${endpointRadarUrl}#software`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Free Windows Posture Scanner | EndpointRadar",
-  description: "Check Windows security posture free with EndpointRadar. Scan locally or over WinRM, import JSON reports, and prioritize firewall and AV fixes.",
+  title: "EndpointRadar (EDR) | Windows EDR & Posture Tool",
+  description: "Run EndpointRadar (EDR) locally or over WinRM. Inspect LOLBin processes, sockets, persistence, FIM, and Defender/firewall posture with a 7-day trial.",
   path: endpointRadarPath,
 });
+
+const endpointRadarOffers = TOOL_PRICING_PLANS.endpointradar.tiers.flatMap((tier) => [
+  { "@type": "Offer", name: tier.name, price: (tier.usdCents / 100).toFixed(tier.usdCents === 0 ? 0 : 2), priceCurrency: "USD" },
+  { "@type": "Offer", name: tier.name, price: String(tier.inrPaise / 100), priceCurrency: "INR" },
+]);
 
 const endpointRadarJsonLd = {
   "@context": "https://schema.org",
@@ -24,21 +33,18 @@ const endpointRadarJsonLd = {
     {
       "@type": "SoftwareApplication",
       "@id": endpointRadarId,
-      name: "EndpointRadar",
+      name: "EndpointRadar (EDR)",
       applicationCategory: "SecurityApplication",
-      operatingSystem: "Windows, Web",
+      operatingSystem: "Windows, Linux, macOS, Web",
       url: endpointRadarUrl,
-      description: "Free, open-source Windows endpoint security posture scanner with a browser-based report viewer.",
+      description: "Open-source EndpointRadar (EDR) telemetry and Windows endpoint posture tool with LOLBin rules, socket-to-PID mapping, persistence audit, SHA-256 FIM, and a browser workspace.",
       publisher: { "@id": ORG_ID },
-      offers: [
-        { "@type": "Offer", name: "Free Open-Source Scanner", price: "0", priceCurrency: "USD" },
-        { "@type": "Offer", name: "Free Open-Source Scanner", price: "0", priceCurrency: "INR" },
-      ],
+      offers: endpointRadarOffers,
     },
     {
       "@type": "SoftwareSourceCode",
       "@id": `${endpointRadarUrl}#scanner-source`,
-      name: "EndpointRadar Windows scanner source code",
+      name: "EndpointRadar (EDR) Python scanner source code",
       codeRepository: endpointRadarRepository,
       targetProduct: { "@id": endpointRadarId },
     },
@@ -47,26 +53,32 @@ const endpointRadarJsonLd = {
 
 const faqs = [
   {
-    question: "Is EndpointRadar free and open source?",
-    answer: "Yes. The Python 3.10+ Windows posture scanner is open source on GitHub, and the browser workspace imports up to 100 JSON scan records free without an account.",
+    question: "Is EndpointRadar (EDR) free and open source?",
+    answer: "Yes. The Apache-2.0 open-source Python 3.9+ EndpointRadar EDR package runs locally from open-source/endpointradar-edr/ with zero mandatory dependencies, and the browser workspace imports up to 100 JSON scan records free without an account.",
   },
   {
-    question: "How does agentless WinRM scanning work?",
-    answer: "For an authorized remote Windows host, EndpointRadar can stage a temporary scanner over WinRM and retrieve a point-in-time JSON report when WinRM, credentials, and Python are available on the target.",
+    question: "How does agentless WinRM EDR collection work?",
+    answer: "For an authorized remote Windows host, EndpointRadar can stage a temporary collector over WinRM and retrieve a point-in-time JSON report when WinRM, credentials, and Python are available on the target.",
   },
   {
-    question: "Is EndpointRadar an EDR platform?",
-    answer: "No. EndpointRadar is a read-only Windows posture scanner for point-in-time configuration and exposure checks, not an endpoint detection and response (EDR) agent.",
+    question: "What EDR telemetry does EndpointRadar inspect?",
+    answer: "EndpointRadar (EDR) evaluates running processes against deterministic LOLBin rules mapped to MITRE ATT&CK, maps listening TCP and UDP sockets to process IDs, audits startup and scheduled persistence, checks SHA-256 file integrity baselines, and inspects Windows Defender, firewall, and patch posture. Because it runs as a point-in-time user-space or WinRM collector rather than a continuous kernel-mode driver, teams needing 24/7 kernel isolation can pair it with platform controls.",
   },
 ];
 
 const steps = [
-  { n: "01", title: "Run a local scan", body: "Install the open-source Windows scanner and run it on a machine you are authorised to assess." },
-  { n: "02", title: "Open the report", body: "Import the resulting JSON into the web workspace. Your report is read in your browser." },
-  { n: "03", title: "Prioritise the work", body: "Review the risk level, filter findings and use the supplied remediation guidance to plan your next steps." },
+  { n: "01", title: "Run local EDR telemetry", body: "Execute open-source/endpointradar-edr/ locally or over WinRM on a host you are authorized to inspect." },
+  { n: "02", title: "Open the report", body: "Import the workspace JSON into the browser workspace or export SARIF 2.1.0 for code and security workflows." },
+  { n: "03", title: "Prioritise the work", body: "Filter MITRE ATT&CK process alerts, socket listeners, persistence entries, and Windows posture fixes." },
 ];
 
-export default function EndpointRadarPage() {
+export default async function EndpointRadarPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ region?: string }>;
+}) {
+  const params = searchParams ? await searchParams : undefined;
+  const region = await visitorRegion(params?.region);
   const managedReady = process.env.ENDPOINTRADAR_DATABASE_LOCKED === "true";
   return (
     <SiteShell>
@@ -77,50 +89,82 @@ export default function EndpointRadarPage() {
         <div aria-hidden="true" className="absolute -top-28 right-0 h-96 w-96 rounded-full bg-blue-600/15 blur-[120px]" />
         <div className="relative mx-auto grid max-w-6xl gap-12 px-6 pt-28 pb-20 sm:pt-36 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8">
           <div>
-            <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: "EndpointRadar", path: "/endpointradar" }]} />
-            <p className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[.2em] text-blue-400"><Radar className="h-4 w-4" /> EndpointRadar · by BugSnaps</p>
-            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Free Windows endpoint security scanner.</h1>
+            <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: "EndpointRadar (EDR)", path: "/endpointradar" }]} />
+            <p className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[.2em] text-blue-400"><Radar className="h-4 w-4" aria-hidden="true" /> EndpointRadar (EDR) · by BugSnaps</p>
+            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Open-source Windows EDR and endpoint posture.</h1>
               <SketchUnderline className="mt-3 h-8 w-48" />
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Check firewall, antivirus, updates and more with a read-only Windows posture scan. Review findings in the free browser workspace and plan your next steps.</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Inspect LOLBin process activity mapped to MITRE ATT&CK, listening sockets, startup persistence, SHA-256 file integrity, and Defender/firewall posture locally or over WinRM, then review findings in the free browser workspace.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/endpointradar/app" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" /></Link>
-              {managedReady && <a href="/endpointradar/managed" className="inline-flex h-12 items-center gap-2 rounded-full border border-blue-400/30 px-6 text-sm font-semibold text-blue-200 hover:bg-blue-500/10">Manage clients <ArrowRight className="h-4 w-4" /></a>}
-              <a href={endpointRadarRepository} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">Get the Windows scanner <ArrowUpRight className="h-4 w-4" /></a>
+              <a href="/endpointradar/app" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+              {managedReady && <a href="/endpointradar/managed" className="inline-flex h-12 items-center gap-2 rounded-full border border-blue-400/30 px-6 text-sm font-semibold text-blue-200 hover:bg-blue-500/10">Manage clients <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
+              <Link href="/open-source#edr-package" className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">Open-source EDR package <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <a href={endpointRadarRepository} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">GitHub source <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
             </div>
-            <p className="mt-5 text-sm leading-relaxed text-muted-2">Open-source scanner · Free browser workspace · No account needed</p>
+            <p className="mt-5 text-sm leading-relaxed text-muted-2">Apache-2.0 Python 3.9+ EDR package · Free browser workspace · 7-day EDR Pro trial</p>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-[#11151c] p-5 shadow-2xl shadow-black/30 sm:p-7" aria-label="Illustration of an EndpointRadar report">
-            <div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-blue-400">Posture overview</p><p className="mt-2 text-lg font-semibold">Your endpoint, in focus</p></div><Radar className="h-9 w-9 text-blue-400" /></div>
-            <div className="mt-6 grid grid-cols-2 gap-3"><div className="rounded-2xl border border-blue-400/15 bg-blue-400/[.06] p-5"><ShieldCheck className="h-5 w-5 text-blue-400" /><p className="mt-5 text-sm font-medium">Security posture</p><p className="mt-1 text-xs leading-relaxed text-muted">Risk level and drivers</p></div><div className="rounded-2xl border border-white/10 bg-white/[.025] p-5"><FileJson className="h-5 w-5 text-emerald-400" /><p className="mt-5 text-sm font-medium">Actionable findings</p><p className="mt-1 text-xs leading-relaxed text-muted">Evidence and suggested fixes</p></div></div>
-            <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/10 px-4 py-4 text-sm text-muted"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> Scan locally. Review the report in your browser.</div>
+          <div className="rounded-3xl border border-white/10 bg-[#11151c] p-5 shadow-2xl shadow-black/30 sm:p-7" aria-label="Illustration of an EndpointRadar EDR report">
+            <div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-blue-400">EDR &amp; posture overview</p><p className="mt-2 text-lg font-semibold">Your endpoint, in focus</p></div><Radar className="h-9 w-9 text-blue-400" aria-hidden="true" /></div>
+            <div className="mt-6 grid grid-cols-2 gap-3"><div className="rounded-2xl border border-blue-400/15 bg-blue-400/[.06] p-5"><ShieldCheck className="h-5 w-5 text-blue-400" aria-hidden="true" /><p className="mt-5 text-sm font-medium">EDR telemetry</p><p className="mt-1 text-xs leading-relaxed text-muted">LOLBins, sockets &amp; persistence</p></div><div className="rounded-2xl border border-white/10 bg-white/[.025] p-5"><FileJson className="h-5 w-5 text-emerald-400" aria-hidden="true" /><p className="mt-5 text-sm font-medium">Workspace &amp; SARIF</p><p className="mt-1 text-xs leading-relaxed text-muted">Evidence, FIM &amp; remediation</p></div></div>
+            <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/10 px-4 py-4 text-sm text-muted"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" /> Collect locally or over WinRM. Review JSON and SARIF reports in your browser.</div>
           </div>
         </div>
       </div>
+      <Section labelledBy="endpointradar-video-title" className="border-b border-white/[0.07] bg-surface/40">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+          <div>
+            <SectionTitle
+              id="endpointradar-video-title"
+              eyebrow="Product walkthrough"
+              title="See EndpointRadar (EDR) in action."
+              lead="Watch the 43-second walkthrough of local and WinRM endpoint checks, risk scoring, and browser workspace filtering."
+            />
+            <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium">
+              <Link href="/open-source" className="text-blue-400 hover:underline">
+                Inspect Apache-2.0 Python EDR source
+              </Link>
+              <Link href="/community" className="text-muted hover:text-foreground">
+                Community rules &amp; tests
+              </Link>
+            </div>
+          </div>
+          <LocalProductVideo productId="endpointradar" />
+        </div>
+      </Section>
       <Section labelledBy="how-it-works">
         <p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">How it works</p>
-        <h2 id="how-it-works" className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">From a local scan to a clearer next step.</h2>
+        <h2 id="how-it-works" className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">From local EDR telemetry to a clearer next step.</h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-3">{steps.map((step) => <li key={step.n} className="rounded-2xl border border-white/[.08] bg-surface p-6"><span className="font-mono text-xs text-blue-400">{step.n}</span><h3 className="mt-5 text-lg font-semibold">{step.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted">{step.body}</p></li>)}</ol>
       </Section>
       <Section labelledBy="coverage" className="border-t border-white/[.07] bg-surface/40">
-        <div className="grid gap-10 lg:grid-cols-2"><div><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Windows posture</p><h2 id="coverage" className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">The checks that make a difference.</h2><p className="mt-5 max-w-lg leading-relaxed text-muted">The local scanner examines antivirus, firewall profiles, patching, listening ports, services and installed software. Visibility depends on permissions and the machine being scanned.</p></div><div className="rounded-2xl border border-white/10 bg-background p-7"><Laptop className="h-6 w-6 text-blue-400" /><h3 className="mt-5 text-lg font-semibold">Built for a point-in-time view</h3><p className="mt-3 text-sm leading-relaxed text-muted">EndpointRadar is a read-only posture scanner, not an always-on monitoring or remediation service. The website displays an existing report; it cannot scan your device or network directly.</p><a href="https://github.com/4ryanwalia/EndpointRadar#readme" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:underline">Read scanner documentation <ArrowUpRight className="h-4 w-4" /></a></div></div>
+        <div className="grid gap-10 lg:grid-cols-2"><div><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">EDR telemetry &amp; posture</p><h2 id="coverage" className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">The checks that make a difference.</h2><p className="mt-5 max-w-lg leading-relaxed text-muted">The local collector inspects running processes against MITRE ATT&CK LOLBin rules, maps listening TCP/UDP sockets to PIDs, audits startup persistence, checks SHA-256 file integrity baselines, and examines antivirus, firewall profiles, patching, and installed software. Visibility depends on permissions and is reported explicitly in warnings.</p></div><div className="rounded-2xl border border-white/10 bg-background p-7"><Laptop className="h-6 w-6 text-blue-400" aria-hidden="true" /><h3 className="mt-5 text-lg font-semibold">Point-in-time user-space EDR telemetry</h3><p className="mt-3 text-sm leading-relaxed text-muted">EndpointRadar (EDR) runs as an Apache-2.0 point-in-time user-space or WinRM collector rather than installing a continuous kernel driver. The browser workspace reads exported JSON snapshots; it never touches your device directly.</p><div className="mt-5 flex flex-wrap gap-4"><Link href="/open-source#edr-package" className="inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:underline">Run open-source EDR locally <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><a href="https://github.com/4ryanwalia/EndpointRadar#readme" className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground">GitHub documentation <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></div></div></div>
       </Section>
       <Section labelledBy="agentless-edr" className="border-t border-white/[.07]">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Agentless Windows scanning</p>
-            <h2 id="agentless-edr" className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Review an endpoint without a permanent agent.</h2>
-            <p className="mt-5 leading-relaxed text-muted">For an authorized remote Windows host, EndpointRadar can stage a temporary scanner over WinRM and retrieve a point-in-time report without installing a persistent agent. Remote scanning requires configured WinRM, credentials, Python on the target, and the scanner&apos;s remote dependencies.</p>
-            <a href="https://github.com/4ryanwalia/EndpointRadar#remote-scanning-over-winrm" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:underline">See remote scanning requirements <ArrowUpRight className="h-4 w-4" /></a>
+            <p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Agentless WinRM collection</p>
+            <h2 id="agentless-edr" className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Inspect an endpoint without a permanent agent.</h2>
+            <p className="mt-5 leading-relaxed text-muted">For an authorized remote Windows host, EndpointRadar can stage a temporary collector over WinRM and retrieve a point-in-time JSON report without installing a persistent agent. Remote collection requires configured WinRM, credentials, Python on the target, and remote dependencies.</p>
+            <a href="https://github.com/4ryanwalia/EndpointRadar#remote-scanning-over-winrm" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:underline">See remote scanning requirements <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
           </div>
           <div className="rounded-2xl border border-white/10 bg-surface p-7">
-            <h3 className="text-lg font-semibold">Looking for agentless EDR?</h3>
-            <p className="mt-3 text-sm leading-relaxed text-muted">EndpointRadar is a posture scanner, not an endpoint detection and response (EDR) platform. It helps you review configuration and exposure at the time of a scan; it does not provide continuous threat detection, investigation or response. Use it alongside your existing security controls.</p>
-            <Link href="/guides/free-agentless-edr-vs-windows-security-assessment" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:underline">Compare agentless assessments and EDR <ArrowRight className="h-4 w-4" /></Link>
+            <h3 className="text-lg font-semibold">Point-in-time EDR vs. continuous kernel drivers</h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted">EndpointRadar (EDR) gives teams deterministic LOLBin detection, socket-to-PID visibility, persistence auditing, SHA-256 FIM, and host posture in one open-source tool without kernel-mode hooks. Pair it with platform isolation controls when 24/7 kernel blocking is required.</p>
+            <Link href="/guides/free-agentless-edr-vs-windows-security-assessment" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:underline">Compare agentless EDR and Windows assessments <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
           </div>
         </div>
       </Section>
+      <Section labelledBy="endpointradar-pricing-title" className="border-t border-white/[.07] bg-surface/40">
+        <SectionTitle
+          id="endpointradar-pricing-title"
+          eyebrow="Pricing & 7-day trial"
+          title="Open-source CLI, EndpointRadar EDR Pro & 7-day trial."
+          lead="Run the Apache-2.0 Python EDR package and 100-record browser workspace free, or preview EndpointRadar EDR Pro across up to 25 Windows hosts for 7 days."
+          className="mb-8"
+        />
+        <ProductPricingStrip productId="endpointradar" region={region} allowRegionToggle={true} headingLevel="h3" />
+      </Section>
       <Section labelledBy="free-workspace" className="border-t border-white/[.07]">
-        <div className="flex flex-col gap-8 rounded-3xl border border-blue-400/20 bg-blue-500/[.06] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between"><div className="max-w-2xl"><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Free workspace</p><h2 id="free-workspace" className="mt-4 text-3xl font-semibold tracking-tight">Review your devices together.</h2><p className="mt-4 text-sm leading-relaxed text-muted">Import up to 100 scan records, compare dated results and print a client report. Data stays in the current browser tab. Scheduled scans, alerts and client accounts are not available in this workspace.</p></div><Link href="/endpointradar/app" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" /></Link></div>
+        <div className="flex flex-col gap-8 rounded-3xl border border-blue-400/20 bg-blue-500/[.06] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between"><div className="max-w-2xl"><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Free workspace</p><h2 id="free-workspace" className="mt-4 text-3xl font-semibold tracking-tight">Review your devices together.</h2><p className="mt-4 text-sm leading-relaxed text-muted">Import up to 100 scan records, compare dated results and print a client report. Data stays in the current browser tab. Scheduled scans, alerts and client accounts are not available in this workspace.</p></div><a href="/endpointradar/app" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" aria-hidden="true" /></a></div>
       </Section>
       {managedReady && <Section labelledBy="managed-workspace" className="border-t border-white/[.07] bg-surface/40">
         <div className="max-w-3xl"><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Managed workspace · beta</p><h2 id="managed-workspace" className="mt-4 text-3xl font-semibold tracking-tight">Keep client device reviews together.</h2><p className="mt-4 leading-relaxed text-muted">Enroll Windows devices, set scan schedules, review posture changes and missing-report alerts, confirm checks on retest, and download client PDFs with changes since the last completed review. Each client has separate membership and administrator controls.</p><p className="mt-3 text-sm leading-relaxed text-muted-2">Beta: automatic Windows task startup remains unresolved on the tested device. Scheduled scans and scheduled retests are not yet verified for production monitoring; use manual reviews until automatic reporting is confirmed on each device. Requires a verified account and an enrolled Windows helper, which runs while its installing user is signed in. Alerts appear in the dashboard.</p><a href="/endpointradar/managed" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold hover:bg-blue-500">Open managed dashboard <ArrowRight className="h-4 w-4" /></a></div>
