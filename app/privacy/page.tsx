@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="October 28, 2026">
+    <LegalPage title="Privacy Policy" updated="December 2, 2026">
       <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>
@@ -31,6 +31,7 @@ export default function PrivacyPage() {
           <li>PhishLens team account and review data that you choose to submit, including links, senders, message text, decisions and notes.</li>
           <li>Standard request logs kept by our hosting providers (such as IP address and pages requested) for security and reliability.</li>
           <li>With your permission, Google Analytics collects public-page visits and basic browser, device and approximate location information.</li>
+          <li>On our free tool pages, Google AdSense collects information to show ads, as described under Advertising below.</li>
         </ul>
       </section>
       <section>
@@ -130,7 +131,7 @@ export default function PrivacyPage() {
         <p className="mt-3">
           We use your information solely to respond to inquiries, provide our products, deliver contracted services,
           keep our services secure, and improve our website. We do not sell personal data, and we do not share it
-          with third parties except the providers that run our services, or where the law requires it.
+          with third parties except the providers that run our services, Google AdSense as described under Advertising, or where the law requires it.
         </p>
       </section>
       <section>
@@ -150,18 +151,42 @@ export default function PrivacyPage() {
           Essential browser storage supports MyPentest sign-in, payment verification after a page reload, and your
           cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
           you choose “Allow analytics” and uses first-party analytics cookies to help us understand visits to our public pages.
-          We do not use advertising tracking or Google Signals.
+          We do not use Google Signals. Advertising cookies are described under Advertising below.
         </p>
         <p className="mt-3">
           Analytics excludes the private MyPentest app, assessment targets, account details, form contents, URL query
           strings and fragments. Google processes analytics data as our service provider. See{" "}
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.
           You can withdraw permission at any time through Cookie settings in the footer by choosing “Essential only.”
-          This stops analytics and removes its cookies from this site; it does not remove data already collected by Google.
+          This stops analytics, removes its cookies from this site and switches ads to non-personalized; it does not remove data already collected by Google.
         </p>
         <p className="mt-3">
           We no longer store a billing-period preference. Firebase Authentication, Razorpay and PayPal may use their own
           storage while you sign in or pay.
+        </p>
+      </section>
+      <section>
+        <h2>Advertising</h2>
+        <p className="mt-3">
+          We show ads from Google AdSense on our free tool pages (such as PhishLens, Email Breach Check and the website
+          security checks). We do not show ads on our homepage, pricing, product sign-in, payment, report or account pages,
+          and we use no other ad network. Ads are labelled &ldquo;Advertisement&rdquo;.
+        </p>
+        <p className="mt-3">
+          Google, as a third-party vendor, uses cookies and similar technology to serve ads on this site. Google&apos;s use
+          of advertising cookies enables it and its partners to serve ads based on your visits to this and other websites.
+          If you choose &ldquo;Allow all&rdquo; in Cookie settings, ads may be personalized. If you choose &ldquo;Essential
+          only&rdquo;, we ask Google for non-personalized ads, which are based on the page you are viewing; Google may still
+          use cookies to limit how often an ad is shown, measure ads and prevent fraud.
+        </p>
+        <p className="mt-3">
+          The ads never receive what you type into a tool. Links you check in PhishLens and passwords stay in your browser,
+          and the email address you check is not in the page address. Learn{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">how Google uses information from sites that use its services</a>.
+          You can turn off personalized advertising in{" "}
+          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google&apos;s Ad Settings</a>,
+          or opt out of some third-party vendors at{" "}
+          <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">aboutads.info</a>.
         </p>
       </section>
       <section>

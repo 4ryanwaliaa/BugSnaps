@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EyeOff, Fingerprint, Hash, KeyRound, LockKeyhole, Mail, ShieldCheck, UserRoundSearch } from "lucide-react";
 import { Breadcrumbs, JsonLd, Section, SiteShell } from "@/components/site/page-parts";
+import { AdSlot } from "@/components/site/ad-slot";
 import { ExposureChecker } from "@/components/email-exposure/checker";
 import { HeroFeed, HeroTicker } from "@/components/email-exposure/hero-feed";
 import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
@@ -67,6 +68,8 @@ export default function EmailBreachCheckPage() {
         </div>
       </div>
 
+      <AdSlot placement="afterTool" className="pt-10" />
+
       <Section labelledBy="tiers-title">
         <p className="font-mono text-xs uppercase tracking-[.2em] text-cyan-400">What you get</p>
         <h2 id="tiers-title" className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">Find out what leaked. Then fix it.</h2>
@@ -102,6 +105,8 @@ export default function EmailBreachCheckPage() {
           </div>
         </div>
       </Section>
+
+      <AdSlot placement="inContent" className="border-t border-white/[.07] pt-10" />
 
       <Section labelledBy="faq-title" className="border-t border-white/[.07]">
         <h2 id="faq-title" className="text-2xl font-semibold">Questions about email breaches</h2>

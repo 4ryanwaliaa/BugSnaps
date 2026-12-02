@@ -2,6 +2,7 @@ import Link from "@/components/site/content-link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Breadcrumbs, CtaBand, JsonLd, Section, SiteShell } from "@/components/site/page-parts";
 import { SketchUnderline } from "@/components/ui/sketch-underline";
+import { AdSlot } from "@/components/site/ad-slot";
 import { InstantSecurityCheck } from "@/components/security-check/instant-check";
 import { ORG_ID, SITE_URL, faqJsonLd } from "@/lib/site";
 import { TOOL_PAGES, type ToolPage } from "@/lib/security-check-pages";
@@ -43,6 +44,8 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
           </div>
         </div>
       </div>
+
+      <AdSlot placement="afterTool" className="pt-10" />
 
       <Section labelledBy="what-we-check">
         <h2 id="what-we-check" className="text-3xl font-semibold tracking-tight">What this check looks at</h2>
@@ -93,6 +96,8 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
           ))}
         </div>
       </Section>
+
+      <AdSlot placement="inContent" className="border-t border-white/[.07] pt-10" />
 
       <Section labelledBy="more-tools" className="border-t border-white/[.07]">
         <h2 id="more-tools" className="text-2xl font-semibold tracking-tight">More free checks and next steps</h2>

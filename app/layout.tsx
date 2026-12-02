@@ -5,6 +5,7 @@ import { CookieConsent } from "@/components/site/cookie-consent";
 import { GoogleAnalytics } from "@/components/site/google-analytics";
 import { SpotlightTracker } from "@/components/site/spotlight-tracker";
 import { SITE_URL, organizationJsonLd } from "@/lib/site";
+import { ADSENSE_CLIENT } from "@/lib/adsense";
 import "./globals.css";
 
 const inter = Inter({
@@ -43,6 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+  // AdSense site ownership. The ad script itself loads only on the tool pages.
+  other: { "google-adsense-account": ADSENSE_CLIENT },
 };
 
 export const viewport: Viewport = {

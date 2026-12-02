@@ -24,6 +24,19 @@ const googleAnalytics = {
   img: ["https://www.google-analytics.com"],
 };
 
+/*
+ * Google AdSense, on the public policy only (the ad script loads on the free
+ * tool pages). It must sit in the shared public policy, not a per-route one:
+ * client-side navigation from any public page keeps that page's policy.
+ * Creatives come from many advertiser hosts, so images allow any https source.
+ */
+const adsense = {
+  script: ["https://pagead2.googlesyndication.com", "https://*.googlesyndication.com", "https://*.adtrafficquality.google", "https://*.doubleclick.net", "https://www.google.com", "https://www.gstatic.com"],
+  connect: ["https://pagead2.googlesyndication.com", "https://*.googlesyndication.com", "https://*.adtrafficquality.google", "https://*.doubleclick.net", "https://www.google.com"],
+  frame: ["https://*.googlesyndication.com", "https://*.doubleclick.net", "https://*.adtrafficquality.google", "https://www.google.com"],
+  img: ["https:"],
+};
+
 function csp(extra: { script?: string[]; style?: string[]; connect?: string[]; frame?: string[]; img?: string[] } = {}) {
   return [
     "default-src 'self'",
@@ -57,7 +70,7 @@ const securityHeaders = [
   // Public pages also permit the consent-gated Analytics tag and contact-form
   // relay. If a Cal.com/Calendly embed is added later, allow its origin in
   // frame-src and connect-src here.
-  { key: "Content-Security-Policy", value: csp() },
+  { key: "Content-Security-Policy", value: csp(adsense) },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -140,7 +153,7 @@ const nextConfig: NextConfig = {
       // Keep them fetchable for rendering and never strip their cache key.
       { source: "/:path*", has: [{ type: "query", key: "_rsc" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       // Only the contact page can load the optional city map frame.
-      { source: "/contact", headers: [{ key: "Content-Security-Policy", value: csp({ frame: ["https://www.openstreetmap.org"] }) }] },
+      { source: "/contact", headers: [{ key: "Content-Security-Policy", value: csp({ ...adsense, frame: [...adsense.frame, "https://www.openstreetmap.org"] }) }] },
       { source: "/endpointradar/app", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/endpointradar/managed", headers: [{ key: "Content-Security-Policy", value: csp(firebase) }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/endpointradar/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },

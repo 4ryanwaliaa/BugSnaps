@@ -601,3 +601,8 @@ summary::-webkit-details-marker {
   .ebc-sweep { display: none; }
 }
 @media print { .ebc-ring::before { display: none; } }
+
+/* AdSense: collapse a slot Google left unfilled instead of showing an empty box. */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

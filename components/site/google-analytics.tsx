@@ -19,6 +19,14 @@ const deniedConsent = {
   ad_user_data: "denied",
   ad_personalization: "denied",
 };
+// "Allow all" covers analytics and AdSense personalized ads on the tool pages.
+// GA itself still has Signals and ad personalization turned off below.
+const grantedConsent = {
+  analytics_storage: "granted",
+  ad_storage: "granted",
+  ad_user_data: "granted",
+  ad_personalization: "granted",
+};
 
 function isPublicPath(path: string, pages?: Record<string, string>) {
   if (pages) return Object.hasOwn(pages, path);
@@ -104,7 +112,7 @@ export function GoogleAnalytics({ measurementId, pages, origin }: {
         analytics.gtag("consent", "default", deniedConsent);
         analytics.gtag("js", new Date());
         analytics.gtag("set", { ...page, ads_data_redaction: true, url_passthrough: false });
-        analytics.gtag("consent", "update", { ...deniedConsent, analytics_storage: "granted" });
+        analytics.gtag("consent", "update", grantedConsent);
         analytics.gtag("config", measurementId, {
           ...page,
           send_page_view: false,
@@ -125,7 +133,7 @@ export function GoogleAnalytics({ measurementId, pages, origin }: {
         }, { once: true });
         document.head.appendChild(script);
       } else if (!enabled.current) {
-        analytics.gtag?.("consent", "update", { ...deniedConsent, analytics_storage: "granted" });
+        analytics.gtag?.("consent", "update", grantedConsent);
         enabled.current = true;
       }
 
