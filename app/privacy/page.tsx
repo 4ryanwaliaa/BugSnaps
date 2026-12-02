@@ -180,8 +180,9 @@ export default function PrivacyPage() {
           use cookies to limit how often an ad is shown, measure ads and prevent fraud.
         </p>
         <p className="mt-3">
-          The ads never receive what you type into a tool. Links you check in PhishLens and passwords stay in your browser,
-          and the email address you check is not in the page address. Learn{" "}
+          Links you check in PhishLens, passwords and the email address you check are never put in the page address, so
+          ad requests do not include them. The website security checks do show the domain you checked in the page address,
+          so Google may receive that domain with an ad request on those pages. Learn{" "}
           <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">how Google uses information from sites that use its services</a>.
           You can turn off personalized advertising in{" "}
           <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google&apos;s Ad Settings</a>,
