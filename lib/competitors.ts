@@ -26,9 +26,9 @@ export const FEATURES: { id: FeatureId; label: string; group: string }[] = [
 ];
 export const MYPENTEST_CELLS: Record<FeatureId,Cell> = {
  hosted:{v:"yes",note:"Browser workflow at bugsnaps.in"},
- freeStart:{v:"yes",note:"One trial assessment; detailed high and critical findings need a paid plan"},
+ freeStart:{v:"yes",note:"7-day trial with 2 full scans, critical and high findings included"},
  noLlmKey:{v:"yes",note:"No personal model key for scanning"},
- pricePublic:{v:"yes",note:"Plus is a one-time scan pack with no expiry; current prices appear below"},
+ pricePublic:{v:"yes",note:"MyPentest Monthly is ₹999 / US$9.99 a month after a 7-day free trial; current prices appear below"},
  webDast:{v:"yes",note:`Discovery and ${CHECKS} defined checks, subject to scan mode and reachable endpoints`},
  authTesting:{v:"partial",note:"Supported logins and supplied test accounts; cross-user checks need suitable accounts and reachable records"},
  apiTesting:{v:"partial",note:"Discovered REST, GraphQL and OpenAPI surfaces; discovery and permissions limit coverage"},
@@ -54,7 +54,7 @@ type Profile=Pick<Competitor,"slug"|"name"|"vendor"|"website"|"category"|"summar
 const COMPARE_META: Record<string, { title: string; description: string }> = {
  acunetix: {
   title: "MyPentest vs Acunetix: Web DAST Comparison",
-  description: "Compare MyPentest and Acunetix web DAST: proof-based checks, SPA authentication, BOLA testing, and one-time scan packs vs annual licensing.",
+  description: "Compare MyPentest and Acunetix web DAST: proof-based checks, SPA authentication, BOLA testing, and a monthly plan with a free trial vs annual licensing.",
  },
  nessus: {
   title: "MyPentest vs Tenable Nessus: Web vs Infra",
@@ -82,7 +82,7 @@ const COMPARE_META: Record<string, { title: string; description: string }> = {
  },
  "astra-security": {
   title: "MyPentest vs Astra Security: Plans & Scope",
-  description: "Compare MyPentest one-time web scan packs with Astra Security DAST, API, and expert pentest subscriptions: free trial, auth checks, and limits.",
+  description: "Compare MyPentest's monthly web scanning plan with Astra Security DAST, API, and expert pentest subscriptions: free trial, auth checks, and limits.",
  },
  intruder: {
   title: "MyPentest vs Intruder: App vs Surface Scan",
@@ -106,7 +106,7 @@ const COMPARE_META: Record<string, { title: string; description: string }> = {
  },
  stackhawk: {
   title: "MyPentest vs StackHawk: Browser vs CI DAST",
-  description: "Compare MyPentest hosted browser scans with StackHawk HawkScan local and CI/CD runtime testing: YAML auth config, coding agents, and scan packs.",
+  description: "Compare MyPentest hosted browser scans with StackHawk HawkScan local and CI/CD runtime testing: YAML auth config, coding agents, and monthly plans.",
  },
  invicti: {
   title: "MyPentest vs Invicti: Proof & Deployment",
@@ -174,7 +174,7 @@ export const competitors:Competitor[]=[
     faq: [
       {
         question: "How does MyPentest compare to Acunetix?",
-        answer: "Acunetix is an established enterprise scanner requiring annual per-target licensing and configuration. BugSnaps MyPentest offers self-serve browser assessments, one-time scan packs, and supported paired-account BOLA read checks with supplied test accounts.",
+        answer: "Acunetix is an established enterprise scanner requiring annual per-target licensing and configuration. BugSnaps MyPentest offers self-serve browser assessments, a monthly plan with a 7-day free trial, and supported paired-account BOLA read checks with supplied test accounts.",
       },
       {
         question: "Does Acunetix validate all vulnerabilities with proof?",
@@ -248,7 +248,7 @@ export const competitors:Competitor[]=[
     faq: [
       {
         question: "How does BugSnaps differ from Veracode?",
-        answer: "Veracode is a broad enterprise governance platform covering SAST, SCA, and DAST under annual contracts. BugSnaps MyPentest gives developers self-serve browser assessments of verified web apps with reproducible HTTP probe evidence, confidence labels, and one-time scan packs.",
+        answer: "Veracode is a broad enterprise governance platform covering SAST, SCA, and DAST under annual contracts. BugSnaps MyPentest gives developers self-serve browser assessments of verified web apps with reproducible HTTP probe evidence, confidence labels, and a monthly plan with a 7-day free trial.",
       },
       {
         question: "Does Veracode DAST test client-side single page applications?",
@@ -324,7 +324,7 @@ export const competitors:Competitor[]=[
     faq: [
       {
         question: "How does BugSnaps compare to Cobalt.io?",
-        answer: "Cobalt connects you with human testers through an annual credit model. BugSnaps MyPentest provides on-demand automated web assessments with one-time scan packs, while BugSnaps expert services deliver separately scoped manual penetration tests with written fixed quotes.",
+        answer: "Cobalt connects you with human testers through an annual credit model. BugSnaps MyPentest provides on-demand automated web assessments with a monthly plan with a 7-day free trial, while BugSnaps expert services deliver separately scoped manual penetration tests with written fixed quotes.",
       },
       {
         question: "Can BugSnaps provide human penetration testing like Cobalt?",

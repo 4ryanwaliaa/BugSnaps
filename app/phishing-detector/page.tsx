@@ -1,5 +1,6 @@
 
 import { SketchUnderline } from "@/components/ui/sketch-underline";
+import { AdSlot } from "@/components/site/ad-slot";
 import { ProductReading } from "@/components/site/product-reading";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
@@ -101,6 +102,7 @@ export default async function PhishingDetectorPage({
           </div>
         </div>
       </div>
+      <AdSlot placement="afterTool" className="pt-10" />
       <Section labelledBy="how-title">
         <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="font-mono text-xs uppercase tracking-[.2em] text-emerald-400">A clearer first look</p><h2 id="how-title" className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">A little more context for an unfamiliar link.</h2></div><p className="max-w-sm text-sm leading-relaxed text-zinc-400">A focused workflow for reviewing details that are easy to miss.</p></div>
         <div className="mt-10 grid gap-4 md:grid-cols-3">{layers.map(({ icon: Icon, label, title, detail, color, surface }) => <article key={label} className="rounded-2xl border border-white/[.08] bg-gradient-to-b from-white/[.045] to-white/[.015] p-6"><div className="flex items-center justify-between"><span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${surface} ${color}`}><Icon className="h-5 w-5" aria-hidden="true" /></span><span className="font-mono text-xs text-zinc-500">{label} / 03</span></div><h3 className="mt-6 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-zinc-400">{detail}</p></article>)}</div>
@@ -156,6 +158,7 @@ export default async function PhishingDetectorPage({
         </div>
       </Section>
       <ProductReading productId="phishlens" />
+      <AdSlot placement="inContent" className="border-t border-white/[.07] pt-10" />
       <Section labelledBy="link-checker-faq" className="border-t border-white/[.07]">
         <h2 id="link-checker-faq" className="text-2xl font-semibold">Questions about checking suspicious links</h2>
         <div className="mt-6 space-y-6">

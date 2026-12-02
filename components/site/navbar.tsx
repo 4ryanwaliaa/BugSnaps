@@ -17,6 +17,7 @@ const links: NavLink[] = [
   { href: "/endpointradar", label: "EndpointRadar" },
   { href: "/myrecon", label: "MyRecon" },
   { href: "/pricing", label: "Pricing" },
+  { href: "/free-website-security-check", label: "Free check" },
   { href: "/services", label: "Services" },
   { href: "/compare", label: "Compare" },
   { href: "/open-source", label: "Open Source" },

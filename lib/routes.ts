@@ -28,8 +28,13 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
 
   // Product
   { path: "/phishing-detector", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-27" },
+  { path: "/free-website-security-check", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-30" },
+  { path: "/security-headers-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-30" },
+  { path: "/spf-dmarc-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-30" },
+  { path: "/ssl-certificate-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-30" },
   { path: "/mypentest", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-08" },
   { path: "/endpointradar", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-26" },
+  { path: "/email-breach-check", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-11-30" },
   { path: "/myrecon", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-30" },
   { path: "/free-ai-pentesting", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-01" },
   { path: "/website-pentesting-ai", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-23" },

@@ -105,7 +105,7 @@ export const ROWS: Row[] = [
     dimension: "Cost model",
     values: {
       scanner: "Subscription or per-asset licence.",
-      mypentest: "1 free scan per account (200 targets); Unlock ₹299 / US$2.99; Plus ₹499 / US$4.99 (2 scans); Operator ₹1,499 / US$14.99 (10 scans).",
+      mypentest: "1 free scan (200 targets); 7-day free trial with 2 scans, then ₹999 / US$9.99 a month for 10 scans, cancel anytime.",
       manual: "Per engagement.",
       bugsnaps: "Fixed quote per scope, in writing before work starts.",
     },
@@ -187,7 +187,7 @@ export const comparePages: ComparePage[] = [
       {
         heading: "The gap between tests",
         paragraphs: [
-          "Most organisations test once or twice a year, and ship many times in between. Every release in that gap is untested. Start with 1 free MyPentest scan per account, then use one-time scan packs (Plus ₹499 / US$4.99 for 2 scans, Operator ₹1,499 / US$14.99 for 10 scans) to catch regressions between engagements so manual testing focuses on what only a person finds.",
+          "Most organisations test once or twice a year, and ship many times in between. Every release in that gap is untested. Start with 1 free MyPentest scan per account, then MyPentest Monthly (7-day free trial, then ₹999 / US$9.99 a month for 10 scans) to catch regressions between engagements so manual testing focuses on what only a person finds.",
         ],
       },
       {

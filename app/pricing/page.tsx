@@ -6,11 +6,11 @@ import { PricingPlans } from "@/components/mypentest/plan-cards";
 import { AllToolsBundleCard, FreeTrialFlow, PerToolPricingGrid } from "@/components/pricing";
 import {
   ALL_TOOLS_BUNDLE,
-  FALLBACK_PLANS,
-  INTERNATIONAL_USD_CENTS,
+  EMAIL_EXPOSURE_PERIOD_DAYS,
+  EMAIL_EXPOSURE_PRICE_INR,
   SERVICE_PRICING,
+  SUBSCRIPTION,
   TOOL_PRICING_PLANS,
-  UNLOCK_PRICE_INR,
   formatPrice,
   getAllToolsBundle,
   getPlans,
@@ -19,35 +19,31 @@ import { CONTACT_EMAIL, ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/
 import { routes } from "@/lib/mypentest";
 import { visitorRegion } from "@/lib/region";
 
-const plusInr = FALLBACK_PLANS.find((p) => p.id === "plus")?.price ?? 49_900;
-const operatorInr = FALLBACK_PLANS.find((p) => p.id === "operator")?.price ?? 149_900;
-const unlockInr = formatPrice(UNLOCK_PRICE_INR, "INR");
-const unlockUsd = `US$${(INTERNATIONAL_USD_CENTS.unlock / 100).toFixed(2)}`;
-const plusUsd = `US$${(INTERNATIONAL_USD_CENTS.plus / 100).toFixed(2)}`;
+const monthlyInr = `₹${(SUBSCRIPTION.inr / 100).toLocaleString("en-IN")}`;
+const monthlyUsd = `US$${(SUBSCRIPTION.usdCents / 100).toFixed(2)}`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Security Tools & Pentest Pricing",
-  description:
-    "Compare MyPentest scan packs, per-tool pricing for PhishLens, EndpointRadar EDR, and MyRecon, 7-day free trials, and the all-tools bundle.",
+  title: "Security Tools & MyPentest Pricing",
+  description: `Try MyPentest free for 7 days (${monthlyInr} / ${monthlyUsd}/mo after), compare PhishLens, EndpointRadar EDR, and MyRecon pricing, or save with the All-Tools Bundle.`,
   path: "/pricing",
 });
 
-function buildSteps(unlockPrice: string) {
+function buildSteps(monthly: string) {
   return [
     {
       icon: ScanSearch,
-      title: "Start free or launch a 7-day trial",
-      text: "Run a free MyPentest domain scan or activate a 7-day local trial preview for PhishLens, EndpointRadar EDR, MyRecon, or the All-Tools Bundle with no card required.",
+      title: "Start a 7-day free trial",
+      text: "Start MyPentest with a 7-day trial (Razorpay in India or PayPal anywhere) or activate a 7-day local trial preview for PhishLens, EndpointRadar EDR, MyRecon, or the All-Tools Bundle.",
     },
     {
       icon: Timer,
-      title: "Inspect findings and report exports",
-      text: "MyPentest shows medium and low findings in full and counts critical and high issues. Paid packs and trials include JSON, Markdown, HTML, SARIF, and PDF report downloads.",
+      title: "See everything it found",
+      text: "MyPentest gives 2 scans during the trial with every finding shown in full, plus JSON, Markdown, HTML, SARIF, and PDF report downloads.",
     },
     {
       icon: LockOpen,
-      title: "Upgrade per tool or bundle",
-      text: `Unlock a single MyPentest report for ${unlockPrice}, pick a one-time scan pack, subscribe to an individual tool, or bundle all four tools to save.`,
+      title: "Keep testing per tool or bundle",
+      text: `On day 7, MyPentest Monthly (${monthly}/mo) renews for 10 scans a month until cancelled, or choose an individual tool plan or the All-Tools Bundle.`,
     },
   ];
 }
@@ -55,8 +51,8 @@ function buildSteps(unlockPrice: string) {
 const PROMISES = [
   {
     icon: RotateCcw,
-    title: "No surprise renewals on MyPentest",
-    text: "MyPentest scan packs are one-time purchases with no expiry. Monthly plans and 7-day local trial previews clearly state their cadence.",
+    title: "Cancel anytime",
+    text: "One click on the Plans page stops future charges. Cancel in the trial and you're never charged; cancel later and you keep the month you paid for.",
   },
   {
     icon: ShieldCheck,
@@ -67,7 +63,7 @@ const PROMISES = [
   {
     icon: CreditCard,
     title: "Checkout you know",
-    text: "Razorpay in India (UPI, cards, netbanking), PayPal elsewhere. We never store your card details.",
+    text: "Razorpay in India (UPI Autopay, cards), PayPal elsewhere. We never see your card details.",
   },
   {
     icon: Timer,
@@ -78,32 +74,32 @@ const PROMISES = [
 
 const FAQ = [
   {
-    q: "What if the free MyPentest scan finds nothing serious?",
-    a: "Then you do not pay anything. The unlock is only offered when the scan counted critical or high findings, so you never pay to open an empty report. Your medium and low findings are already shown in full.",
+    q: "How does the 7-day free trial work?",
+    a: `Start the MyPentest trial on the Plans page (Razorpay in ₹ in India, or PayPal in US$ anywhere) with nothing charged for 7 days and 2 full scans. On day 7, ${monthlyInr} (or ${monthlyUsd}) is charged monthly until you cancel. You can also preview 7-day local trials for PhishLens Team Pro, EndpointRadar EDR Pro, MyRecon Pro, and the All-Tools Bundle right on this page.`,
   },
   {
-    q: "What is the difference between a report unlock, Plus, and Operator?",
-    a: "An unlock reveals critical and high findings in the free report you already have. Plus adds 2 full scans with no expiry and unlocks your existing report, while Operator provides 10 full scans for teams retesting fixes across releases.",
+    q: "Will I be charged automatically after the MyPentest trial?",
+    a: "Yes. That is how the MyPentest subscription trial works: the first charge happens on day 7 without asking again, and then every month. The Plans page shows the exact date. Cancel before then and nothing is charged.",
   },
   {
-    q: "How do the 7-day free trials work across the four tools?",
-    a: "You can activate a 7-day free trial preview for MyPentest, PhishLens Team Pro, EndpointRadar EDR Pro, MyRecon Pro, or the All-Tools Bundle right on this page. Trial state is saved locally in your browser with no credit card required and no live Firebase or payment gateway writes.",
+    q: "How do I cancel?",
+    a: "Open Plans in MyPentest and press Cancel. Future charges stop at once at Razorpay or PayPal. Cancel during the trial and you're never charged; cancel after a payment and you keep your scans until the end of that month.",
+  },
+  {
+    q: "What do I get each month on MyPentest?",
+    a: "10 scans a month with every finding shown, no cap on URLs or discovered pages (each scan runs up to one hour), and PDF, HTML, Markdown, JSON and SARIF downloads. Unused scans don't carry over to the next month.",
+  },
+  {
+    q: "Is there still a free option?",
+    a: "Yes. A free account can run 1 MyPentest scan with no card, and PhishLens, EndpointRadar EDR, and MyRecon all keep free or open-source entry tiers.",
   },
   {
     q: "How much does the All-Tools Bundle save compared to individual plans?",
     a: "In India, individual paid plans total ₹2,996 and the All-Tools Bundle is ₹1,999 per month, saving ₹997 (33%). Internationally, individual paid plans total US$33.96 and the All-Tools Bundle is US$19.99 per month, saving US$13.97 (41%).",
   },
   {
-    q: "Are MyPentest packs subscriptions or one-time payments?",
-    a: "MyPentest Plus and Operator are one-time scan packs that never expire or auto-renew. Per-tool Pro plans for PhishLens, EndpointRadar EDR, MyRecon, and the All-Tools Bundle are priced as monthly subscriptions with 7-day local free trials.",
-  },
-  {
-    q: "Will a MyPentest scan break my site?",
-    a: "No. MyPentest only sends passive and safe-active probes. It never exploits, deletes, or modifies your data, runs no denial-of-service or password guessing, and only tests domains you have verified you own.",
-  },
-  {
-    q: "What if my MyPentest payment goes through but something breaks?",
-    a: "Do not pay again. Reload the billing page to confirm the payment, or email us your payment ID. If a report you paid to unlock has expired, the payment converts into a full scan automatically.",
+    q: "What if my payment goes through but something breaks?",
+    a: "Don't pay again. Reload the Plans page and it re-checks the subscription with Razorpay or PayPal, or email us the payment ID.",
   },
 ];
 
@@ -128,10 +124,9 @@ function offerPair(name: string, inrPaise: number, usdCents: number, description
 
 export default async function PricingPage({ searchParams }: { searchParams: Promise<{ region?: string | string[] }> }) {
   const [plans, region] = await Promise.all([getPlans(), searchParams.then((p) => visitorRegion(p.region))]);
-  const unlockPrice = region === "in" ? unlockInr : unlockUsd;
-  const plusPrice = region === "in" ? formatPrice(plusInr, "INR") : plusUsd;
+  const monthly = region === "in" ? monthlyInr : monthlyUsd;
   const bundle = getAllToolsBundle(region);
-  const steps = buildSteps(unlockPrice);
+  const steps = buildSteps(monthly);
   const faqItems = FAQ.map(({ q, a }) => ({ question: q, answer: a }));
 
   const softwareGraphJsonLd = {
@@ -144,18 +139,16 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         operatingSystem: "Web",
         url: `${SITE_URL}/mypentest`,
         description:
-          "Flagship automated web application penetration testing with one free scan, one-time INR and USD scan packs, and direct report downloads.",
+          "Automated web application penetration testing: 1 free scan, or a 7-day free trial followed by a monthly subscription in INR or USD.",
         publisher: { "@id": ORG_ID },
         offers: [
-          ...offerPair("MyPentest Free", 0, 0, "1 free scan per account, up to 200 URLs and 500 discovered pages."),
+          ...offerPair("MyPentest Free", 0, 0, "1 scan per account with medium and low findings in full. No card."),
           ...offerPair(
-            "MyPentest Report Unlock",
-            UNLOCK_PRICE_INR,
-            INTERNATIONAL_USD_CENTS.unlock,
-            "Unlock critical and high findings in an existing free report.",
+            "MyPentest Monthly",
+            SUBSCRIPTION.inr,
+            SUBSCRIPTION.usdCents,
+            "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.",
           ),
-          ...offerPair("MyPentest Plus", plusInr, INTERNATIONAL_USD_CENTS.plus, "2 full scans with no expiry."),
-          ...offerPair("MyPentest Operator", operatorInr, INTERNATIONAL_USD_CENTS.operator, "10 full scans with no expiry."),
         ],
       },
       {
@@ -243,7 +236,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
         title="Security tools & MyPentest pricing."
-        lead={`Start with our flagship MyPentest automated pentester (${unlockPrice} report unlock or ${plusPrice} Plus pack), explore per-tool pricing and 7-day free trials for PhishLens, EndpointRadar EDR, and MyRecon, or save ${bundle.savingsPercent}% with the All-Tools Bundle (${bundle.formattedPrice}/mo).`}
+        lead={`Start with our flagship MyPentest 7-day free trial (${monthly}/mo for 10 scans after), explore per-tool pricing and 7-day trials for PhishLens, EndpointRadar EDR, and MyRecon, or save ${bundle.savingsPercent}% with the All-Tools Bundle (${bundle.formattedPrice}/mo).`}
       />
 
       <Section labelledBy="plans-title">
@@ -251,14 +244,14 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           id="plans-title"
           eyebrow="Flagship tool"
           title="MyPentest automated pentest plans."
-          lead="Pay-once scan packs with no expiry. Run your free scan first, then unlock critical findings or upgrade when you need repeatable scans."
+          lead="Try MyPentest free for 7 days with 2 full scans, then monthly for 10 scans, or run 1 free scan with no card."
           className="mb-10"
         />
         <PricingPlans plans={plans} region={region} />
         <p className="mx-auto mt-6 max-w-6xl text-[13px] text-muted-2">
-          The free plan includes one scan per account, up to 200 URLs and 500 discovered pages, with JSON, Markdown,
-          HTML, SARIF, and PDF report downloads. Paid scan packs remove the URL and page caps, never expire, and run
-          for up to one hour per scan. India checkout is in ₹, international checkout in US$.
+          The free plan includes one scan per account, up to 200 URLs and 500 discovered pages. Trial scans keep those
+          limits; paid monthly scans have no plan cap on URLs or pages, and each scan runs for at most one hour. India
+          checkout is in ₹ through Razorpay, or in US$ through PayPal; international checkout is in US$ through PayPal.
         </p>
       </Section>
 
@@ -295,11 +288,26 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         <FreeTrialFlow region={region} headingLevel="h3" />
       </Section>
 
+      <Section labelledBy="email-plan-title" className="border-t border-white/[0.05]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 rounded-2xl border border-white/[0.08] bg-surface/40 p-6 sm:p-8">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Separate plan</p>
+            <h2 id="email-plan-title" className="mt-3 text-2xl font-semibold tracking-tight">Email Breach Check full report: {formatPrice(EMAIL_EXPOSURE_PRICE_INR, "INR")} for {EMAIL_EXPOSURE_PERIOD_DAYS} days</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted">
+              The breach check is free for any email. The full report for your own verified email explains every breach,
+              gives you a fix list in order and shows what your public profile reveals. It&apos;s separate from MyPentest
+              plans, paid in ₹, and doesn&apos;t renew on its own.
+            </p>
+          </div>
+          <Link href="/email-breach-check" className="site-button site-button-secondary min-h-12 px-5 text-sm">Check your email</Link>
+        </div>
+      </Section>
+
       <Section labelledBy="how-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="how-title"
           eyebrow="How billing & trials work"
-          title="Start free, preview for 7 days, and pay only for what you use."
+          title="Try it for a week before the first charge."
         />
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }, i) => (
@@ -373,6 +381,12 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-white transition-colors hover:bg-accent"
           >
             Start your free scan
+          </a>{" "}
+          <a
+            href={routes.billing}
+            className="ml-2 inline-flex h-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-6 text-sm font-medium transition-colors hover:border-white/20"
+          >
+            Start 7-day free trial
           </a>
         </p>
       </Section>

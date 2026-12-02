@@ -55,11 +55,12 @@ export function CookieConsent() {
       </div>
       <p className={styles.description}>
         Essential storage keeps sign-in and checkout working and remembers your cookie choice.
-        With your permission, Google Analytics helps us see visits to public pages. No ad tracking.
+        With your permission, Google Analytics helps us see visits, and Google AdSense can show personalized
+        ads on our free tool pages. Choose essential only and any ads there are non-personalized.
         {" "}<Link href="/privacy">Privacy details</Link>
       </p>
       <div className={styles.actions}>
-        <button type="button" className={styles.accept} onClick={() => choose("all")}>Allow analytics</button>
+        <button type="button" className={styles.accept} onClick={() => choose("all")}>Allow all</button>
         <button type="button" className={styles.essential} onClick={() => choose("essential")}>Essential only</button>
       </div>
     </aside>

@@ -29,7 +29,17 @@ export type Cycle = "monthly" | "yearly";
  * India. The engine owns the amount actually charged (its PayPal price
  * table); in the app, its prices replace these.
  */
-export const INTERNATIONAL_USD_CENTS: Record<string, number> = { plus: 499, operator: 1499, unlock: 299 };
+export const INTERNATIONAL_USD_CENTS: Record<string, number> = { plus: 499, operator: 1499, unlock: 299, monthly: 999 };
+
+/**
+ * Email Breach Check full report: its own 30-day pass, separate from the
+ * MyPentest plans so buying it never replaces a pentest plan. The engine owns
+ * the charge (plan id below in plans.json) and records it as an add-on
+ * entitlement (docs/email-exposure/engine.md). It does not renew on its own.
+ */
+export const EMAIL_EXPOSURE_PLAN_ID = "email_exposure";
+export const EMAIL_EXPOSURE_PRICE_INR = 9_900;
+export const EMAIL_EXPOSURE_PERIOD_DAYS = 30;
 export const INTERNATIONAL_PLUS_USD_CENTS = INTERNATIONAL_USD_CENTS.plus;
 
 /** Unlocking one free report's hidden findings: ₹299 (paise). The engine owns the charge. */
@@ -72,6 +82,8 @@ export interface Plan {
   public: boolean;
   lifetimeScans: boolean;
   scanPack: boolean;
+  /** A monthly subscription with a free trial, renewed by Razorpay or PayPal. */
+  subscription?: boolean;
 }
 
 /**
@@ -336,13 +348,14 @@ export async function getPlans(): Promise<Plan[]> {
           .map(([id, value]) =>
             planFrom(id, value as Record<string, unknown>, FALLBACK_PLANS.find((p) => p.id === id)),
           );
-        if (plans.some((p) => p.id === "free")) return plans.filter((p) => p.public).sort((a, b) => a.order - b.order);
+        const free = plans.find((p) => p.id === "free");
+        if (free) return [free, MONTHLY_PLAN];
       }
     }
   } catch {
     // The fallback below is the answer; a pricing page never renders empty.
   }
-  return FALLBACK_PLANS.filter((p) => p.public);
+  return [FALLBACK_PLANS[0], MONTHLY_PLAN];
 }
 
 /**
@@ -385,6 +398,7 @@ export function formatPrice(price: number, currency = "INR"): string {
   if (currency === "INR") {
     return `₹${amount.toLocaleString("en-IN", { maximumFractionDigits: amount % 1 ? 2 : 0 })}`;
   }
+  if (currency === "USD") return `US$${amount.toFixed(amount % 1 ? 2 : 0)}`;
   return `${currency} ${amount.toLocaleString("en", { maximumFractionDigits: 2 })}`;
 }
 
@@ -452,8 +466,9 @@ export function windowLabel(days: number): string {
   return days === 30 ? "month" : days === 1 ? "day" : days === 7 ? "week" : `${days} days`;
 }
 
-export function scansLabel(plan: { scans: number | null; scanWindowDays: number; price?: number; periodDays?: number; lifetimeScans?: boolean; scanPack?: boolean }): string {
+export function scansLabel(plan: { scans: number | null; scanWindowDays: number; price?: number; periodDays?: number; lifetimeScans?: boolean; scanPack?: boolean; subscription?: boolean }): string {
   if (plan.scanPack) return `${plan.scans} detailed scans per pack, no expiry`;
+  if (plan.subscription) return `${plan.scans} scans a month, after a ${SUBSCRIPTION.trialDays}-day free trial with ${SUBSCRIPTION.trialScans}`;
   if (plan.lifetimeScans) return "1 free scan per account, once only";
   if (plan.scans === null) return "Unlimited scans";
   if (plan.price && plan.periodDays && isSingleScan({ ...plan, price: plan.price, periodDays: plan.periodDays })) {
@@ -473,7 +488,7 @@ export function reachLabel(severities: Severity[]): string {
 export function hiddenLabel(severities: Severity[]): string | null {
   const hidden = SEVERITIES.filter((s) => !severities.includes(s) && s !== "info");
   if (!hidden.length) return null;
-  return `${capitalise(joinWords(hidden.map((s) => LABEL[s])))} findings counted; unlock them from your report`;
+  return `${capitalise(joinWords(hidden.map((s) => LABEL[s])))} findings counted; the 7-day trial shows them in full`;
 }
 
 function sizeLabel(plan: Plan): string {
@@ -489,7 +504,7 @@ function sizeLabel(plan: Plan): string {
 export function planFeatures(plan: Plan): string[] {
   const hidden = hiddenLabel(plan.severities);
   return Array.from(new Set([
-    plan.scanPack || plan.lifetimeScans || isSingleScan(plan)
+    plan.scanPack || plan.lifetimeScans || plan.subscription || isSingleScan(plan)
       ? scansLabel(plan)
       : `${scansLabel(plan)}, ${plan.concurrentScans > 1 ? `${plan.concurrentScans} at a time` : "one at a time"}`,
     reachLabel(plan.severities),
@@ -512,10 +527,56 @@ export function cheapestShowing(plans: Plan[], severity: Severity): Plan | null 
   );
 }
 
+/**
+ * MyPentest Monthly, as the engine sells it (scanner web/subscriptions.py):
+ * a 7-day free trial with 2 scans that show every finding, then ₹999 (Razorpay)
+ * or US$9.99 (PayPal) a month for 10 scans, charged automatically until
+ * cancelled. Starting the trial needs a UPI Autopay / card mandate or a PayPal
+ * approval; that is what lets the provider charge on day 7. Separately, a free
+ * account can still run 1 scan (medium and low findings) with no card.
+ */
+export const SUBSCRIPTION = {
+  trialDays: 7,
+  trialScans: 2,
+  scansPerMonth: 10,
+  inr: 99_900,
+  usdCents: 999,
+} as const;
+
 export const LAUNCH_OFFER = {
-  headline: "Free plan",
-  detail:
-    "Start on the free plan - no credit card. Upgrade when you need more scans, or critical and high findings in full.",
+  headline: `${SUBSCRIPTION.trialDays}-day free trial`,
+  detail: `Start a ${SUBSCRIPTION.trialDays}-day free trial: ${SUBSCRIPTION.trialScans} scans with every finding shown, critical included. Then ₹999 / US$9.99 a month for ${SUBSCRIPTION.scansPerMonth} scans, charged automatically until you cancel. Or run 1 free scan with no card.`,
+};
+
+/** The subscription as a pricing card. */
+export const MONTHLY_PLAN: Plan = {
+  id: "monthly",
+  order: 1,
+  title: "MyPentest Monthly",
+  description: `Start with a ${SUBSCRIPTION.trialDays}-day free trial (${SUBSCRIPTION.trialScans} scans). Then ${SUBSCRIPTION.scansPerMonth} full scans every month with every finding shown, charged automatically until you cancel.`,
+  price: SUBSCRIPTION.inr,
+  yearlyPrice: 0,
+  currency: "INR",
+  periodDays: 30,
+  scans: SUBSCRIPTION.scansPerMonth,
+  scanWindowDays: 30,
+  concurrentScans: 2,
+  severities: [...SEVERITIES],
+  targetsPerScan: ENGINE_MAX_TARGETS,
+  crawlPages: ENGINE_MAX_PAGES,
+  scanHours: 1,
+  manualTesting: false,
+  history: false,
+  exports: [...EXPORT_FORMATS],
+  perks: [
+    `${SUBSCRIPTION.trialDays}-day free trial with ${SUBSCRIPTION.trialScans} scans`,
+    "Cancel anytime - cancel during the trial and you're never charged",
+  ],
+  highlight: true,
+  public: true,
+  lifetimeScans: false,
+  scanPack: false,
+  subscription: true,
 };
 
 /** Consultancy engagements are quoted per scope, never listed as a price. */

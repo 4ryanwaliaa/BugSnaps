@@ -24,6 +24,19 @@ const googleAnalytics = {
   img: ["https://www.google-analytics.com"],
 };
 
+/*
+ * Google AdSense, on the public policy only (the ad script loads on the free
+ * tool pages). It must sit in the shared public policy, not a per-route one:
+ * client-side navigation from any public page keeps that page's policy.
+ * Creatives come from many advertiser hosts, so images allow any https source.
+ */
+const adsense = {
+  script: ["https://pagead2.googlesyndication.com", "https://*.googlesyndication.com", "https://*.adtrafficquality.google", "https://*.doubleclick.net", "https://www.google.com", "https://www.gstatic.com"],
+  connect: ["https://pagead2.googlesyndication.com", "https://*.googlesyndication.com", "https://*.adtrafficquality.google", "https://*.doubleclick.net", "https://www.google.com"],
+  frame: ["https://*.googlesyndication.com", "https://*.doubleclick.net", "https://*.adtrafficquality.google", "https://www.google.com"],
+  img: ["https:"],
+};
+
 function csp(extra: { script?: string[]; style?: string[]; connect?: string[]; frame?: string[]; img?: string[] } = {}) {
   return [
     "default-src 'self'",
@@ -36,7 +49,7 @@ function csp(extra: { script?: string[]; style?: string[]; connect?: string[]; f
     ["style-src 'self' 'unsafe-inline'", ...(extra.style ?? [])].join(" "),
     ["img-src 'self' data:", ...googleAnalytics.img, ...(extra.img ?? [])].join(" "),
     "font-src 'self'",
-    ["connect-src 'self' https://api.web3forms.com https://security.cloudflare-dns.com https://cloudflare-dns.com https://api.destroy.tools", ...googleAnalytics.connect, ...(extra.connect ?? []), isDev ? "ws:" : ""]
+    ["connect-src 'self' https://api.web3forms.com https://security.cloudflare-dns.com https://cloudflare-dns.com https://api.destroy.tools https://api.pwnedpasswords.com", ...googleAnalytics.connect, ...(extra.connect ?? []), isDev ? "ws:" : ""]
       .join(" ")
       .trim(),
     "object-src 'none'",
@@ -57,7 +70,7 @@ const securityHeaders = [
   // Public pages also permit the consent-gated Analytics tag and contact-form
   // relay. If a Cal.com/Calendly embed is added later, allow its origin in
   // frame-src and connect-src here.
-  { key: "Content-Security-Policy", value: csp() },
+  { key: "Content-Security-Policy", value: csp(adsense) },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
@@ -140,7 +153,7 @@ const nextConfig: NextConfig = {
       // Keep them fetchable for rendering and never strip their cache key.
       { source: "/:path*", has: [{ type: "query", key: "_rsc" }], headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       // Only the contact page can load the optional city map frame.
-      { source: "/contact", headers: [{ key: "Content-Security-Policy", value: csp({ frame: ["https://www.openstreetmap.org"] }) }] },
+      { source: "/contact", headers: [{ key: "Content-Security-Policy", value: csp({ ...adsense, frame: [...adsense.frame, "https://www.openstreetmap.org"] }) }] },
       { source: "/endpointradar/app", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/endpointradar/managed", headers: [{ key: "Content-Security-Policy", value: csp(firebase) }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/endpointradar/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
@@ -148,6 +161,13 @@ const nextConfig: NextConfig = {
       // must use a full page load so the correct CSP is applied.
       { source: "/phishing-detector/team", headers: [{ key: "Content-Security-Policy", value: csp({ script: firebase.script, connect: firebase.connect, frame: firebase.frame }) }, { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/phishing-detector/team/:path*", headers: [{ key: "Content-Security-Policy", value: csp({ script: firebase.script, connect: firebase.connect, frame: firebase.frame }) }, { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Email Breach Check: the owner-only report signs in with Firebase and sells
+      // its pass through Razorpay, so it gets both sets of origins; links into it
+      // are full page loads so this policy applies. (Pwned Passwords is in the
+      // base connect-src: the password check must work after client-side
+      // navigation, which keeps the previous page's policy.)
+      { source: "/email-breach-check/report", headers: [{ key: "Content-Security-Policy", value: csp({ script: [...firebase.script, ...razorpay.script], connect: [...firebase.connect, ...razorpay.connect], frame: [...firebase.frame, ...razorpay.frame], img: razorpay.img }) }, { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }, { key: "Permissions-Policy", value: permissionsPolicy('(self "https://api.razorpay.com")') }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/email-breach-check/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/mypentest/app", headers: mypentestHeaders },
       { source: "/mypentest/app/:path*", headers: mypentestHeaders },
       // The signed-in app is never indexed, whatever a crawler finds linking to it.

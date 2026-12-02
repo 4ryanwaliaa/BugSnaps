@@ -64,7 +64,7 @@ const guides: Guide[] = [
     ],
     transition: "Finish or explicitly transfer any open engagement before changing providers. Preserve evidence, remediation tickets and retest commitments. Use an automated assessment for engineering feedback while arranging the manual scope your audit actually needs.",
     question: "Does a scanner replace Astra's expert pentest package?",
-    response: "An automated scanner is a different deliverable. MyPentest reports evidence and remediation, but it does not issue a compliance certificate or include an expert engagement in the scan pack.",
+    response: "An automated scanner is a different deliverable. MyPentest reports evidence and remediation, but it does not issue a compliance certificate or include an expert engagement in the subscription.",
   },
   {
     competitorSlug: "intruder",
@@ -284,7 +284,7 @@ const guides: Guide[] = [
     checks: [
       { title: "Modern SPA Crawling", body: "Test both tools against client-rendered JavaScript applications (React, Next.js, Vue). Confirm which routes and JavaScript-referenced API endpoints are discovered." },
       { title: "Reproducible Evidence", body: "Check whether findings include reproducible HTTP request/response observations or merely flag theoretical software versions." },
-      { title: "Procurement Flexibility", body: "Compare annual per-target seat lock-ins against on-demand credit or scan packs suited for agile release cycles." },
+      { title: "Procurement Flexibility", body: "Compare annual per-target seat lock-ins against on-demand credits or monthly plans suited for agile release cycles." },
     ],
     transition: "Audit active scan profiles and authorized target exclusions before transitioning. Run parallel staging assessments across both tools on the same authorized build to compare crawl depth and false-positive rates.",
     question: "Is BugSnaps MyPentest a drop-in replacement for Acunetix?",
@@ -350,7 +350,7 @@ const guides: Guide[] = [
       { slug: "astra-security", fit: "Evaluate for combined automated scanning and scheduled manual penetration testing packages.", check: "Compare contracted retest terms, scoping limits, and annual commitment requirements." },
     ],
     checks: [
-      { title: "Cost Predictability", body: "Compare Cobalt's annual PTaaS credit packages against BugSnaps' one-time automated scan packs or fixed-scope manual service quotes." },
+      { title: "Cost Predictability", body: "Compare Cobalt's annual PTaaS credit packages against BugSnaps' monthly automated scanning plan or fixed-scope manual service quotes." },
       { title: "Speed and Availability", body: "Measure the time between requesting a test and receiving actionable findings. Automated tests start immediately, whereas manual engagements require scheduling." },
       { title: "Compliance Deliverables", body: "Confirm with your SOC 2 or ISO 27001 assessor which executive summaries, methodology documentation, and retest records are required before booking." },
     ],
@@ -371,7 +371,7 @@ const ALTERNATIVE_META: Record<string, { title: string; description: string }> =
   },
   "astra-security": {
     title: "Astra Security Alternatives: DAST & Pentest",
-    description: "Compare Astra Security alternatives for web DAST and manual pentests: Pentest-Tools.com, Rapid7 InsightAppSec, and MyPentest one-time scan packs.",
+    description: "Compare Astra Security alternatives for web DAST and manual pentests: Pentest-Tools.com, Rapid7 InsightAppSec, and MyPentest monthly plans.",
   },
   intruder: {
     title: "Intruder Alternatives: Exposure & Web Scans",
@@ -423,7 +423,7 @@ const ALTERNATIVE_META: Record<string, { title: string; description: string }> =
   },
   acunetix: {
     title: "Acunetix Alternatives: Modern Web & API DAST",
-    description: "Compare Acunetix alternatives for SPA crawling, proof-based checks, and pricing: Invicti Web + API, Burp Suite, and MyPentest one-time scan packs.",
+    description: "Compare Acunetix alternatives for SPA crawling, proof-based checks, and pricing: Invicti Web + API, Burp Suite, and MyPentest monthly plans.",
   },
   nessus: {
     title: "Tenable Nessus Alternatives: Infra vs Web",

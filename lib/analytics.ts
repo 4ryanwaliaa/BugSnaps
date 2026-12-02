@@ -1,0 +1,28 @@
+/**
+ * Bounded funnel events for Google Analytics.
+ *
+ * Only fires when the consent-gated tag (components/site/google-analytics.tsx)
+ * has already set up `gtag` and the visitor accepted analytics; otherwise it
+ * does nothing. Parameters are coarse labels only - never a domain, URL, email
+ * or account ID - so the events count steps in the funnel, not people.
+ */
+
+export type FunnelEvent =
+  | "scan_cta_submit"
+  | "security_check_submit"
+  | "security_check_result"
+  | "security_check_error"
+  | "security_check_full_scan_click";
+
+type Params = Record<string, string | number | boolean>;
+
+export function trackEvent(name: FunnelEvent, params: Params = {}): void {
+  if (typeof window === "undefined") return;
+  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+  if (typeof gtag !== "function") return;
+  try {
+    gtag("event", name, { ...params, page_path: window.location.pathname });
+  } catch {
+    // Analytics must never break the page.
+  }
+}

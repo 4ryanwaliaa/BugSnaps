@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="October 28, 2026">
+    <LegalPage title="Privacy Policy" updated="December 2, 2026">
       <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>
@@ -31,6 +31,7 @@ export default function PrivacyPage() {
           <li>PhishLens team account and review data that you choose to submit, including links, senders, message text, decisions and notes.</li>
           <li>Standard request logs kept by our hosting providers (such as IP address and pages requested) for security and reliability.</li>
           <li>With your permission, Google Analytics collects public-page visits and basic browser, device and approximate location information.</li>
+          <li>On our free tool pages, Google AdSense collects information to show ads, as described under Advertising below.</li>
         </ul>
       </section>
       <section>
@@ -88,6 +89,25 @@ export default function PrivacyPage() {
         </p>
       </section>
       <section>
+        <h2>Email Breach Check</h2>
+        <p className="mt-3">
+          When you check an email address, our server turns it into a SHA-256 hash and sends the first 24 characters
+          of that hash to LeakCheck to search known data breaches; the address itself is not sent. It also sends the
+          domain to Cloudflare’s DNS resolver to read the domain’s mail and anti-spoofing records. We do not store the
+          address or the results, and we do not log the address. LeakCheck handles the search under its own{" "}
+          <a href="https://leakcheck.io/privacy" className="text-accent hover:underline">privacy policy</a>.
+          The password check runs in your browser: the password is hashed on your device and only the first five
+          characters of that hash are sent to Have I Been Pwned’s Pwned Passwords service. The password itself is never sent.
+        </p>
+        <p className="mt-3">
+          The full report is built only for the verified email address of your BugSnaps account (Firebase Authentication).
+          To build it, our server also sends a SHA-256 hash of that address to Gravatar to see what its public profile shows,
+          and asks the MyPentest engine whether your account has an active Email Breach Check pass. Payment for the pass is handled by Razorpay, as for MyPentest plans. The report is shown in your browser and not stored by us; ticks
+          on its fix list are saved only in your browser’s local storage. BugSnaps does not hold breach data and never shows
+          leaked passwords, phone numbers or other leaked values.
+        </p>
+      </section>
+      <section>
         <h2>EndpointRadar</h2>
         <p className="mt-3">
           The local import workspace reads files in the current browser tab. The optional managed workspace
@@ -111,7 +131,7 @@ export default function PrivacyPage() {
         <p className="mt-3">
           We use your information solely to respond to inquiries, provide our products, deliver contracted services,
           keep our services secure, and improve our website. We do not sell personal data, and we do not share it
-          with third parties except the providers that run our services, or where the law requires it.
+          with third parties except the providers that run our services, Google AdSense as described under Advertising, or where the law requires it.
         </p>
       </section>
       <section>
@@ -131,18 +151,43 @@ export default function PrivacyPage() {
           Essential browser storage supports MyPentest sign-in, payment verification after a page reload, and your
           cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
           you choose “Allow analytics” and uses first-party analytics cookies to help us understand visits to our public pages.
-          We do not use advertising tracking or Google Signals.
+          We do not use Google Signals. Advertising cookies are described under Advertising below.
         </p>
         <p className="mt-3">
           Analytics excludes the private MyPentest app, assessment targets, account details, form contents, URL query
           strings and fragments. Google processes analytics data as our service provider. See{" "}
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.
           You can withdraw permission at any time through Cookie settings in the footer by choosing “Essential only.”
-          This stops analytics and removes its cookies from this site; it does not remove data already collected by Google.
+          This stops analytics, removes its cookies from this site and switches ads to non-personalized; it does not remove data already collected by Google.
         </p>
         <p className="mt-3">
           We no longer store a billing-period preference. Firebase Authentication, Razorpay and PayPal may use their own
           storage while you sign in or pay.
+        </p>
+      </section>
+      <section>
+        <h2>Advertising</h2>
+        <p className="mt-3">
+          We show ads from Google AdSense on our free tool pages (such as PhishLens, Email Breach Check and the website
+          security checks). We do not show ads on our homepage, pricing, product sign-in, payment, report or account pages,
+          and we use no other ad network. Ads are labelled &ldquo;Advertisement&rdquo;.
+        </p>
+        <p className="mt-3">
+          Google, as a third-party vendor, uses cookies and similar technology to serve ads on this site. Google&apos;s use
+          of advertising cookies enables it and its partners to serve ads based on your visits to this and other websites.
+          If you choose &ldquo;Allow all&rdquo; in Cookie settings, ads may be personalized. If you choose &ldquo;Essential
+          only&rdquo;, we ask Google for non-personalized ads, which are based on the page you are viewing; Google may still
+          use cookies to limit how often an ad is shown, measure ads and prevent fraud.
+        </p>
+        <p className="mt-3">
+          Links you check in PhishLens, passwords and the email address you check are never put in the page address, so
+          ad requests do not include them. The website security checks do show the domain you checked in the page address,
+          so Google may receive that domain with an ad request on those pages. Learn{" "}
+          <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">how Google uses information from sites that use its services</a>.
+          You can turn off personalized advertising in{" "}
+          <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">Google&apos;s Ad Settings</a>,
+          or opt out of some third-party vendors at{" "}
+          <a href="https://www.aboutads.info/choices" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">aboutads.info</a>.
         </p>
       </section>
       <section>

@@ -55,9 +55,9 @@ export function HomeHero() {
 
           <div className="rise mt-9" style={delay(0.7)}>
             <p className="mb-3 pl-1 text-sm font-medium text-foreground">
-              Enter your website to start a free scan
+              Enter your website for a free instant security check
             </p>
-            <ScanForm className="max-w-[34rem]" />
+            <ScanForm className="max-w-[34rem]" mode="instant" />
             <ScanTrustPoints className="pl-1" />
           </div>
 
@@ -72,7 +72,7 @@ export function HomeHero() {
           </p>
 
           <p className="rise mt-6 pl-1 font-mono text-[12px] tracking-wide text-muted-2" style={delay(0.92)}>
-            {LAUNCH_OFFER.headline} · One full trial assessment · Only tests domains you prove you own
+            {LAUNCH_OFFER.headline} · 2 scans, every finding shown · Only tests domains you prove you own
           </p>
 
           <div className="rise mt-5 flex flex-wrap items-center gap-2 pl-1 text-xs text-muted" style={delay(0.98)}>
