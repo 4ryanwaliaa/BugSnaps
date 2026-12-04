@@ -1,19 +1,31 @@
 import { body, boundedName, digest, HttpError, interval, membership, randomSecret, replyError, requireId, server, uid, user } from "@/lib/endpointradar/server";
+import { issuePairing } from "@/lib/endpointradar/pairing";
+import { accountRef, reserveSeat, startTrial } from "@/lib/endpointradar/account";
+import { billingStatus, beginCheckout, cancelSubscription, reconcile } from "@/lib/endpointradar/billing";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}) {
   const identity = await user(request); const key = digest(identity.uid); const {db} = server();
   const p = (await ctx.params).path; const method = request.method;
+  if (p[0] === "billing" && p.length <= 2) {
+    if (method === "GET" && p.length === 1) return Response.json(await billingStatus(key));
+    if (method === "POST" && p[1] === "trial") return Response.json(await startTrial(key));
+    if (method === "POST" && p[1] === "refresh") {await reconcile(key);return Response.json(await billingStatus(key));}
+    if (method === "POST" && p[1] === "cancel") {await cancelSubscription(key);return Response.json(await billingStatus(key));}
+    if (method === "POST" && p[1] === "checkout") {
+      const input=await body(request,1024);
+      if ((input.provider!=="paypal" && input.provider!=="razorpay") || (input.tier!=="pro" && input.tier!=="business")) throw new HttpError(400,"Invalid subscription selection.");
+      return Response.json(await beginCheckout(key,input.provider,input.tier));
+    }
+  }
   if (p.length === 1 && p[0] === "workspaces") {
     if (method === "POST") {
       const name = boundedName((await body(request)).name, "Workspace name"); const id = uid(); const at = new Date().toISOString();
       // Reserve a bounded workspace slot before writing any workspace data.
       const reserved = await db.ref(`users/${key}/workspaces`).transaction(current => { const existing = current || {}; if (Object.keys(existing).length >= 10) return; return {...existing,[id]:true}; });
       if (!reserved.committed) throw new HttpError(429, "Workspace limit reached.");
-      const global = await db.ref("workspaceSlots").transaction(current => { const slots = current || {}; if (Object.keys(slots).length >= 25) return; return {...slots,[id]:true}; });
-      if (!global.committed) { await db.ref(`users/${key}/workspaces/${id}`).remove(); throw new HttpError(429, "Service workspace capacity reached."); }
-      await db.ref().update({[`workspaces/${id}/name`]: name, [`workspaces/${id}/createdAt`]: at, [`workspaces/${id}/access/members/${key}`]: {role:"admin",email:identity.email!.toLowerCase()}});
+      await db.ref().update({[`workspaceSlots/${id}`]:true,[`workspaces/${id}/name`]: name, [`workspaces/${id}/billingOwner`]:key, [`workspaces/${id}/createdAt`]: at, [`workspaces/${id}/access/members/${key}`]: {role:"admin",email:identity.email!.toLowerCase()}});
       return Response.json({workspace: {id,name,role: "admin"}}, {status: 201});
     }
     if (method === "GET") {
@@ -43,23 +55,27 @@ async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}
   const wid = requireId(p[1]); const role = await membership(wid, identity.uid, method !== "GET"); const base = `workspaces/${wid}`;
   if (p.length === 2 && method === "GET") {
     const ref = db.ref(base);
-    const [nameSnap,slotsSnap,accessSnap,reviewSnap] = await Promise.all([ref.child("name").get(),ref.child("deviceSlots").get(),role === "admin" ? ref.child("access/members").get() : Promise.resolve(null),ref.child("review/meta").get()]);
-    const ids = Object.keys(slotsSnap.val() || {});
+    const after=new URL(request.url).searchParams.get("after");
+    const slotQuery=ref.child("deviceSlots").orderByKey();
+    const page=(after?slotQuery.startAfter(requireId(after)):slotQuery).limitToFirst(13);
+    const [nameSnap,slotsSnap,accessSnap,reviewSnap] = await Promise.all([ref.child("name").get(),page.get(),role === "admin" ? ref.child("access/members").get() : Promise.resolve(null),ref.child("review/meta").get()]);
+    const pageIds=Object.keys(slotsSnap.val() || {}).sort();
+    const ids=pageIds.slice(0,12);
     const rows = await Promise.all(ids.map(async id => {
       if (!/^[a-f0-9]{36}$/.test(id)) return null;
       const d = ref.child(`devices/${id}`);
-      const [name,intervalMinutes,enabled,createdAt,lastSeenAt,scanRequestedAt,latestId,alerts] = await Promise.all(["name","intervalMinutes","enabled","createdAt","lastSeenAt","scanRequestedAt","latestScanId","alerts"].map(field => d.child(field).get()));
+      const [name,intervalMinutes,enabled,createdAt,lastSeenAt,scanRequestedAt,latestId,alerts,mode] = await Promise.all(["name","intervalMinutes","enabled","createdAt","lastSeenAt","scanRequestedAt","latestScanId","alerts","mode"].map(field => d.child(field).get()));
       const scanEntry = latestId.val() ? (await d.child(`scans/${latestId.val()}`).get()).val() : null;
       let latestScan = null; if (scanEntry) { try { latestScan = {id:scanEntry.id,receivedAt:scanEntry.receivedAt,scan:JSON.parse(scanEntry.scanJson)}; } catch { /* Bad data is not returned as a clean scan. */ } }
       const monitorAlerts = (await db.ref(`monitor/${wid}/${id}/alerts`).get()).val() || {};
-      return {device:{id,name:name.val(),intervalMinutes:intervalMinutes.val(),enabled:enabled.val(),createdAt:createdAt.val(),lastSeenAt:lastSeenAt.val(),scanRequestedAt:scanRequestedAt.val(),latestScan},alerts:[...Object.entries(alerts.val() || {}),...Object.entries(monitorAlerts)].map(([alertId,alert]) => ({id:alertId,deviceId:id,...(alert as object)}))};
+      return {device:{id,mode:mode.val() || "posture",name:name.val(),intervalMinutes:intervalMinutes.val(),enabled:enabled.val(),createdAt:createdAt.val(),lastSeenAt:lastSeenAt.val(),scanRequestedAt:scanRequestedAt.val(),latestScan},alerts:[...Object.entries(alerts.val() || {}),...Object.entries(monitorAlerts)].map(([alertId,alert]) => ({id:alertId,deviceId:id,...(alert as object)}))};
     }));
     const devices = rows.filter(Boolean).map(row => row!.device);
     const alerts = rows.filter(Boolean).flatMap(row => row!.alerts);
     const members = role === "admin" ? Object.entries(accessSnap?.val() || {}).map(([id, value]) => ({id,...(value as object)})) : [];
     const reviewMeta = reviewSnap.val();
     const review = reviewMeta?.at ? {at:reviewMeta.at,revision:reviewMeta.revision,deviceIds:Object.keys(reviewMeta.deviceIds || {})} : null;
-    return Response.json({workspace:{id:wid,name:nameSnap.val(),role},devices,alerts,members,review});
+    return Response.json({workspace:{id:wid,name:nameSnap.val(),role},devices,alerts,members,review,nextCursor:pageIds.length>12?ids.at(-1):null});
   }
   if (p.length === 3 && p[2] === "review" && method === "POST") {
     const ref = db.ref(base); const ids = Object.keys((await ref.child("deviceSlots").get()).val() || {}).filter(id => /^[a-f0-9]{36}$/.test(id));
@@ -120,18 +136,21 @@ async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}
   }
   if (p.length === 3 && p[2] === "devices" && method === "POST") {
     const input = await body(request); const id = uid(); const secret = randomSecret();
-    const d = {name:boundedName(input.name,"Device name"),intervalMinutes:interval(input.intervalMinutes),enabled:true,createdAt:new Date().toISOString(),secretHash:digest(secret)};
-    const allocated = await db.ref(`${base}/deviceSlots`).transaction(current => { if (current && Object.keys(current).length >= 20) return; return {...current,[id]:true}; });
-    if (!allocated.committed) throw new HttpError(429, "Workspace device limit reached.");
-    await db.ref().update({[`${base}/devices/${id}`]:d,[`watchdogDevices/${wid}/${id}`]:true,[`deviceCredentials/${wid}/${id}`]:{secretHash:d.secretHash,enabled:true},[`monitor/${wid}/${id}`]:{name:d.name,enabled:true,intervalMinutes:d.intervalMinutes,createdAt:d.createdAt}}); return Response.json({deviceId:id,secret}, {status:201});
+    const d = {mode:input.desktop===true?"inventory":"posture",name:boundedName(input.name,"Device name"),intervalMinutes:interval(input.intervalMinutes),enabled:true,createdAt:new Date().toISOString(),secretHash:digest(secret)};
+    const owner=(await db.ref(`${base}/billingOwner`).get()).val();
+    if(owner) await reserveSeat(owner,wid,id);
+    const pairing=input.desktop===true?issuePairing(secret):null;
+    const allocated = await db.ref(`${base}/deviceSlots`).transaction(current => { if (!owner && current && Object.keys(current).length >= 20) return; return {...current,[id]:true}; });
+    if (!allocated.committed) { if(owner)await accountRef(owner).child("seats/"+id).remove(); throw new HttpError(429, "Workspace device limit reached."); }
+    await db.ref().update({...(pairing?{["pairCodes/"+digest(pairing.code)]:{wid,did:id,envelope:pairing.envelope,expires:Date.now()+600000}}:{}),[`${base}/devices/${id}`]:d,[`watchdogDevices/${wid}/${id}`]:true,[`deviceCredentials/${wid}/${id}`]:{secretHash:d.secretHash,enabled:true},[`monitor/${wid}/${id}`]:{name:d.name,enabled:true,intervalMinutes:d.intervalMinutes,createdAt:d.createdAt}}); return Response.json(pairing?{deviceId:id,code:pairing.code}:{deviceId:id,secret}, {status:201});
   }
   if (p.length >= 4 && p[2] === "devices") {
     const did = requireId(p[3]); const ref = db.ref(`${base}/devices/${did}`);
-    if (!(await ref.get()).exists()) throw new HttpError(404, "Device not found.");
+    if (!(await ref.child("name").get()).exists()) throw new HttpError(404, "Device not found.");
     if (p.length === 5 && p[4] === "scans" && method === "GET") { const scans = (await ref.child("scans").get()).val() || {}; return Response.json({scans:Object.values(scans).map((entry: any) => ({...entry, scan: JSON.parse(entry.scanJson), scanJson: undefined}))}); }
     if (p.length === 5 && p[4] === "schedule" && method === "POST") { const minutes = interval((await body(request)).intervalMinutes); await db.ref().update({[`${base}/devices/${did}/intervalMinutes`]:minutes,[`monitor/${wid}/${did}/intervalMinutes`]:minutes}); return Response.json({ok:true}); }
     if (p.length === 5 && p[4] === "retest" && method === "POST") { await ref.child("scanRequestedAt").set(new Date().toISOString()); return Response.json({ok:true}); }
-    if (p.length === 5 && p[4] === "disable" && method === "POST") { await db.ref().update({[`${base}/devices/${did}/enabled`]:false,[`deviceCredentials/${wid}/${did}/enabled`]:false,[`monitor/${wid}/${did}/enabled`]:false}); return Response.json({ok:true}); }
+    if (p.length === 5 && p[4] === "disable" && method === "POST") { const owner=(await db.ref(`${base}/billingOwner`).get()).val(); await db.ref().update({...(owner?{["accounts/"+owner+"/seats/"+did]:null}:{}),[`${base}/devices/${did}/enabled`]:false,[`deviceCredentials/${wid}/${did}/enabled`]:false,[`monitor/${wid}/${did}/enabled`]:false}); return Response.json({ok:true}); }
   }
   throw new HttpError(404, "Not found.");
 }

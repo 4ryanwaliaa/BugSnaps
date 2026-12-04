@@ -28,6 +28,8 @@ async function call(path, token, method='GET', data) {
  assert.equal((await call('/service/invites/accept',b.token,'POST',{inviteId:pending.body.inviteId})).status,404);
  const reinvite=await call(`/service/workspaces/${wid}/invites`,a.token,'POST',{email:`b${suffix}@example.com`,role:'viewer'}); assert.equal(reinvite.status,201);
  assert.equal((await call('/service/invites/accept',b.token,'POST',{inviteId:reinvite.body.inviteId})).status,200);
+ assert.equal((await call('/service/billing/trial',a.token,'POST',{})).status,200);
+ assert.equal((await call('/service/billing/trial',a.token,'POST',{})).status,409);
  const d=await call(`/service/workspaces/${wid}/devices`,a.token,'POST',{name:'test',intervalMinutes:15}); assert.equal(d.status,201,JSON.stringify(d)); const {deviceId,secret}=d.body;
  assert.equal((await call(`/device/${wid}/${deviceId}`,'incorrect')).status,401); assert.equal((await call(`/device/${wid}/${deviceId}`,secret)).status,200);
  const devicePath=`/service/workspaces/${wid}/devices/${deviceId}`;
@@ -67,6 +69,17 @@ async function call(path, token, method='GET', data) {
  const saved=await call(`/service/workspaces/${wid}/review/${deviceId}`,b.token); assert.equal(saved.status,200); assert.equal(saved.body.scan.scan.firewall.profiles.Domain.state,'ON');
 
  assert.equal((await call(`/service/workspaces/${wid}/devices/${deviceId}/disable`,a.token,'POST',{})).status,200); assert.equal((await call(`/device/${wid}/${deviceId}`,secret)).status,401);
+ const enrollment=await call(`/service/workspaces/${wid}/devices`,a.token,'POST',{name:'Lab desktop',intervalMinutes:15,desktop:true});
+ assert.equal(enrollment.status,201,JSON.stringify(enrollment)); assert.match(enrollment.body.code,/^[0-9a-f]{32}$/);
+ const paired=await call('/pair',null,'POST',{code:enrollment.body.code}); assert.equal(paired.status,200,JSON.stringify(paired));
+ assert.ok([404,409].includes((await call('/pair',null,'POST',{code:enrollment.body.code})).status));
+ const invPath=`/inventory/${wid}/${paired.body.deviceId}`;
+ const inv={source:'router',capturedAt:new Date().toISOString(),devices:[],warnings:[]};
+ assert.equal((await call(invPath,paired.body.secret,'POST',inv)).status,200);
+ assert.equal((await call(invPath,paired.body.secret,'POST',inv)).status,200);
+ assert.equal((await call(invPath,paired.body.secret,'POST',{...inv,warnings:['different']})).status,409);
+ assert.equal((await call(invPath,c.token)).status,404);
+ assert.equal((await call(invPath,b.token)).body.reports.length,1);
  const direct=await fetch(`http://127.0.0.1:19100/endpointRadar/workspaces/${wid}.json?ns=demo-endpointradar-default-rtdb`); assert.equal(direct.status,401);
  console.log('PASS managed: tenant isolation, verified invite, member revocation, invitation replay, device auth, idempotence, concurrent uploads, timestamps, posture alert, persistent prior review, device revocation, direct database denial.');
 })().catch(e=>{console.error(e); process.exitCode=1});

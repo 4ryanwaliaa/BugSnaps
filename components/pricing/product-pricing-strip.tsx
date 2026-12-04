@@ -164,7 +164,7 @@ export function ProductPricingStrip({
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
         <div className="flex flex-wrap items-center gap-3">
-          <TrialCtaButton targetId={productId} region={activeRegion} />
+          {productId === "endpointradar" ? <a className="text-sm font-medium text-teal-300 underline" href="/endpointradar/managed">Manage EndpointRadar access</a> : <TrialCtaButton targetId={productId} region={activeRegion} />}
           <Link
             href="/pricing"
             className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm font-medium text-foreground transition-colors hover:border-white/25"

@@ -177,6 +177,7 @@ export function TrialCtaButton({
     className,
   );
 
+  if (targetId === "endpointradar") return <a className={buttonClasses} href="/endpointradar/managed">Open verified Pro trial</a>;
   return (
     <>
       <button
@@ -500,7 +501,7 @@ export function FreeTrialFlow({
         </div>
 
         <div className="rounded-xl border border-white/[0.08] bg-background/60 p-5">
-          {activeTrial ? (
+          {selectedTarget === "endpointradar" ? <div><h4 className="font-semibold">Verified Pro trial</h4><p className="my-3 text-sm text-muted">Use your verified BugSnaps account to enroll computers and review trial usage.</p><a className="text-teal-300 underline" href="/endpointradar/managed">Open managed workspace</a></div> : activeTrial ? (
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-success/35 bg-success/10 px-3 py-1 text-xs font-medium text-success">
                 <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />

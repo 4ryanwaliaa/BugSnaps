@@ -1,4 +1,5 @@
 import { body, digest, HttpError, replyError, requireId, secretMatches, server, token, uid } from "@/lib/endpointradar/server";
+import { accountRef, entitlement } from "@/lib/endpointradar/account";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 type Params = {params: Promise<{workspaceId:string; deviceId:string}>};
@@ -17,6 +18,8 @@ async function handle(request: Request, ctx: Params) {
   const credential = (await server().db.ref(`deviceCredentials/${workspaceId}/${deviceId}`).get()).val();
   if (!credential?.enabled || !secretMatches(secret, credential.secretHash || "")) throw new HttpError(401, "Device authentication failed.");
   if (request.method === "GET") { const [name, schedule, requested] = await Promise.all([ref.child("name").get(), ref.child("intervalMinutes").get(), ref.child("scanRequestedAt").get()]); return Response.json({deviceId,name:name.val(),enabled:true,intervalMinutes:schedule.val(),scanRequestedAt:requested.val() || null}); }
+  const owner=(await server().db.ref(`workspaces/${workspaceId}/billingOwner`).get()).val();
+  if(owner && !entitlement((await accountRef(owner).get()).val()))throw new HttpError(403,"Managed reporting access has expired.");
   const input = await body(request);
   if (input.event === "scan_error") {
     const at = new Date().toISOString();

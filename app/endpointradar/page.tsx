@@ -91,10 +91,11 @@ export default async function EndpointRadarPage({
           <div>
             <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: "EndpointRadar (EDR)", path: "/endpointradar" }]} />
             <p className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[.2em] text-blue-400"><Radar className="h-4 w-4" aria-hidden="true" /> EndpointRadar (EDR) · by BugSnaps</p>
-            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Open-source Windows EDR and endpoint posture.</h1>
+            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Network inventory and endpoint posture.</h1>
               <SketchUnderline className="mt-3 h-8 w-48" />
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Inspect LOLBin process activity mapped to MITRE ATT&CK, listening sockets, startup persistence, SHA-256 file integrity, and Defender/firewall posture locally or over WinRM, then review findings in the free browser workspace.</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Explore a device map, review a router client list, or inspect a saved packet capture privately in your browser. Open a posture report to investigate process activity, firewall settings and endpoint changes.</p>
             <div className="mt-8 flex flex-wrap gap-3">
+              <a href="/endpointradar/network" className="inline-flex h-12 items-center rounded-full bg-teal-300 px-6 text-sm font-semibold text-zinc-950 hover:bg-teal-200">Open network console</a>
               <a href="/endpointradar/app" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
               {managedReady && <a href="/endpointradar/managed" className="inline-flex h-12 items-center gap-2 rounded-full border border-blue-400/30 px-6 text-sm font-semibold text-blue-200 hover:bg-blue-500/10">Manage clients <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
               <Link href="/open-source#edr-package" className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">Open-source EDR package <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
@@ -157,8 +158,8 @@ export default async function EndpointRadarPage({
         <SectionTitle
           id="endpointradar-pricing-title"
           eyebrow="Pricing & 7-day trial"
-          title="Open-source CLI, EndpointRadar EDR Pro & 7-day trial."
-          lead="Run the Apache-2.0 Python EDR package and 100-record browser workspace free, or preview EndpointRadar EDR Pro across up to 25 Windows hosts for 7 days."
+          title="Community, Pro and Business."
+          lead="Community includes local analysis. Company plans count enrolled reporting computers. Observed phones and accessories do not use seats. Enterprise is coming soon."
           className="mb-8"
         />
         <ProductPricingStrip productId="endpointradar" region={region} allowRegionToggle={true} headingLevel="h3" />

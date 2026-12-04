@@ -1,0 +1,17 @@
+[package]
+name = "endpointradar-desktop"
+version = "0.2.0"
+description = "BugSnaps EndpointRadar local network console"
+edition = "2021"
+license = "Apache-2.0"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = "1"
+rfd = "0.15"
+tauri-plugin-autostart = "2"
+tauri-plugin-single-instance = "2"
+

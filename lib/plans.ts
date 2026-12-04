@@ -853,7 +853,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     tiers: [
       {
         id: "endpointradar-free",
-        name: "Open-Source & Workspace",
+        name: "Community",
         cadence: "free",
         cadenceLabel: "Free · open-source",
         inrPaise: 0,
@@ -884,8 +884,15 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
           "Agentless WinRM batch posture profiles and drift comparison",
           "Client-ready JSON and PDF remediation packs",
         ],
-        ctaLabel: "Launch EDR workspace",
-        ctaHref: "/endpointradar/app",
+        ctaLabel: "View managed access",
+        ctaHref: "/endpointradar/managed",
+      },
+      {
+        id: "endpointradar-business", name: "EndpointRadar Business", badge: "Planned launch",
+        cadence: "monthly", cadenceLabel: "per month", inrPaise: 499_900, usdCents: 5900,
+        trialDays: 0, trialScope: "Business launch capacity",
+        features: ["250 enrolled computers pooled across company workspaces", "90-day cloud history at launch", "Team roles and multi-site device review"],
+        ctaLabel: "See launch details", ctaHref: "/endpointradar#endpointradar-pricing-title",
       },
     ],
   },

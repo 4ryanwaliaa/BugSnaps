@@ -1,0 +1,45 @@
+name: EndpointRadar desktop candidates
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'desktop/endpointradar/**'
+      - 'public/endpointradar-console/**'
+      - 'open-source/endpointradar-edr/**'
+      - '.github/workflows/endpointradar-desktop.yml'
+permissions:
+  contents: read
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-15, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - run: python -m pip install -r desktop/endpointradar/native/requirements.txt pillow
+      - run: python desktop/endpointradar/package.py
+      - run: npx --yes --package @tauri-apps/cli@2 tauri build
+        working-directory: desktop/endpointradar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EndpointRadar-candidate-${{ runner.os }}-${{ runner.arch }}
+          if-no-files-found: error
+          path: |
+            desktop/endpointradar/src-tauri/target/release/bundle/**/*.msi
+            desktop/endpointradar/src-tauri/target/release/bundle/**/*.exe
+            desktop/endpointradar/src-tauri/target/release/bundle/**/*.dmg
+            desktop/endpointradar/src-tauri/target/release/bundle/**/*.deb
+            desktop/endpointradar/src-tauri/target/release/bundle/**/*.AppImage
+
