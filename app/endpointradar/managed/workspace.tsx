@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { User } from "firebase/auth";
-import { idToken, onUser, signInEmail, signUpEmail, signOutUser, friendlyError } from "@/lib/firebase-auth";
+import { idToken, onUser, signOutUser } from "@/lib/firebase-auth";
+import { BugSnapsSignIn } from "@/components/auth/bugsnaps-sign-in";
 import ClientReport, { type ReportScan, type ReviewBaseline } from "../app/client-report";
 import { normalize } from "../app/workspace";
 import { asyncSelection } from "@/lib/endpointradar/async-selection";
@@ -50,9 +51,7 @@ const wsPath = (id: string) => `/workspaces/${encodeURIComponent(id)}`;
 const devPath = (wid: string, did: string) => `${wsPath(wid)}/devices/${encodeURIComponent(did)}`;
 
 function SignIn() {
-  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [signup, setSignup] = useState(false); const [message, setMessage] = useState(""); const [busy, setBusy] = useState(false);
-  async function submit(e: React.FormEvent) { e.preventDefault(); setBusy(true); setMessage(""); try { if (signup) { await signUpEmail(email, password); setMessage("Check your email to verify your account before accepting an invitation."); } else await signInEmail(email, password); } catch (error) { setMessage(friendlyError(error)); } finally { setBusy(false); } }
-  return <section className={`${panel} mx-auto max-w-lg`}><h1 className="text-2xl font-semibold">Sign in to EndpointRadar</h1><p className="mt-2 text-sm text-zinc-400">Use your BugSnaps account. Client invitations require a verified email address.</p><form onSubmit={submit} className="mt-5 space-y-4"><label className="block text-sm">Email<input className={`${field} mt-1`} type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></label><label className="block text-sm">Password<input className={`${field} mt-1`} type="password" autoComplete={signup ? "new-password" : "current-password"} minLength={6} required value={password} onChange={e => setPassword(e.target.value)} /></label>{message && <p role="status" className="text-sm text-amber-200">{message}</p>}<div className="flex gap-3"><button className={button} disabled={busy}>{signup ? "Create account" : "Sign in"}</button><button className={secondary} type="button" onClick={() => setSignup(!signup)}>{signup ? "Already have an account?" : "Create account"}</button></div></form></section>;
+  return <BugSnapsSignIn product="EndpointRadar Managed" note="Client invitations need a verified email; Google accounts already are." className="mx-auto" />;
 }
 
 export default function ManagedWorkspace({ region = "intl" }: { region?: Region }) {

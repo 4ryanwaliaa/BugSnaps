@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { User } from "firebase/auth";
-import { friendlyError, onUser, signInEmail, signOutUser, signUpEmail } from "@/lib/firebase-auth";
+import { friendlyError, onUser, signOutUser } from "@/lib/firebase-auth";
+import { BugSnapsSignIn } from "@/components/auth/bugsnaps-sign-in";
 import { analyzePhishingMessage } from "@/lib/phishlens-message";
 import { ToolSubscriptionPanel } from "@/components/pricing/tool-subscription-panel";
 import { api } from "@/lib/mypentest/api";
@@ -39,7 +40,6 @@ export function PhishLensTeam({ region = "intl" }: { region?: Region }) {
   const sessionVersion = useRef(0);
   const sessionUser = useRef<string | null | undefined>(undefined);
   const [ready, setReady] = useState(false);
-  const [email, setEmail] = useState(""); const [password, setPassword] = useState("");
   const [teamId, setTeamId] = useState(""); const [team, setTeam] = useState<Team | null>(null);
   const [teamName, setTeamName] = useState(""); const [uid, setUid] = useState(""); const [role, setRole] = useState<TeamRole>("member");
   const [url, setUrl] = useState(""); const [sender, setSender] = useState(""); const [displayed, setDisplayed] = useState(""); const [message, setMessage] = useState("");
@@ -54,7 +54,7 @@ export function PhishLensTeam({ region = "intl" }: { region?: Region }) {
         sessionVersion.current += 1;
         setTeam(null); setTeamId(""); setTeamName(""); setUid(""); setRole("member");
         setUrl(""); setSender(""); setDisplayed(""); setMessage("");
-        setEmail(""); setPassword(""); setNotice(""); setError(""); setBusy(false);
+        setNotice(""); setError(""); setBusy(false);
       }
       setUser(next); setReady(true);
     }).then((unsubscribe) => { if (cancelled) unsubscribe(); else stop = unsubscribe; }).catch(() => { if (!cancelled) { setReady(true); setError("Couldn't connect to sign-in."); } });
@@ -85,11 +85,10 @@ export function PhishLensTeam({ region = "intl" }: { region?: Region }) {
     if (nextTeam?.owner && nextTeam.owner !== user?.uid) void api.refreshToolOwner("phishlens", nextTeam.owner).catch(() => undefined);
     if (version === sessionVersion.current) { setTeam(nextTeam); setTeamId(id); }
   }
-  function signIn(event: FormEvent, create: boolean) { event.preventDefault(); void run(async () => { if (create) await signUpEmail(email, password); else await signInEmail(email, password); }, create ? "Account created. Share your user ID with your team's administrator." : undefined); }
   return <main className="mx-auto max-w-5xl px-5 pt-28 pb-20 text-white">
     <a href="/phishing-detector" className="text-sm text-cyan-300 hover:underline">← Back to PhishLens</a><h1 className="mt-5 text-3xl font-semibold sm:text-4xl">Team review inbox</h1><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">Report suspicious messages, record a decision and spot repeated senders or domains. Team members can read submitted content; do not include passwords or one-time codes.</p>
     {(error || notice) && <p role={error ? "alert" : "status"} className={`mt-5 rounded-xl border p-4 text-sm ${error ? "border-rose-400/30 text-rose-200" : "border-emerald-400/30 text-emerald-200"}`}>{error || notice}</p>}
-    {!ready ? <p className="mt-8 text-zinc-400">Loading sign-in…</p> : !user ? <form onSubmit={(event) => signIn(event, false)} className={`${panel} mt-8 max-w-xl space-y-4`}><h2 className="font-semibold">Sign in or create an account</h2><label className="block text-sm text-zinc-300">Email<input className={field} type="email" required autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} /></label><label className="block text-sm text-zinc-300">Password<input className={field} type="password" required minLength={6} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} /></label><div className="flex flex-wrap gap-3"><button disabled={busy} className={button}>Sign in</button><button type="button" disabled={busy} onClick={(event) => signIn(event, true)} className="rounded-xl border border-white/15 px-4 py-3 text-sm hover:bg-white/5">Create account</button></div></form> : <>
+    {!ready ? <p className="mt-8 text-zinc-400">Loading sign-in…</p> : !user ? <BugSnapsSignIn product="PhishLens Team" note="Your team admin adds you by the user ID shown after you sign in." className="mt-8" /> : <>
       <div className={`${panel} mt-7 flex flex-wrap items-center justify-between gap-4`}><div><p className="text-sm">Signed in as {user.email || "Firebase user"}</p><p className="mt-1 break-all text-xs text-zinc-400">Your user ID: {user.uid}</p></div><button onClick={() => void run(async () => { await signOutUser(); })} className="text-sm text-cyan-300 hover:underline">Sign out</button></div>
       <ToolSubscriptionPanel product="phishlens" region={region} className="mt-5" />
       <div className="mt-5 grid gap-4 md:grid-cols-2"><form className={panel} onSubmit={(event) => { event.preventDefault(); void run(() => refresh()); }}><h2 className="font-semibold">Open a team</h2><p className="mt-2 text-xs text-zinc-400">Ask your administrator for the team ID and share your user ID above so they can add you.</p><input className={field} aria-label="Team ID" placeholder="Team ID" value={teamId} onChange={(event) => { sessionVersion.current += 1; setBusy(false); setTeamId(event.target.value); setTeam(null); setUrl(""); setSender(""); setDisplayed(""); setMessage(""); setUid(""); setNotice(""); setError(""); }} /><button className={`${button} mt-3`} disabled={busy}>Open inbox</button></form><form className={panel} onSubmit={(event) => { event.preventDefault(); void run(async (isCurrent) => { const id = await createTeam(teamName); if (!isCurrent()) return; setTeamId(id); await refresh(id); if (isCurrent()) setTeamName(""); }, "Team created. Save the team ID and share it with your members."); }}><h2 className="font-semibold">Create a team</h2><p className="mt-2 text-xs text-zinc-400">You become its administrator and decide who can join. Needs your PhishLens Team plan (start the 7-day free trial above); members don&apos;t need their own.</p><input className={field} aria-label="New team name" maxLength={100} placeholder="Team name" value={teamName} onChange={(event) => setTeamName(event.target.value)} /><button className={`${button} mt-3`} disabled={busy}>Create team</button></form></div>
