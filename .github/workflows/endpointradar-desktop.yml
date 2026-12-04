@@ -38,6 +38,8 @@ jobs:
       - run: python desktop/endpointradar/package.py
       - run: npx --yes --package @tauri-apps/cli@2 tauri build
         working-directory: desktop/endpointradar
+      - name: Check the collector from the packaged download
+        run: python desktop/endpointradar/check-package.py
       - uses: actions/upload-artifact@v4
         with:
           name: EndpointRadar-candidate-${{ runner.os }}-${{ runner.arch }}
@@ -47,5 +49,5 @@ jobs:
             desktop/endpointradar/src-tauri/target/release/bundle/**/*.exe
             desktop/endpointradar/src-tauri/target/release/bundle/**/*.dmg
             desktop/endpointradar/src-tauri/target/release/bundle/**/*.deb
-            desktop/endpointradar/src-tauri/target/release/bundle/**/*.AppImage
+            desktop/endpointradar/src-tauri/target/release/bundle/appimage/EndpointRadar_*.AppImage
 
