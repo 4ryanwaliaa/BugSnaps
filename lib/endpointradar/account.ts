@@ -32,7 +32,7 @@ export async function startTrial(key:string) {
   const tx=await ref.transaction((a:Account|null)=> {
     if (a?.trialEnd || entitlement(a)) return;
     return {...a,trialEnd:Date.now()+7*86400000};
-  });
+  }, undefined, false);
   if(!tx.committed) throw new HttpError(409,"A trial or paid plan already exists for this account.");
   return accountView(tx.snapshot.val());
 }
@@ -44,7 +44,7 @@ export async function reserveSeat(owner:string,wid:string,did:string) {
     const tier=entitlement(a);
     if (!tier || Object.keys(a.seats || {}).length>=offers[tier].seats) return;
     return {...a,seats:{...a.seats,[did]:wid}};
-  });
+  }, undefined, false);
   if(!tx.committed || tx.snapshot.val()?.seats?.[did]!==wid) throw new HttpError(403,"Start a Pro trial or check the reporting-computer limit for this account.");
 }
 

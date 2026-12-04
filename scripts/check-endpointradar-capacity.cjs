@@ -32,7 +32,7 @@ module.exports = async function checkCapacity({ db, account, call, suffix }) {
     }
     await root.update(updates);
     const enrollments = await Promise.all(offices.map(wid => call("/service/workspaces/" + wid + "/devices", user.token, "POST", {name:"Final seat",intervalMinutes:15})));
-    assert.deepEqual(enrollments.map(r=>r.status).sort(),[201,403]);
+    assert.deepEqual(enrollments.map(r=>r.status).sort(),[201,403],JSON.stringify(enrollments.map(r=>({status:r.status,error:r.body.error}))));
     const winner = enrollments.findIndex(r=>r.status===201);
     computers.push({wid:offices[winner],did:enrollments[winner].body.deviceId,secret:enrollments[winner].body.secret});
     assert.equal((await root.child("accounts/" + owner + "/seats").get()).numChildren(),limit);
