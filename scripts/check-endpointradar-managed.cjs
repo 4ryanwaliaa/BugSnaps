@@ -90,5 +90,6 @@ async function call(path, token, method='GET', data) {
  assert.equal((await call(invPath,c.token)).status,404);
  assert.equal((await call(invPath,b.token)).body.reports.length,1);
  const direct=await fetch(`http://127.0.0.1:19100/endpointRadar/workspaces/${wid}.json?ns=demo-endpointradar-default-rtdb`); assert.equal(direct.status,401);
+ await require("./check-endpointradar-capacity.cjs")({db:getDatabase(admin),account,call,suffix});
  console.log('PASS managed: tenant isolation, verified invite, member revocation, invitation replay, device auth, idempotence, concurrent uploads, timestamps, posture alert, persistent prior review, device revocation, direct database denial.');
 })().catch(e=>{console.error(e); process.exitCode=1}).finally(()=>getDatabase(admin).goOffline()); // the plan grant's open connection would keep the process alive
