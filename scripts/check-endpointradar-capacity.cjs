@@ -36,6 +36,7 @@ module.exports = async function checkCapacity({ db, account, call, suffix }) {
     const winner = enrollments.findIndex(r=>r.status===201);
     computers.push({wid:offices[winner],did:enrollments[winner].body.deviceId,secret:enrollments[winner].body.secret});
     assert.equal((await root.child("accounts/" + owner + "/seats").get()).numChildren(),limit);
+    console.log("Verified company " + (index+1) + " enrollment boundary at " + limit + " seats.");
   }
   // Interleave both companies' reports. Bound simultaneous requests to keep the test repeatable.
   computers.sort((a,b)=>a.did.localeCompare(b.did));

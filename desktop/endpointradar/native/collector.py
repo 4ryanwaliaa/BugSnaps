@@ -5,6 +5,7 @@ import re
 import sqlite3
 import sys
 import time
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 from inventory import network_neighbors
@@ -33,17 +34,17 @@ def credential():
     return json.loads(data) if data else None
 
 
+@contextmanager
 def storage():
     from platformdirs import user_data_dir
     folder = Path(user_data_dir("EndpointRadar", "BugSnaps"))
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-    db = sqlite3.connect(folder / "outbox.sqlite3", timeout=10)
-    db.execute("pragma secure_delete=ON")
-    db.execute("create table if not exists outbox (id integer primary key, owner text not null, source text not null, captured text not null, body blob not null, added integer not null, unique(owner,source,captured))")
-    db.execute("create table if not exists state (id integer primary key check (id=1), last_sent text, notice text)")
-    db.execute("insert or ignore into state (id) values (1)")
-    db.commit()
-    return db
+    with closing(sqlite3.connect(folder / "outbox.sqlite3", timeout=10)) as db, db:
+        db.execute("pragma secure_delete=ON")
+        db.execute("create table if not exists outbox (id integer primary key, owner text not null, source text not null, captured text not null, body blob not null, added integer not null, unique(owner,source,captured))")
+        db.execute("create table if not exists state (id integer primary key check (id=1), last_sent text, notice text)")
+        db.execute("insert or ignore into state (id) values (1)")
+        yield db
 
 
 def service_request(path, payload, secret=None):
@@ -156,7 +157,7 @@ def sync_inventory():
             if response.status_code in (200, 201, 202, 204):
                 db.execute("delete from outbox where id=?", (row[0],))
                 db.execute("update state set last_sent=?", (row[2],))
-            elif response.status_code in (400, 413, 422):
+            elif response.status_code in (400, 409, 413, 422):
                 db.execute("delete from outbox where id=?", (row[0],))
                 db.execute("update state set notice=?", (f"The service rejected one report (HTTP {response.status_code}).",))
             else:
