@@ -66,8 +66,21 @@ export function boundedName(v: unknown, label: string) { if (typeof v !== "strin
 export function interval(v: unknown) { if (!Number.isInteger(v) || Number(v) < 15 || Number(v) > 10080) throw new HttpError(400, "Interval must be 15 to 10080 minutes."); return Number(v); }
 export const PLAN_REQUIRED = "EndpointRadar Managed needs an active plan. Start the 7-day free trial or renew it on this page.";
 /** Managed workspaces are a paid feature: the payer is the workspace's billing owner (its creator). */
-export async function requirePlan(firebaseUid: string) {
-  if (!(await server().entitled(firebaseUid))) throw new HttpError(402, PLAN_REQUIRED);
+export async function requirePlan(firebaseUid: string, request?: Request) {
+  const {entitled} = server();
+  if (await entitled(firebaseUid)) return;
+  // Lapsed on record: the provider may have renewed the payer since they last opened the page.
+  // Ask the engine to read it again (throttled there), with the caller's own sign-in, then check once more.
+  if (request && await askEngineToRefresh(firebaseUid, request) && await entitled(firebaseUid)) return;
+  throw new HttpError(402, PLAN_REQUIRED);
+}
+async function askEngineToRefresh(owner: string, request: Request) {
+  const engine = process.env.MYPENTEST_ENGINE_URL?.trim(); const authorization = request.headers.get("authorization");
+  if (!engine || !authorization) return false;
+  try {
+    const answer = await fetch(new URL("/api/tools/endpointradar/subscription/owner-refresh", engine), {method:"POST", headers:{authorization,"content-type":"application/json","X-Scanner-UI":"1"}, body:JSON.stringify({owner}), signal:AbortSignal.timeout(10_000), cache:"no-store"});
+    return answer.ok;
+  } catch { return false; }
 }
 export async function membership(wid: string, userId: string, admin = false) {
   requireId(wid); const {db} = server(); const role = (await db.ref(`workspaces/${wid}/access/members/${digest(userId)}/role`).get()).val();

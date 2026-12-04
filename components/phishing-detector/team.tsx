@@ -5,6 +5,7 @@ import type { User } from "firebase/auth";
 import { friendlyError, onUser, signInEmail, signOutUser, signUpEmail } from "@/lib/firebase-auth";
 import { analyzePhishingMessage } from "@/lib/phishlens-message";
 import { ToolSubscriptionPanel } from "@/components/pricing/tool-subscription-panel";
+import { api } from "@/lib/mypentest/api";
 import type { Region } from "@/lib/plans";
 import { createTeam, deleteReview, getTeam, setMember, submitReview, updateReview, type Review, type ReviewStatus, type Team, type TeamRole } from "@/lib/phishlens-team";
 
@@ -79,6 +80,9 @@ export function PhishLensTeam({ region = "intl" }: { region?: Region }) {
   async function refresh(id = teamId.trim()) {
     const version = sessionVersion.current;
     const nextTeam = await getTeam(id);
+    // The owner pays; their provider renews them even if they never open this page, so any member's visit
+    // has the renewal read again (throttled by the engine, and it reveals nothing about the owner).
+    if (nextTeam?.owner && nextTeam.owner !== user?.uid) void api.refreshToolOwner("phishlens", nextTeam.owner).catch(() => undefined);
     if (version === sessionVersion.current) { setTeam(nextTeam); setTeamId(id); }
   }
   function signIn(event: FormEvent, create: boolean) { event.preventDefault(); void run(async () => { if (create) await signUpEmail(email, password); else await signInEmail(email, password); }, create ? "Account created. Share your user ID with your team's administrator." : undefined); }

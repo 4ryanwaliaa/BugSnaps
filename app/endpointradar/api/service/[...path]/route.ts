@@ -7,7 +7,7 @@ async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}
   const p = (await ctx.params).path; const method = request.method;
   if (p.length === 1 && p[0] === "workspaces") {
     if (method === "POST") {
-      await requirePlan(identity.uid);
+      await requirePlan(identity.uid, request);
       const name = boundedName((await body(request)).name, "Workspace name"); const id = uid(); const at = new Date().toISOString();
       // Reserve a bounded workspace slot before writing any workspace data.
       const reserved = await db.ref(`users/${key}/workspaces`).transaction(current => { const existing = current || {}; if (Object.keys(existing).length >= 10) return; return {...existing,[id]:true}; });
@@ -42,9 +42,14 @@ async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}
   }
   if (p[0] !== "workspaces" || !p[1]) throw new HttpError(404, "Not found.");
   const wid = requireId(p[1]); const role = await membership(wid, identity.uid, method !== "GET"); const base = `workspaces/${wid}`;
-  // Everything inside a workspace runs on its owner's plan (workspaces made before plans existed: the caller's).
+  // Everything inside a workspace runs on its owner's plan. A workspace made before plans existed has no
+  // owner on record: the first admin with an active plan who opens it becomes its payer, so viewers follow.
   const billingUid = (await db.ref(`${base}/billingUid`).get()).val();
-  await requirePlan(typeof billingUid === "string" ? billingUid : identity.uid);
+  if (typeof billingUid === "string") await requirePlan(billingUid, request);
+  else {
+    await requirePlan(identity.uid, request);
+    if (role === "admin") await db.ref(`${base}/billingUid`).transaction(current => current ?? identity.uid);
+  }
   if (p.length === 2 && method === "GET") {
     const ref = db.ref(base);
     const [nameSnap,slotsSnap,accessSnap,reviewSnap] = await Promise.all([ref.child("name").get(),ref.child("deviceSlots").get(),role === "admin" ? ref.child("access/members").get() : Promise.resolve(null),ref.child("review/meta").get()]);
