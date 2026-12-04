@@ -1140,7 +1140,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "How much does PhishLens Team Pro cost after the 7-day free trial?",
         answer:
-          "PhishLens Team Pro is ₹399/month (or US$4.99/month), and is also included in the discounted All-Tools Bundle.",
+          "PhishLens Team Pro is ₹399/month (or US$0.99/month), and is also included in the discounted All-Tools Bundle.",
       },
       {
         question: "Is single-link browser inspection still free without Team Pro?",
@@ -2130,7 +2130,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Is there per-client seat pricing on PhishLens Team Pro?",
         answer:
-          "PhishLens Team Pro is priced simply at ₹399/mo or US$4.99/mo, with a 7-day free trial preview.",
+          "PhishLens Team Pro is priced simply at ₹399/mo or US$0.99/mo, with a 7-day free trial preview.",
       },
       {
         question: "Can MSPs bundle PhishLens with EndpointRadar EDR and MyPentest?",
@@ -2553,7 +2553,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can global teams pay in INR or USD for PhishLens Team Pro?",
         answer:
-          "Yes, PhishLens Team Pro supports both ₹399/mo (INR) and US$4.99/mo (USD) billing.",
+          "Yes, PhishLens Team Pro supports both ₹399/mo (INR) and US$0.99/mo (USD) billing.",
       },
     ],
     relatedSlugs: ["punycode-homoglyph-phishlens", "lookalike-saas-domain-phishlens", "remote-workforce-phishlens"],
@@ -2630,7 +2630,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Are there per-analyst seat fees for PhishLens Team Pro?",
         answer:
-          "PhishLens Team Pro is priced transparently at ₹399/mo or US$4.99/mo with a 7-day free trial.",
+          "PhishLens Team Pro is priced transparently at ₹399/mo or US$0.99/mo with a 7-day free trial.",
       },
       {
         question: "Can we inspect `.eml` files in bulk locally too?",

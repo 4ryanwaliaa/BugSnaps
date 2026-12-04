@@ -90,11 +90,12 @@ function fixture({ uid = "alice", providers = true, paypalEnabled = true, paymen
     "@/components/mypentest/app/ui": { Notice: marker("Notice"), Panel: marker("Panel"), Spinner: marker("Spinner"), buttonClass: { primary: "primary", secondary: "secondary" } },
     "@/components/mypentest/app/upgrade": { OfferTimer: marker("OfferTimer") },
     "@/components/mypentest/app/paypal-checkout": { PayPalCheckout: marker("PayPalCheckout") },
+    "@/components/mypentest/app/subscription-panel": { SubscriptionPanel: marker("SubscriptionPanel") },
     "@/components/mypentest/app/auth": { useAuth: () => ({ status: "signed-in", user: { uid: owner } }) },
     "@/lib/utils": { cn: (...values) => values.filter(Boolean).join(" ") },
   };
   const state = {
-    enabled: true, test_mode: false, current: { name: "free", title: "Free", price: 0 },
+    enabled: true, packs_sold: true, test_mode: false, current: { name: "free", title: "Free", price: 0 },
     subscription: null, plans: [], offer: { percent: 25, expires_at: "2030-01-01", seconds_left: 100 },
     ...(providers ? { providers: {
       razorpay: { enabled: true, test_mode: false },
@@ -148,7 +149,7 @@ function fixture({ uid = "alice", providers = true, paypalEnabled = true, paymen
     /** Visitor region (India: Razorpay in ₹; elsewhere: PayPal in US$), then re-render. */
     region(value) {
       if (visitor.region === value) return;
-      const toggle = this.button(value === "in" ? "In India?" : "outside India?");
+      const toggle = this.button(value === "in" ? "In India?" : "Prefer PayPal?");
       assert.ok(toggle, "the page offers a switch to the other checkout");
       toggle.props.onClick(); visitor.region = value; view.render();
     },
@@ -173,7 +174,7 @@ async function main() {
   indian.view.render(); await flush(); indian.view.render();
   assert.equal(indian.find("PayPalCheckout"), undefined, "visitors in India see Razorpay, not PayPal");
   assert.ok(copy(indian.button("Get 2 scans")).includes("₹"), "India checkout is priced in rupees");
-  assert.ok(indian.button("Outside India?") || indian.button("outside India"), "visitors can switch to US$ checkout");
+  assert.ok(indian.button("Prefer PayPal?"), "visitors can switch to US$ checkout");
   const unavailable = fixture({ paypalEnabled: false });
   unavailable.view.render(); await flush(); unavailable.view.render();
   assert.equal(unavailable.find("PayPalCheckout"), undefined, "disabled PayPal must be hidden");

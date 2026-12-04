@@ -42,9 +42,6 @@ export function AllToolsBundleCard({
               <Layers className="h-3.5 w-3.5" aria-hidden="true" />
               All-Tools Bundle
             </span>
-            <span className="rounded-full border border-success/35 bg-success/10 px-3 py-1 font-mono text-[11px] font-medium text-success">
-              Save {bundle.formattedSavings} ({bundle.savingsPercent}% off)
-            </span>
             <span className="rounded-full border border-coral/35 bg-coral/10 px-3 py-1 font-mono text-[11px] font-medium text-coral">
               {bundle.trialDays}-day free trial
             </span>
@@ -85,11 +82,7 @@ export function AllToolsBundleCard({
               {bundle.formattedPrice}
             </span>
             <span className="text-sm text-muted">/ {bundle.cadence}</span>
-            <span className="text-sm text-muted-2 line-through">{bundle.formattedIndividualTotal}</span>
           </div>
-          <p className="mt-1 text-xs text-muted">
-            Individual tools total {bundle.formattedIndividualTotal} — bundle saves {bundle.formattedSavings} every month
-          </p>
         </div>
       </div>
 
@@ -129,7 +122,7 @@ export function AllToolsBundleCard({
           <TrialCtaButton
             targetId="all-tools-bundle"
             region={activeRegion}
-            label="Start 7-day all-tools trial"
+            label="Preview the bundle for 7 days"
           />
           <Link
             href="/pricing#per-tool-title"

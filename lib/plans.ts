@@ -762,7 +762,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     cadence: "monthly",
     cadenceLabel: "per month",
     inrPaise: 39_900,
-    usdCents: 499,
+    usdCents: 99,
     freeTierSummary:
       "Community browser checker is free with no account: inspect up to 100 links per batch locally and export redacted evidence.",
     trialDays: 7,
@@ -806,7 +806,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
         cadence: "monthly",
         cadenceLabel: "per month",
         inrPaise: 39_900,
-        usdCents: 499,
+        usdCents: 99,
         trialDays: 7,
         trialScope: "7-day free trial of team triage inbox, batch CSV review, and enrichment exports.",
         highlight: true,
@@ -964,7 +964,7 @@ const BUNDLE_INCLUDED_IDS: ToolProductId[] = ["mypentest", "phishlens", "endpoin
 const BUNDLE_INDIVIDUAL_INR = BUNDLE_INCLUDED_IDS.reduce((sum, id) => sum + TOOL_PRICING_PLANS[id].inrPaise, 0);
 const BUNDLE_INDIVIDUAL_USD = BUNDLE_INCLUDED_IDS.reduce((sum, id) => sum + TOOL_PRICING_PLANS[id].usdCents, 0);
 const BUNDLE_PRICE_INR = 199_900;
-const BUNDLE_PRICE_USD = 1_999;
+const BUNDLE_PRICE_USD = 999;
 const BUNDLE_SAVINGS_INR = BUNDLE_INDIVIDUAL_INR - BUNDLE_PRICE_INR;
 const BUNDLE_SAVINGS_USD = BUNDLE_INDIVIDUAL_USD - BUNDLE_PRICE_USD;
 
@@ -997,7 +997,6 @@ export const ALL_TOOLS_BUNDLE: AllToolsBundlePlan = {
   features: [
     "Includes MyPentest Operator-grade capacity, PhishLens Team Pro, EndpointRadar EDR Pro, and MyRecon Pro",
     "Unified 7-day local free trial across all four BugSnaps security tools",
-    "Saves 33% in India (₹997/mo off) and 41% internationally (US$13.97/mo off) vs individual plans",
     "Full report downloads across web pentesting, phishing triage, EDR posture, and OSINT exports",
   ],
 };

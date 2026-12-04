@@ -94,8 +94,8 @@ const FAQ = [
     a: "Yes. A free account can run 1 MyPentest scan with no card, and PhishLens, EndpointRadar EDR, and MyRecon all keep free or open-source entry tiers.",
   },
   {
-    q: "How much does the All-Tools Bundle save compared to individual plans?",
-    a: "In India, individual paid plans total ₹2,996 and the All-Tools Bundle is ₹1,999 per month, saving ₹997 (33%). Internationally, individual paid plans total US$33.96 and the All-Tools Bundle is US$19.99 per month, saving US$13.97 (41%).",
+    q: "What does the All-Tools Bundle cost?",
+    a: "The US monthly plan is $9.99 after a seven-day free trial. The current website button opens a browser preview. Starting the preview does not authorize a payment or unlock a paid account.",
   },
   {
     q: "What if my payment goes through but something breaks?",
@@ -236,7 +236,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
         title="Security tools & MyPentest pricing."
-        lead={`Start with our flagship MyPentest 7-day free trial (${monthly}/mo for 10 scans after), explore per-tool pricing and 7-day trials for PhishLens, EndpointRadar EDR, and MyRecon, or save ${bundle.savingsPercent}% with the All-Tools Bundle (${bundle.formattedPrice}/mo).`}
+        lead={`Start with our flagship MyPentest 7-day free trial (${monthly}/mo for 10 scans after), explore per-tool pricing and 7-day trials for PhishLens, EndpointRadar EDR, and MyRecon, or explore the All-Tools Bundle (${bundle.formattedPrice}/mo).`}
       />
 
       <Section labelledBy="plans-title">
@@ -260,7 +260,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           id="bundle-title"
           eyebrow="All-in-one savings"
           title="BugSnaps All-Tools Security Bundle."
-          lead={`Combine MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon in one ${bundle.formattedPrice}/month plan and save ${bundle.formattedSavings} (${bundle.savingsPercent}%) every month, starting with a 7-day free trial.`}
+          lead={`Combine MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon in one ${bundle.formattedPrice}/month plan, starting with a 7-day free trial.`}
           className="mb-10"
         />
         <AllToolsBundleCard region={region} headingLevel="h3" />
