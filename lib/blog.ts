@@ -35,6 +35,7 @@ import { securityResponsePosts } from "@/lib/articles/security-response";
 import { frameworkAdvisoryPosts } from "@/lib/articles/framework-advisories";
 import { vulnerabilityDecisionPosts } from "@/lib/articles/vulnerability-decisions";
 import { recentBreachPosts } from "@/lib/articles/recent-breaches";
+import { inventoryAndNetworkPosts } from "@/lib/articles/inventory-and-network";
 import { searchIntentPosts } from "@/lib/articles/search-intent";
 
 /** Words in a block, counted the way a reader sees them. */
@@ -279,6 +280,7 @@ export const vulnerabilityPosts: Post[] = [
 ].map(withReadingTime);
 
 export const posts: Post[] = [
+  ...inventoryAndNetworkPosts,
   ...searchIntentPosts,
   ...recentBreachPosts,
   ...productWorkflowPosts,

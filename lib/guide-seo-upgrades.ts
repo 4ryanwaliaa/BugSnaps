@@ -176,13 +176,14 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
   "pentest-network-vantage-points": {
     title: "Global Vantage Point Network Testing Guide",
     description:
-      "Choose global, external, and internal vantage points for network testing: compare multi-region reachability checks with scoped penetration testing.",
+      "Global vantage point network testing checks the same service from multiple regions and networks. Compare DNS answers, reachability and response times.",
     quickFacts: [
       { label: "Global external vantage points", value: "Test how geo-routing, CDN edge rules, and regional firewall policies respond across geographic locations." },
       { label: "Allowlisted external vantage", value: "Tests application controls directly when an edge proxy or rate limiter is intentionally bypassed by owner agreement." },
       { label: "Internal / segmented vantage", value: "Evaluates lateral reachability and east-west segmentation inside a VPC, office network, or zero-trust boundary." },
     ],
     readNext: [
+      { label: "Compare regional network test results", href: "/blog/compare-regional-network-test-results" },
       { label: "Explore BugSnaps network penetration testing services", href: "/network-pentesting" },
       { label: "Run a web and API assessment with MyPentest", href: "/mypentest" },
     ],
@@ -415,6 +416,7 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
   },
   "windows-device-inventory-reconciliation": {
     title: "Reconcile Windows Endpoint Asset Inventories",
+    readNext: [{ label: "Calculate EDR coverage from device inventory", href: "/blog/calculate-edr-coverage-from-device-inventory" }],
   },
   "device-compliance-and-conditional-access": {
     title: "Device Compliance & Conditional Access Checks",

@@ -6,15 +6,15 @@ export const searchIntentPosts: Post[] = [
     slug: "windows-security-event-ids-1102-4672-5140-5145-guide",
     title: "Windows Event IDs 1102, 4672, 5140 & 5145",
     description:
-      "Look up Windows Event IDs 1102, 4672, 5140 and 5145. See what each records, which fields to compare, and how to document a finding.",
+      "Event ID 5140 records network share access. Event ID 1102 records a cleared Security log. Compare accounts, timestamps and related events to investigate.",
     published: "2026-11-21",
-    updated: "2026-11-25",
+    updated: "2026-12-04",
     author: "BugSnaps",
     readingMinutes: 5,
     body: [
       {
         type: "p",
-        text: "When a Windows workstation or server raises an alert during an incident review, responders repeatedly encounter a core cluster of Windows Security and System Event IDs: 1102 (audit log cleared), 4648 (logon using explicit credentials), 4672 (special privileges assigned to a new logon), 4719 (system audit policy changed), 4720 (user account created), 5140 and 5145 (network share access), and 7045 (new service installed). Understanding what each event actually proves—and where Windows Security logs overlap with Sysmon—prevents both missed intrusions and false-alarm escalations.",
+        text: "Windows Event ID 5140 records the first network share access attempt in a session. Event ID 1102 means the Windows Security audit log was cleared. Use the account, host and timestamp to trace either event, and look for Event ID 5145 when you need the name of the file or folder checked.",
       },
       {
         type: "h2",
@@ -224,17 +224,17 @@ export const searchIntentPosts: Post[] = [
   {
     productId: "phishlens",
     slug: "lookalike-domain-courier-and-ecommerce-phishing-check",
-    title: "Lookalike Domain Check: Courier & Store Links",
+    title: "Shadowfax, Xpressbees and AJIO Lookalike Domain Checks",
     description:
-      "How to spot and verify lookalike delivery and shopping domains (Shadowfax, Xpressbees, Ajio) safely in your browser using PhishLens without clicking.",
+      "Verify a Shadowfax, Xpressbees or AJIO message from your original order. Check the domain and report a suspicious delivery or refund link without opening it.",
     published: "2026-11-21",
-    updated: "2026-11-21",
+    updated: "2026-12-04",
     author: "BugSnaps",
     readingMinutes: 5,
     body: [
       {
         type: "p",
-        text: "Courier re-delivery lures and fake e-commerce refund links are among the highest-volume phishing campaigns targeting consumers and corporate operations teams in India. Attackers register lookalike domains impersonating logistics networks and retail platforms—such as Shadowfax, Xpressbees, or Ajio—and distribute them via SMS, WhatsApp, email, and printed QR codes on parcels. Because these pages often have valid HTTPS certificates and pixel-for-pixel login or UPI payment forms, clicking the link to see what loads puts your browser and credentials at unnecessary risk.",
+        text: "If a message claims to be from Shadowfax, Xpressbees or AJIO, open your existing order independently and check the tracking or refund status there. For a suspicious delivery link or gift QR code, report the message through the support channel in your order and leave the link unopened.",
       },
       {
         type: "h2",
