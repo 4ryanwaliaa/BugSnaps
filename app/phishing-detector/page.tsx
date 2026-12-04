@@ -139,8 +139,8 @@ export default async function PhishingDetectorPage({
         <SectionTitle
           id="phishlens-pricing-title"
           eyebrow="Pricing & 7-day trial"
-          title="Free browser inspection, Team Pro & 7-day trial."
-          lead="Inspect up to 100 links per batch free with no account, or preview PhishLens Team Pro triage workflows for 7 days."
+          title="Free browser inspection, PhishLens Team with a 7-day trial."
+          lead="Inspect up to 100 links per batch free with no account. PhishLens Team adds a shared inbox for reported messages: ₹99 / US$0.99 a month after a 7-day free trial."
           className="mb-8"
         />
         <ProductPricingStrip productId="phishlens" region={region} allowRegionToggle={true} headingLevel="h3" />

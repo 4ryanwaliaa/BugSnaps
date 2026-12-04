@@ -5,7 +5,7 @@ export const whyBugsnapsPosts: Post[] = [
     slug: "why-bugsnaps-mypentest-is-better",
     title: "Why MyPentest: Evidence-Based Web Security",
     description:
-      "How BugSnaps MyPentest compares with legacy scanners: differential verification, browser execution, DNS ownership checks, and one-time scan packs.",
+      "How BugSnaps MyPentest compares with legacy scanners: differential verification, browser execution, DNS ownership checks, and a simple monthly plan with a 7-day free trial.",
     published: "2026-10-03",
     updated: "2026-11-21",
     author: "BugSnaps Security Research",
@@ -27,7 +27,7 @@ export const whyBugsnapsPosts: Post[] = [
           "Hosted browser execution: run assessments from your browser at bugsnaps.in without installing Docker containers, local intercepting proxies, or Python virtual environments.",
           "No personal LLM API keys required: MyPentest executes 56 defined passive and safe-active checks without requiring you to supply or pay for OpenAI or Anthropic API keys.",
           "Cryptographic DNS TXT verification: before scanning, users verify domain control via a DNS TXT challenge record and confirm authorization to test the target.",
-          "One-time scan packs in INR and USD: start with a free trial assessment, unlock a single report, or buy Plus and Operator scan packs with no automatic renewal or expiry.",
+          "Simple pricing in INR and USD: 1 free scan, or MyPentest Monthly with a 7-day free trial, cancelled anytime.",
           "Developer-actionable remediation: each finding includes reproduction steps, CVSS v3.1 scoring, CWE mapping, and remediation guidance for common web stacks.",
         ],
       },
@@ -245,7 +245,7 @@ export const whyBugsnapsPosts: Post[] = [
     slug: "transparent-pricing-vs-enterprise-scanner-lock-in",
     title: "Pay-As-You-Go Scan Packs vs Annual Lock-In",
     description:
-      "Compare transparent one-time web pentest scan packs in INR and USD against multi-year enterprise DAST subscriptions, seat fees, and expiring credits.",
+      "Compare a cancel-anytime monthly web pentest plan in INR and USD against multi-year enterprise DAST subscriptions, seat fees, and expiring credits.",
     published: "2026-10-03",
     updated: "2026-11-21",
     author: "BugSnaps Security Research",
@@ -276,11 +276,11 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "If the free scan finds nothing critical or high, you pay nothing to see an empty report. When you want full critical and high finding details, downloadable reports (PDF, HTML, Markdown, JSON, SARIF), and repeat scans to verify fixes, you can unlock the single report or purchase Plus (2 full scans) or Operator (10 full scans) as a one-time payment with no expiry and no subscription renewal. That lets engineering teams pay only when they actually test.",
+        text: "If the free scan finds nothing critical or high, you pay nothing to see an empty report. When you want full critical and high finding details, downloadable reports (PDF, HTML, Markdown, JSON, SARIF), and repeat scans to verify fixes, you can start a 7-day free trial of MyPentest Monthly (2 scans with every finding shown), then 10 scans a month until you cancel. Cancel in the trial and you pay nothing.",
       },
       {
         type: "callout",
-        text: "Start with a free scan, pay once only when you need full report unlocks or multi-scan packs, and keep unused scans on your account with no expiry.",
+        text: "Start with a free scan, then try MyPentest Monthly free for 7 days when you need full findings and repeat scans. Cancel anytime.",
       },
     ],
     related: [
@@ -511,7 +511,7 @@ export const whyBugsnapsPosts: Post[] = [
       { type: "h2", text: "How to run a hybrid security program with BugSnaps" },
       {
         type: "p",
-        text: "With BugSnaps, teams can start self-service on any verified domain using MyPentest—running a free baseline assessment or using Plus and Operator scan packs as major features ship and fixes need retesting across staging and production deployments.",
+        text: "With BugSnaps, teams can start self-service on any verified domain using MyPentest—running a free baseline assessment or MyPentest Monthly as major features ship and fixes need retesting across staging and production deployments.",
       },
       {
         type: "p",

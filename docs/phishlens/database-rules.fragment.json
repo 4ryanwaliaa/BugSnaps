@@ -2,7 +2,7 @@
   "phishlensTeams": {
     "$team": {
       ".read": "auth != null && (root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'member' || root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'admin')",
-      ".write": "auth != null && !data.exists() && newData.hasChildren(['name','owner','members']) && !newData.child('reviews').exists() && newData.child('owner').val() === auth.uid && newData.child('members').child(auth.uid).val() === 'admin'",
+      ".write": "auth != null && !data.exists() && newData.hasChildren(['name','owner','members']) && !newData.child('reviews').exists() && newData.child('owner').val() === auth.uid && newData.child('members').child(auth.uid).val() === 'admin' && root.child('entitlements').child(auth.uid).child('phishlens').child('until').val() > now",
       "name": {
         ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100"
       },
@@ -20,7 +20,7 @@
           "submittedAt"
         ],
         "$review": {
-          ".write": "auth != null && ((!newData.exists() && root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'admin') || (newData.exists() && ((root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'member' || root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'admin') && !data.exists() && newData.child('submittedBy').val() === auth.uid && newData.child('status').val() === 'unresolved' && newData.child('notes').val() === '' && newData.child('updatedBy').val() === auth.uid && newData.child('updatedAt').isNumber() && newData.child('updatedAt').val() >= now - 60000 && newData.child('updatedAt').val() <= now + 60000 && newData.child('submittedAt').val() === newData.child('updatedAt').val() || root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'admin' && data.exists() && newData.child('updatedBy').val() === auth.uid && newData.child('updatedAt').isNumber() && newData.child('updatedAt').val() >= now - 60000 && newData.child('updatedAt').val() <= now + 60000)))",
+          ".write": "auth != null && root.child('entitlements').child(root.child('phishlensTeams').child($team).child('owner').val()).child('phishlens').child('until').val() > now && ((!newData.exists() && root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'admin') || (newData.exists() && ((root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'member' || root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'admin') && !data.exists() && newData.child('submittedBy').val() === auth.uid && newData.child('status').val() === 'unresolved' && newData.child('notes').val() === '' && newData.child('updatedBy').val() === auth.uid && newData.child('updatedAt').isNumber() && newData.child('updatedAt').val() >= now - 60000 && newData.child('updatedAt').val() <= now + 60000 && newData.child('submittedAt').val() === newData.child('updatedAt').val() || root.child('phishlensTeams').child($team).child('members').child(auth.uid).val() === 'admin' && data.exists() && newData.child('updatedBy').val() === auth.uid && newData.child('updatedAt').isNumber() && newData.child('updatedAt').val() >= now - 60000 && newData.child('updatedAt').val() <= now + 60000)))",
           ".validate": "newData.hasChildren(['url','hostname','sender','message','displayed','status','notes','submittedBy','submittedAt','updatedBy','updatedAt'])",
           "url": {
             ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 4096 && (!data.exists() || newData.val() === data.val())"
@@ -63,6 +63,12 @@
       "$other": {
         ".validate": false
       }
+    }
+  },
+  "entitlements": {
+    "$uid": {
+      ".read": "auth != null && auth.uid === $uid",
+      ".write": false
     }
   }
 }

@@ -1,6 +1,12 @@
 name: EndpointRadar desktop candidates
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/endpointradar-community]
+    paths:
+      - 'desktop/endpointradar/**'
+      - 'public/endpointradar-console/**'
+      - '.github/workflows/endpointradar-desktop.yml'
   pull_request:
     paths:
       - 'desktop/endpointradar/**'

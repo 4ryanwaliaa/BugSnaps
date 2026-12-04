@@ -502,8 +502,8 @@ export const searchIntentPosts: Post[] = [
             "Pre-launch hygiene, clearing exposed secrets, headers, and baseline misconfigurations before an audit.",
           ],
           [
-            "On-demand automated scan packs (MyPentest Plus / Operator)",
-            "One-time scan packs in INR or USD with no annual subscription lock-in",
+            "Monthly automated scans (MyPentest Monthly, 7-day free trial)",
+            "Monthly price in INR or USD, cancel anytime, no annual lock-in",
             "Low setup; supports supplied test accounts for authenticated web and API checks",
             "Release-candidate regression testing, CVSS-scored evidence, and fix retesting between manual audits.",
           ],
@@ -548,7 +548,7 @@ export const searchIntentPosts: Post[] = [
       },
       {
         type: "callout",
-        text: "Start with a free MyPentest scan on your verified domain, review transparent one-time scan packs in INR and USD on our pricing page, or contact us to scope an expert-led penetration test.",
+        text: "Start with a free MyPentest scan on your verified domain, review MyPentest Monthly pricing in INR and USD (7-day free trial) on our pricing page, or contact us to scope an expert-led penetration test.",
       },
     ],
     related: [

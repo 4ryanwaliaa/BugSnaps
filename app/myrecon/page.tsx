@@ -172,9 +172,9 @@ export default async function MyReconPage({
       <Section labelledBy="myrecon-pricing-title" className="border-t border-white/[0.05] bg-surface/40">
         <SectionTitle
           id="myrecon-pricing-title"
-          eyebrow="Pricing & 7-day trial"
-          title="Free web & Android access, MyRecon Pro & 7-day trial."
-          lead="Use MyRecon free under standard limits, or start a 7-day preview of MyRecon Pro with up to 250 daily lookups and JSON/CSV exports."
+          eyebrow="Pricing"
+          title="Free web & Android access. Paid plans on myrecon.xyz."
+          lead="Use MyRecon free under standard limits. MyRecon is a separate product: its paid plans are sold on myrecon.xyz and are not part of any BugSnaps plan."
           className="mb-8"
         />
         <ProductPricingStrip productId="myrecon" region={region} allowRegionToggle={true} headingLevel="h3" />

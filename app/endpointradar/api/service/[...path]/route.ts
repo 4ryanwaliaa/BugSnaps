@@ -1,6 +1,7 @@
-import { body, boundedName, digest, HttpError, interval, membership, randomSecret, replyError, requireId, server, uid, user } from "@/lib/endpointradar/server";
+import { body, boundedName, digest, HttpError, interval, membership, randomSecret, replyError, requireId, requirePlan, server, uid, user } from "@/lib/endpointradar/server";
 import { issuePairing } from "@/lib/endpointradar/pairing";
-import { accountRef, reserveSeat, startTrial } from "@/lib/endpointradar/account";
+import {legacyMembership} from "@/lib/endpointradar/legacy";
+import { accountRef, entitlement, reserveSeat, startTrial } from "@/lib/endpointradar/account";
 import { billingStatus, beginCheckout, cancelSubscription, reconcile } from "@/lib/endpointradar/billing";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -9,23 +10,33 @@ async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}
   const identity = await user(request); const key = digest(identity.uid); const {db} = server();
   const p = (await ctx.params).path; const method = request.method;
   if (p[0] === "billing" && p.length <= 2) {
-    if (method === "GET" && p.length === 1) return Response.json(await billingStatus(key));
-    if (method === "POST" && p[1] === "trial") return Response.json(await startTrial(key));
+    if (method === "GET" && p.length === 1) {
+      const view=await billingStatus(key), legacy=await legacyMembership(identity.uid,request);
+      return Response.json({...view,legacy:legacy.current,trialAvailable:view.trialAvailable && !legacy.trialUsed && !legacy.current});
+    }
+    if (method === "POST" && p[1] === "trial") {
+      const legacy=await legacyMembership(identity.uid,request);
+      if(legacy.current || legacy.trialUsed)throw new HttpError(409,"A managed subscription or trial already exists.");
+      return Response.json(await startTrial(key));
+    }
     if (method === "POST" && p[1] === "refresh") {await reconcile(key);return Response.json(await billingStatus(key));}
     if (method === "POST" && p[1] === "cancel") {await cancelSubscription(key);return Response.json(await billingStatus(key));}
     if (method === "POST" && p[1] === "checkout") {
       const input=await body(request,1024);
       if ((input.provider!=="paypal" && input.provider!=="razorpay") || (input.tier!=="pro" && input.tier!=="business")) throw new HttpError(400,"Invalid subscription selection.");
+      if((await legacyMembership(identity.uid,request)).current)throw new HttpError(409,"Manage your existing subscription before purchasing another plan.");
       return Response.json(await beginCheckout(key,input.provider,input.tier));
     }
   }
   if (p.length === 1 && p[0] === "workspaces") {
     if (method === "POST") {
+      const tier=entitlement((await accountRef(key).get()).val());
+      if(!tier)await requirePlan(identity.uid, request);
       const name = boundedName((await body(request)).name, "Workspace name"); const id = uid(); const at = new Date().toISOString();
       // Reserve a bounded workspace slot before writing any workspace data.
       const reserved = await db.ref(`users/${key}/workspaces`).transaction(current => { const existing = current || {}; if (Object.keys(existing).length >= 10) return; return {...existing,[id]:true}; });
       if (!reserved.committed) throw new HttpError(429, "Workspace limit reached.");
-      await db.ref().update({[`workspaceSlots/${id}`]:true,[`workspaces/${id}/name`]: name, [`workspaces/${id}/billingOwner`]:key, [`workspaces/${id}/createdAt`]: at, [`workspaces/${id}/access/members/${key}`]: {role:"admin",email:identity.email!.toLowerCase()}});
+      await db.ref().update({[`workspaceSlots/${id}`]:true,[`workspaces/${id}/name`]: name, ...(tier?{[`workspaces/${id}/billingOwner`]:key}:{}), [`workspaces/${id}/billingUid`]:identity.uid, [`workspaces/${id}/createdAt`]: at, [`workspaces/${id}/access/members/${key}`]: {role:"admin",email:identity.email!.toLowerCase()}});
       return Response.json({workspace: {id,name,role: "admin"}}, {status: 201});
     }
     if (method === "GET") {
@@ -53,6 +64,17 @@ async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}
   }
   if (p[0] !== "workspaces" || !p[1]) throw new HttpError(404, "Not found.");
   const wid = requireId(p[1]); const role = await membership(wid, identity.uid, method !== "GET"); const base = `workspaces/${wid}`;
+  // Everything inside a workspace runs on its owner's plan. A workspace made before plans existed has no
+  // owner on record: the first admin with an active plan who opens it becomes its payer, so viewers follow.
+  const billingUid = (await db.ref(`${base}/billingUid`).get()).val();
+  const pooledOwner=(await db.ref(`${base}/billingOwner`).get()).val();
+  if(pooledOwner){
+    if(method!=="GET" && p.at(-1)!=="disable" && p.at(-1)!=="revoke" && !entitlement((await accountRef(pooledOwner).get()).val()))throw new HttpError(402,"Plan expired. Reports remain readable.");
+  } else if (typeof billingUid === "string") await requirePlan(billingUid, request);
+  else {
+    await requirePlan(identity.uid, request);
+    if (role === "admin") await db.ref(`${base}/billingUid`).transaction(current => current ?? identity.uid);
+  }
   if (p.length === 2 && method === "GET") {
     const ref = db.ref(base);
     const after=new URL(request.url).searchParams.get("after");

@@ -9,7 +9,7 @@ import {
   SectionTitle,
   SiteShell,
 } from "@/components/site/page-parts";
-import { AllToolsBundleCard } from "@/components/pricing";
+import { ToolPriceList } from "@/components/pricing";
 import {
   EXISTING_STATIC_SOLUTIONS,
   PROMO_HUB_PATH,
@@ -168,11 +168,7 @@ export default function SolutionsHubPage() {
               </Link>
             </div>
           </div>
-          <AllToolsBundleCard
-            region="intl"
-            allowRegionToggle={true}
-            headingLevel="h3"
-          />
+          <ToolPriceList region="intl" />
         </div>
       </Section>
 
@@ -285,9 +281,9 @@ export default function SolutionsHubPage() {
 
       <CtaBand
         title="Ready to test your web apps, links, endpoints, or public domains?"
-        lead="Verify domain ownership for a free MyPentest scan, inspect links locally in PhishLens, run EndpointRadar (EDR), or start a 7-day All-Tools Bundle preview."
+        lead="Verify domain ownership for a free MyPentest scan, inspect links locally in PhishLens, run EndpointRadar (EDR), or start a 7-day free trial."
         primary={{ label: "Start your free pentest", href: "/mypentest" }}
-        secondary={{ label: "View pricing & bundle", href: "/pricing" }}
+        secondary={{ label: "View pricing", href: "/pricing" }}
       />
     </SiteShell>
   );

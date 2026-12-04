@@ -51,7 +51,6 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
         { label: "Example report", href: routes.exampleReport },
         { label: "All products", href: "/products" },
         { label: "Pricing & 7-day trials", href: "/pricing" },
-        { label: "All-Tools Bundle", href: "/pricing#bundle-title" },
       ],
     },
     {
@@ -107,7 +106,6 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
         { label: "Start a free scan", href: routes.newAssessment },
         { label: "Example report", href: routes.exampleReport },
         { label: "Plans and pricing", href: "/pricing" },
-        { label: "All-Tools Bundle & Trials", href: "/pricing#bundle-title" },
         { label: "Your assessments", href: routes.app },
       ],
     },

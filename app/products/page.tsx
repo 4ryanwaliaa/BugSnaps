@@ -6,14 +6,14 @@ import Link from "@/components/site/content-link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Fingerprint, Laptop, Link2, ScanSearch, Sparkles } from "lucide-react";
 import { Breadcrumbs, Container, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
-import { AllToolsBundleCard, TrialCtaButton } from "@/components/pricing";
+import { ToolPriceList, TrialCtaButton } from "@/components/pricing";
 import { TOOL_PRICING_PLANS, type ToolProductId, formatToolPrice } from "@/lib/plans";
 import { product } from "@/lib/products";
 import { MYRECON_ANDROID_URL, MYRECON_URL, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Security Tools: MyPentest, PhishLens, EDR & MyRecon",
-  description: "Explore MyPentest (flagship), PhishLens, EndpointRadar (EDR), and MyRecon with local video demos, 7-day free trials, and the all-tools bundle.",
+  description: "Explore MyPentest (flagship), PhishLens, EndpointRadar (EDR), and MyRecon with local video demos, and 7-day free trials.",
   path: "/products",
 });
 
@@ -171,12 +171,12 @@ export default function ProductsPage() {
       <Section labelledBy="products-bundle-title" className="border-t border-white/[0.07] bg-surface/40">
         <SectionTitle
           id="products-bundle-title"
-          eyebrow="Bundle & open source"
-          title="Save with the All-Tools Bundle or run local Apache-2.0 editions."
-          lead="Get MyPentest, PhishLens Team Pro, EndpointRadar EDR Pro, and MyRecon Pro in one monthly plan with a 7-day free trial, or explore our open-source packages."
+          eyebrow="Pricing & open source"
+          title="One price per tool, or run local Apache-2.0 editions."
+          lead="MyPentest, PhishLens Team and EndpointRadar Managed each start with a 7-day free trial. MyRecon is billed separately on myrecon.xyz. Or explore our open-source packages."
           className="mb-10"
         />
-        <AllToolsBundleCard region="intl" allowRegionToggle={true} headingLevel="h3" />
+        <ToolPriceList region="intl" />
         <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 sm:flex-row sm:items-center sm:justify-between">
           <div><h2 className="font-semibold">Explore deeper MyPentest guides &amp; open-source tooling</h2><p className="mt-1 text-sm text-muted">Review MyPentest workflows, inspect Apache-2.0 source packages, or compare full pricing.</p></div>
           <div className="flex flex-wrap gap-x-5 gap-y-2">

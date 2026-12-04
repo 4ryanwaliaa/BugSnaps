@@ -3,16 +3,16 @@ import Link from "@/components/site/content-link";
 import { Check, CreditCard, LockOpen, Mail, RotateCcw, ScanSearch, ShieldCheck, Timer } from "lucide-react";
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { PricingPlans } from "@/components/mypentest/plan-cards";
-import { AllToolsBundleCard, FreeTrialFlow, PerToolPricingGrid } from "@/components/pricing";
+import { PerToolPricingGrid } from "@/components/pricing";
 import {
-  ALL_TOOLS_BUNDLE,
   EMAIL_EXPOSURE_PERIOD_DAYS,
   EMAIL_EXPOSURE_PRICE_INR,
   SERVICE_PRICING,
   SUBSCRIPTION,
   TOOL_PRICING_PLANS,
+  TOOL_TRIAL_NOTE,
   formatPrice,
-  getAllToolsBundle,
+  formatToolPrice,
   getPlans,
 } from "@/lib/plans";
 import { CONTACT_EMAIL, ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
@@ -21,10 +21,17 @@ import { visitorRegion } from "@/lib/region";
 
 const monthlyInr = `₹${(SUBSCRIPTION.inr / 100).toLocaleString("en-IN")}`;
 const monthlyUsd = `US$${(SUBSCRIPTION.usdCents / 100).toFixed(2)}`;
+const PL = TOOL_PRICING_PLANS.phishlens;
+const ER = TOOL_PRICING_PLANS.endpointradar;
+const ER_TIER = ER.tiers.find((tier) => tier.id === "endpointradar-managed")!;
+const both = (inr: number, usd: number) => `${formatToolPrice(inr, "in")} / ${formatToolPrice(usd, "intl")}`;
+const phishlensPrice = both(PL.inrPaise, PL.usdCents);
+const endpointMonthly = both(ER.inrPaise, ER.usdCents);
+const endpointYearly = both(ER_TIER.yearlyInrPaise ?? 0, ER_TIER.yearlyUsdCents ?? 0);
 
 export const metadata: Metadata = pageMetadata({
   title: "Security Tools & MyPentest Pricing",
-  description: `Try MyPentest free for 7 days (${monthlyInr} / ${monthlyUsd}/mo after), compare PhishLens, EndpointRadar EDR, and MyRecon pricing, or save with the All-Tools Bundle.`,
+  description: `7-day free trials on every BugSnaps plan: MyPentest ${monthlyInr} / ${monthlyUsd} a month, PhishLens Team ${phishlensPrice} a month, EndpointRadar Managed ${endpointMonthly} a month or ${endpointYearly} a year.`,
   path: "/pricing",
 });
 
@@ -33,17 +40,17 @@ function buildSteps(monthly: string) {
     {
       icon: ScanSearch,
       title: "Start a 7-day free trial",
-      text: "Start MyPentest with a 7-day trial (Razorpay in India or PayPal anywhere) or activate a 7-day local trial preview for PhishLens, EndpointRadar EDR, MyRecon, or the All-Tools Bundle.",
+      text: "Pick MyPentest, PhishLens Team or EndpointRadar Managed and approve the subscription with Razorpay (₹, India) or PayPal (US$). Nothing is charged for 7 days.",
     },
     {
       icon: Timer,
-      title: "See everything it found",
-      text: "MyPentest gives 2 scans during the trial with every finding shown in full, plus JSON, Markdown, HTML, SARIF, and PDF report downloads.",
+      title: "Use the paid features",
+      text: "MyPentest gives 2 scans with every finding shown. PhishLens Team opens the shared team inbox. EndpointRadar Managed opens the managed device workspace (beta).",
     },
     {
       icon: LockOpen,
-      title: "Keep testing per tool or bundle",
-      text: `On day 7, MyPentest Monthly (${monthly}/mo) renews for 10 scans a month until cancelled, or choose an individual tool plan or the All-Tools Bundle.`,
+      title: "Day 7: charged, or cancelled",
+      text: `On day 7 the plan's price is charged automatically (MyPentest ${monthly}/mo), then every period until you cancel. Cancel before day 7 and you're never charged.`,
     },
   ];
 }
@@ -52,7 +59,7 @@ const PROMISES = [
   {
     icon: RotateCcw,
     title: "Cancel anytime",
-    text: "One click on the Plans page stops future charges. Cancel in the trial and you're never charged; cancel later and you keep the month you paid for.",
+    text: "One click on the tool's plan panel stops future charges. Cancel in the trial and you're never charged; cancel later and you keep the period you paid for.",
   },
   {
     icon: ShieldCheck,
@@ -68,38 +75,42 @@ const PROMISES = [
   {
     icon: Timer,
     title: "Private by design",
-    text: "MyPentest scan results are deleted 24 hours after completion, and 7-day trial previews stay strictly local in your browser.",
+    text: "MyPentest scan results are deleted 24 hours after completion. The free PhishLens link checker and EndpointRadar workspace run in your browser.",
   },
 ];
 
 const FAQ = [
   {
-    q: "How does the 7-day free trial work?",
-    a: `Start the MyPentest trial on the Plans page (Razorpay in ₹ in India, or PayPal in US$ anywhere) with nothing charged for 7 days and 2 full scans. On day 7, ${monthlyInr} (or ${monthlyUsd}) is charged monthly until you cancel. You can also preview 7-day local trials for PhishLens Team Pro, EndpointRadar EDR Pro, MyRecon Pro, and the All-Tools Bundle right on this page.`,
+    q: "How do the 7-day free trials work?",
+    a: `Every paid BugSnaps plan starts with 7 free days. You approve the subscription with Razorpay (₹, UPI Autopay or card, India) or PayPal (US$) when you start. On day 7 the price is charged automatically, then every period until you cancel. Each tool has its own trial, once per account.`,
   },
   {
-    q: "Will I be charged automatically after the MyPentest trial?",
-    a: "Yes. That is how the MyPentest subscription trial works: the first charge happens on day 7 without asking again, and then every month. The Plans page shows the exact date. Cancel before then and nothing is charged.",
+    q: "What do the plans cost?",
+    a: `MyPentest Monthly: ${monthlyInr} / ${monthlyUsd} a month. PhishLens Team: ${phishlensPrice} a month. EndpointRadar Managed: ${endpointMonthly} a month, or ${endpointYearly} a year. Each one is sold on its own; there is no bundle.`,
+  },
+  {
+    q: "Will I be charged automatically after the trial?",
+    a: "Yes. The first charge happens on day 7 without asking again, and then every month (or year). The plan panel shows the exact date. Cancel before then and nothing is charged.",
   },
   {
     q: "How do I cancel?",
-    a: "Open Plans in MyPentest and press Cancel. Future charges stop at once at Razorpay or PayPal. Cancel during the trial and you're never charged; cancel after a payment and you keep your scans until the end of that month.",
+    a: "Open the plan panel for that tool (MyPentest Plans, the PhishLens team page, or the EndpointRadar managed page) and press Cancel. Future charges stop at once at Razorpay or PayPal. Cancel in the trial and you're never charged; cancel after a payment and you keep access until the end of that period.",
   },
   {
     q: "What do I get each month on MyPentest?",
     a: "10 scans a month with every finding shown, no cap on URLs or discovered pages (each scan runs up to one hour), and PDF, HTML, Markdown, JSON and SARIF downloads. Unused scans don't carry over to the next month.",
   },
   {
-    q: "Is there still a free option?",
-    a: "Yes. A free account can run 1 MyPentest scan with no card, and PhishLens, EndpointRadar EDR, and MyRecon all keep free or open-source entry tiers.",
+    q: "What stays free?",
+    a: "A free account can run 1 MyPentest scan with no card. The PhishLens link checker and the open-source EndpointRadar scanner and local workspace are free. The paid plans add the PhishLens shared team inbox and the EndpointRadar managed device workspace.",
   },
   {
-    q: "What does the All-Tools Bundle cost?",
-    a: "The US monthly plan is $9.99 after a seven-day free trial. The current website button opens a browser preview. Starting the preview does not authorize a payment or unlock a paid account.",
+    q: "Is MyRecon part of these plans?",
+    a: "No. MyRecon is a separate product with its own plans on myrecon.xyz. It isn't included in any BugSnaps plan.",
   },
   {
     q: "What if my payment goes through but something breaks?",
-    a: "Don't pay again. Reload the Plans page and it re-checks the subscription with Razorpay or PayPal, or email us the payment ID.",
+    a: "Don't pay again. Reload the plan panel and it re-checks the subscription with Razorpay or PayPal, or email us the payment ID.",
   },
 ];
 
@@ -125,7 +136,6 @@ function offerPair(name: string, inrPaise: number, usdCents: number, description
 export default async function PricingPage({ searchParams }: { searchParams: Promise<{ region?: string | string[] }> }) {
   const [plans, region] = await Promise.all([getPlans(), searchParams.then((p) => visitorRegion(p.region))]);
   const monthly = region === "in" ? monthlyInr : monthlyUsd;
-  const bundle = getAllToolsBundle(region);
   const steps = buildSteps(monthly);
   const faqItems = FAQ.map(({ q, a }) => ({ question: q, answer: a }));
 
@@ -160,12 +170,12 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         description: TOOL_PRICING_PLANS.phishlens.tagline,
         publisher: { "@id": ORG_ID },
         offers: [
-          ...offerPair("PhishLens Community", 0, 0, "Free in-browser phishing link checker up to 100 URLs per batch."),
+          ...offerPair("PhishLens link checker", 0, 0, "Free in-browser phishing link checker, up to 100 links per batch."),
           ...offerPair(
-            "PhishLens Team Pro",
-            TOOL_PRICING_PLANS.phishlens.inrPaise,
-            TOOL_PRICING_PLANS.phishlens.usdCents,
-            "Monthly shared phishing triage inbox with a 7-day free trial.",
+            "PhishLens Team",
+            PL.inrPaise,
+            PL.usdCents,
+            "Per month after a 7-day free trial: shared team inbox for reported messages.",
           ),
         ],
       },
@@ -179,51 +189,24 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         publisher: { "@id": ORG_ID },
         offers: [
           ...offerPair(
-            "EndpointRadar Open-Source & Workspace",
+            "EndpointRadar open source & local workspace",
             0,
             0,
-            "Open-source Windows CLI scanner and tab-local browser workspace for up to 100 scan records.",
+            "Open-source Windows scanner and in-browser workspace for imported scan files.",
           ),
           ...offerPair(
-            "EndpointRadar EDR Pro",
-            TOOL_PRICING_PLANS.endpointradar.inrPaise,
-            TOOL_PRICING_PLANS.endpointradar.usdCents,
-            "Monthly multi-endpoint Windows EDR posture and telemetry diffing up to 25 hosts with a 7-day free trial.",
+            "EndpointRadar Managed (monthly)",
+            ER.inrPaise,
+            ER.usdCents,
+            "Per month after a 7-day free trial: managed workspace (beta) for your devices' scans.",
           ),
-        ],
-      },
-      {
-        "@type": "SoftwareApplication",
-        name: TOOL_PRICING_PLANS.myrecon.productName,
-        applicationCategory: "SecurityApplication",
-        operatingSystem: "Web, Android",
-        url: `${SITE_URL}/myrecon`,
-        description: TOOL_PRICING_PLANS.myrecon.tagline,
-        publisher: { "@id": ORG_ID },
-        offers: [
-          ...offerPair("MyRecon Free Web & Android", 0, 0, "Free public OSINT lookups with standard limits."),
           ...offerPair(
-            "MyRecon Pro",
-            TOOL_PRICING_PLANS.myrecon.inrPaise,
-            TOOL_PRICING_PLANS.myrecon.usdCents,
-            "Monthly ad-free OSINT workspace with expanded daily lookups and a 7-day free trial.",
+            "EndpointRadar Managed (yearly)",
+            ER_TIER.yearlyInrPaise ?? 0,
+            ER_TIER.yearlyUsdCents ?? 0,
+            "Per year after a 7-day free trial: managed workspace (beta) for your devices' scans.",
           ),
         ],
-      },
-      {
-        "@type": "SoftwareApplication",
-        name: ALL_TOOLS_BUNDLE.name,
-        applicationCategory: "SecurityApplication",
-        operatingSystem: "Web, Windows, Android",
-        url: `${SITE_URL}/pricing`,
-        description: ALL_TOOLS_BUNDLE.tagline,
-        publisher: { "@id": ORG_ID },
-        offers: offerPair(
-          ALL_TOOLS_BUNDLE.name,
-          ALL_TOOLS_BUNDLE.inrPaise,
-          ALL_TOOLS_BUNDLE.usdCents,
-          "Monthly bundle covering MyPentest, PhishLens, EndpointRadar EDR, and MyRecon with a 7-day free trial.",
-        ),
       },
     ],
   };
@@ -236,7 +219,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
         title="Security tools & MyPentest pricing."
-        lead={`Start with our flagship MyPentest 7-day free trial (${monthly}/mo for 10 scans after), explore per-tool pricing and 7-day trials for PhishLens, EndpointRadar EDR, and MyRecon, or explore the All-Tools Bundle (${bundle.formattedPrice}/mo).`}
+        lead={`Every paid plan starts with a 7-day free trial. MyPentest is ${monthly}/mo after it; PhishLens Team and EndpointRadar Managed are priced below. Each tool is sold on its own.`}
       />
 
       <Section labelledBy="plans-title">
@@ -255,37 +238,16 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </p>
       </Section>
 
-      <Section labelledBy="bundle-title" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle
-          id="bundle-title"
-          eyebrow="All-in-one savings"
-          title="BugSnaps All-Tools Security Bundle."
-          lead={`Combine MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon in one ${bundle.formattedPrice}/month plan, starting with a 7-day free trial.`}
-          className="mb-10"
-        />
-        <AllToolsBundleCard region={region} headingLevel="h3" />
-      </Section>
-
       <Section labelledBy="per-tool-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="per-tool-title"
           eyebrow="Per-tool pricing"
-          title="Distinct plans & 7-day free trials for all four tools."
-          lead="Every BugSnaps tool keeps a free or open-source entry tier alongside a clearly scoped paid tier and a 7-day free trial."
+          title="Each tool: a free tier, a paid plan and a 7-day free trial."
+          lead="MyRecon is listed for reference: it is a separate product billed on myrecon.xyz."
           className="mb-10"
         />
-        <PerToolPricingGrid region={region} highlightTool="mypentest" />
-      </Section>
-
-      <Section labelledBy="trial-flow-title" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle
-          id="trial-flow-title"
-          eyebrow="Interactive trial setup"
-          title="Start a 7-day free trial locally."
-          lead="Pick any individual security tool or the All-Tools Bundle below to activate a 7-day local trial preview right in your browser."
-          className="mb-10"
-        />
-        <FreeTrialFlow region={region} headingLevel="h3" />
+        <PerToolPricingGrid region={region} highlightTool="mypentest" allowRegionToggle />
+        <p className="mx-auto mt-6 max-w-6xl text-[13px] text-muted-2">{TOOL_TRIAL_NOTE}</p>
       </Section>
 
       <Section labelledBy="email-plan-title" className="border-t border-white/[0.05]">
@@ -342,7 +304,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             <h3 className="font-semibold tracking-tight">Who&apos;s behind BugSnaps</h3>
             <p className="mt-1.5 max-w-2xl text-[14.5px] leading-relaxed text-muted">
               BugSnaps is founded by Aryan Walia, a CEH-certified penetration tester. Questions about MyPentest,
-              per-tool licensing, or the All-Tools Bundle? Email directly and you&apos;ll hear back from the builder.
+              PhishLens or EndpointRadar plans? Email directly and you&apos;ll hear back from the builder.
             </p>
           </div>
           <div className="flex min-w-0 flex-wrap gap-3">

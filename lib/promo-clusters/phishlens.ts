@@ -145,7 +145,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     remediationAndLimits: {
       heading: "Pairing Link Triage With Payment Controls",
       remediation:
-        "Require out-of-band phone verification for all vendor remittance updates and batch-triage suspicious links in PhishLens Team Pro.",
+        "Require out-of-band phone verification for all vendor remittance updates and batch-triage suspicious links in PhishLens.",
       scopeLimit:
         "A clean URL verdict never verifies a supplier's real-world identity or authorizes a wire transfer; always validate banking changes out-of-band.",
     },
@@ -656,7 +656,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
           "Because PhishLens never visits destination URLs by default, a shortener hides the true hostname from static lexical checks.",
       },
       {
-        question: "Does PhishLens Team Pro extract nested redirects in bulk batches?",
+        question: "Does PhishLens extract nested redirects in bulk batches?",
         answer:
           "Yes, batch triage applies the same lexical and redirect inspection across up to 100 submitted URLs.",
       },
@@ -798,7 +798,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         title: "Batch-Triage Phishing PDF QR Extracts",
         detail:
-          "For SOC teams extracting URLs from reported PDF attachments, triage batches in PhishLens Team Pro.",
+          "For SOC teams extracting URLs from reported PDF attachments, triage batches in PhishLens.",
       },
     ],
     remediationAndLimits: {
@@ -1068,7 +1068,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can we pass 100 defanged IOCs into PhishLens Team?",
         answer:
-          "Yes, PhishLens Team Pro supports batch inspection of up to 100 URLs at a time.",
+          "Yes, PhishLens supports batch inspection of up to 100 URLs at a time.",
       },
     ],
     relatedSlugs: ["batch-soc-triage-phishlens", "offline-eml-cli-phishlens", "soc-tier1-triage-phishlens"],
@@ -1080,7 +1080,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     breadcrumbLabel: "Batch 100-URL Triage",
     title: "Batch 100-URL Phishing Triage via PhishLens",
     description:
-      "Triage up to 100 reported URLs in one batch with PhishLens Team Pro. Review lexical verdicts, optional DoH signals, and export redacted CSVs.",
+      "Triage up to 100 reported URLs in one batch with PhishLens. Review lexical verdicts, optional DoH signals, and export redacted CSVs.",
     eyebrow: "PhishLens · Team Batch Workspace",
     h1: "Batch Phishing URL Triage for High-Volume Alert Queues",
     lead: "Process up to 100 reported links in a single workspace pass, filter high-signal hits, and export redacted evidence for SOC tickets.",
@@ -1090,7 +1090,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       summary:
         "When an organization receives a burst of user-reported emails, reviewing URLs one by one slows response and leaves real credential-harvesting campaigns active longer.",
       context:
-        "PhishLens Team Pro (`/phishing-detector/team`) accepts batches of up to 100 URLs, scores every entry across local lexical heuristics and optional DoH checks, and exports redacted CSV/JSON summaries for fast incident closure.",
+        "PhishLens accepts batches of up to 100 URLs, scores every entry across local lexical heuristics and optional DoH checks, and exports redacted CSV/JSON summaries for fast incident closure.",
     },
     keyChecks: [
       {
@@ -1134,16 +1134,16 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Deduplicate identical marketing trackers before batching so your 100-URL queue concentrates on unique suspicious hosts, and export redacted CSV/JSON logs straight into ticket closures.",
       scopeLimit:
-        "PhishLens Team Pro supports 100 URLs per batch in the browser workspace and does not replace automated enterprise mail-gateway sandboxing or mailbox quarantine policies.",
+        "PhishLens supports 100 URLs per batch in the browser workspace and does not replace automated enterprise mail-gateway sandboxing or mailbox quarantine policies.",
     },
     faqs: [
       {
-        question: "How much does PhishLens Team Pro cost after the 7-day free trial?",
+        question: "How much does PhishLens Team cost after the 7-day free trial?",
         answer:
-          "PhishLens Team Pro is ₹399/month (or US$0.99/month), and is also included in the discounted All-Tools Bundle.",
+          "PhishLens Team is ₹99/month (or US$0.99/month) after a 7-day free trial. It is sold on its own; there is no bundle.",
       },
       {
-        question: "Is single-link browser inspection still free without Team Pro?",
+        question: "Is browser link inspection still free without PhishLens Team?",
         answer:
           "Yes. Individual link checks in `/phishing-detector` and the Community CLI remain free.",
       },
@@ -1162,7 +1162,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     breadcrumbLabel: "Shared Team Workspace",
     title: "Shared Phishing Triage Workspace: PhishLens",
     description:
-      "Coordinate phishing link triage across SOC and IT helpdesk teams with PhishLens Team Pro, batch queues, and redacted evidence exports.",
+      "Coordinate phishing link triage across SOC and IT helpdesk teams with PhishLens, batch queues, and redacted evidence exports.",
     eyebrow: "PhishLens · Team Triage",
     h1: "Coordinating Phishing Triage Across Helpdesk and SOC Teams",
     lead: "Standardize how analysts inspect reported links, document plain-language signals, and hand off escalated incidents cleanly.",
@@ -1172,7 +1172,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       summary:
         "Without a shared triage workflow, one helpdesk analyst uses an online screenshotter, another clicks links inside a local browser, and escalation tickets arrive with no explanation of why a URL looked suspicious or deceptive.",
       context:
-        "PhishLens Team Pro (`/phishing-detector/team`) gives teams a single repeatable triage workflow with deterministic lexical verdicts, 100-URL batch support, plain-language warning summaries, and redacted CSV/JSON exports so IT helpdesk agents and SOC analysts collaborate around identical indicator notes across shift handoffs.",
+        "PhishLens gives teams a single repeatable triage workflow with deterministic lexical verdicts, 100-URL batch support, plain-language warning summaries, and redacted CSV/JSON exports so IT helpdesk agents and SOC analysts collaborate around identical indicator notes across shift handoffs.",
     },
     keyChecks: [
       {
@@ -1196,9 +1196,9 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Start a 7-Day PhishLens Team Pro Trial",
+        title: "Start a 7-Day PhishLens Team Trial",
         detail:
-          "Preview the team workflow locally or activate Team Pro alongside MyPentest, EndpointRadar, and MyRecon in the All-Tools Bundle.",
+          "Start a 7-day free trial of PhishLens Team for a shared inbox where teammates report suspicious messages.",
       },
       {
         title: "Route User-Reported Links Through One Check",
@@ -1216,21 +1216,21 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Pair PhishLens team link triage with documented post-click incident playbooks, session-revocation steps, and mail-rule audits whenever a user confirms they entered credentials.",
       scopeLimit:
-        "PhishLens Team Pro focuses on local link triage, 100-URL batching, and redacted evidence export rather than full SOAR ticketing or automated mailbox purge workflows.",
+        "PhishLens focuses on local link triage, 100-URL batching, and redacted evidence export rather than full SOAR ticketing or automated mailbox purge workflows.",
     },
     faqs: [
       {
-        question: "What is the difference between free PhishLens and Team Pro?",
+        question: "What is the difference between free PhishLens and PhishLens Team?",
         answer:
-          "Free local browser checks handle single URLs immediately; Team Pro adds 100-URL batch triage, shared workflows, and redacted CSV/JSON exports.",
+          "The free browser checker handles single links and batches of up to 100 with redacted exports; PhishLens Team adds a shared inbox where teammates report messages and admins mark each one suspicious or legitimate.",
       },
       {
-        question: "Can we bundle PhishLens Team Pro with EndpointRadar EDR and MyPentest?",
+        question: "Is there a bundle of PhishLens, EndpointRadar and MyPentest?",
         answer:
-          "Yes, the All-Tools Bundle includes all four pro tools in one monthly plan with a 7-day free trial.",
+          "No. Each tool is sold on its own, and each paid plan has its own 7-day free trial.",
       },
       {
-        question: "Does PhishLens Team Pro store submitted URLs publicly?",
+        question: "Does PhishLens Team store submitted URLs publicly?",
         answer:
           "No. PhishLens does not publish submitted URLs to public threat-feed directories.",
       },
@@ -1493,7 +1493,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     breadcrumbLabel: "Redacted CSV & JSON",
     title: "Redacted Phishing Evidence Exports: PhishLens",
     description:
-      "Export redacted CSV and JSON phishing triage evidence from PhishLens Team Pro so user emails and session tokens stay out of shared tickets.",
+      "Export redacted CSV and JSON phishing triage evidence from PhishLens so user emails and session tokens stay out of shared tickets.",
     eyebrow: "PhishLens · Evidence Hygiene",
     h1: "Exporting Redacted Phishing Evidence Safely with PhishLens",
     lead: "Share structured CSV and JSON phishing verdicts with IT, SOC, and audit teams without leaking recipient tracking tokens.",
@@ -1503,7 +1503,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       summary:
         "Reported marketing and phishing URLs routinely pack victim email addresses, Base64 recipient IDs, tracking hashes, or password-reset tokens inside query strings. Exporting raw URLs straight into shared Jira or Slack tickets spreads PII unnecessarily.",
       context:
-        "PhishLens Team Pro generates redacted CSV and JSON exports that preserve the suspicious domain, triggered risk signals, and verdict while masking sensitive path and query parameter values cleanly. Analysts attach structured, defanged artifacts to Jira, ServiceNow, or SIEM tickets without exposing user tokens or victim email addresses.",
+        "PhishLens generates redacted CSV and JSON exports that preserve the suspicious domain, triggered risk signals, and verdict while masking sensitive path and query parameter values cleanly. Analysts attach structured, defanged artifacts to Jira, ServiceNow, or SIEM tickets without exposing user tokens or victim email addresses.",
     },
     keyChecks: [
       {
@@ -1553,7 +1553,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "What formats does PhishLens export for team triage?",
         answer:
-          "PhishLens Team Pro exports redacted CSV and JSON summaries for both single-link and batch queues.",
+          "PhishLens exports redacted CSV and JSON summaries for both single-link and batch queues.",
       },
       {
         question: "Why keep links defanged inside CSV exports?",
@@ -1561,9 +1561,9 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
           "Spreadsheet tools frequently auto-convert `https://` cells into clickable links; defanged indicators prevent accidental analyst clicks.",
       },
       {
-        question: "Can we preview PhishLens Team Pro exports before subscribing?",
+        question: "Can we try PhishLens exports before subscribing?",
         answer:
-          "Yes, use the 7-day free trial preview on `/pricing` or `/phishing-detector`.",
+          "Yes. Redacted exports are part of the free checker on `/phishing-detector`, and PhishLens Team has a 7-day free trial.",
       },
     ],
     relatedSlugs: ["batch-soc-triage-phishlens", "helpdesk-escalation-phishlens", "soc-tier1-triage-phishlens"],
@@ -1645,7 +1645,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can helpdesks use free PhishLens without paying per seat?",
         answer:
-          "Yes, local single-link browser checks are completely free; Team Pro adds 100-URL batch triage and redacted CSV/JSON exports.",
+          "Yes. Browser checks, 100-link batches and redacted exports are free; PhishLens Team adds the shared team inbox.",
       },
     ],
     relatedSlugs: ["it-helpdesk-triage-phishlens", "post-click-triage-phishlens", "soc-tier1-triage-phishlens"],
@@ -1770,7 +1770,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         title: "7-Day Trial Team Upgrade Path",
         detail:
-          "Upgrade to Team Pro when support queues grow to require 100-URL batching and redacted CSV exports.",
+          "Start PhishLens Team when several people need to report and review suspicious messages in one shared inbox.",
         signal: "Seamless growth from single checks to team triage",
       },
     ],
@@ -1810,9 +1810,9 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
           "No. `/phishing-detector` runs directly in standard web browsers with zero extension permissions.",
       },
       {
-        question: "Can support teams test PhishLens Team Pro before buying?",
+        question: "Can support teams test PhishLens Team before buying?",
         answer:
-          "Yes, via the 7-day free trial preview on `/pricing` and `/phishing-detector`.",
+          "Yes. PhishLens Team starts with a 7-day free trial on `/phishing-detector/team`; cancel before day 7 and nothing is charged.",
       },
     ],
     relatedSlugs: ["helpdesk-escalation-phishlens", "hr-recruiting-phishing-phishlens", "security-awareness-phishlens"],
@@ -1988,7 +1988,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     breadcrumbLabel: "Fraud Operations",
     title: "Fraud Ops Scam URL Triage Using PhishLens",
     description:
-      "Inspect customer-reported scam URLs, fake KYC portals, and credential-harvesting links in bulk with PhishLens Team Pro and redacted exports.",
+      "Inspect customer-reported scam URLs, fake KYC portals, and credential-harvesting links in bulk with PhishLens and redacted exports.",
     eyebrow: "PhishLens · Fraud & Trust Operations",
     h1: "High-Speed Scam URL Triage for Fraud and Risk Operations",
     lead: "Screen customer-submitted scam links, classify lookalike brand domains, and export clean evidence packages for fraud investigations.",
@@ -2010,7 +2010,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         title: "Batch Case Enrichment (Up to 100 URLs)",
         detail:
-          "Screens dozens of dispute-submitted links in one pass inside PhishLens Team Pro.",
+          "Screens dozens of dispute-submitted links in one pass inside PhishLens.",
         signal: "Rapid bulk enrichment for fraud queues",
       },
       {
@@ -2070,7 +2070,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     breadcrumbLabel: "MSP Client Triage",
     title: "MSP Multi-Client Phishing Queue Audits: PhishLens",
     description:
-      "Help MSPs triage phishing links across client tenants fast with PhishLens Team Pro, redacted CSV exports, and offline .eml inspection.",
+      "Help MSPs triage phishing links across client tenants fast with PhishLens, redacted CSV exports, and offline .eml inspection.",
     eyebrow: "PhishLens · Managed Service Providers",
     h1: "Multi-Client Phishing Link Triage for MSP Support Desks",
     lead: "Review client-submitted emails and URLs consistently across shifts with local browser triage, 100-URL batches, and offline CLI checks.",
@@ -2080,7 +2080,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       summary:
         "MSPs support heterogeneous client environments—some on Microsoft 365, others on Google Workspace—without uniform mail-gateway sandboxing across every account. Yet every client still forwards suspicious links to the MSP service desk.",
       context:
-        "PhishLens Team Pro (or the All-Tools Bundle paired with EndpointRadar EDR) gives MSP technicians a lightweight, repeatable workflow for inspecting URLs, batching client tickets up to 100 links, and exporting redacted client-safe summaries. Service-desk engineers triage M365 and Google Workspace tenant alerts consistently without per-client complexity.",
+        "PhishLens gives MSP technicians a lightweight, repeatable workflow for inspecting URLs, batching client tickets up to 100 links, and exporting redacted client-safe summaries. Service-desk engineers triage M365 and Google Workspace tenant alerts consistently without per-client complexity.",
     },
     keyChecks: [
       {
@@ -2122,20 +2122,20 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     remediationAndLimits: {
       heading: "Practical Tooling for Lean MSPs",
       remediation:
-        "Combine PhishLens Team Pro with EndpointRadar EDR Pro inside the All-Tools Bundle for unified client phishing triage, `.eml` header audits, and remote WinRM endpoint inspection.",
+        "Use PhishLens for client phishing triage and `.eml` header audits, and EndpointRadar for remote WinRM endpoint inspection. Each is sold separately.",
       scopeLimit:
         "PhishLens is a triage and redacted-evidence workspace rather than an automated Microsoft 365 or Google Workspace mailbox-purge agent across client tenants.",
     },
     faqs: [
       {
-        question: "Is there per-client seat pricing on PhishLens Team Pro?",
+        question: "Is there per-client seat pricing on PhishLens Team?",
         answer:
-          "PhishLens Team Pro is priced simply at ₹399/mo or US$0.99/mo, with a 7-day free trial preview.",
+          "No. PhishLens Team is ₹99/mo or US$0.99/mo per team, after a 7-day free trial.",
       },
       {
-        question: "Can MSPs bundle PhishLens with EndpointRadar EDR and MyPentest?",
+        question: "Can MSPs buy PhishLens, EndpointRadar and MyPentest together?",
         answer:
-          "Yes, the All-Tools Bundle covers all four BugSnaps tools at a monthly discount.",
+          "No. Each BugSnaps tool is sold on its own, each with its own 7-day free trial.",
       },
       {
         question: "Does PhishLens work offline on client `.eml` files?",
@@ -2551,9 +2551,9 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
           "Yes, RFC 3492 Punycode decoding and cross-script checks are built into `phishlens-cli`.",
       },
       {
-        question: "Can global teams pay in INR or USD for PhishLens Team Pro?",
+        question: "Can global teams pay in INR or USD for PhishLens Team?",
         answer:
-          "Yes, PhishLens Team Pro supports both ₹399/mo (INR) and US$0.99/mo (USD) billing.",
+          "Yes. PhishLens Team is ₹99/mo through Razorpay in India or US$0.99/mo through PayPal.",
       },
     ],
     relatedSlugs: ["punycode-homoglyph-phishlens", "lookalike-saas-domain-phishlens", "remote-workforce-phishlens"],
@@ -2565,7 +2565,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     breadcrumbLabel: "High-Volume Alert Queues",
     title: "High-Volume Phish Queue Triage in PhishLens",
     description:
-      "Speed up morning phishing abuse queues with PhishLens Team Pro 100-URL batch triage, deduplication, and redacted CSV/JSON exports.",
+      "Speed up morning phishing abuse queues with PhishLens 100-URL batch triage, deduplication, and redacted CSV/JSON exports.",
     eyebrow: "PhishLens · Queue Throughput",
     h1: "Managing High-Volume User-Reported Phishing Queues with PhishLens",
     lead: "Batch-score up to 100 reported URLs at a time, filter high-risk lexical hits first, and archive redacted evidence cleanly.",
@@ -2575,7 +2575,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       summary:
         "Even small security teams get flooded when one broad phishing campaign triggers dozens of employee 'Report Phish' clicks across an organization before Monday morning shift handoff.",
       context:
-        "PhishLens Team Pro ingests up to 100 URLs per batch, evaluates lexical patterns and optional DoH records rapidly in browser memory, and generates redacted CSV/JSON artifacts so analysts clear phishing waves efficiently. Shift leads separate high-risk homoglyphs and nested redirects from benign newsletter wrappers within minutes.",
+        "PhishLens ingests up to 100 URLs per batch, evaluates lexical patterns and optional DoH records rapidly in browser memory, and generates redacted CSV/JSON artifacts so analysts clear phishing waves efficiently. Shift leads separate high-risk homoglyphs and nested redirects from benign newsletter wrappers within minutes.",
     },
     keyChecks: [
       {
@@ -2619,18 +2619,18 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Pair batch PhishLens triage in `/phishing-detector/team` with automated Python CLI scripts (`phishlens-cli`) when processing larger offline `.eml` archives or recurring IOC feeds, exporting sanitized CSV summaries per campaign wave.",
       scopeLimit:
-        "PhishLens Team Pro batches up to 100 URLs per browser workspace pass; use the Apache-2.0 open-source Python CLI for unbounded local scripted pipelines.",
+        "PhishLens batches up to 100 URLs per browser workspace pass; use the Apache-2.0 open-source Python CLI for unbounded local scripted pipelines.",
     },
     faqs: [
       {
         question: "What if we have more than 100 URLs in an archive?",
         answer:
-          "Split batches into 100-URL chunks in Team Pro or run the open-source `phishlens-cli` locally over arbitrary URL lists.",
+          "Split batches into 100-URL chunks in the browser checker or run the open-source `phishlens-cli` locally over arbitrary URL lists.",
       },
       {
-        question: "Are there per-analyst seat fees for PhishLens Team Pro?",
+        question: "Are there per-analyst seat fees for PhishLens Team?",
         answer:
-          "PhishLens Team Pro is priced transparently at ₹399/mo or US$0.99/mo with a 7-day free trial.",
+          "No. PhishLens Team is ₹99/mo or US$0.99/mo per team, after a 7-day free trial.",
       },
       {
         question: "Can we inspect `.eml` files in bulk locally too?",

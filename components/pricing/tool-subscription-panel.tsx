@@ -1,0 +1,316 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { CalendarClock, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
+import { ApiError, api } from "@/lib/mypentest/api";
+import { openSubscriptionCheckout } from "@/lib/mypentest/checkout";
+import type { ToolCycle, ToolMembership, ToolProduct } from "@/lib/mypentest/types";
+import { Notice, buttonClass } from "@/components/mypentest/app/ui";
+import { cn } from "@/lib/utils";
+import type { Region } from "@/lib/plans";
+
+/**
+ * The PhishLens Team / EndpointRadar Managed subscription: a 7-day free trial
+ * that renews by itself, through Razorpay (₹, India) or PayPal (US$).
+ *
+ * Every state shown is what the engine read back from the provider; the page
+ * never decides on its own that someone has paid. PayPal returns the customer
+ * here with ?subscription=paypal&subscription_id=…, confirmed the same way.
+ */
+
+const NAMES: Record<ToolProduct, { plan: string; unlocks: string }> = {
+  phishlens: { plan: "PhishLens Team", unlocks: "the shared team inbox" },
+  endpointradar: { plan: "EndpointRadar Managed", unlocks: "the managed device workspace" },
+};
+
+type Status = { tone: "info" | "ok" | "warn" | "error"; title: string; text: string } | null;
+
+function day(iso: string | null): string {
+  if (!iso) return "the end of the period";
+  return new Date(iso).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" });
+}
+
+function money(smallest: number, currency: "INR" | "USD"): string {
+  const amount = smallest / 100;
+  return currency === "INR" ? `₹${amount.toLocaleString("en-IN")}` : `US$${amount.toFixed(2)}`;
+}
+
+export function ToolSubscriptionPanel({
+  product,
+  region,
+  onAccess,
+  className,
+}: {
+  product: ToolProduct;
+  region: Region;
+  /** Called with whether the paid features are open, whenever that is known. */
+  onAccess?: (access: boolean) => void;
+  className?: string;
+}) {
+  const names = NAMES[product];
+  const [current, setCurrent] = useState<ToolMembership | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [status, setStatus] = useState<Status>(null);
+  const [choice, setChoice] = useState<"razorpay" | "paypal" | null>(null);
+  const [cycle, setCycle] = useState<ToolCycle>("monthly");
+  const handledReturn = useRef(false);
+
+  // A ref, so a new callback from the parent never re-runs the load below.
+  const onAccessRef = useRef(onAccess);
+  useEffect(() => { onAccessRef.current = onAccess; }, [onAccess]);
+  const accept = useCallback((next: ToolMembership) => {
+    setCurrent(next);
+    onAccessRef.current?.(next.access);
+  }, []);
+
+  const load = useCallback(async () => {
+    try {
+      accept(await api.toolSubscription(product));
+      setLoadError(null);
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : "Couldn't load your plan.");
+    }
+  }, [accept, product]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const fail = useCallback((err: unknown, fallback: string) => {
+    const pending = err instanceof ApiError && err.status === 409 && err.data?.code === "not_confirmed";
+    setStatus({
+      tone: pending ? "info" : "error",
+      title: pending ? "Waiting for the payment provider" : fallback,
+      text: err instanceof Error ? err.message : "Please try again in a minute.",
+    });
+    const latest = err instanceof ApiError ? (err.data?.membership as ToolMembership | undefined) : undefined;
+    if (latest) accept(latest);
+  }, [accept]);
+
+  const confirm = useCallback(async (body: Record<string, string>) => {
+    setBusy("confirm");
+    setStatus({ tone: "info", title: "Confirming your subscription…", text: "Keep this page open for a moment." });
+    try {
+      const next = await api.confirmToolSubscription(product, body);
+      accept(next);
+      const currency = next.provider === "razorpay" ? "INR" : "USD";
+      const price = next.cycle && next.prices[next.cycle] ? money(next.prices[next.cycle]![currency], currency) : "";
+      setStatus({
+        tone: "ok",
+        title: next.status === "trialing" ? "Your 7-day free trial has started" : "Your subscription is active",
+        text: next.status === "trialing"
+          ? `${names.plan} is open now. ${price} is charged automatically on ${day(next.period_end)} unless you cancel before then.`
+          : `${names.plan} is open. It renews on ${day(next.period_end)}.`,
+      });
+    } catch (err) {
+      fail(err, "We couldn't confirm the subscription yet");
+    } finally {
+      setBusy(null);
+    }
+  }, [accept, fail, names.plan, product]);
+
+  // Back from PayPal's approval page.
+  useEffect(() => {
+    if (handledReturn.current) return;
+    const params = new URLSearchParams(window.location.search);
+    const kind = params.get("subscription");
+    if (!kind) return;
+    handledReturn.current = true;
+    const id = params.get("subscription_id");
+    const clean = new URL(window.location.href);
+    for (const key of ["subscription", "subscription_id", "ba_token", "token"]) clean.searchParams.delete(key);
+    window.history.replaceState(null, "", clean.toString());
+    if (kind === "paypal" && id) void confirm({ subscription_id: id });
+    else if (kind === "cancelled") {
+      setStatus({ tone: "info", title: "Subscription not started", text: "You left PayPal before approving. Nothing was charged." });
+    }
+  }, [confirm]);
+
+  if (!current) {
+    return (
+      <section className={cn("rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm text-zinc-400", className)}>
+        {loadError ? (
+          <span>{loadError} <button type="button" className="text-accent hover:underline" onClick={() => void load()}>Try again</button></span>
+        ) : (
+          <span className="inline-flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Checking your {names.plan} plan…</span>
+        )}
+      </section>
+    );
+  }
+
+  const preferred: "razorpay" | "paypal" | null =
+    region === "in"
+      ? current.available.razorpay ? "razorpay" : current.available.paypal ? "paypal" : null
+      : current.available.paypal ? "paypal" : current.available.razorpay ? "razorpay" : null;
+  const subscribed = current.provider && ["trialing", "active", "past_due", "canceled"].includes(current.status)
+    ? current.provider
+    : null;
+  const provider = subscribed ?? (choice && current.available[choice] ? choice : preferred);
+  const alternative: "razorpay" | "paypal" | null =
+    region === "in" && provider === "razorpay" && current.available.paypal
+      ? "paypal"
+      : region === "in" && provider === "paypal" && current.available.razorpay
+      ? "razorpay"
+      : null;
+  const currency = provider === "razorpay" ? "INR" : "USD";
+  const cycles = (Object.keys(current.prices) as ToolCycle[]).filter((c) => current.prices[c]);
+  const shownCycle: ToolCycle = subscribed && current.cycle ? current.cycle : cycles.includes(cycle) ? cycle : "monthly";
+  const unit = shownCycle === "yearly" ? "year" : "month";
+  const priceOf = (c: ToolCycle, cur: "INR" | "USD") => (current.prices[c] ? money(current.prices[c]![cur], cur) : "");
+  const price = priceOf(shownCycle, currency);
+  const live = current.status === "trialing" || current.status === "active";
+  const trialOffer = current.trial_eligible;
+  const blocked = current.status === "canceled" && current.access;
+
+  async function start(using: "razorpay" | "paypal" | null = provider) {
+    if (!using) return;
+    setChoice(using);
+    setBusy("start");
+    setStatus(null);
+    try {
+      const checkout = await api.startToolSubscription(product, using, shownCycle);
+      if (checkout.provider === "paypal") {
+        window.location.assign(checkout.approve_url);
+        return;
+      }
+      const charged = money(checkout.amount, checkout.currency);
+      const per = checkout.cycle === "yearly" ? "year" : "month";
+      const description = checkout.trial ? `${checkout.trial_days}-day free trial, then ${charged}/${per}` : `${charged}/${per}`;
+      const outcome = await openSubscriptionCheckout(checkout, description, `${names.plan} by BugSnaps`);
+      if (outcome.kind === "approved") {
+        await confirm({ ...outcome.payment });
+      } else if (outcome.kind === "dismissed") {
+        setStatus({
+          tone: outcome.lastError ? "warn" : "info",
+          title: outcome.lastError ? "The authorisation didn't go through" : "Subscription not started",
+          text: outcome.lastError ? `${outcome.lastError} Nothing was charged.` : "You closed the window before approving. Nothing was charged.",
+        });
+      } else {
+        setStatus({ tone: "error", title: "Checkout couldn't open", text: outcome.message });
+      }
+    } catch (err) {
+      fail(err, "The subscription couldn't start");
+    } finally {
+      setBusy((b) => (b === "start" ? null : b));
+    }
+  }
+
+  async function cancel() {
+    const message = current?.status === "trialing"
+      ? `Cancel your free trial? You won't be charged ${price}. ${names.plan} stays open until ${day(current.period_end)}.`
+      : `Cancel your subscription? You won't be charged again, and ${names.plan} stays open until ${day(current?.period_end ?? null)}.`;
+    if (!window.confirm(message)) return;
+    setBusy("cancel");
+    try {
+      const next = await api.cancelToolSubscription(product);
+      accept(next);
+      setStatus({ tone: "ok", title: "Cancelled", text: `You won't be charged again. Access continues until ${day(next.period_end)}.` });
+    } catch (err) {
+      fail(err, "Cancelling didn't go through");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function refresh() {
+    setBusy("refresh");
+    try {
+      accept(await api.refreshToolSubscription(product));
+      setStatus(null);
+    } catch (err) {
+      fail(err, "Couldn't check the subscription");
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  return (
+    <section aria-label={`${names.plan} plan`} className={cn("rounded-2xl border border-accent/30 bg-gradient-to-br from-primary/[0.12] to-transparent p-5 sm:p-6", className)}>
+      <div className="flex flex-wrap items-start justify-between gap-5">
+        <div className="max-w-xl">
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+            <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+            {names.plan}
+          </p>
+          <h2 className="mt-2 text-xl font-semibold tracking-tight">
+            {current.status === "trialing"
+              ? "Your free trial is running"
+              : current.status === "active"
+              ? "Your subscription is active"
+              : trialOffer
+              ? `Start your ${current.trial_days}-day free trial`
+              : `${price} a ${unit}`}
+          </h2>
+          <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
+            {current.status === "trialing" && <>Trial ends on <strong className="text-foreground">{day(current.period_end)}</strong>. That day {price} is charged automatically, then every {unit}, until you cancel.</>}
+            {current.status === "active" && <>Renews on <strong className="text-foreground">{day(current.period_end)}</strong> at {price}.</>}
+            {current.status === "canceled" && <>Cancelled. You won&apos;t be charged again{current.access && current.period_end ? <>, and access continues until <strong className="text-foreground">{day(current.period_end)}</strong></> : null}.</>}
+            {current.status === "past_due" && <>Your last payment didn&apos;t go through. Update the payment method in your {current.provider === "paypal" ? "PayPal" : "UPI or card"} app, then check again.</>}
+            {(current.status === "none" || current.status === "pending") && (trialOffer
+              ? <>Try {names.unlocks} free for 7 days. Then {price} a {unit}, charged automatically until you cancel.</>
+              : <>{names.plan} opens {names.unlocks}. {price} today, then every {unit} until you cancel.</>)}
+          </p>
+          {!live && current.status !== "canceled" && current.status !== "past_due" && (
+            <ul className="mt-3 space-y-1.5 text-[13.5px] text-muted">
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-success" aria-hidden="true" />{trialOffer ? `Nothing is charged today. ${price} is charged on day ${current.trial_days}.` : `${price} today, then every ${unit}.`}</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-success" aria-hidden="true" />Cancel anytime here{trialOffer ? " - cancel during the trial and you're never charged" : ""}.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-success" aria-hidden="true" />{provider === "paypal" ? "Approved in your PayPal account." : "Approved with UPI Autopay or your card. Razorpay may hold a small refundable amount to check the mandate."}</li>
+            </ul>
+          )}
+        </div>
+
+        <div className="w-full space-y-2.5 sm:w-64">
+          {!live && !subscribed && cycles.length > 1 && (
+            <div role="radiogroup" aria-label="Billing period" className="grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-background p-1 text-xs">
+              {cycles.map((c) => (
+                <button key={c} type="button" role="radio" aria-checked={shownCycle === c} onClick={() => setCycle(c)}
+                  className={cn("rounded-full px-3 py-1.5 transition-colors", shownCycle === c ? "bg-primary text-white" : "text-muted hover:text-foreground")}>
+                  {c === "yearly" ? `Yearly · ${priceOf("yearly", currency)}` : `Monthly · ${priceOf("monthly", currency)}`}
+                </button>
+              ))}
+            </div>
+          )}
+          {live ? (
+            <button type="button" onClick={() => void cancel()} disabled={busy !== null} className={cn(buttonClass.secondary, "w-full")}>
+              {busy === "cancel" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+              {current.status === "trialing" ? "Cancel trial" : "Cancel subscription"}
+            </button>
+          ) : current.status === "past_due" ? (
+            <button type="button" onClick={() => void refresh()} disabled={busy !== null} className={cn(buttonClass.primary, "w-full")}>
+              {busy === "refresh" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+              Check payment again
+            </button>
+          ) : (
+            <button type="button" onClick={() => void start()} disabled={busy !== null || !provider || blocked} className={cn(buttonClass.primary, "w-full")}>
+              {busy === "start" || busy === "confirm" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
+              {trialOffer ? "Start free trial" : `Subscribe · ${price}/${unit === "year" ? "yr" : "mo"}`}
+            </button>
+          )}
+          {!live && current.status !== "past_due" && alternative && (
+            <button type="button" onClick={() => void start(alternative)} disabled={busy !== null || blocked} className={cn(buttonClass.secondary, "w-full")}>
+              {alternative === "paypal"
+                ? `Pay with PayPal instead · ${priceOf(shownCycle, "USD")}`
+                : `Pay with UPI or card instead · ${priceOf(shownCycle, "INR")}`}
+            </button>
+          )}
+          <p className="text-center text-[12.5px] text-muted-2">
+            {provider === "razorpay" ? "Razorpay · ₹ · UPI Autopay or card" : provider === "paypal" ? "PayPal · US$" : "Payments are unavailable right now"}
+          </p>
+          {live && (
+            <p className="flex items-center justify-center gap-1.5 text-center text-[12.5px] text-muted-2">
+              <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
+              {current.status === "trialing" ? "First charge" : "Next charge"}: {day(current.period_end)}
+            </p>
+          )}
+        </div>
+      </div>
+      {status && (
+        <Notice tone={status.tone} title={status.title} className="mt-5">
+          {status.text}
+          {status.tone === "info" && busy === null && current.status !== "none" && (
+            <button type="button" onClick={() => void refresh()} className="ml-2 text-accent hover:underline">Check again</button>
+          )}
+        </Notice>
+      )}
+    </section>
+  );
+}

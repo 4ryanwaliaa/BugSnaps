@@ -195,7 +195,7 @@ const originalPosts: Post[] = [
       },
       {
         type: "p",
-        text: "BugSnaps offers a free MyPentest scan and INR checkout for paid scan packs in India. Expert-led work is scoped separately. Check the current pricing page for plan limits and discuss your application and reporting needs before requesting a quote.",
+        text: "BugSnaps offers a free MyPentest scan and INR checkout (Razorpay) for MyPentest Monthly in India. Expert-led work is scoped separately. Check the current pricing page for plan limits and discuss your application and reporting needs before requesting a quote.",
       },
       { type: "h2", text: "What a good report gives you" },
       {

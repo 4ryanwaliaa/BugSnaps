@@ -2,9 +2,14 @@ const assert = require('node:assert/strict');
 const { randomUUID, createHash } = require('node:crypto');
 const { initializeApp } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
+const { getDatabase } = require('firebase-admin/database');
 const base = 'http://127.0.0.1:3018/endpointradar/api';
 process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:19099';
-const auth = getAuth(initializeApp({projectId:'demo-endpointradar'}, 'endpoint-tests'));
+process.env.FIREBASE_DATABASE_EMULATOR_HOST = '127.0.0.1:19100';
+const admin = initializeApp({projectId:'demo-endpointradar',databaseURL:'https://demo-endpointradar-default-rtdb.firebaseio.com'}, 'endpoint-tests');
+const auth = getAuth(admin);
+// What the MyPentest engine writes once Razorpay or PayPal confirms a trial or subscription.
+const grantPlan = (uid, until = Date.now() + 7*86400000) => getDatabase(admin).ref(`entitlements/${uid}/endpointradar`).set({plan:'trial',cycle:'monthly',until,provider:'razorpay',id:'sub_test'});
 async function account(email) {
  const password = 'testing123456'; const u = await auth.createUser({email,password,emailVerified:true});
  const r=await fetch('http://127.0.0.1:19099/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=any',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,password,returnSecureToken:true})});
@@ -15,6 +20,9 @@ async function call(path, token, method='GET', data) {
 }
 (async()=>{
  const suffix=randomUUID().slice(0,8); const a=await account(`a${suffix}@example.com`), b=await account(`b${suffix}@example.com`), c=await account(`c${suffix}@example.com`);
+ // Managed workspaces are paid: without a plan nothing is created.
+ const unpaid=await call('/service/workspaces',a.token,'POST',{name:'Acme'}); assert.equal(unpaid.status,402, JSON.stringify(unpaid));
+ await grantPlan(a.uid);
  const r=await call('/service/workspaces',a.token,'POST',{name:'Acme'}); assert.equal(r.status,201, JSON.stringify(r)); const wid=r.body.workspace.id;
  assert.equal((await call(`/service/workspaces/${wid}`,b.token)).status,404); assert.equal((await call(`/service/workspaces/${wid}`,null)).status,401);
  const invite=await call(`/service/workspaces/${wid}/invites`,a.token,'POST',{email:`b${suffix}@example.com`,role:'viewer'}); assert.equal(invite.status,201);
@@ -28,8 +36,9 @@ async function call(path, token, method='GET', data) {
  assert.equal((await call('/service/invites/accept',b.token,'POST',{inviteId:pending.body.inviteId})).status,404);
  const reinvite=await call(`/service/workspaces/${wid}/invites`,a.token,'POST',{email:`b${suffix}@example.com`,role:'viewer'}); assert.equal(reinvite.status,201);
  assert.equal((await call('/service/invites/accept',b.token,'POST',{inviteId:reinvite.body.inviteId})).status,200);
- assert.equal((await call('/service/billing/trial',a.token,'POST',{})).status,200);
+ assert.equal((await call('/service/billing/trial',c.token,'POST',{})).status,200);
  assert.equal((await call('/service/billing/trial',a.token,'POST',{})).status,409);
+ assert.equal((await call('/service/billing/trial',c.token,'POST',{})).status,409);
  const d=await call(`/service/workspaces/${wid}/devices`,a.token,'POST',{name:'test',intervalMinutes:15}); assert.equal(d.status,201,JSON.stringify(d)); const {deviceId,secret}=d.body;
  assert.equal((await call(`/device/${wid}/${deviceId}`,'incorrect')).status,401); assert.equal((await call(`/device/${wid}/${deviceId}`,secret)).status,200);
  const devicePath=`/service/workspaces/${wid}/devices/${deviceId}`;
@@ -82,4 +91,4 @@ async function call(path, token, method='GET', data) {
  assert.equal((await call(invPath,b.token)).body.reports.length,1);
  const direct=await fetch(`http://127.0.0.1:19100/endpointRadar/workspaces/${wid}.json?ns=demo-endpointradar-default-rtdb`); assert.equal(direct.status,401);
  console.log('PASS managed: tenant isolation, verified invite, member revocation, invitation replay, device auth, idempotence, concurrent uploads, timestamps, posture alert, persistent prior review, device revocation, direct database denial.');
-})().catch(e=>{console.error(e); process.exitCode=1});
+})().catch(e=>{console.error(e); process.exitCode=1}).finally(()=>getDatabase(admin).goOffline()); // the plan grant's open connection would keep the process alive

@@ -1,4 +1,4 @@
-import { body, digest, HttpError, membership, replyError, requireId, secretMatches, server, token, user } from "@/lib/endpointradar/server";
+import { body, digest, HttpError, membership, requirePlan, replyError, requireId, secretMatches, server, token, user } from "@/lib/endpointradar/server";
 import { accountRef, entitlement, offers } from "@/lib/endpointradar/account";
 import { inventoryReport, sources } from "@/lib/endpointradar/inventory";
 type Params={params:Promise<{workspaceId:string;deviceId:string}>};
@@ -11,6 +11,7 @@ export async function POST(req:Request,ctx:Params) {
     if(!credential?.enabled || !secretMatches(token(req),credential.secretHash)) throw new HttpError(401,"Invalid collector credential.");
     const owner=(await db.ref(base+"/billingOwner").get()).val();
     const tier=owner?entitlement((await accountRef(owner).get()).val()):"pro";
+    if(!owner){const payer=(await db.ref(base+"/billingUid").get()).val();if(!payer)throw new HttpError(403,"Open this workspace as its paying administrator first.");await requirePlan(payer);}
     if(!tier) throw new HttpError(403,"Managed reporting access has expired.");
     const report=inventoryReport(await body(req)), root=db.ref("inventory/"+workspaceId+"/"+did+"/"+report.source);
     const compact=JSON.stringify(report), stamp=report.capturedAt, hash=digest(compact),day=stamp.slice(0,10),receivedAt=new Date().toISOString();
@@ -42,6 +43,8 @@ export async function GET(req:Request,ctx:Params) {
     const {workspaceId,deviceId}=await ctx.params, identity=await user(req);
     await membership(workspaceId,identity.uid);
     const {db}=server(),did=requireId(deviceId);
+    const owner=(await db.ref("workspaces/"+workspaceId+"/billingOwner").get()).val();
+    if(!owner){const payer=(await db.ref("workspaces/"+workspaceId+"/billingUid").get()).val();await requirePlan(payer || identity.uid,req);}
     const result=await Promise.all(sources.map(async source=>{
       const row=(await db.ref("inventory/"+workspaceId+"/"+did+"/"+source).get()).val();
       return row?.latest?{...JSON.parse(row.latest.json),receivedAt:row.latest.receivedAt,history:Object.values(row.history || {})}:null;

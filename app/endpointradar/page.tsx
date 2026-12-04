@@ -101,7 +101,7 @@ export default async function EndpointRadarPage({
               <Link href="/open-source#edr-package" className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">Open-source EDR package <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               <a href={endpointRadarRepository} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">GitHub source <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
             </div>
-            <p className="mt-5 text-sm leading-relaxed text-muted-2">Apache-2.0 Python 3.9+ EDR package · Free browser workspace · 7-day EDR Pro trial</p>
+            <p className="mt-5 text-sm leading-relaxed text-muted-2">Apache-2.0 Python 3.9+ EDR package · Free browser workspace · 7-day Managed trial</p>
           </div>
           <div className="rounded-3xl border border-white/10 bg-[#11151c] p-5 shadow-2xl shadow-black/30 sm:p-7" aria-label="Illustration of an EndpointRadar EDR report">
             <div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-blue-400">EDR &amp; posture overview</p><p className="mt-2 text-lg font-semibold">Your endpoint, in focus</p></div><Radar className="h-9 w-9 text-blue-400" aria-hidden="true" /></div>

@@ -5,7 +5,7 @@ import Link from "@/components/site/content-link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { type Region, type ToolProductId, listToolPricing } from "@/lib/plans";
 import { cn } from "@/lib/utils";
-import { TrialCtaButton } from "./free-trial-flow";
+import { TrialCtaButton } from "./trial-cta";
 
 function isFullPageNavHref(href: string): boolean {
   return (
@@ -103,10 +103,14 @@ export function PerToolPricingGrid({
                     {tool.productName}
                   </HeadingTag>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-success/35 bg-success/10 px-2.5 py-1 font-mono text-[11px] text-success">
-                  <Sparkles className="h-3 w-3" aria-hidden="true" />
-                  {tool.trialDays}-day free trial
-                </span>
+                {tool.soldHere ? (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-success/35 bg-success/10 px-2.5 py-1 font-mono text-[11px] text-success">
+                    <Sparkles className="h-3 w-3" aria-hidden="true" />
+                    {tool.trialDays}-day free trial
+                  </span>
+                ) : (
+                  <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[11px] text-muted-2">Separate product</span>
+                )}
               </div>
 
               <p className="mt-3 text-sm leading-relaxed text-muted">{tool.tagline}</p>
@@ -127,7 +131,7 @@ export function PerToolPricingGrid({
                   {paidTiers.length > 1 ? (
                     <>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-accent">Paid packs</span>
+                        <span className="text-xs font-medium text-accent">Paid plans</span>
                         <span className="font-mono text-xs text-muted-2">{tool.cadenceLabel}</span>
                       </div>
                       <div className="mt-1.5 space-y-1">
@@ -155,6 +159,9 @@ export function PerToolPricingGrid({
                             {paidTiers[0].cadence === "monthly" ? " / month" : ` · ${paidTiers[0].cadenceLabel}`}
                           </span>
                         </p>
+                        {paidTiers[0].formattedYearly && (
+                          <p className="mt-0.5 text-sm text-muted">or {paidTiers[0].formattedYearly}</p>
+                        )}
                         <p className="mt-1 text-xs leading-relaxed text-muted">{paidTiers[0].trialScope}</p>
                       </>
                     )
@@ -179,7 +186,6 @@ export function PerToolPricingGrid({
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/[0.06] pt-5">
                 <TrialCtaButton
                   targetId={tool.productId}
-                  region={activeRegion}
                   variant={isHighlighted ? "primary" : "secondary"}
                   className="flex-1 sm:flex-initial"
                 />

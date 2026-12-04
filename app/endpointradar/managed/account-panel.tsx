@@ -1,10 +1,12 @@
 "use client";
+import {ToolSubscriptionPanel} from "@/components/pricing/tool-subscription-panel";
+import type {Region} from "@/lib/plans";
 import { useEffect,useState } from "react";
 type Provider="paypal"|"razorpay";
 type Tier="pro"|"business";
-type View={tier:string;used:number;limit:number;trialEnd:number|null;trialAvailable:boolean;subscription:{state:string;provider:Provider;tier:Tier;expires:number;approval?:string}|null;checkout:Record<Provider,Record<Tier,boolean>>};
+type View={legacy:boolean;tier:string;used:number;limit:number;trialEnd:number|null;trialAvailable:boolean;subscription:{state:string;provider:Provider;tier:Tier;expires:number;approval?:string}|null;checkout:Record<Provider,Record<Tier,boolean>>};
 type Request=<T>(path:string,data?:unknown)=>Promise<T>;
-export default function AccountPanel({request}:{request:Request}) {
+export default function AccountPanel({request,region}:{request:Request;region:Region}) {
   const [data,setData]=useState<View|null>(null),[message,setMessage]=useState(""),[busy,setBusy]=useState(false);
   const [provider,setProvider]=useState<Provider>("razorpay"),[tier,setTier]=useState<Tier>("pro");
   useEffect(()=>{let valid=true;request<View>("/billing").then(v=>{if(valid)setData(v);}).catch(e=>{if(valid)setMessage(e.message);});return()=>{valid=false;};},[request]);
@@ -16,6 +18,7 @@ export default function AccountPanel({request}:{request:Request}) {
     }catch(e){setMessage(e instanceof Error?e.message:"Billing unavailable.");}finally{setBusy(false);}
   }
   const button="rounded-md border border-zinc-600 px-3 py-2 text-sm disabled:opacity-50";
+  if(data?.legacy || (data?.tier==="community" && !data.subscription && !Object.values(data.checkout).some(p=>p.pro || p.business) && process.env.NODE_ENV==="production"))return <ToolSubscriptionPanel product="endpointradar" region={region} />;
   return <section className="rounded-xl border border-teal-700/50 bg-[#101a1e] p-5"><h2 className="text-lg font-semibold">Account and billing</h2>
     {data && <><p className="mt-2 capitalize">{data.tier} · {data.used} of {data.limit} reporting computers enrolled</p>
     {data.trialEnd && <p>Trial ends {new Date(data.trialEnd).toLocaleString()}</p>}

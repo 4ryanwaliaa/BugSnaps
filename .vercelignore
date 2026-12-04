@@ -14,6 +14,7 @@
 /clients/
 /docs/security/
 /video/
+/desktop/
 /branding/
 *.tsbuildinfo
 /tmp/
