@@ -11,12 +11,22 @@ async function client(name) {
 }
 async function denied(promise, message) { await assert.rejects(promise, /PERMISSION_DENIED|permission_denied|permission denied/i, message); }
 (async () => {
-  const fragment = JSON.parse(fs.readFileSync('docs/phishlens/database-rules.fragment.json', 'utf8'));
-  const setup = await fetch('http://127.0.0.1:19000/.settings/rules.json?ns=demo-phishlens-default-rtdb', { method: 'PUT', headers: { Authorization: 'Bearer owner' }, body: JSON.stringify({ rules: { '.read': false, '.write': false, ...fragment } }) });
+  // PHISHLENS_RULES_FILE: a complete rules file (e.g. the merged production rules) to test instead of the fragment.
+  const rules = process.env.PHISHLENS_RULES_FILE
+    ? JSON.parse(fs.readFileSync(process.env.PHISHLENS_RULES_FILE, 'utf8'))
+    : { rules: { '.read': false, '.write': false, ...JSON.parse(fs.readFileSync('docs/phishlens/database-rules.fragment.json', 'utf8')) } };
+  const setup = await fetch('http://127.0.0.1:19000/.settings/rules.json?ns=demo-phishlens-default-rtdb', { method: 'PUT', headers: { Authorization: 'Bearer owner' }, body: JSON.stringify(rules) });
   assert.equal(setup.status, 200, await setup.text());
   const reset = await fetch('http://127.0.0.1:19000/.json?ns=demo-phishlens-default-rtdb', { method: 'DELETE', headers: { Authorization: 'Bearer owner' } });
   assert.equal(reset.status, 200, await reset.text());
   const owner = await client('owner'); const member = await client('member'); const outsider = await client('outsider');
+  // What the MyPentest engine writes (as admin) from the provider's record of a PhishLens Team trial or subscription.
+  const plan = (uid, until) => fetch(`http://127.0.0.1:19000/entitlements/${uid}/phishlens.json?ns=demo-phishlens-default-rtdb`, { method: 'PUT', headers: { Authorization: 'Bearer owner' }, body: JSON.stringify({ plan: 'trial', cycle: 'monthly', until, provider: 'razorpay', id: 'sub_test' }) }).then((r) => assert.equal(r.status, 200));
+  await denied(set(ref(owner.database, 'phishlensTeams/unpaid'), { name: 'Unpaid', owner: owner.uid, members: { [owner.uid]: 'admin' } }), 'a team needs the owner plan');
+  await plan(owner.uid, Date.now() + 86_400_000); await plan(outsider.uid, Date.now() + 86_400_000);
+  assert.equal((await get(ref(owner.database, `entitlements/${owner.uid}/phishlens/plan`))).val(), 'trial', 'owner reads own plan');
+  await denied(get(ref(outsider.database, `entitlements/${owner.uid}`)), 'nobody reads another account plan');
+  await denied(set(ref(owner.database, `entitlements/${owner.uid}/phishlens/until`), Date.now() + 1e12), 'nobody grants themselves a plan');
   await denied(set(ref(owner.database, 'phishlensTeams/invalid-initial-members'), { name: 'Bad', owner: owner.uid, members: { [owner.uid]: 'admin', [outsider.uid]: 'admin' } }), 'creator cannot add arbitrary initial members');
   await denied(set(ref(outsider.database, 'phishlensTeams/impersonated'), { name: 'Bad', owner: owner.uid, members: { [owner.uid]: 'admin' } }), 'creator cannot impersonate owner');
   const team = 'phishlensTeams/testteam';
@@ -41,6 +51,10 @@ async function denied(promise, message) { await assert.rejects(promise, /PERMISS
   await denied(set(ref(member.database, review), null), 'member cannot delete review');
   await set(ref(owner.database, review), null);
   assert.equal((await get(ref(owner.database, review))).exists(), false, 'admin can delete review');
+  // Once the owner's plan lapses, the team stays readable but takes no new reports or decisions.
+  await plan(owner.uid, Date.now() - 1);
+  await denied(set(ref(member.database, `${team}/reviews/review2`), { ...report, submittedAt: serverTimestamp(), updatedAt: serverTimestamp() }), 'no reports without the owner plan');
+  assert.equal((await get(ref(member.database, `${team}/name`))).val(), 'Example', 'a lapsed team is still readable');
   await set(ref(owner.database, `${team}/members/${member.uid}`), null);
   await denied(get(ref(member.database, team)), 'removed member cannot read');
   await Promise.all([owner, member, outsider].map(({ app }) => deleteApp(app)));
