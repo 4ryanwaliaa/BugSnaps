@@ -1,0 +1,4 @@
+name,mac,ip,type,access_point,seen_at
+Studio laptop,02:00:00:00:00:10,192.0.2.10,laptop,Studio AP,2026-12-04T09:00:00Z
+Test phone,02:00:00:00:00:20,192.0.2.20,phone,Studio AP,2026-12-04T09:00:00Z
+,02:00:00:00:00:30,192.0.2.30,unknown,Hall AP,2026-12-04T09:00:00Z

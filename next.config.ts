@@ -177,6 +177,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/endpointradar/network", destination: "/endpointradar-console/index.html", permanent: false },
       // One canonical host. (If the Vercel dashboard is ever set to redirect
       // the apex to www instead, delete this rule, or the two will loop.)
       {
