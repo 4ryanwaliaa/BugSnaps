@@ -8,6 +8,7 @@ export interface LocalProductVideoProps {
   title?: string;
   className?: string;
   includeSchema?: boolean;
+  showWatchLink?: boolean;
 }
 
 export function LocalProductVideo({
@@ -15,6 +16,7 @@ export function LocalProductVideo({
   title,
   className,
   includeSchema = true,
+  showWatchLink = true,
 }: LocalProductVideoProps) {
   const asset = getProductVideo(productId);
   const eyebrowLabel = title ?? `See ${asset.productName} in action`;
@@ -70,6 +72,7 @@ export function LocalProductVideo({
       <p className="mt-3 text-xs leading-relaxed text-muted">
         {asset.description}
       </p>
+      {showWatchLink ? <a href={`/watch/${productId}`} className="mt-3 inline-block text-sm text-accent hover:underline">Watch the {asset.productName} video on its own page</a> : null}
     </div>
   );
 }
