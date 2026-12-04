@@ -88,7 +88,7 @@ def paired_bluetooth():
             rows = {}
             for cls in (BluetoothDevice, BluetoothLEDevice):
                 selector = cls.get_device_selector_from_pairing_state(True)
-                for info in await DeviceInformation.find_all_async(selector):
+                for info in await DeviceInformation.find_all_async_aqs_filter(selector):
                     # The AEP ID normally ends with the remote Bluetooth address.
                     match = re.search(r"([0-9A-F]{2}(?::[0-9A-F]{2}){5})$", info.id, re.I)
                     address = match.group(1).upper() if match else info.id
