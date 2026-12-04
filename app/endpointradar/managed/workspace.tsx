@@ -7,6 +7,8 @@ import ClientReport, { type ReportScan, type ReviewBaseline } from "../app/clien
 import { normalize } from "../app/workspace";
 import { asyncSelection } from "@/lib/endpointradar/async-selection";
 import { overdueAfterMs } from "@/lib/endpointradar/freshness";
+import { ToolSubscriptionPanel } from "@/components/pricing/tool-subscription-panel";
+import type { Region } from "@/lib/plans";
 
 type Space = { id: string; name: string; role: "admin" | "viewer" };
 type SavedScan = { id: string; receivedAt: string; scan: unknown };
@@ -53,7 +55,7 @@ function SignIn() {
   return <section className={`${panel} mx-auto max-w-lg`}><h1 className="text-2xl font-semibold">Sign in to EndpointRadar</h1><p className="mt-2 text-sm text-zinc-400">Use your BugSnaps account. Client invitations require a verified email address.</p><form onSubmit={submit} className="mt-5 space-y-4"><label className="block text-sm">Email<input className={`${field} mt-1`} type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} /></label><label className="block text-sm">Password<input className={`${field} mt-1`} type="password" autoComplete={signup ? "new-password" : "current-password"} minLength={6} required value={password} onChange={e => setPassword(e.target.value)} /></label>{message && <p role="status" className="text-sm text-amber-200">{message}</p>}<div className="flex gap-3"><button className={button} disabled={busy}>{signup ? "Create account" : "Sign in"}</button><button className={secondary} type="button" onClick={() => setSignup(!signup)}>{signup ? "Already have an account?" : "Create account"}</button></div></form></section>;
 }
 
-export default function ManagedWorkspace() {
+export default function ManagedWorkspace({ region = "intl" }: { region?: Region }) {
   const selectedRef = useRef("");
   const responseGuard = useRef(asyncSelection());
   useEffect(() => () => responseGuard.current.invalidate(), []);
@@ -109,6 +111,7 @@ export default function ManagedWorkspace() {
     <aside className="rounded-xl border border-amber-400/25 bg-amber-500/10 p-4 text-sm text-amber-100" aria-label="Beta monitoring status"><p className="font-semibold">Beta · automatic monitoring is not production verified</p><p className="mt-2">Manual Windows scans, uploads and retests have passed validation. Automatic Windows task startup remains unresolved on the tested device, so scheduled scans and scheduled retests are unverified. Alert checks passed using controlled test data. Use manual reviews until automatic reporting is confirmed on each device.</p></aside>
     {user === undefined ? <p className="text-sm text-zinc-400">Loading sign-in…</p> : !user ? <SignIn /> : <>
       <div><h1 className="text-3xl font-semibold">Client workspaces</h1><p className="mt-2 text-sm text-zinc-400">Signed in as {user.email || user.uid}. Client results are kept in their own workspace. Managed monitoring is experimental until your deployment and device enrollment have been verified.</p>{!user.emailVerified && <p className="mt-2 text-sm text-amber-300">Verify your email before accepting client invitations, then sign out and back in.</p>}</div>
+      <ToolSubscriptionPanel product="endpointradar" region={region} onAccess={access => { if (access) list().catch(() => undefined); }} />
       {message && <div role="status" className="rounded-xl border border-amber-400/20 bg-amber-500/10 p-4 text-sm text-amber-100">{message}</div>}
       <div className="grid gap-4 md:grid-cols-3"><section className={panel}><label className="text-sm font-semibold" htmlFor="space">Workspace</label><select id="space" className={`${field} mt-3`} value={selected} disabled={busy} onChange={e => { responseGuard.current.invalidate(); selectedRef.current = e.target.value; setSelected(e.target.value); }}><option value="">Select a client</option>{spaces.map(s => <option key={s.id} value={s.id}>{s.name} · {s.role}</option>)}</select></section><form className={panel} onSubmit={e => { e.preventDefault(); create(); }}><label className="text-sm font-semibold">Create workspace<input className={`${field} mt-3`} value={name} onChange={e => setName(e.target.value)} maxLength={100} placeholder="Business name" required /></label><button className={`${button} mt-3`} disabled={busy}>Create</button></form><form className={panel} onSubmit={e => { e.preventDefault(); accept(); }}><label className="text-sm font-semibold">Accept invitation<input className={`${field} mt-3`} value={invite} onChange={e => setInvite(e.target.value)} placeholder="Invitation code" required /></label><button className={`${secondary} mt-3`} disabled={busy}>Accept</button></form></div>
       {snapshot && <><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">{snapshot.workspace.name} <span className="text-xs text-zinc-500">{snapshot.workspace.role}</span></h2><button className={secondary} onClick={() => run(reload)} disabled={busy}>Refresh</button></div>

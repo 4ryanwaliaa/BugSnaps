@@ -1,4 +1,4 @@
-import { body, boundedName, digest, HttpError, interval, membership, randomSecret, replyError, requireId, server, uid, user } from "@/lib/endpointradar/server";
+import { body, boundedName, digest, HttpError, interval, membership, randomSecret, replyError, requireId, requirePlan, server, uid, user } from "@/lib/endpointradar/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -7,13 +7,14 @@ async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}
   const p = (await ctx.params).path; const method = request.method;
   if (p.length === 1 && p[0] === "workspaces") {
     if (method === "POST") {
+      await requirePlan(identity.uid);
       const name = boundedName((await body(request)).name, "Workspace name"); const id = uid(); const at = new Date().toISOString();
       // Reserve a bounded workspace slot before writing any workspace data.
       const reserved = await db.ref(`users/${key}/workspaces`).transaction(current => { const existing = current || {}; if (Object.keys(existing).length >= 10) return; return {...existing,[id]:true}; });
       if (!reserved.committed) throw new HttpError(429, "Workspace limit reached.");
       const global = await db.ref("workspaceSlots").transaction(current => { const slots = current || {}; if (Object.keys(slots).length >= 25) return; return {...slots,[id]:true}; });
       if (!global.committed) { await db.ref(`users/${key}/workspaces/${id}`).remove(); throw new HttpError(429, "Service workspace capacity reached."); }
-      await db.ref().update({[`workspaces/${id}/name`]: name, [`workspaces/${id}/createdAt`]: at, [`workspaces/${id}/access/members/${key}`]: {role:"admin",email:identity.email!.toLowerCase()}});
+      await db.ref().update({[`workspaces/${id}/name`]: name, [`workspaces/${id}/createdAt`]: at, [`workspaces/${id}/billingUid`]: identity.uid, [`workspaces/${id}/access/members/${key}`]: {role:"admin",email:identity.email!.toLowerCase()}});
       return Response.json({workspace: {id,name,role: "admin"}}, {status: 201});
     }
     if (method === "GET") {
@@ -41,6 +42,9 @@ async function handle(request: Request, ctx: {params: Promise<{path: string[]}>}
   }
   if (p[0] !== "workspaces" || !p[1]) throw new HttpError(404, "Not found.");
   const wid = requireId(p[1]); const role = await membership(wid, identity.uid, method !== "GET"); const base = `workspaces/${wid}`;
+  // Everything inside a workspace runs on its owner's plan (workspaces made before plans existed: the caller's).
+  const billingUid = (await db.ref(`${base}/billingUid`).get()).val();
+  await requirePlan(typeof billingUid === "string" ? billingUid : identity.uid);
   if (p.length === 2 && method === "GET") {
     const ref = db.ref(base);
     const [nameSnap,slotsSnap,accessSnap,reviewSnap] = await Promise.all([ref.child("name").get(),ref.child("deviceSlots").get(),role === "admin" ? ref.child("access/members").get() : Promise.resolve(null),ref.child("review/meta").get()]);

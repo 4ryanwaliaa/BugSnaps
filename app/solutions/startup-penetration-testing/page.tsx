@@ -63,7 +63,7 @@ export default function StartupPenetrationTestingPage() {
 
         <div className="mt-8 rounded-2xl border border-white/[0.08] bg-surface p-6">
           <h3 className="text-lg font-semibold">Scope before promises</h3>
-          <p className="mt-2 text-sm leading-relaxed text-muted">The free trial, Plus scan packs and expert engagements serve different needs. Current plan access is listed on the pricing page; no measured cost-saving or time-to-scan percentage is published.</p>
+          <p className="mt-2 text-sm leading-relaxed text-muted">The free scan, MyPentest Monthly and expert engagements serve different needs. Current plan access is listed on the pricing page; no measured cost-saving or time-to-scan percentage is published.</p>
         </div>
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -78,7 +78,7 @@ export default function StartupPenetrationTestingPage() {
             <DollarSign className="h-5 w-5 text-emerald-400" />
             <h3 className="mt-3 font-semibold">Predictable Flat Pricing</h3>
             <p className="mt-2 text-sm text-muted">
-              The Plus plan provides scan packs with no expiry. Check current pricing for scan allowances, finding visibility and downloadable report access.
+              MyPentest Monthly is one flat monthly price after a 7-day free trial, cancelled anytime. Check current pricing for scan allowances and report access.
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-surface p-5">
@@ -137,15 +137,14 @@ export default function StartupPenetrationTestingPage() {
         <SectionTitle
           id="pricing-title"
           eyebrow="MyPentest Plans"
-          title="Start free, then scale with one-time scan packs or the All-Tools Bundle."
-          lead="Free tier includes 1 scan/month (up to 15 URLs). Upgrade with Plus, Operator, or bundle all four BugSnaps tools with a 7-day trial."
+          title="Start free, then try MyPentest Monthly free for 7 days."
+          lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 7-day free trial, then 10 scans a month with every finding shown."
         />
         <div className="mt-8">
           <ProductPricingStrip
             productId="mypentest"
             region="intl"
             allowRegionToggle={true}
-            includeBundleLink={true}
             headingLevel="h3"
           />
         </div>

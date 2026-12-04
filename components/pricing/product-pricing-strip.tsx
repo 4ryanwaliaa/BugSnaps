@@ -2,15 +2,15 @@
 
 import { useState } from "react";
 import Link from "@/components/site/content-link";
-import { ArrowRight, Check, Layers } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import {
   type Region,
+  TOOL_TRIAL_NOTE,
   type ToolProductId,
-  getAllToolsBundle,
   getProductPricing,
 } from "@/lib/plans";
 import { cn } from "@/lib/utils";
-import { TrialCtaButton } from "./free-trial-flow";
+import { TrialCtaButton } from "./trial-cta";
 
 function isFullPageNavHref(href: string): boolean {
   return (
@@ -26,13 +26,13 @@ export function ProductPricingStrip({
   productId,
   region = "intl",
   allowRegionToggle = true,
-  includeBundleLink = true,
   headingLevel = "h2",
   className,
 }: {
   productId: ToolProductId;
   region?: Region;
   allowRegionToggle?: boolean;
+  /** Ignored: there is no bundle. Kept so existing callers still compile. */
   includeBundleLink?: boolean;
   headingLevel?: "h2" | "h3";
   className?: string;
@@ -45,7 +45,6 @@ export function ProductPricingStrip({
   }
   const activeRegion = overrideRegion ?? region;
   const tool = getProductPricing(productId, activeRegion);
-  const bundle = getAllToolsBundle(activeRegion);
   const HeadingTag = headingLevel;
 
   return (
@@ -66,12 +65,14 @@ export function ProductPricingStrip({
                 Flagship tool
               </span>
             )}
-            <span className="rounded-full border border-success/35 bg-success/10 px-2.5 py-0.5 font-mono text-[11px] text-success">
-              {tool.trialDays}-day free trial
-            </span>
+            {tool.soldHere && (
+              <span className="rounded-full border border-success/35 bg-success/10 px-2.5 py-0.5 font-mono text-[11px] text-success">
+                {tool.trialDays}-day free trial
+              </span>
+            )}
           </div>
           <HeadingTag className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
-            {tool.productName} pricing &amp; 7-day free trial
+            {tool.productName} pricing{tool.soldHere ? <> &amp; {tool.trialDays}-day free trial</> : null}
           </HeadingTag>
           <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{tool.tagline}</p>
         </div>
@@ -132,6 +133,9 @@ export function ProductPricingStrip({
                 <span className="text-sm font-normal text-muted"> / month</span>
               )}
             </p>
+            {tier.formattedYearly && (
+              <p className="mt-0.5 text-sm text-muted">or {tier.formattedYearly}</p>
+            )}
             <p className="mt-1 font-mono text-xs text-muted-2">{tier.cadenceLabel}</p>
             <ul className="mt-4 flex-1 space-y-2">
               {tier.features.map((feature) => (
@@ -164,7 +168,7 @@ export function ProductPricingStrip({
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
         <div className="flex flex-wrap items-center gap-3">
-          <TrialCtaButton targetId={productId} region={activeRegion} />
+          <TrialCtaButton targetId={productId} />
           <Link
             href="/pricing"
             className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm font-medium text-foreground transition-colors hover:border-white/25"
@@ -174,18 +178,8 @@ export function ProductPricingStrip({
           </Link>
         </div>
 
-        {includeBundleLink && (
-          <Link
-            href="/pricing#bundle-title"
-            className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-2 text-xs font-medium text-accent transition-colors hover:bg-accent/15"
-          >
-            <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              All-Tools Bundle: {bundle.formattedPrice}/mo (save {bundle.savingsPercent}%)
-            </span>
-          </Link>
-        )}
       </div>
+      {tool.soldHere && <p className="mt-4 text-[12.5px] leading-relaxed text-muted-2">{TOOL_TRIAL_NOTE}</p>}
     </div>
   );
 }

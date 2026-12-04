@@ -17,7 +17,7 @@ export function GET() {
     `- [Open-source security & EDR tooling](${absoluteUrl("/open-source")}): Apache-2.0 EndpointRadar EDR Python package and community CLI editions.`,
     `- [Security community editions](${absoluteUrl("/community")}): Local community editions and contribution tracks across all four BugSnaps tools.`,
     `- [Security solutions hub](${absoluteUrl("/solutions")}): Industry, role, compliance, and threat playbooks across MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon.`,
-    `- [Pricing, 7-day free trials & All-Tools Bundle](${absoluteUrl("/pricing")}): Per-tool INR and USD pricing for MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon, 7-day local trials, and the All-Tools Bundle.`,
+    `- [Pricing and 7-day free trials](${absoluteUrl("/pricing")}): INR and USD pricing for MyPentest, PhishLens Team and EndpointRadar Managed, each with a 7-day free trial. MyRecon is billed separately on myrecon.xyz.`,
     "",
     "## Benchmarks and practical guides",
     `- [Phishing link checker benchmark](${absoluteUrl("/benchmarks/phishing-link-checker")}): Offline PhishLens verdict counts for threat-listed hostnames and registered U.S. .gov domains, with methods and limitations.`,

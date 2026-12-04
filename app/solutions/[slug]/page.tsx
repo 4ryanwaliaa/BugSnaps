@@ -54,12 +54,12 @@ const PRODUCT_META: Record<
     videoLead:
       "Watch how MyPentest verifies domain ownership, executes 56 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence.",
     pricingEyebrow: "MyPentest Plans",
-    pricingTitle: "Start free, then scale with one-time scan packs or the All-Tools Bundle.",
+    pricingTitle: "Start free, then try MyPentest Monthly free for 7 days.",
     pricingLead:
-      "Free tier includes 1 scan/month (up to 15 URLs). Upgrade with Plus, Operator, or bundle all four BugSnaps tools with a 7-day trial.",
+      "A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 7-day free trial, then 10 scans a month with every finding shown.",
     ctaTitle: "Verify your domain and run a real MyPentest scan.",
     ctaLead:
-      "Start with 1 free scan/month (up to 15 URLs) or review INR/USD packs and 7-day bundle trial options.",
+      "Start with 1 free scan (up to 200 URLs) or a 7-day free trial of MyPentest Monthly.",
     ctaPrimaryHref: "/mypentest",
     ctaPrimaryLabel: "Launch MyPentest",
   },
@@ -72,12 +72,12 @@ const PRODUCT_META: Record<
     videoLead:
       "Watch how PhishLens unpacks Punycode, @ traps, nested redirects, 100-URL team batches, and redacted exports without visiting untrusted URLs.",
     pricingEyebrow: "PhishLens Plans",
-    pricingTitle: "Free browser link inspection plus Team Pro 100-URL triage.",
+    pricingTitle: "Free browser link inspection, plus a shared team inbox.",
     pricingLead:
-      "Inspect individual links free in your browser or preview PhishLens Team Pro and the All-Tools Bundle with a 7-day free trial.",
+      "Inspect links free in your browser, or start a 7-day free trial of PhishLens Team for a shared review inbox.",
     ctaTitle: "Check suspicious links locally before anyone clicks.",
     ctaLead:
-      "Use PhishLens free in your browser, run the offline .eml Python CLI, or start a 7-day Team Pro trial.",
+      "Use PhishLens free in your browser, run the offline .eml Python CLI, or start a 7-day PhishLens Team trial.",
     ctaPrimaryHref: "/phishing-detector",
     ctaPrimaryLabel: "Open PhishLens",
   },
@@ -90,9 +90,9 @@ const PRODUCT_META: Record<
     videoLead:
       "See the Apache-2.0 Python CLI collect point-in-time EDR telemetry locally or over WinRM and compare up to 100 host scans tab-locally.",
     pricingEyebrow: "EndpointRadar (EDR) Plans",
-    pricingTitle: "Apache-2.0 CLI & 100-record workspace free, or scale with EDR Pro.",
+    pricingTitle: "Apache-2.0 CLI & local workspace free, or go managed.",
     pricingLead:
-      "Audit up to 100 endpoint JSON snapshots free in-browser, or preview EndpointRadar EDR Pro and the All-Tools Bundle with a 7-day free trial.",
+      "Audit endpoint JSON snapshots free in your browser, or start a 7-day free trial of EndpointRadar Managed (beta), a shared workspace for your devices' scans.",
     ctaTitle: "Audit workstation processes, sockets, and Windows posture today.",
     ctaLead:
       "Download the open-source Apache-2.0 Python CLI or open the free 100-record EndpointRadar (EDR) browser workspace.",
@@ -108,12 +108,12 @@ const PRODUCT_META: Record<
     videoLead:
       "See MyRecon across web (myrecon.xyz), Android 11+, and the scope-guarded Apache-2.0 Community CLI with clear attribution boundaries.",
     pricingEyebrow: "MyRecon Plans",
-    pricingTitle: "Free web & Android OSINT lookups, plus MyRecon Pro and bundle access.",
+    pricingTitle: "Free web & Android OSINT lookups. Paid plans on myrecon.xyz.",
     pricingLead:
-      "Start with MyRecon Free Web & Android or preview MyRecon Pro and the All-Tools Bundle with a 7-day free trial.",
+      "Start with MyRecon free on web and Android. MyRecon is a separate product with its own plans on myrecon.xyz.",
     ctaTitle: "Explore public domain, DNS, and digital footprint context.",
     ctaLead:
-      "Launch MyRecon on web or Android 11+, test scope-guarded TLS/CSP checks locally, or preview MyRecon Pro.",
+      "Launch MyRecon on web or Android 11+, or test scope-guarded TLS/CSP checks locally.",
     ctaPrimaryHref: "/myrecon",
     ctaPrimaryLabel: "Explore MyRecon",
   },
@@ -310,7 +310,6 @@ export default async function PromoSolutionPage({
             productId={page.productId}
             region="intl"
             allowRegionToggle={true}
-            includeBundleLink={true}
             headingLevel="h3"
           />
         </div>
@@ -370,7 +369,7 @@ export default async function PromoSolutionPage({
               </li>
               <li>
                 <Link href="/pricing" className="text-accent hover:underline">
-                  Full INR &amp; USD Pricing &amp; All-Tools Bundle{" "}
+                  Full INR &amp; USD pricing{" "}
                   <span aria-hidden="true">↗</span>
                 </Link>
               </li>

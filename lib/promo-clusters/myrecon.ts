@@ -322,9 +322,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, the MyRecon Android app supports Android 11+ alongside the `myrecon.xyz` web interface.",
       },
       {
-        question: "Does MyRecon Pro have a 7-day free trial?",
+        question: "Where are MyRecon's paid plans?",
         answer:
-          "Yes, MyRecon Free Web & Android is free, and MyRecon Pro (₹299/mo or US$3.99/mo) includes a 7-day trial preview.",
+          "MyRecon is free on web and Android. Its paid plans are sold separately on myrecon.xyz.",
       },
     ],
     relatedSlugs: ["public-attribution-limits-myrecon", "whois-timeline-myrecon", "android-mobile-osint-myrecon"],
@@ -404,9 +404,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, MyRecon Free Web & Android lets individuals check username and email exposure responsibly.",
       },
       {
-        question: "What does MyRecon Pro cost?",
+        question: "What do MyRecon's paid plans cost?",
         answer:
-          "MyRecon Pro is ₹299/month (INR) or US$3.99/month (USD) with a 7-day free trial, or included in the All-Tools Bundle.",
+          "See myrecon.xyz. MyRecon is billed separately and is not part of any BugSnaps plan.",
       },
     ],
     relatedSlugs: ["email-breach-triage-myrecon", "subdomain-passive-ip-myrecon", "executive-exposure-myrecon"],
@@ -652,7 +652,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can organizations use MyRecon alongside PhishLens for employee protection?",
         answer:
-          "Yes—both tools (plus MyPentest and EndpointRadar EDR) are available together in the All-Tools Bundle.",
+          "They are separate products: PhishLens is sold on bugsnaps.in and MyRecon on myrecon.xyz. There is no bundle.",
       },
     ],
     relatedSlugs: ["executive-exposure-myrecon", "corporate-security-osint-myrecon", "digital-footprint-cleanup-myrecon"],
@@ -1060,9 +1060,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, it reads X.509 handshake metadata (expiry, SANs, protocol) directly over TLS.",
       },
       {
-        question: "Is lookalike investigation available in MyRecon Pro?",
+        question: "Is lookalike investigation available in MyRecon?",
         answer:
-          "Yes, MyRecon Free supports core lookups and MyRecon Pro (₹299/mo or US$3.99/mo) unlocks pro research limits with a 7-day trial.",
+          "Yes. MyRecon's free tier supports core lookups; higher limits are on its paid plans at myrecon.xyz.",
       },
     ],
     relatedSlugs: ["brand-protection-osint-myrecon", "whois-timeline-myrecon", "tls-x509-cli-myrecon"],
@@ -1178,7 +1178,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Free Access + Pro Expansion",
         detail:
-          "Start immediately on MyRecon Free Web & Android, or preview MyRecon Pro (₹299/mo or US$3.99/mo) with a 7-day trial.",
+          "Start immediately on MyRecon free on web and Android. Paid plans are on myrecon.xyz.",
         signal: "Predictable individual and team pricing",
       },
       {
@@ -1221,12 +1221,12 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         question: "Do I need a paid plan to try MyRecon?",
         answer:
-          "No, MyRecon offers a free web and Android tier plus a 7-day free trial preview on MyRecon Pro.",
+          "No. MyRecon has a free web and Android tier; paid plans are on myrecon.xyz.",
       },
       {
-        question: "Can I bundle MyRecon Pro with MyPentest, PhishLens, and EndpointRadar?",
+        question: "Can I bundle MyRecon with MyPentest, PhishLens, and EndpointRadar?",
         answer:
-          "Yes, all four pro tools are included in the All-Tools Bundle on `/pricing`.",
+          "No. MyRecon is a separate product billed on myrecon.xyz; the BugSnaps tools are each sold on their own.",
       },
     ],
     relatedSlugs: ["android-mobile-osint-myrecon", "scope-cidr-guard-myrecon", "json-csv-exports-myrecon"],
@@ -1266,7 +1266,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Consistent Free & Pro Access",
         detail:
-          "Starts free on Android 11+ with optional MyRecon Pro capabilities.",
+          "Starts free on Android 11+ with optional paid plans on myrecon.xyz.",
         signal: "Accessible mobile research without enterprise gates",
       },
     ],
@@ -1634,9 +1634,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, `myrecon-cli` supports structured JSON output suitable for local tooling and archiving.",
       },
       {
-        question: "Can MyRecon Pro support larger research workflows?",
+        question: "Can MyRecon support larger research workflows?",
         answer:
-          "Yes, MyRecon Pro (₹299/mo or US$3.99/mo, 7-day trial) expands research usage beyond the free tier.",
+          "Yes. MyRecon's paid plans on myrecon.xyz expand usage beyond the free tier.",
       },
     ],
     relatedSlugs: ["web-toolkit-myrecon", "threat-intel-osint-myrecon", "tprm-vendor-risk-myrecon"],
@@ -1718,7 +1718,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         question: "Is there a bundle combining MyRecon with PhishLens and EndpointRadar?",
         answer:
-          "Yes, the All-Tools Bundle covers MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon in one discounted monthly plan.",
+          "No. MyRecon is billed separately on myrecon.xyz, and PhishLens and EndpointRadar are each sold on their own.",
       },
     ],
     relatedSlugs: ["multi-source-corroboration-myrecon", "public-attribution-limits-myrecon", "threat-intel-osint-myrecon"],
@@ -1798,9 +1798,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, via the zero-dependency Apache-2.0 `myrecon-cli` Python package.",
       },
       {
-        question: "Does MyRecon Pro have team-friendly pricing?",
+        question: "Does MyRecon have team-friendly pricing?",
         answer:
-          "MyRecon Pro is ₹299/mo or US$3.99/mo (with a 7-day trial), or included inside the All-Tools Bundle.",
+          "MyRecon is a separate product. Its paid plans are sold on myrecon.xyz, not on BugSnaps.",
       },
     ],
     relatedSlugs: ["threat-intel-osint-myrecon", "whois-timeline-myrecon", "cloudflare-doh-myrecon"],
@@ -2044,9 +2044,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "No—handle matches are leads only and must be corroborated with internal behavioral or technical evidence.",
       },
       {
-        question: "Does MyRecon Pro help scale abuse investigation volume?",
+        question: "Does MyRecon help scale abuse investigation volume?",
         answer:
-          "Yes, MyRecon Pro (₹299/mo or US$3.99/mo) expands capabilities with a 7-day trial.",
+          "Yes. MyRecon's paid plans on myrecon.xyz raise usage limits.",
       },
     ],
     relatedSlugs: ["brand-protection-osint-myrecon", "public-attribution-limits-myrecon", "lookalike-domain-myrecon"],
@@ -2126,9 +2126,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, run `python -m unittest discover -s open-source/community-tools/myrecon-cli/tests -v` locally.",
       },
       {
-        question: "How much is MyRecon Pro if I want extra research capacity?",
+        question: "Where do I get extra MyRecon research capacity?",
         answer:
-          "MyRecon Pro is ₹299/mo (INR) or US$3.99/mo (USD) with a 7-day free trial.",
+          "MyRecon is a separate product. Its paid plans are sold on myrecon.xyz, not on BugSnaps.",
       },
     ],
     relatedSlugs: ["web-toolkit-myrecon", "scope-cidr-guard-myrecon", "authorized-scope-myrecon"],
@@ -2373,9 +2373,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "No. MyRecon and MyPentest operate separately; engineers review their inventory and verify authorized targets independently via DNS TXT in MyPentest.",
       },
       {
-        question: "Can we get both MyRecon Pro and MyPentest Plus in one subscription?",
+        question: "Can we get both MyRecon and MyPentest in one subscription?",
         answer:
-          "Yes, the All-Tools Bundle on `/pricing` includes MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon with a 7-day free trial.",
+          "No. MyRecon is billed on myrecon.xyz and MyPentest on bugsnaps.in; each has its own plans.",
       },
       {
         question: "Where can teams read an attack surface inventory checklist?",
@@ -2487,7 +2487,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Businesses operating across India and APAC face heavy `.in`, `.co.in`, and regional TLD typosquatting alongside partner domains missing basic SPF or DMARC email authentication protections and expiring certificates.",
       context:
-        "MyRecon supports global and regional domain research on web (`myrecon.xyz`), Android 11+, and `myrecon-cli`—with transparent ₹299/mo INR and US$3.99/mo USD pricing, a 7-day free trial, and bundle savings. Security teams across India and APAC verify `.in` and `.co.in` registrar timelines, mail spoofing posture, and portal certificates cleanly.",
+        "MyRecon supports global and regional domain research on web (`myrecon.xyz`), Android 11+, and `myrecon-cli`—free to start, with paid plans on myrecon.xyz. Security teams across India and APAC verify `.in` and `.co.in` registrar timelines, mail spoofing posture, and portal certificates cleanly.",
     },
     keyChecks: [
       {
@@ -2523,7 +2523,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Choose INR or USD Plan When Scaling",
         detail:
-          "Start free or activate MyRecon Pro (₹299/mo / US$3.99/mo) or the All-Tools Bundle.",
+          "Start free, with paid plans on myrecon.xyz.",
       },
     ],
     remediationAndLimits: {
@@ -2535,9 +2535,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "Does MyRecon Pro support INR billing for teams in India?",
+        question: "Does MyRecon support INR billing for teams in India?",
         answer:
-          "Yes, MyRecon Pro is priced at ₹299/month in India or US$3.99/month internationally, with a 7-day free trial.",
+          "Yes. MyRecon's plans on myrecon.xyz can be paid in INR.",
       },
       {
         question: "Can we inspect `.in` and `.co.in` DNS/SPF records in `myrecon-cli`?",
@@ -2629,7 +2629,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can teams try all BugSnaps security tools together?",
         answer:
-          "Yes, the All-Tools Bundle gives access to MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon with a 7-day free trial.",
+          "No. MyRecon is billed separately on myrecon.xyz; MyPentest, PhishLens and EndpointRadar are each sold on their own.",
       },
     ],
     relatedSlugs: ["public-attribution-limits-myrecon", "osint-investigator-myrecon", "tls-x509-cli-myrecon"],

@@ -36,7 +36,7 @@ export function HomeProducts() {
           <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">Start with MyPentest as our flagship pentester, alongside PhishLens, EndpointRadar (EDR), and MyRecon—each with a 7-day free trial and local open-source tooling.</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
-          <Link href="/pricing" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-foreground">Compare pricing &amp; bundle</Link>
+          <Link href="/pricing" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-foreground">Compare pricing</Link>
           <Link href="/products" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent hover:underline">Explore all four products <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </div>
       </div>

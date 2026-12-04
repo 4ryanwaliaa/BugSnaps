@@ -52,9 +52,9 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "Compare up to 100 client endpoint records locally in `/endpointradar/app` without uploading sensitive telemetry.",
       },
       {
-        title: "Upgrade to EDR Pro for Managed Fleet Rollouts",
+        title: "Move to EndpointRadar Managed for Fleet Rollouts",
         detail:
-          "Unlock team retention and fleet-scale workflows with EndpointRadar EDR Pro or the All-Tools Bundle.",
+          "Collect your devices' scans in a shared workspace with EndpointRadar Managed (beta, 7-day free trial).",
       },
     ],
     remediationAndLimits: {
@@ -76,9 +76,9 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "The free browser workspace compares up to 100 imported JSON or SARIF 2.1.0 scan records locally in your tab.",
       },
       {
-        question: "Does EndpointRadar (EDR) support a 7-day free trial for EDR Pro?",
+        question: "Does EndpointRadar Managed have a 7-day free trial?",
         answer:
-          "Yes, preview EndpointRadar EDR Pro (₹799/mo or US$9.99/mo) locally with a 7-day free trial or via the All-Tools Bundle.",
+          "Yes. EndpointRadar Managed is ₹399/mo or US$3.99/mo (or ₹2,999 / US$29.99 a year) after a 7-day free trial.",
       },
     ],
     relatedSlugs: ["winrm-agentless-endpointradar-edr", "powershell-lolbin-endpointradar-edr", "defender-tamper-endpointradar-edr"],
@@ -242,7 +242,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "How is EndpointRadar (EDR) licensed?",
         answer:
-          "The local Python CLI (`open-source/endpointradar-edr/`) is Apache-2.0 open source, with EDR Pro team plans and a 7-day trial available.",
+          "The local Python CLI (`open-source/endpointradar-edr/`) is Apache-2.0 open source, with a managed workspace plan that has a 7-day free trial.",
       },
     ],
     relatedSlugs: ["registry-persistence-endpointradar-edr", "scheduled-tasks-endpointradar-edr", "windows-patch-lag-endpointradar-edr"],
@@ -464,7 +464,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         title: "Review Anomalies in Tab-Local Workspace",
         detail:
-          "Compare up to 100 store host records free or scale with EndpointRadar EDR Pro.",
+          "Compare up to 100 store host records free or move to EndpointRadar Managed.",
       },
     ],
     remediationAndLimits: {
@@ -1810,7 +1810,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "Yes, specify `--format json` for browser workspace comparison or `--format sarif` for SARIF 2.1.0.",
       },
       {
-        question: "Is SARIF export restricted to paid EDR Pro plans?",
+        question: "Is SARIF export restricted to the paid Managed plan?",
         answer:
           "No—it is built straight into the free Apache-2.0 open-source Python CLI.",
       },
@@ -1950,9 +1950,9 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "Drop up to 100 JSON scan files into the free EndpointRadar browser workspace.",
       },
       {
-        title: "Upgrade to EDR Pro for Managed Retention",
+        title: "Move to EndpointRadar Managed for Retention",
         detail:
-          "Move to EndpointRadar EDR Pro (₹799/mo or US$9.99/mo, 7-day trial) when teams need persistent managed consoles.",
+          "Move to EndpointRadar Managed (₹399/mo or US$3.99/mo, or yearly, after a 7-day free trial) when teams need a persistent shared workspace.",
       },
     ],
     remediationAndLimits: {
@@ -1969,9 +1969,9 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "Yes, importing and comparing up to 100 CLI JSON scan records in `/endpointradar/app` is free.",
       },
       {
-        question: "What does EndpointRadar EDR Pro add over the free tier?",
+        question: "What does EndpointRadar Managed add over the free tier?",
         answer:
-          "EDR Pro (₹799/mo or US$9.99/mo, with a 7-day free trial) adds managed team capabilities alongside full bundle integration.",
+          "EndpointRadar Managed (₹399/mo or US$3.99/mo, or ₹2,999 / US$29.99 a year, after a 7-day free trial) adds a shared workspace (beta) where enrolled devices upload their scans, with alerts and teammates. Automatic scheduled scans are still in beta.",
       },
       {
         question: "Do I need an internet connection to run the underlying CLI scans?",
@@ -2223,9 +2223,9 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "JSON captures exact timestamps, privilege warnings, and consistent fields across every sampled endpoint without manual screenshot errors.",
       },
       {
-        question: "Can we bundle EndpointRadar EDR Pro with MyPentest for pre-audit prep?",
+        question: "Can we use EndpointRadar with MyPentest for pre-audit prep?",
         answer:
-          "Yes, the All-Tools Bundle covers web/API pentesting, phishing triage, EDR posture, and OSINT in one plan.",
+          "Yes. They are sold separately: MyPentest covers web/API pentesting and EndpointRadar covers endpoint posture, each with its own 7-day free trial.",
       },
     ],
     relatedSlugs: ["legal-endpoint-endpointradar-edr", "standard-vs-admin-endpointradar-edr", "secure-boot-bitlocker-endpointradar-edr"],
@@ -2291,7 +2291,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Maintain golden baseline scans per department workstation image (engineering, finance, support) so outlier listening ports, Run keys, or patch lag jump out immediately.",
       scopeLimit:
-        "Tab-local browser storage caps free `/endpointradar/app` imports at 100 records; larger fleets can upgrade to EndpointRadar EDR Pro or diff structured JSON snapshots locally.",
+        "Tab-local browser storage caps free `/endpointradar/app` imports at 100 records; larger fleets can move to EndpointRadar Managed or diff structured JSON snapshots locally.",
     },
     faqs: [
       {
@@ -2363,9 +2363,9 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "Compare remote laptop posture records cleanly in the browser workspace.",
       },
       {
-        title: "Bundle With PhishLens & MyPentest",
+        title: "Pair With PhishLens & MyPentest",
         detail:
-          "Equip lean remote teams with all four security tools via the All-Tools Bundle.",
+          "Lean remote teams can add PhishLens and MyPentest; each is sold separately with its own 7-day free trial.",
       },
     ],
     remediationAndLimits: {
@@ -2387,9 +2387,9 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "Yes—PhishLens checks suspicious links before clicking, while EndpointRadar (EDR) inspects host processes, sockets, and persistence.",
       },
       {
-        question: "How much does EndpointRadar EDR Pro cost?",
+        question: "How much does EndpointRadar Managed cost?",
         answer:
-          "₹799/mo (INR) or US$9.99/mo with a 7-day free trial, or discounted inside the All-Tools Bundle.",
+          "₹399/mo or ₹2,999/year in India, or US$3.99/mo or US$29.99/year elsewhere, after a 7-day free trial.",
       },
     ],
     relatedSlugs: ["hybrid-office-endpointradar-edr", "contractor-laptop-endpointradar-edr", "firewall-drift-endpointradar-edr"],
@@ -2529,7 +2529,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         title: "Compare Full Fleet in `/endpointradar/app`",
         detail:
-          "Load up to 100 combined scans into the browser workspace or scale with EDR Pro.",
+          "Load up to 100 combined scans into the browser workspace or move to EndpointRadar Managed.",
       },
     ],
     remediationAndLimits: {
@@ -2548,7 +2548,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can hybrid teams upgrade to centralized managed features?",
         answer:
-          "Yes, EndpointRadar EDR Pro (₹799/mo or US$9.99/mo) includes a 7-day free trial.",
+          "Yes. EndpointRadar Managed (₹399/mo or US$3.99/mo, or yearly) starts with a 7-day free trial.",
       },
       {
         question: "Does EndpointRadar (EDR) require cloud internet access on the scanned workstation?",
@@ -2619,7 +2619,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Store SHA-256 FIM baseline manifests and exported scan reports on write-protected or off-host media so local host compromise cannot silently alter integrity records across isolated OT or lab endpoints.",
       scopeLimit:
-        "Managed cloud features in EndpointRadar EDR Pro require network connectivity, whereas the Apache-2.0 Python CLI and `fim` checks operate 100% offline in air-gapped environments.",
+        "Managed cloud features in EndpointRadar Managed require network connectivity, whereas the Apache-2.0 Python CLI and `fim` checks operate 100% offline in air-gapped environments.",
     },
     faqs: [
       {
@@ -2794,12 +2794,12 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can consultants compare tester laptop posture across a team?",
         answer:
-          "Yes, import up to 100 JSON records into `/endpointradar/app` free or use EndpointRadar EDR Pro.",
+          "Yes, import up to 100 JSON records into `/endpointradar/app` free or use EndpointRadar Managed.",
       },
       {
-        question: "Is there an All-Tools Bundle covering EndpointRadar and MyPentest together?",
+        question: "Is there a bundle covering EndpointRadar and MyPentest together?",
         answer:
-          "Yes, the All-Tools Bundle includes MyPentest Plus, PhishLens Team Pro, EndpointRadar EDR Pro, and MyRecon Pro with a 7-day trial.",
+          "No. Each tool is sold on its own, each paid plan with its own 7-day free trial.",
       },
     ],
     relatedSlugs: ["legacy-smb-service-endpointradar-edr", "fim-sha256-endpointradar-edr", "multi-host-diff-endpointradar-edr"],

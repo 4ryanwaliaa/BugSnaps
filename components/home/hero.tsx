@@ -89,8 +89,8 @@ export function HomeHero() {
             <Link href="/myrecon" className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 hover:border-white/25 hover:text-foreground">
               MyRecon
             </Link>
-            <Link href="/pricing#bundle-title" className="rounded-full border border-coral/30 bg-coral/10 px-2.5 py-1 text-coral hover:border-coral/50">
-              7-day trials &amp; bundle
+            <Link href="/pricing" className="rounded-full border border-coral/30 bg-coral/10 px-2.5 py-1 text-coral hover:border-coral/50">
+              7-day free trials
             </Link>
             <Link href="/open-source" className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 hover:border-white/25 hover:text-foreground">
               Open source

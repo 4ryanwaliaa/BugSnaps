@@ -156,15 +156,14 @@ export default function SaasPenetrationTestingPage() {
         <SectionTitle
           id="pricing-title"
           eyebrow="MyPentest Plans"
-          title="Start free, then scale with one-time scan packs or the All-Tools Bundle."
-          lead="Free tier includes 1 scan/month (up to 15 URLs). Upgrade with Plus, Operator, or bundle all four BugSnaps tools with a 7-day trial."
+          title="Start free, then try MyPentest Monthly free for 7 days."
+          lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 7-day free trial, then 10 scans a month with every finding shown."
         />
         <div className="mt-8">
           <ProductPricingStrip
             productId="mypentest"
             region="intl"
             allowRegionToggle={true}
-            includeBundleLink={true}
             headingLevel="h3"
           />
         </div>

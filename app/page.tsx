@@ -12,7 +12,7 @@ import { HomeWhy } from "@/components/home/why";
 import { HomeResearch } from "@/components/home/research";
 import { HomeSafety, HomeScanClosing, HomeScanPrompt } from "@/components/home/scan-start";
 import { LegacyHashRedirect } from "@/components/home/legacy-hash-redirect";
-import { AllToolsBundleCard } from "@/components/pricing";
+import { ToolPriceList } from "@/components/pricing";
 import { imageObjectJsonLd, pageMetadata } from "@/lib/site";
 import { recentAdvisoryPosts } from "@/lib/articles/recent-advisories";
 
@@ -94,11 +94,11 @@ export default function Home() {
         <SectionTitle
           id="suite-bundle-title"
           eyebrow="Pricing, trials & open source"
-          title="Start a 7-day free trial or bundle all four tools."
-          lead="Try MyPentest, PhishLens, EndpointRadar (EDR), and MyRecon individually with a 7-day local preview, combine all four in the discounted All-Tools Bundle, or run our Apache-2.0 community tooling."
+          title="Every tool has a free tier and a 7-day free trial."
+          lead="MyPentest, PhishLens and EndpointRadar (EDR) each start with a 7-day free trial, then a monthly price. MyRecon is a separate product with its own plans. You can also run our Apache-2.0 community tooling."
           className="mb-10"
         />
-        <AllToolsBundleCard region="intl" allowRegionToggle={true} headingLevel="h3" />
+        <ToolPriceList region="intl" />
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
           <Link href="/pricing" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
             View per-tool pricing &amp; 7-day trials <ArrowRight className="h-4 w-4" aria-hidden="true" />

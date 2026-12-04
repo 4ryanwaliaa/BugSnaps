@@ -8,18 +8,29 @@ function scopedDb(app: ReturnType<typeof initializeApp>) {
   const db = getDatabase(app);
   return {ref: (path = "") => db.ref(path ? `endpointRadar/${path}` : "endpointRadar")};
 }
+// The one read outside /endpointRadar: the paid plan the MyPentest engine
+// grants at entitlements/{uid}/endpointradar from the provider's own record
+// (Razorpay or PayPal) of a trial or subscription.
+function entitlementReader(app: ReturnType<typeof initializeApp>) {
+  const db = getDatabase(app);
+  return async (firebaseUid: string): Promise<boolean> => {
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(firebaseUid)) return false;
+    const until = (await db.ref(`entitlements/${firebaseUid}/endpointradar/until`).get()).val();
+    return typeof until === "number" && until > Date.now();
+  };
+}
 export function server() {
   // Explicit local-only emulators; production can never use this bypass.
   if (process.env.NODE_ENV !== "production" && process.env.ENDPOINTRADAR_ALLOW_EMULATOR === "true" && process.env.FIREBASE_AUTH_EMULATOR_HOST && process.env.FIREBASE_DATABASE_EMULATOR_HOST) {
     const app = getApps().find(a => a.name === "endpoint-radar") ?? initializeApp({projectId: "demo-endpointradar", databaseURL: "https://demo-endpointradar-default-rtdb.firebaseio.com"}, "endpoint-radar");
-    return {auth: getAuth(app), db: scopedDb(app)};
+    return {auth: getAuth(app), db: scopedDb(app), entitled: entitlementReader(app)};
   }
   const json = process.env.ENDPOINTRADAR_SERVICE_ACCOUNT_JSON;
   const databaseURL = process.env.ENDPOINTRADAR_DATABASE_URL;
   if (!json || !databaseURL || process.env.ENDPOINTRADAR_DATABASE_LOCKED !== "true") throw new HttpError(503, "Managed workspace is not configured.");
   if (!/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.firebasedatabase\.app$/i.test(databaseURL) && !/^https:\/\/[a-z0-9-]+\.firebaseio\.com$/i.test(databaseURL)) throw new HttpError(503, "Managed workspace database configuration is invalid.");
   const app = getApps().find(a => a.name === "endpoint-radar") ?? initializeApp({ credential: cert(JSON.parse(json)), databaseURL }, "endpoint-radar");
-  return { auth: getAuth(app), db: scopedDb(app) };
+  return { auth: getAuth(app), db: scopedDb(app), entitled: entitlementReader(app) };
 }
 export class HttpError extends Error { constructor(public status: number, message: string) { super(message); } }
 export function replyError(error: unknown) {
@@ -53,6 +64,11 @@ export function secretMatches(secret: string, hash: string) {
 export function randomSecret() { return randomBytes(32).toString("base64url"); }
 export function boundedName(v: unknown, label: string) { if (typeof v !== "string" || !v.trim() || v.trim().length > 100) throw new HttpError(400, `${label} must be 1 to 100 characters.`); return v.trim(); }
 export function interval(v: unknown) { if (!Number.isInteger(v) || Number(v) < 15 || Number(v) > 10080) throw new HttpError(400, "Interval must be 15 to 10080 minutes."); return Number(v); }
+export const PLAN_REQUIRED = "EndpointRadar Managed needs an active plan. Start the 7-day free trial or renew it on this page.";
+/** Managed workspaces are a paid feature: the payer is the workspace's billing owner (its creator). */
+export async function requirePlan(firebaseUid: string) {
+  if (!(await server().entitled(firebaseUid))) throw new HttpError(402, PLAN_REQUIRED);
+}
 export async function membership(wid: string, userId: string, admin = false) {
   requireId(wid); const {db} = server(); const role = (await db.ref(`workspaces/${wid}/access/members/${digest(userId)}/role`).get()).val();
   if (role !== "admin" && role !== "viewer") throw new HttpError(404, "Workspace not found.");
