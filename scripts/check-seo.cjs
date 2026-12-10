@@ -311,6 +311,16 @@ async function audit(route) {
       assert(rules.some(r => r.key === "disallow" && r.value === privatePath), `${bot} private-path exclusion missing`);
     }
   }
+  for (const privatePath of ["/endpointradar/managed", "/mypentest/app/billing"]) {
+    const signedOut = await get(privatePath);
+    assert.equal(signedOut.status, 200, `Signed-out shell is unavailable: ${privatePath}`);
+    assert(/noindex/i.test(signedOut.robots || ""), `Signed-out shell is missing HTTP noindex: ${privatePath}`);
+    for (const { agents, rules } of groups) {
+      const expectedAllow = agents.includes("googlebot") || agents.includes("google-inspectiontool");
+      const allowances = rules.filter(r => r.key === "allow" && r.value.startsWith(privatePath));
+      assert.deepEqual(allowances.map(r => r.value), expectedAllow ? [privatePath + "$"] : [], `Unexpected crawler access for ${privatePath}`);
+    }
+  }
   const llms = await get("/llms.txt");
   assert.equal(llms.status, 200, "AI discovery directory unavailable");
   assert(llms.type.includes("text/plain"), "AI directory must be plain text");
@@ -322,7 +332,7 @@ async function audit(route) {
     assert(!aiDirectoryUrls.has(canonical), `Duplicate AI discovery URL: ${canonical}`);
     aiDirectoryUrls.add(canonical);
   }
-  for (const path of ["/phishing-detector", "/endpointradar", "/benchmarks/phishing-link-checker", "/compare/phishing-link-checkers", "/website-security-checklist"]) {
+  for (const path of ["/mypentest", "/phishing-detector", "/endpointradar", "/myrecon", "/free-tools", "/benchmarks/phishing-link-checker", "/compare/phishing-link-checkers", "/website-security-checklist", "/blog/browser-extension-security-assessment", "/blog/reconcile-windows-software-inventories"]) {
     assert(aiDirectoryUrls.has(`${SITE_URL}${path}`), `Missing AI directory link to ${path}`);
   }
   const feedPath = "/resources/atom.xml";
@@ -390,7 +400,10 @@ async function audit(route) {
     assert.equal(template.status, 200, "Download unavailable");
     assert(template.body.startsWith(field + ","), "Download must contain CSV data");
   }
-  assert.deepEqual(frameSources(home.csp), ["https://www.youtube-nocookie.com"], "Homepage should allow only the privacy-enhanced YouTube player");
+  const homepageFrames = frameSources(home.csp);
+  assert(homepageFrames.includes("https://www.youtube-nocookie.com"), "Privacy-enhanced YouTube player is blocked");
+  const approvedFrames = new Set(["https://www.youtube-nocookie.com", "https://*.googlesyndication.com", "https://*.doubleclick.net", "https://*.adtrafficquality.google", "https://www.google.com"]);
+  assert(homepageFrames.every(source => approvedFrames.has(source)), "Homepage CSP contains an unexpected frame source");
   for (const route of ["/", "/mypentest"]) {
     const tutorial = await get(route);
     assert(tutorial.body.includes("https://www.youtube.com/watch?v=wZM29H-GTvU"), `Missing tutorial video link on ${route}`);

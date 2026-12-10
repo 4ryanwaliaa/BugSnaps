@@ -40,6 +40,7 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
         { label: "PhishLens", href: "/phishing-detector" },
         { label: "EndpointRadar (EDR)", href: "/endpointradar" },
         { label: "MyRecon", href: "/myrecon" },
+        { label: "Free security tools", href: "/free-tools" },
         { label: "Free website security check", href: "/free-website-security-check" },
         { label: "Security headers checker", href: "/security-headers-checker" },
         { label: "SPF & DMARC checker", href: "/spf-dmarc-checker" },

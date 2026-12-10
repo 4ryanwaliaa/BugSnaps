@@ -1,6 +1,6 @@
 import type { Post } from "@/lib/blog";
 
-const consoleLink = { label: "Open the EndpointRadar network console", href: "/endpointradar/network" };
+const consoleLink = { label: "Open the EndpointRadar network console", href: "/endpointradar-console/index.html" };
 const wifiExample = { label: "Download the fictional Wi-Fi client list (CSV)", href: "/downloads/endpointradar/examples/wifi-clients.csv" };
 const captureExample = { label: "Download the two-packet example (PCAP)", href: "/downloads/endpointradar/examples/two-packets.pcap" };
 const defaults = { productId: "endpointradar" as const, author: "BugSnaps", published: "2026-12-04", readingMinutes: 1 };

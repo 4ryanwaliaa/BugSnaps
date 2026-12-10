@@ -1,9 +1,10 @@
 import Link from "@/components/site/content-link";
 import { Section } from "@/components/site/page-parts";
+import { endpointResearchPosts } from "@/lib/articles/endpoint-research";
 import { productWorkflowPosts } from "@/lib/articles/product-workflows";
 
 export function ProductReading({ productId }: { productId: "endpointradar" | "phishlens" | "myrecon" }) {
-  const articles = productWorkflowPosts.filter((article) => article.productId === productId);
+  const articles = [...endpointResearchPosts, ...productWorkflowPosts].filter((article) => article.productId === productId);
   const title = { endpointradar: "Windows endpoint security guides", phishlens: "Phishing link assessment guides", myrecon: "Digital footprint and breach exposure guides" }[productId];
   return (
     <Section labelledBy={`${productId}-reading`} className="border-t border-white/10">

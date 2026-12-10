@@ -19,6 +19,7 @@ const CORE_STATIC_ROUTES = new Set([
   "/",
   "/products",
   "/pricing",
+  "/free-tools",
   "/services",
   "/compare",
   "/resources",

@@ -29,6 +29,7 @@ const names = new Map<string, string>([
   ["/mypentest/php2shell", "How MyPentest Checks for PHP2Shell (CVE-2026-109618 & CVE-2026-109619)"],
   ["/products", "Security Tools: MyPentest, PhishLens, EndpointRadar & MyRecon"],
   ["/pricing", "MyPentest Plans and Pricing"],
+  ["/free-tools", "Free Security Tools"],
   ["/services", "Security Testing Services"],
   ["/penetration-testing", "Manual Penetration Testing Services"],
   ["/web-application-pentesting", "Web Application Penetration Testing Service"],

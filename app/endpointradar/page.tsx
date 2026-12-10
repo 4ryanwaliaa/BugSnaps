@@ -95,7 +95,7 @@ export default async function EndpointRadarPage({
               <SketchUnderline className="mt-3 h-8 w-48" />
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Explore a device map, review a router client list, or inspect a saved packet capture privately in your browser. Open a posture report to investigate process activity, firewall settings and endpoint changes.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/endpointradar/network" className="inline-flex h-12 items-center rounded-full bg-teal-300 px-6 text-sm font-semibold text-zinc-950 hover:bg-teal-200">Open network console</a>
+              <a href="/endpointradar-console/index.html" className="inline-flex h-12 items-center rounded-full bg-teal-300 px-6 text-sm font-semibold text-zinc-950 hover:bg-teal-200">Open network console</a>
               <a href="/endpointradar/app" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
               {managedReady && <a href="/endpointradar/managed" className="inline-flex h-12 items-center gap-2 rounded-full border border-blue-400/30 px-6 text-sm font-semibold text-blue-200 hover:bg-blue-500/10">Manage clients <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
               <Link href="/open-source#edr-package" className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">Open-source EDR package <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>

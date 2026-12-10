@@ -1,3 +1,5 @@
+import { readCookieConsent } from "@/lib/cookie-consent";
+
 /**
  * Bounded funnel events for Google Analytics.
  *
@@ -8,6 +10,8 @@
  */
 
 export type FunnelEvent =
+  | "navigation_product_click"
+  | "mypentest_start_click"
   | "scan_cta_submit"
   | "security_check_submit"
   | "security_check_result"
@@ -17,7 +21,7 @@ export type FunnelEvent =
 type Params = Record<string, string | number | boolean>;
 
 export function trackEvent(name: FunnelEvent, params: Params = {}): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || readCookieConsent() !== "all") return;
   const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
   if (typeof gtag !== "function") return;
   try {

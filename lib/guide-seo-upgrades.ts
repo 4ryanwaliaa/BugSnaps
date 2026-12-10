@@ -137,13 +137,15 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
     ],
   },
   "lookalike-domain-triage": {
-    title: "Lookalike Domain Triage & Phishing URL Check",
+    title: "Check Lookalike Domains in Delivery and Retail Links",
     description:
-      "How to verify a suspected lookalike domain (such as courier or retail delivery links like Shadowfax, Xpressbees, or Ajio) safely using PhishLens.",
+      "Received a suspicious Shadowfax, Xpressbees, or AJIO message? Check the link’s real domain and verify the shipment or order through a trusted channel.",
+    updated: "2026-12-08",
     quickFacts: [
       { label: "First safety rule", value: "Do not open the unfamiliar link directly; inspect the raw URL text locally in PhishLens (/phishing-detector)." },
       { label: "Common impersonation targets", value: "Courier parcel updates (Shadowfax, Xpressbees), retail refund lures (Ajio), and workspace sign-in pages." },
-      { label: "Signals to compare", value: "Registrable base domain right before the TLD, hyphenated suffixes, Punycode (xn--), and RDAP registration age." },
+      { label: "Signals to compare", value: "Compare the registrable domain, spelling, Punycode (xn--) and available registration records. A trusted-looking word elsewhere in the URL does not establish its owner." },
+      { label: "Refund or delivery fee", value: "Check the order in the official app or use contact information you already trust. Leave payment, OTP and account information out of the message and its link." },
     ],
     readNext: [
       { label: "Check a suspicious link free with PhishLens", href: "/phishing-detector" },
@@ -400,6 +402,10 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
   },
   "windows-software-inventory-review": {
     title: "Windows Software Inventory: List Installed Apps",
+    readNext: [{ label: "Reconcile Windows software inventories", href: "/blog/reconcile-windows-software-inventories" }],
+  },
+  "edge-extension-permission-review": {
+    readNext: [{ label: "Browser extension security assessment worked review", href: "/blog/browser-extension-security-assessment" }],
   },
   "windows-local-administrator-review": {
     title: "Windows Local Administrator Privilege Review",
@@ -415,8 +421,18 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
       "Plan a representative Windows endpoint backup restore test, verify recovered files and permissions, and document recovery times and gaps.",
   },
   "windows-device-inventory-reconciliation": {
-    title: "Reconcile Windows Endpoint Asset Inventories",
-    readNext: [{ label: "Calculate EDR coverage from device inventory", href: "/blog/calculate-edr-coverage-from-device-inventory" }],
+    title: "Reconcile EDR Enrollment and Windows Device Inventory",
+    description: "Match EDR enrollment to your active Windows device inventory. Account for duplicate registrations, stale sensors, missing devices, and coverage exceptions.",
+    updated: "2026-12-08",
+    quickFacts: [
+      { label: "Start with the device list", value: "Use active devices that require protection as the denominator. Record the scope and reporting cutoff before comparing exports." },
+      { label: "Match on stable identity", value: "Use a documented device ID or a second identifier after rebuilds and hostname reuse." },
+      { label: "Check reporting health", value: "A registration counts toward healthy coverage only when it matches an in-scope device and meets the chosen sensor-health and last-contact criteria." },
+    ],
+    readNext: [
+      { label: "Calculate EDR coverage from device inventory", href: "/blog/calculate-edr-coverage-from-device-inventory" },
+      { label: "Compare local and central software inventory", href: "/blog/reconcile-windows-software-inventories" },
+    ],
   },
   "device-compliance-and-conditional-access": {
     title: "Device Compliance & Conditional Access Checks",

@@ -165,8 +165,8 @@ async function runTier1(ctx) {
         continue;
       }
       const nf = entry.navFooter || extractNavAndFooter(entry.res.body, client.canonicalOrigin);
-      const headerOrNav = new Set([...nf.headerPaths, ...nf.navPaths]);
-      for (const reqRoute of ["/products", "/mypentest", "/pricing"]) {
+      const headerOrNav = nf.headerPaths;
+      for (const reqRoute of ["/products", "/mypentest", "/pricing", "/free-tools", "/services", "/resources", "/contact", "/mypentest/app/new"]) {
         if (!headerOrNav.has(reqRoute)) {
           fail(route, `Navbar/header missing required link ${reqRoute}`);
         }
@@ -178,8 +178,10 @@ async function runTier1(ctx) {
       if (!hasAllFourOrProductsHub) {
         fail(route, "Navbar/header must promote discovery across PhishLens, EndpointRadar, and MyRecon");
       }
-      if (!headerOrNav.has("/open-source") && !headerOrNav.has("/community")) {
-        fail(route, "Navbar/header missing /open-source or /community link");
+      for (const secondaryPath of ["/compare", "/open-source", "/community"]) {
+        if (headerOrNav.has(secondaryPath) || !nf.footerPaths.has(secondaryPath)) {
+          fail(route, `Expected ${secondaryPath} in the footer only`);
+        }
       }
     }
   });

@@ -24,7 +24,7 @@ export const PRODUCT_VIDEOS: Record<ProductVideoId, ProductVideoAsset> = {
     captionsSrc: "/videos/mypentest/mypentest-captions.vtt",
     title: "MyPentest: Automated Web Application Penetration Testing",
     description:
-      "60-second overview of MyPentest by BugSnaps: verify domain ownership via DNS, run 56 automated security checks across web, API, auth, and config, and export CVSS-scored evidence reports.",
+      "Watch MyPentest verify domain ownership, run automated web and API security checks, and export a report with evidence and severity scores.",
     durationIso: "PT1M",
     uploadDate: "2026-10-08T00:00:00+05:30",
     aspectRatio: "16:9",
@@ -37,7 +37,7 @@ export const PRODUCT_VIDEOS: Record<ProductVideoId, ProductVideoAsset> = {
     captionsSrc: "/videos/phishlens/phishlens-captions.vtt",
     title: "PhishLens: Inspect Suspicious Links Before You Click",
     description:
-      "42-second walkthrough of PhishLens: inspect suspicious URLs locally in your browser without visiting the destination, review batch links, and export evidence reports.",
+      "Watch PhishLens inspect suspicious URLs without opening the destination, review a batch of links, and export a redacted evidence report.",
     durationIso: "PT42S",
     uploadDate: "2026-10-29T00:00:00+05:30",
     aspectRatio: "16:9",
@@ -50,7 +50,7 @@ export const PRODUCT_VIDEOS: Record<ProductVideoId, ProductVideoAsset> = {
     captionsSrc: "/videos/endpointradar/endpointradar-captions.vtt",
     title: "EndpointRadar: Windows Endpoint Security & EDR Posture Scanner",
     description:
-      "43-second overview of EndpointRadar for individuals and IT teams: run local or WinRM Windows checks, review antivirus and firewall posture, and prioritize remediation.",
+      "Watch EndpointRadar run Windows checks locally or over WinRM, review antivirus and firewall posture, and find issues that need follow-up.",
     durationIso: "PT43S",
     uploadDate: "2026-10-29T00:00:00+05:30",
     aspectRatio: "16:9",

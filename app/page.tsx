@@ -88,6 +88,9 @@ export default function Home() {
             { path: "/open-source", title: "Open-source EDR & community CLI", text: "Inspect Apache-2.0 source code and run local Python/Node community editions for EndpointRadar EDR, PhishLens, MyRecon, and MyPentest." },
           ].map((item) => <LinkCard key={item.path} {...item} />)}
         </div>
+        <Link href="/free-tools" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
+          Browse all free security tools <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
       </Section>
 
       <Section labelledBy="suite-bundle-title" className="border-t border-white/5 bg-surface/30">

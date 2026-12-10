@@ -29,10 +29,13 @@ export const inventoryAndNetworkPosts: Post[] = [
     title: "How to calculate EDR coverage from device inventory",
     description: "Divide active devices with a healthy sensor by all devices requiring EDR. See how stale sensors and duplicate registrations change the result.",
     published: "2026-12-04",
+    updated: "2026-12-08",
     author: "BugSnaps",
     readingMinutes: 2,
     body: [
       { type: "p", text: "Start with the active devices that require endpoint protection. Match each device to a current, healthy EDR sensor, then divide the number of matched devices by the number in scope." },
+      { type: "h2", text: "How to match the two exports" },
+      { type: "p", text: "Take the EDR and asset exports at the same cutoff. Group duplicate registrations under each stable device ID and keep the newest corroborated record. Check for both enrollment and recent sensor health before counting an asset as covered. Record approved exclusions and attach an owner to every unmatched active asset." },
       { type: "h2", text: "Why 100 console records can mean 92% coverage" },
       { type: "p", text: "Suppose your asset owner confirms 100 active laptops. Your EDR export also has 100 rows. After matching stable device identifiers, you find the following fictional breakdown." },
       { type: "table", caption: "Reconciliation at a single reporting cutoff", head: ["Console rows", "Finding", "Contribution to covered laptops"], rows: [

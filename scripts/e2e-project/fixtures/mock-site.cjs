@@ -163,10 +163,12 @@ function renderLayout({ route, title, description, bodyHtml, jsonLd = [], noinde
       <a href="/phishing-detector">PhishLens</a>
       <a href="/endpointradar">EndpointRadar</a>
       <a href="/myrecon">MyRecon</a>
-      <a href="/solutions">Solutions</a>
       <a href="/pricing">Pricing</a>
-      <a href="/open-source">Open Source</a>
-      <a href="/community">Community</a>
+      <a href="/free-tools">Free Tools</a>
+      <a href="/services">Services</a>
+      <a href="/resources">Resources</a>
+      <a href="/contact">Contact</a>
+      <a href="/mypentest/app/new">Run MyPentest free</a>
     </nav>
   </header>
   <main>
@@ -182,6 +184,7 @@ function renderLayout({ route, title, description, bodyHtml, jsonLd = [], noinde
       <a href="/pricing">Pricing</a>
       <a href="/open-source">Open Source</a>
       <a href="/community">Community</a>
+      <a href="/compare">Comparisons</a>
       <a href="/site-map">Site Map</a>
     </nav>
   </footer>
@@ -424,6 +427,11 @@ async function startMockSite(mutation = null) {
     "/community",
     "/solutions",
     "/site-map",
+    "/free-tools",
+    "/services",
+    "/resources",
+    "/contact",
+    "/compare",
     "/guides/free-agentless-edr-vs-windows-security-assessment",
   ];
 
@@ -941,6 +949,12 @@ async function startMockSite(mutation = null) {
         ],
       });
       sendHtml(200, html);
+      return;
+    }
+
+    if (["/free-tools", "/services", "/resources", "/contact", "/compare"].includes(pathname)) {
+      const heading = pathname.slice(1).replace("-", " ");
+      sendHtml(200, renderLayout({ route: pathname, title: `${heading} | BugSnaps`, description: `Browse BugSnaps ${heading} and find a starting point for your security review.`, bodyHtml: `<h1>${heading}</h1>` }));
       return;
     }
 

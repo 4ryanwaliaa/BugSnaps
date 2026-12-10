@@ -38,6 +38,7 @@ import { recentBreachPosts } from "@/lib/articles/recent-breaches";
 import { inventoryAndNetworkPosts } from "@/lib/articles/inventory-and-network";
 import { endpointCommunityPosts } from "@/lib/articles/endpoint-community";
 import { searchIntentPosts } from "@/lib/articles/search-intent";
+import { endpointResearchPosts } from "@/lib/articles/endpoint-research";
 
 /** Words in a block, counted the way a reader sees them. */
 function blockWords(block: Block): number {
@@ -283,6 +284,7 @@ export const vulnerabilityPosts: Post[] = [
 export const posts: Post[] = [
   ...endpointCommunityPosts,
   ...inventoryAndNetworkPosts,
+  ...endpointResearchPosts,
   ...searchIntentPosts,
   ...recentBreachPosts,
   ...productWorkflowPosts,

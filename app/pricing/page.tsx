@@ -31,7 +31,7 @@ const endpointYearly = both(ER_TIER.yearlyInrPaise ?? 0, ER_TIER.yearlyUsdCents 
 
 export const metadata: Metadata = pageMetadata({
   title: "Security Tools & MyPentest Pricing",
-  description: `7-day free trials on every BugSnaps plan: MyPentest ${monthlyInr} / ${monthlyUsd} a month, PhishLens Team ${phishlensPrice} a month, EndpointRadar Managed ${endpointMonthly} a month or ${endpointYearly} a year.`,
+  description: "Compare MyPentest, PhishLens Team, and EndpointRadar Managed plans in INR and USD. See free options, pricing, and 7-day trial terms.",
   path: "/pricing",
 });
 

@@ -1,18 +1,24 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
+const blockedPaths = ["/mypentest/app", "/mypentest/api", "/endpointradar/app", "/endpointradar/managed", "/endpointradar/api", "/api/"];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        // The signed-in application and its API are not content to index.
-        disallow: ["/mypentest/app", "/mypentest/api", "/endpointradar/app", "/endpointradar/managed", "/endpointradar/api", "/api/"],
+        disallow: blockedPaths,
+      },
+      {
+        userAgent: ["Googlebot", "Google-InspectionTool"],
+        // These two signed-out shells need to be fetched to expose their noindex.
+        allow: ["/", "/endpointradar/managed$", "/mypentest/app/billing$"],
+        disallow: blockedPaths,
       },
       {
         userAgent: [
-          "Googlebot",
           "Googlebot-Image",
           "Bingbot",
           "BingPreview",
@@ -49,7 +55,7 @@ export default function robots(): MetadataRoute.Robots {
           "Omgilibot",
         ],
         allow: "/",
-        disallow: ["/mypentest/app", "/mypentest/api", "/endpointradar/app", "/endpointradar/managed", "/endpointradar/api", "/api/"],
+        disallow: blockedPaths,
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
