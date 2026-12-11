@@ -166,26 +166,28 @@ function validateSchemaNode(route, d, mainText) {
     }
   }
 }
-async function get(route) {
-  const response = await fetch(new URL(route, base), { redirect: "manual", signal: AbortSignal.timeout(30000) });
+async function get(route, headers) {
+  const response = await fetch(new URL(route, base), { headers, redirect: "manual", signal: AbortSignal.timeout(30000) });
   return { status: response.status, type: response.headers.get("content-type") || "", robots: response.headers.get("x-robots-tag") || "", csp: response.headers.get("content-security-policy") || "", body: await response.text() };
 }
 async function audit(route) {
   try {
-    const response = await get(route), html = response.body;
+    const response = await get(route, { "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" });
+    const html = response.body;
     if (response.status !== 200) { fail(route, `HTTP ${response.status}`); return; }
     if (!response.type.includes("text/html")) fail(route, "Expected HTML");
-    const title = text(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
-    const description = meta(html, "description");
-    const canonical = [...html.matchAll(/<link\b[^>]*>/gi)].map((m) => attributes(m[0])).find((a) => a.rel === "canonical")?.href;
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] || "";
+    const title = text(head.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "");
+    const description = meta(head, "description");
+    const canonical = [...head.matchAll(/<link\b[^>]*>/gi)].map((m) => attributes(m[0])).find((a) => a.rel === "canonical")?.href;
     const correct = route === "/" ? SITE_URL : SITE_URL + route;
     const enforceSnippet = isBlogRoute(route) ? strictBlog : isCatalogDynamicRoute(route) ? strictCatalog : true;
-    if (!title) fail(route, "Missing title");
+    if (!title) fail(route, "Missing title in the HTML head");
     else {
       if (titles.has(title)) fail(route, `Duplicate title with ${titles.get(title)}`); else titles.set(title, route);
       if (title.length > 65) checkLength(route, `Title exceeds 65 chars (${title.length}): ${title}`, enforceSnippet);
     }
-    if (!description || description.length < 40) fail(route, "Missing or empty description");
+    if (!description || description.length < 40) fail(route, "Missing or incomplete description in the HTML head");
     else {
       if (descriptions.has(description)) fail(route, `Duplicate description with ${descriptions.get(description)}`); else descriptions.set(description, route);
       const minDesc = LEGAL_ROUTES.has(route) ? 70 : 110;
@@ -193,7 +195,7 @@ async function audit(route) {
         checkLength(route, `Description length ${description.length} outside ${minDesc}-165 chars`, enforceSnippet);
       }
     }
-    if (canonical !== correct) fail(route, `Canonical is ${canonical || "missing"}`);
+    if (canonical !== correct) fail(route, `Canonical in the HTML head is ${canonical || "missing"}`);
     const ogImage = meta(html, "og:image");
     if (meta(html, "og:url") !== correct || !ogImage) fail(route, "Missing or incorrect social metadata");
     if (ogImage && !ogImage.startsWith("data:")) {
@@ -202,7 +204,9 @@ async function audit(route) {
         if (ogUrl.origin === SITE_URL) addAsset(ogUrl.pathname + ogUrl.search, route);
       } catch { /* invalid URL caught elsewhere */ }
     }
-    if (/noindex/i.test([meta(html, "robots"), meta(html, "googlebot"), response.robots].filter(Boolean).join(","))) fail(route, "Public page marked noindex");
+    const robotsDirectives = [meta(html, "robots"), meta(html, "googlebot"), response.robots].filter(Boolean).join(",");
+    if (/\bnoindex\b/i.test(robotsDirectives)) fail(route, "Public page marked noindex");
+    if (/\b(?:nosnippet|max-snippet\s*:\s*0)\b/i.test(robotsDirectives)) fail(route, "Public page blocks text snippets");
     const cleanedHtml = html
       .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
       .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")

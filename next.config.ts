@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { HTML_LIMITED_BOT_UA_RE } from "next/dist/shared/lib/router/utils/html-bots";
 
 /*
  * Security headers, redirects and canonical-host handling.
@@ -146,6 +147,9 @@ const mypentestHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Regional pricing makes the product pages dynamic. Send search metadata
+  // in the initial head for Googlebot alongside Next.js's existing bot patterns.
+  htmlLimitedBots: new RegExp(`${HTML_LIMITED_BOT_UA_RE.source}|${/\bGooglebot\b/.source}`, HTML_LIMITED_BOT_UA_RE.flags),
   async headers() {
     return [
       { source: "/(.*)", headers: securityHeaders },

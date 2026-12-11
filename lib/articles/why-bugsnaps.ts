@@ -5,7 +5,7 @@ export const whyBugsnapsPosts: Post[] = [
     slug: "why-bugsnaps-mypentest-is-better",
     title: "Why MyPentest: Evidence-Based Web Security",
     description:
-      "How BugSnaps MyPentest compares with legacy scanners: differential verification, browser execution, DNS ownership checks, and a simple monthly plan with a 7-day free trial.",
+      "Compare MyPentest with legacy web scanners on browser testing, how findings are verified, DNS ownership checks, and what the 7-day free trial includes.",
     published: "2026-10-03",
     updated: "2026-11-21",
     author: "BugSnaps Security Research",

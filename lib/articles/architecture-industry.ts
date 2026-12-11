@@ -566,9 +566,9 @@ export const architectureIndustryPosts: Post[] = [
     slug: "dependency-vulnerabilities-and-sbom-management",
     title: "Dependency CVEs, Lockfiles & SBOM Management",
     description:
-      "Manage software supply-chain risks in web apps: audit dependency CVEs, pin lockfiles, maintain SBOMs, and pair SCA with runtime DAST checks.",
+      "Use lockfiles and build SBOMs to identify which releases contain a vulnerable dependency, prioritize patching, and verify the rollout.",
     published: "2026-10-05",
-    updated: "2026-11-21",
+    updated: "2026-12-11",
     author: "BugSnaps Security Research",
     readingMinutes: 3,
     body: [
@@ -597,7 +597,21 @@ export const architectureIndustryPosts: Post[] = [
       },
       {
         type: "p",
-        text: "At the same time, remember that dependency scanning (SCA) and dynamic runtime testing (DAST) answer complementary questions: SCA identifies known vulnerable package versions in your build, while a runtime assessment with MyPentest tests your live deployed configuration, headers, exposed files, and custom application routes across your verified domain.",
+        text: "Dependency scanning (SCA) flags package versions covered by known advisories. Runtime testing (DAST) checks observable behavior in a running application. MyPentest can assess the deployed configuration, headers and exposed files on your verified domain. Use the build inventory to confirm which package version actually shipped.",
+      },
+      { type: "h2", text: "What to check when a new dependency CVE is reported" },
+      {
+        type: "ol",
+        items: [
+          "Start with the vendor advisory. Record the package name and ecosystem, the affected and fixed version ranges, and any product or configuration conditions. Use CISA’s Known Exploited Vulnerabilities catalog as one input when setting patch priority.",
+          "List the builds currently running in each environment. Check the SBOM for each build, including transitive dependencies. Match the inventory to the release ID or image digest from the deployment record.",
+          "Record the decision per release. A supplier’s Vulnerability Exploitability eXchange (VEX) statement can clarify whether an advisory affects a particular product version. Keep any release with incomplete evidence under investigation and assign someone to verify it.",
+          "Update the dependency and commit the lockfile. Rebuild, generate an SBOM for the replacement artifact, and verify that each region or service runs the replacement before closing the ticket.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Suppose an advisory covers versions before 2.4.2 of a package used by a background worker. The current branch is already pinned to 2.4.2, but the production worker still runs an image whose SBOM lists 2.4.1. Record that image digest as affected. Close the issue when the worker’s active digest matches the replacement image and its SBOM shows version 2.4.2 or a supported fixed release. Keep an eye on rollback images that could bring the older version back.",
       },
       {
         type: "callout",
@@ -605,6 +619,7 @@ export const architectureIndustryPosts: Post[] = [
       },
     ],
     related: [
+      { label: "CISA guidance for using software bills of materials", href: "https://www.cisa.gov/sites/default/files/2023-12/SECURING%20THE%20SOFTWARE%20SUPPLY%20CHAIN%20RECOMMENDED%20PRACTICES%20FOR%20SOFTWARE%20BILL%20OF%20MATERIALS%20CONSUMPTION%20%282%29.pdf" },
       { label: "SCA vs DAST for new CVE checks", href: "/blog/sca-vs-dast-new-cve-website-checks" },
       { label: "What automated penetration testing finds", href: "/blog/what-automated-penetration-testing-finds" },
       { label: "MyPentest automated scanner", href: "/mypentest" },

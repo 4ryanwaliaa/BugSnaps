@@ -98,7 +98,7 @@ export const endpointCommunityPosts: Post[] = [
   {
     ...defaults,
     slug: "recover-an-offline-endpointradar-collector",
-    title: "Set up office reporting and recover an offline EndpointRadar collector",
+    title: "Recover an Offline EndpointRadar Collector",
     description: "Organize enrolled computers by office, trace a missing Windows report from capture to receipt, and verify that scheduled reporting resumes.",
     body: [
       { type: "p", text: "Give each office a named workspace and each reporting computer a recognizable inventory label. An enrolled computer is the machine sending reports. A phone observed by that computer has a different role. Keep the enrollment list separate from the office’s Wi-Fi inventory." },
