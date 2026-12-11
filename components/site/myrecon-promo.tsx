@@ -38,6 +38,7 @@ export function MyReconPromo() {
         </article>
       </div>
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">Built for your own digital footprint and authorized research. A matching username is a lead, not proof of identity. Features and access limits vary by platform and provider.</p>
+      <p className="mt-3 text-sm text-muted">Follow <a href="https://x.com/4ryanwalia" className="text-accent underline decoration-accent/50 underline-offset-4 hover:decoration-current">MyOSINT updates from Aryan Walia on X</a>.</p>
       <Link href="/myrecon" className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-accent hover:underline">Explore the MyOSINT product page →</Link>
     </Section>
   );
