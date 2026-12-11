@@ -1,3 +1,4 @@
+import { MYOSINT_PRICING_URL, MYOSINT_URL } from "@/lib/site";
 /*
  * Pricing and plans - the ONE place the site gets them.
  *
@@ -600,8 +601,8 @@ export const SERVICE_PRICING = {
  * tool_subscriptions.py in the MyPentest engine. Every paid tier starts with a
  * real 7-day free trial: the customer approves a UPI Autopay / card mandate
  * (Razorpay, ₹) or a PayPal subscription (US$), and the provider charges on
- * day 7 unless they cancel. MyRecon is a separate product with its own
- * checkout at myrecon.xyz; it is listed here, never bundled.
+ * day 7 unless they cancel. MyOSINT is a separate product with its own
+ * checkout at myosintapp.com; it is listed here, never bundled.
  */
 
 export type ToolProductId = "mypentest" | "phishlens" | "endpointradar" | "myrecon";
@@ -635,7 +636,7 @@ export interface ToolPricingPlan {
   category: string;
   tagline: string;
   isFlagship: boolean;
-  /** Sold by BugSnaps on this site (false: MyRecon, sold on its own site). */
+  /** Sold by BugSnaps on this site (false: MyOSINT, sold on its own site). */
   soldHere: boolean;
   productHref: string;
   workspaceHref: string;
@@ -854,22 +855,22 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
   },
   myrecon: {
     productId: "myrecon",
-    productName: "MyRecon",
+    productName: "MyOSINT",
     category: "OSINT research · separate product",
-    tagline: "Username, WHOIS, DNS, IP and breach-exposure research on web and Android. Sold separately at myrecon.xyz.",
+    tagline: "Username, WHOIS, DNS, IP and breach-exposure research on web and Android. Sold separately at myosintapp.com.",
     isFlagship: false,
     soldHere: false,
     productHref: "/myrecon",
-    workspaceHref: "https://www.myrecon.xyz/",
-    checkoutHref: "https://www.myrecon.xyz/",
+    workspaceHref: MYOSINT_URL,
+    checkoutHref: MYOSINT_PRICING_URL,
     cadence: "monthly",
     cadenceLabel: "per month",
     inrPaise: 29_900,
     usdCents: 399,
     freeTierSummary: "Free web and Android lookups under standard limits.",
     trialDays: TOOL_TRIAL_DAYS,
-    trialHeadline: "MyRecon has its own plans",
-    trialSummary: "MyRecon is billed separately on myrecon.xyz and is not part of any BugSnaps plan.",
+    trialHeadline: "MyOSINT has its own plans",
+    trialSummary: "MyOSINT is billed separately on myosintapp.com and is not part of any BugSnaps plan.",
     features: [
       "Username search across public platforms",
       "WHOIS, DNS, IP and breach-exposure checks",
@@ -886,21 +887,21 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
         trialDays: 0,
         trialScope: "Public OSINT lookups on web and Android under standard limits.",
         features: ["Username, WHOIS, DNS, IP and breach checks", "Web and Android app"],
-        ctaLabel: "Explore MyRecon",
+        ctaLabel: "Explore MyOSINT",
         ctaHref: "/myrecon",
       },
       {
         id: "myrecon-basic",
         name: "MyRecon Basic",
         cadence: "monthly",
-        cadenceLabel: "per month · on myrecon.xyz",
+        cadenceLabel: "per month · on myosintapp.com",
         inrPaise: 29_900,
         usdCents: 399,
         trialDays: TOOL_TRIAL_DAYS,
-        trialScope: "Subscribe on myrecon.xyz. Not part of any BugSnaps plan.",
-        features: ["Billed separately on myrecon.xyz", "Not included in BugSnaps plans"],
-        ctaLabel: "See MyRecon plans",
-        ctaHref: "https://www.myrecon.xyz/",
+        trialScope: "Subscribe on myosintapp.com. Not part of any BugSnaps plan.",
+        features: ["Billed separately on myosintapp.com", "Not included in BugSnaps plans"],
+        ctaLabel: "See MyOSINT plans",
+        ctaHref: MYOSINT_PRICING_URL,
       },
     ],
   },

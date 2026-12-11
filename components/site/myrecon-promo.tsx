@@ -1,10 +1,7 @@
 import Link from "@/components/site/content-link";
 import { ArrowUpRight, Globe, Smartphone } from "lucide-react";
 import { Section, SectionTitle } from "@/components/site/page-parts";
-import { MYRECON_ANDROID_URL } from "@/lib/site";
-
-const MYOSINT_URL = "https://www.myosintapp.com/";
-const MYOSINT_ANDROID_PAGE = `${MYOSINT_URL}app.html`;
+import { MYOSINT_ANDROID_PAGE, MYOSINT_URL, MYRECON_ANDROID_URL } from "@/lib/site";
 
 export function MyReconLinks() {
   return (

@@ -39,7 +39,7 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
         { label: "MyPentest (Main)", href: routes.product },
         { label: "PhishLens", href: "/phishing-detector" },
         { label: "EndpointRadar (EDR)", href: "/endpointradar" },
-        { label: "MyRecon", href: "/myrecon" },
+        { label: "MyOSINT", href: "/myrecon" },
         { label: "Free security tools", href: "/free-tools" },
         { label: "Free website security check", href: "/free-website-security-check" },
         { label: "Security headers checker", href: "/security-headers-checker" },
@@ -119,7 +119,7 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
         { label: "Manual pentesting", href: "/penetration-testing" },
         { label: "PhishLens", href: "/phishing-detector" },
         { label: "EndpointRadar (EDR)", href: "/endpointradar" },
-        { label: "MyRecon", href: "/myrecon" },
+        { label: "MyOSINT", href: "/myrecon" },
         { label: "Free AI Pentest", href: "/free-ai-pentesting" },
         { label: "Open source", href: "/open-source" },
         { label: "Community", href: "/community" },
@@ -188,7 +188,7 @@ function Brand({ brand, hardLinks }: { brand: FooterBrand; hardLinks: boolean })
           <Logo />
         </Link>
         <p className="mt-4 max-w-[15rem] text-sm leading-relaxed text-muted">
-          Automated pentesting with MyPentest, plus PhishLens, EndpointRadar (EDR), MyRecon, and expert-led testing.
+          Automated pentesting with MyPentest, plus PhishLens, EndpointRadar (EDR), MyOSINT, and expert-led testing.
         </p>
       </>
     );

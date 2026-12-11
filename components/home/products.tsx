@@ -6,7 +6,7 @@ import { Section } from "@/components/site/page-parts";
 import { product } from "@/lib/products";
 import { TOOL_PRICING_PLANS, type ToolProductId, formatToolPrice } from "@/lib/plans";
 import { newAssessmentUrl } from "@/lib/mypentest";
-import { MYRECON_ANDROID_URL, MYRECON_URL } from "@/lib/site";
+import { MYOSINT_ANDROID_PAGE, MYOSINT_URL } from "@/lib/site";
 
 const cards: {
   id: ToolProductId;
@@ -33,7 +33,7 @@ export function HomeProducts() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Products · The BugSnaps toolkit</p>
           <h2 id="products-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Four security tools, one unified suite.</h2>
           <SketchUnderline className="mt-2 h-7 w-40" />
-          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">Start with MyPentest as our flagship pentester, alongside PhishLens, EndpointRadar (EDR), and MyRecon—each with a 7-day free trial and local open-source tooling.</p>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">Start with MyPentest as our flagship pentester, alongside PhishLens, EndpointRadar (EDR), and MyOSINT—each with a 7-day free trial and local open-source tooling.</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <Link href="/pricing" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-foreground">Compare pricing</Link>
@@ -88,8 +88,8 @@ export function HomeProducts() {
                   )}
                   {id === "myrecon" ? (
                     <>
-                      <a href={MYRECON_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-foreground">Website <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
-                      <a href={MYRECON_ANDROID_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-foreground">Android app <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+                      <a href={MYOSINT_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-foreground">Website <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+                      <a href={MYOSINT_ANDROID_PAGE} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-foreground">Android app <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
                     </>
                   ) : (
                     <Link href={item.openSourceHref ?? "/open-source"} className="inline-flex min-h-10 items-center text-sm text-muted hover:text-foreground">

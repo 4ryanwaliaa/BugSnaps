@@ -100,22 +100,22 @@ const PRODUCT_META: Record<
     ctaPrimaryLabel: "Open EndpointRadar (EDR)",
   },
   myrecon: {
-    name: "MyRecon OSINT & Footprint Platform",
+    name: "MyOSINT OSINT & Footprint Platform",
     href: "/myrecon",
-    ctaLabel: "Explore MyRecon OSINT",
-    videoEyebrow: "MyRecon Walkthrough",
+    ctaLabel: "Explore MyOSINT OSINT",
+    videoEyebrow: "MyOSINT Walkthrough",
     videoTitle: "Inspect WHOIS timelines, DNS posture, IP context, and username leads.",
     videoLead:
-      "See MyRecon across web (myrecon.xyz), Android 11+, and the scope-guarded Apache-2.0 Community CLI with clear attribution boundaries.",
-    pricingEyebrow: "MyRecon Plans",
-    pricingTitle: "Free web & Android OSINT lookups. Paid plans on myrecon.xyz.",
+      "See MyOSINT across web (myosintapp.com), Android 11+, and the scope-guarded Apache-2.0 Community CLI with clear attribution boundaries.",
+    pricingEyebrow: "MyOSINT Plans",
+    pricingTitle: "Free web & Android OSINT lookups. Paid plans on myosintapp.com.",
     pricingLead:
-      "Start with MyRecon free on web and Android. MyRecon is a separate product with its own plans on myrecon.xyz.",
+      "Start with MyOSINT free on web and Android. MyOSINT is a separate product with its own plans on myosintapp.com.",
     ctaTitle: "Explore public domain, DNS, and digital footprint context.",
     ctaLead:
-      "Launch MyRecon on web or Android 11+, or test scope-guarded TLS/CSP checks locally.",
+      "Launch MyOSINT on web or Android 11+, or test scope-guarded TLS/CSP checks locally.",
     ctaPrimaryHref: "/myrecon",
-    ctaPrimaryLabel: "Explore MyRecon",
+    ctaPrimaryLabel: "Explore MyOSINT",
   },
 };
 

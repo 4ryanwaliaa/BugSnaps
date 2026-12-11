@@ -17,7 +17,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
     : isPhishing
       ? { title: "Examine an unfamiliar link.", body: "PhishLens inspects URL structure locally in your browser. Verify the sender independently; a URL check cannot establish that a link is safe.", href: "/phishing-detector", label: "Explore PhishLens" }
       : isRecon
-        ? { title: "Explore public-source context.", body: "MyRecon provides leads for further investigation. Verify the source, relevance and ownership before acting on a result.", href: "/myrecon", label: "Explore MyRecon" }
+        ? { title: "Explore public-source context.", body: "MyOSINT provides leads for further investigation. Verify the source, relevance and ownership before acting on a result.", href: "/myrecon", label: "Explore MyOSINT" }
         : guide.category === "Cloud and network"
           ? { title: "Plan a scoped security assessment.", body: "Identify the assets, owners and permitted testing methods before assessing your cloud or network environment.", href: "/services", label: "Explore security services" }
           : { title: "Apply the guide to your own assessment.", body: "Start with an authorized target, known test data, and a clear scope. Use the report's evidence and coverage limits to decide which checks need further review.", href: newAssessmentUrl(), label: "Open MyPentest" };

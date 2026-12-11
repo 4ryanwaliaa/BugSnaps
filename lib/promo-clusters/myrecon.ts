@@ -6,11 +6,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Industries",
     breadcrumbLabel: "Brand Protection OSINT",
-    title: "Brand Impersonation & Footprint OSINT: MyRecon",
+    title: "Brand Impersonation & Footprint OSINT: MyOSINT",
     description:
-      "Investigate lookalike domains, WHOIS timelines, DNS records, and public username leads with MyRecon web, Android, and open-source CLI.",
-    eyebrow: "MyRecon · Brand Protection",
-    h1: "Investigating Brand Impersonation and Lookalike Domains with MyRecon",
+      "Investigate lookalike domains, WHOIS timelines, DNS records, and public username leads with MyOSINT web, Android, and open-source CLI.",
+    eyebrow: "MyOSINT · Brand Protection",
+    h1: "Investigating Brand Impersonation and Lookalike Domains with MyOSINT",
     lead: "Verify WHOIS registration histories, DNS mail posture, and public username footprints across brand-protection investigations.",
     updated: "2026-12-01",
     overview: {
@@ -18,7 +18,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Brand-protection teams routinely investigate suspicious domains, social handles, and spoofed support accounts claiming affiliation with their company. Confirming when a domain was registered, how its DNS and mail routing are wired, and whether handles overlap publicly speeds up triage.",
       context:
-        "MyRecon brings together WHOIS, DNS/MX/SPF lookups, passive IP context, and username searches across `myrecon.xyz` and Android—while emphasizing that public matches are investigation leads rather than proof of legal identity. Brand-protection teams gather registrar abuse contacts and timestamped evidence cleanly before filing complaints.",
+        "MyOSINT brings together WHOIS, DNS/MX/SPF lookups, passive IP context, and username searches across `myosintapp.com` and Android—while emphasizing that public matches are investigation leads rather than proof of legal identity. Brand-protection teams gather registrar abuse contacts and timestamped evidence cleanly before filing complaints.",
     },
     keyChecks: [
       {
@@ -42,7 +42,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Check Suspicious Domain WHOIS & DNS in MyRecon",
+        title: "Check Suspicious Domain WHOIS & DNS in MyOSINT",
         detail:
           "Query creation dates, nameservers, and MX/SPF records on suspected lookalikes.",
       },
@@ -71,14 +71,14 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "No. Matching handles are public-source leads only—common names collide constantly and require independent corroboration.",
       },
       {
-        question: "Can MyRecon help check whether a suspicious domain can send email?",
+        question: "Can MyOSINT help check whether a suspicious domain can send email?",
         answer:
           "Yes, inspecting MX, TXT, and SPF DNS records reveals whether mail routing is configured.",
       },
       {
-        question: "Is MyRecon available on mobile as well as web?",
+        question: "Is MyOSINT available on mobile as well as web?",
         answer:
-          "Yes, MyRecon runs on the web (`myrecon.xyz`) and Android 11+.",
+          "Yes, MyOSINT runs on the web (`myosintapp.com`) and Android 11+.",
       },
     ],
     relatedSlugs: ["lookalike-domain-myrecon", "whois-timeline-myrecon", "dns-mx-spf-myrecon"],
@@ -88,11 +88,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Industries",
     breadcrumbLabel: "Threat Intel Enrichment",
-    title: "Threat Intel Domain & IP Context via MyRecon",
+    title: "Threat Intel Domain & IP Context via MyOSINT",
     description:
-      "Enrich suspicious domains, passive IP context, TLS certificate SANs, and WHOIS records using MyRecon and the Apache-2.0 Community CLI.",
-    eyebrow: "MyRecon · Threat Intelligence",
-    h1: "Domain, DNS, and TLS Infrastructure Enrichment with MyRecon",
+      "Enrich suspicious domains, passive IP context, TLS certificate SANs, and WHOIS records using MyOSINT and the Apache-2.0 Community CLI.",
+    eyebrow: "MyOSINT · Threat Intelligence",
+    h1: "Domain, DNS, and TLS Infrastructure Enrichment with MyOSINT",
     lead: "Pivot from indicator hostnames to WHOIS dates, DNS records, X.509 SAN lists, and passive HTTP header profiles cleanly.",
     updated: "2026-11-30",
     overview: {
@@ -100,7 +100,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Threat intelligence analysts need rapid context on newly observed hostnames and IPs—creation age, nameserver clusters, certificate Subject Alternative Names, and passive header stacks—before deciding how to classify unfamiliar external infrastructure.",
       context:
-        "MyRecon pairs web/Android OSINT workflows with `myrecon-cli`, a zero-dependency Python 3.9+ tool providing strict domain allowlists, private-IP blocking, X.509 certificate inspection, and passive HTTP header grading without active scanning. Threat analysts distinguish freshly minted disposable infrastructure from established hosting clusters cleanly.",
+        "MyOSINT pairs web/Android OSINT workflows with `myrecon-cli`, a zero-dependency Python 3.9+ tool providing strict domain allowlists, private-IP blocking, X.509 certificate inspection, and passive HTTP header grading without active scanning. Threat analysts distinguish freshly minted disposable infrastructure from established hosting clusters cleanly.",
     },
     keyChecks: [
       {
@@ -131,7 +131,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Inspect WHOIS, DNS & IP Context",
         detail:
-          "Review creation dates, nameserver clusters, and mail records in MyRecon.",
+          "Review creation dates, nameserver clusters, and mail records in MyOSINT.",
       },
       {
         title: "Inspect TLS & Headers Locally via CLI",
@@ -153,14 +153,14 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, it blocks private and loopback IP addresses by default and enforces explicit domain/CIDR allowlists.",
       },
       {
-        question: "Can threat intel teams export MyRecon research?",
+        question: "Can threat intel teams export MyOSINT research?",
         answer:
           "Yes, structured JSON/CSV exports support repeatable research documentation and sharing.",
       },
       {
-        question: "Does MyRecon feed targets directly into MyPentest scans?",
+        question: "Does MyOSINT feed targets directly into MyPentest scans?",
         answer:
-          "No. MyRecon is an independent OSINT research product; MyPentest requires separate domain ownership verification via DNS TXT.",
+          "No. MyOSINT is an independent OSINT research product; MyPentest requires separate domain ownership verification via DNS TXT.",
       },
     ],
     relatedSlugs: ["tls-x509-cli-myrecon", "whois-timeline-myrecon", "scope-cidr-guard-myrecon"],
@@ -170,10 +170,10 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Industries",
     breadcrumbLabel: "M&A & Due Diligence",
-    title: "M&A Public Footprint & TLS Checks via MyRecon",
+    title: "M&A Public Footprint & TLS Checks via MyOSINT",
     description:
-      "Assess external domain posture, breach exposure, DNS/SPF records, and TLS hygiene non-intrusively during M&A due diligence with MyRecon.",
-    eyebrow: "MyRecon · M&A & Investment Due Diligence",
+      "Assess external domain posture, breach exposure, DNS/SPF records, and TLS hygiene non-intrusively during M&A due diligence with MyOSINT.",
+    eyebrow: "MyOSINT · M&A & Investment Due Diligence",
     h1: "Non-Intrusive External Footprint Reviews for M&A Due Diligence",
     lead: "Inspect public WHOIS ownership, email authentication (SPF/DMARC), TLS expiry, and breach exposure leads before closing.",
     updated: "2026-11-28",
@@ -182,7 +182,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Early-stage investment and acquisition diligence often happens before technical teams gain staging credentials or written authorization for active penetration testing. Public-source hygiene already reveals substantial evidence about operational security maturity.",
       context:
-        "MyRecon and `myrecon-cli` let diligence teams review domain registration hygiene, email SPF/DMARC posture, TLS certificate health, HTTP security headers, and supported breach exposure publicly without touching internal targets.",
+        "MyOSINT and `myrecon-cli` let diligence teams review domain registration hygiene, email SPF/DMARC posture, TLS certificate health, HTTP security headers, and supported breach exposure publicly without touching internal targets.",
     },
     keyChecks: [
       {
@@ -213,7 +213,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Review DNS, WHOIS & Breach Exposure",
         detail:
-          "Run passive lookups in MyRecon web or Android app cleanly.",
+          "Run passive lookups in MyOSINT web or Android app cleanly.",
       },
       {
         title: "Transition to Authorized Pentest Post-LOI",
@@ -230,12 +230,12 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "Is passive MyRecon review legal during early diligence before an active pentest agreement?",
+        question: "Is passive MyOSINT review legal during early diligence before an active pentest agreement?",
         answer:
           "Public WHOIS, DNS, TLS handshake, and breach-exposure lookups inspect publicly visible records; always respect target terms and scope active testing separately.",
       },
       {
-        question: "Does a MyRecon footprint review replace a pre-acquisition penetration test?",
+        question: "Does a MyOSINT footprint review replace a pre-acquisition penetration test?",
         answer:
           "No. Passive OSINT surfaces external hygiene and public leads, while application security requires authorized MyPentest or expert testing.",
       },
@@ -252,10 +252,10 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Industries",
     breadcrumbLabel: "Investigative Journalism",
-    title: "Journalist Public-Source OSINT Tools: MyRecon",
+    title: "Journalist Public-Source OSINT Tools: MyOSINT",
     description:
-      "Research public domain timelines, DNS links, and username leads with MyRecon on web and Android 11+ while respecting attribution limits.",
-    eyebrow: "MyRecon · Journalism & Research",
+      "Research public domain timelines, DNS links, and username leads with MyOSINT on web and Android 11+ while respecting attribution limits.",
+    eyebrow: "MyOSINT · Journalism & Research",
     h1: "Structured Public-Source OSINT Workflows for Journalists and Researchers",
     lead: "Verify domain creation timelines, nameserver overlaps, and public profile leads responsibly with clear corroboration discipline.",
     updated: "2026-11-26",
@@ -264,7 +264,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Investigative journalists verifying suspicious disinformation sites, shell vendor portals, or public social footprints need reliable access to WHOIS creation dates, DNS/IP clues, and cross-platform username lookups—both on desktop and in the field.",
       context:
-        "MyRecon provides unified OSINT lookups on web (`myrecon.xyz`) and Android 11+, emphasizing that automated public matches are investigative leads that still require multi-source human corroboration before editorial publication. Field reporters trace WHOIS registration timelines and nameserver clusters without mistaking shared CDN IPs for single ownership.",
+        "MyOSINT provides unified OSINT lookups on web (`myosintapp.com`) and Android 11+, emphasizing that automated public matches are investigative leads that still require multi-source human corroboration before editorial publication. Field reporters trace WHOIS registration timelines and nameserver clusters without mistaking shared CDN IPs for single ownership.",
     },
     keyChecks: [
       {
@@ -290,7 +290,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Start With Domain & Handle Baselines",
         detail:
-          "Query suspect domains and public usernames in MyRecon web or Android app.",
+          "Query suspect domains and public usernames in MyOSINT web or Android app.",
       },
       {
         title: "Export Structured Findings With Timestamps",
@@ -312,19 +312,19 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "Does a shared IP address in MyRecon prove two websites share an owner?",
+        question: "Does a shared IP address in MyOSINT prove two websites share an owner?",
         answer:
           "No. Modern CDNs, cloud providers, and shared hosts place thousands of unrelated sites behind identical IP addresses.",
       },
       {
-        question: "Can journalists use MyRecon on Android phones in the field?",
+        question: "Can journalists use MyOSINT on Android phones in the field?",
         answer:
-          "Yes, the MyRecon Android app supports Android 11+ alongside the `myrecon.xyz` web interface.",
+          "Yes, the MyOSINT Android app supports Android 11+ alongside the `myosintapp.com` web interface.",
       },
       {
-        question: "Where are MyRecon's paid plans?",
+        question: "Where are MyOSINT's paid plans?",
         answer:
-          "MyRecon is free on web and Android. Its paid plans are sold separately on myrecon.xyz.",
+          "MyOSINT is free on web and Android. Its paid plans are sold separately on myosintapp.com.",
       },
     ],
     relatedSlugs: ["public-attribution-limits-myrecon", "whois-timeline-myrecon", "android-mobile-osint-myrecon"],
@@ -334,11 +334,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Industries",
     breadcrumbLabel: "Corporate Exposure Audits",
-    title: "Corporate Public Exposure Audits via MyRecon",
+    title: "Corporate Public Exposure Audits via MyOSINT",
     description:
-      "Audit corporate email breach exposure, forgotten subdomains, DNS/SPF posture, and TLS expiry across company domains with MyRecon.",
-    eyebrow: "MyRecon · Corporate Attack Surface",
-    h1: "Corporate Digital Footprint and Exposure Audits with MyRecon",
+      "Audit corporate email breach exposure, forgotten subdomains, DNS/SPF posture, and TLS expiry across company domains with MyOSINT.",
+    eyebrow: "MyOSINT · Corporate Attack Surface",
+    h1: "Corporate Digital Footprint and Exposure Audits with MyOSINT",
     lead: "Discover exposed employee breach records, expiring TLS certificates, weak SPF/DMARC records, and legacy subdomains proactively.",
     updated: "2026-11-29",
     overview: {
@@ -346,7 +346,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Marketing microsites, forgotten regional domains, expiring SSL certs, and corporate email addresses appearing in third-party data breaches accumulate quietly as organizations scale across teams and agencies.",
       context:
-        "MyRecon helps corporate security teams monitor public domain DNS/WHOIS records, supported email breach exposures, and TLS/HTTP header posture across web, Android, and local Apache-2.0 CLI workflows cleanly. IT leads retire forgotten campaign sites, enforce DMARC on parked domains, and prompt password rotation after historical leaks.",
+        "MyOSINT helps corporate security teams monitor public domain DNS/WHOIS records, supported email breach exposures, and TLS/HTTP header posture across web, Android, and local Apache-2.0 CLI workflows cleanly. IT leads retire forgotten campaign sites, enforce DMARC on parked domains, and prompt password rotation after historical leaks.",
     },
     keyChecks: [
       {
@@ -375,7 +375,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "List owned primary, regional, and campaign domains inside an authorized scope allowlist.",
       },
       {
-        title: "Run Footprint & Breach Checks in MyRecon",
+        title: "Run Footprint & Breach Checks in MyOSINT",
         detail:
           "Check domain DNS, WHOIS, subdomains, and supported breach exposures.",
       },
@@ -390,23 +390,23 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Decommission unused campaign subdomains promptly, enforce `DMARC p=reject` across parked domains, renew expiring TLS certificates, and enforce hardware MFA where historical breaches appear.",
       scopeLimit:
-        "MyRecon operates purely on public OSINT and passive header/TLS checks; active vulnerability probing belongs separately in MyPentest on DNS-verified domains.",
+        "MyOSINT operates purely on public OSINT and passive header/TLS checks; active vulnerability probing belongs separately in MyPentest on DNS-verified domains.",
     },
     faqs: [
       {
-        question: "Does MyRecon automatically launch active pentest scans on discovered subdomains?",
+        question: "Does MyOSINT automatically launch active pentest scans on discovered subdomains?",
         answer:
-          "No. MyRecon and MyPentest are separate products; MyPentest only runs active checks on domains you explicitly verify via DNS TXT.",
+          "No. MyOSINT and MyPentest are separate products; MyPentest only runs active checks on domains you explicitly verify via DNS TXT.",
       },
       {
         question: "Can employees check their own personal exposure too?",
         answer:
-          "Yes, MyRecon Free Web & Android lets individuals check username and email exposure responsibly.",
+          "Yes, MyOSINT Free Web & Android lets individuals check username and email exposure responsibly.",
       },
       {
-        question: "What do MyRecon's paid plans cost?",
+        question: "What do MyOSINT's paid plans cost?",
         answer:
-          "See myrecon.xyz. MyRecon is billed separately and is not part of any BugSnaps plan.",
+          "See myosintapp.com. MyOSINT is billed separately and is not part of any BugSnaps plan.",
       },
     ],
     relatedSlugs: ["email-breach-triage-myrecon", "subdomain-passive-ip-myrecon", "executive-exposure-myrecon"],
@@ -416,11 +416,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Industries",
     breadcrumbLabel: "Red-Team Pre-Engagement",
-    title: "Pre-Engagement OSINT Discovery via MyRecon",
+    title: "Pre-Engagement OSINT Discovery via MyOSINT",
     description:
-      "Map authorized client WHOIS, DNS, subdomains, TLS SANs, and passive HTTP headers cleanly with MyRecon before manual red-team testing.",
-    eyebrow: "MyRecon · Pre-Engagement OSINT",
-    h1: "Structured Pre-Engagement OSINT Discovery with MyRecon",
+      "Map authorized client WHOIS, DNS, subdomains, TLS SANs, and passive HTTP headers cleanly with MyOSINT before manual red-team testing.",
+    eyebrow: "MyOSINT · Pre-Engagement OSINT",
+    h1: "Structured Pre-Engagement OSINT Discovery with MyOSINT",
     lead: "Gather public WHOIS, DNS, TLS SAN, and passive IP context cleanly inside strict domain/CIDR scope boundaries.",
     updated: "2026-12-01",
     overview: {
@@ -428,7 +428,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Every structured penetration test or red-team engagement starts with passive OSINT—confirming which domains, nameservers, mail servers, and TLS Subject Alternative Names actually belong to the authorized client before sending a single active probe.",
       context:
-        "MyRecon provides web and Android OSINT lookups while `open-source/community-tools/myrecon-cli` enforces explicit domain allowlists and private/loopback IP blocking while inspecting TLS certificates and passive HTTP headers cleanly. Engagement leads document external DNS and SAN discoveries accurately before separately verifying authorized web targets.",
+        "MyOSINT provides web and Android OSINT lookups while `open-source/community-tools/myrecon-cli` enforces explicit domain allowlists and private/loopback IP blocking while inspecting TLS certificates and passive HTTP headers cleanly. Engagement leads document external DNS and SAN discoveries accurately before separately verifying authorized web targets.",
     },
     keyChecks: [
       {
@@ -459,7 +459,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Collect Passive DNS, WHOIS & TLS Context",
         detail:
-          "Gather public footprint leads via MyRecon and confirm every discovered asset sits inside written client scope.",
+          "Gather public footprint leads via MyOSINT and confirm every discovered asset sits inside written client scope.",
       },
       {
         title: "Authorize Active Web Tests Separately",
@@ -472,13 +472,13 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Always confirm discovered TLS SAN hostnames or passive subdomains belong legally to the client organization before adding them to any active testing scope.",
       scopeLimit:
-        "MyRecon operates independently from MyPentest and does not automatically pipe or push discovered targets into active penetration tests; each target requires separate explicit verification.",
+        "MyOSINT operates independently from MyPentest and does not automatically pipe or push discovered targets into active penetration tests; each target requires separate explicit verification.",
     },
     faqs: [
       {
-        question: "Does MyRecon automatically feed discovered subdomains into MyPentest?",
+        question: "Does MyOSINT automatically feed discovered subdomains into MyPentest?",
         answer:
-          "No. MyRecon and MyPentest are independent tools; any domain tested in MyPentest must be verified separately via DNS TXT.",
+          "No. MyOSINT and MyPentest are independent tools; any domain tested in MyPentest must be verified separately via DNS TXT.",
       },
       {
         question: "How does `myrecon-cli` prevent hitting internal localhost or RFC 1918 targets?",
@@ -498,11 +498,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Workflows & Threats",
     breadcrumbLabel: "Username Footprint Leads",
-    title: "Cross-Platform Username OSINT in MyRecon",
+    title: "Cross-Platform Username OSINT in MyOSINT",
     description:
-      "Search public username footprints across platforms with MyRecon on web and Android—designed for leads with clear attribution boundaries.",
-    eyebrow: "MyRecon · Identity & Handle Leads",
-    h1: "Cross-Platform Username Footprint Searches with MyRecon",
+      "Search public username footprints across platforms with MyOSINT on web and Android—designed for leads with clear attribution boundaries.",
+    eyebrow: "MyOSINT · Identity & Handle Leads",
+    h1: "Cross-Platform Username Footprint Searches with MyOSINT",
     lead: "Explore where a public handle appears across supported platforms while treating matches accurately as investigative leads.",
     updated: "2026-11-30",
     overview: {
@@ -510,7 +510,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Investigators reviewing brand impersonation, fraud accounts, or personal digital exposure often start with a single handle. Manually checking dozens of social and developer platforms is slow, inconsistent, and error-prone.",
       context:
-        "MyRecon automates public username searches across supported platforms on `myrecon.xyz` and Android 11+, returning structured profile leads while reminding analysts that identical usernames frequently belong to unrelated people. Individuals and fraud reviewers inspect profile metadata carefully before linking handles or closing old accounts.",
+        "MyOSINT automates public username searches across supported platforms on `myosintapp.com` and Android 11+, returning structured profile leads while reminding analysts that identical usernames frequently belong to unrelated people. Individuals and fraud reviewers inspect profile metadata carefully before linking handles or closing old accounts.",
     },
     keyChecks: [
       {
@@ -534,9 +534,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Enter Target Handle in MyRecon",
+        title: "Enter Target Handle in MyOSINT",
         detail:
-          "Run a lookup on `myrecon.xyz` or the Android app.",
+          "Run a lookup on `myosintapp.com` or the Android app.",
       },
       {
         title: "Inspect Matching Profiles Manually",
@@ -558,19 +558,19 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "If MyRecon finds the same username on two sites, is it definitely the same person?",
+        question: "If MyOSINT finds the same username on two sites, is it definitely the same person?",
         answer:
           "No. Matches are investigative leads only; common handles frequently belong to completely different people.",
       },
       {
-        question: "Can I use MyRecon to clean up my own online footprint?",
+        question: "Can I use MyOSINT to clean up my own online footprint?",
         answer:
           "Yes—finding old public profiles tied to your username is a great first step alongside BugSnaps Personal guidance.",
       },
       {
-        question: "Is username search included in the free MyRecon plan?",
+        question: "Is username search included in the free MyOSINT plan?",
         answer:
-          "Yes, MyRecon Free Web & Android provides public-source lookups at no cost.",
+          "Yes, MyOSINT Free Web & Android provides public-source lookups at no cost.",
       },
     ],
     relatedSlugs: ["digital-footprint-cleanup-myrecon", "public-attribution-limits-myrecon", "journalism-osint-myrecon"],
@@ -580,11 +580,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Workflows & Threats",
     breadcrumbLabel: "Email Breach Exposure",
-    title: "Email & Password Breach Exposure Check: MyRecon",
+    title: "Email & Password Breach Exposure Check: MyOSINT",
     description:
-      "Check supported email breach and password-exposure records using MyRecon on web and Android to prioritize credential rotation and MFA.",
-    eyebrow: "MyRecon · Exposure Intelligence",
-    h1: "Triaging Email Breach and Password Exposure Leads with MyRecon",
+      "Check supported email breach and password-exposure records using MyOSINT on web and Android to prioritize credential rotation and MFA.",
+    eyebrow: "MyOSINT · Exposure Intelligence",
+    h1: "Triaging Email Breach and Password Exposure Leads with MyOSINT",
     lead: "Identify whether corporate or personal addresses appear in supported breach datasets so teams rotate reused passwords immediately.",
     updated: "2026-12-01",
     overview: {
@@ -592,7 +592,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Employees frequently register on third-party newsletters, developer forums, or conference portals with corporate emails—and reuse passwords elsewhere. When a third party suffers a breach years later, automated credential stuffing hits corporate logins.",
       context:
-        "MyRecon checks supported email breach and password-exposure indicators across web (`myrecon.xyz`) and Android 11+, giving individuals and security teams clear, factual triggers for credential rotation and MFA verification. Security responders prioritize privileged admin and executive mailboxes first so reused legacy passwords are retired rapidly.",
+        "MyOSINT checks supported email breach and password-exposure indicators across web (`myosintapp.com`) and Android 11+, giving individuals and security teams clear, factual triggers for credential rotation and MFA verification. Security responders prioritize privileged admin and executive mailboxes first so reused legacy passwords are retired rapidly.",
     },
     keyChecks: [
       {
@@ -616,9 +616,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Check Work or Personal Email in MyRecon",
+        title: "Check Work or Personal Email in MyOSINT",
         detail:
-          "Run supported exposure lookups on `myrecon.xyz` or Android 11+.",
+          "Run supported exposure lookups on `myosintapp.com` or Android 11+.",
       },
       {
         title: "Rotate Any Reused Passwords Immediately",
@@ -640,19 +640,19 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "If MyRecon shows no breach hits for my email, can I safely reuse my password?",
+        question: "If MyOSINT shows no breach hits for my email, can I safely reuse my password?",
         answer:
           "Never reuse passwords. Unindexed or private credential leaks exist outside public datasets, so always use unique passwords and MFA.",
       },
       {
-        question: "Does MyRecon check password exposure safely?",
+        question: "Does MyOSINT check password exposure safely?",
         answer:
           "Yes, password-exposure checks are designed to evaluate exposure without publishing plaintext passwords.",
       },
       {
-        question: "Can organizations use MyRecon alongside PhishLens for employee protection?",
+        question: "Can organizations use MyOSINT alongside PhishLens for employee protection?",
         answer:
-          "They are separate products: PhishLens is sold on bugsnaps.in and MyRecon on myrecon.xyz. There is no bundle.",
+          "They are separate products: PhishLens is sold on bugsnaps.in and MyOSINT on myosintapp.com. There is no bundle.",
       },
     ],
     relatedSlugs: ["executive-exposure-myrecon", "corporate-security-osint-myrecon", "digital-footprint-cleanup-myrecon"],
@@ -662,11 +662,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Workflows & Threats",
     breadcrumbLabel: "WHOIS Registration Timeline",
-    title: "WHOIS Domain Timeline & Age Audits: MyRecon",
+    title: "WHOIS Domain Timeline & Age Audits: MyOSINT",
     description:
-      "Inspect WHOIS creation dates, expiry, registrars, and update timestamps in MyRecon to spot newly spun-up phishing and scam domains.",
-    eyebrow: "MyRecon · Domain Forensics",
-    h1: "Investigating Domain Age and WHOIS Timelines with MyRecon",
+      "Inspect WHOIS creation dates, expiry, registrars, and update timestamps in MyOSINT to spot newly spun-up phishing and scam domains.",
+    eyebrow: "MyOSINT · Domain Forensics",
+    h1: "Investigating Domain Age and WHOIS Timelines with MyOSINT",
     lead: "Spot freshly registered lookalike domains, registrar anomalies, and upcoming domain expirations in seconds.",
     updated: "2026-11-28",
     overview: {
@@ -674,7 +674,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "A domain claiming to represent a ten-year-old supplier, law firm, or financial institution—yet registered 72 hours ago via a privacy proxy—is one of the fastest indicators in brand protection and vendor risk triage.",
       context:
-        "MyRecon surfaces WHOIS registration dates, update timestamps, expiration windows, and registrar records cleanly on web and Android alongside DNS and passive IP context without noisy scraping. Fraud and security teams distinguish freshly minted impersonation domains from established partners even when registrant contacts are redacted.",
+        "MyOSINT surfaces WHOIS registration dates, update timestamps, expiration windows, and registrar records cleanly on web and Android alongside DNS and passive IP context without noisy scraping. Fraud and security teams distinguish freshly minted impersonation domains from established partners even when registrant contacts are redacted.",
     },
     keyChecks: [
       {
@@ -700,7 +700,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Query Suspect or Owned Domain WHOIS",
         detail:
-          "Enter the domain in MyRecon to retrieve registration dates and registrar contacts.",
+          "Enter the domain in MyOSINT to retrieve registration dates and registrar contacts.",
       },
       {
         title: "Cross-Check Against DNS & TLS Age",
@@ -732,7 +732,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "No—startups launch new domains daily. Treat young domain age as context alongside brand similarity and email/link behavior.",
       },
       {
-        question: "Can MyRecon help find a registrar's abuse email for takedowns?",
+        question: "Can MyOSINT help find a registrar's abuse email for takedowns?",
         answer:
           "Yes, WHOIS registrar records typically identify the sponsoring registrar handling abuse reports.",
       },
@@ -744,11 +744,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Workflows & Threats",
     breadcrumbLabel: "DNS, MX & SPF Posture",
-    title: "DNS, MX, TXT & SPF Posture OSINT: MyRecon",
+    title: "DNS, MX, TXT & SPF Posture OSINT: MyOSINT",
     description:
-      "Inspect A, AAAA, MX, NS, and TXT/SPF records using MyRecon and Community CLI to audit mail spoofing exposure and infrastructure links.",
-    eyebrow: "MyRecon · DNS & Mail Posture",
-    h1: "Auditing DNS, MX, TXT, and SPF Posture with MyRecon",
+      "Inspect A, AAAA, MX, NS, and TXT/SPF records using MyOSINT and Community CLI to audit mail spoofing exposure and infrastructure links.",
+    eyebrow: "MyOSINT · DNS & Mail Posture",
+    h1: "Auditing DNS, MX, TXT, and SPF Posture with MyOSINT",
     lead: "Verify mail-routing records, spot missing SPF/DMARC protections on parked domains, and map external DNS dependencies cleanly.",
     updated: "2026-11-29",
     overview: {
@@ -756,7 +756,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Missing SPF or DMARC records on secondary and parked corporate domains allow attackers to spoof your brand effortlessly—while inspecting TXT records (verification tokens for SaaS tools) reveals third-party service footprints and stale cloud links.",
       context:
-        "MyRecon inspects DNS A, AAAA, MX, NS, and TXT records alongside optional Cloudflare DNS-over-HTTPS JSON parsing in `myrecon-cli` so teams catch missing mail protections quickly. Auditors verify whether secondary and parked corporate domains advertise strict `v=spf1 -all` and `p=reject` DMARC records against spoofing.",
+        "MyOSINT inspects DNS A, AAAA, MX, NS, and TXT records alongside optional Cloudflare DNS-over-HTTPS JSON parsing in `myrecon-cli` so teams catch missing mail protections quickly. Auditors verify whether secondary and parked corporate domains advertise strict `v=spf1 -all` and `p=reject` DMARC records against spoofing.",
     },
     keyChecks: [
       {
@@ -782,7 +782,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Query Company & Lookalike Domains",
         detail:
-          "Inspect A, MX, NS, and TXT records in MyRecon web or `myrecon-cli`.",
+          "Inspect A, MX, NS, and TXT records in MyOSINT web or `myrecon-cli`.",
       },
       {
         title: "Lock Down Parked Domains",
@@ -809,14 +809,14 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Without explicit `v=spf1 -all` and `p=reject` records, spammers can forge emails using your parked domain name.",
       },
       {
-        question: "Does MyRecon support DNS-over-HTTPS lookups?",
+        question: "Does MyOSINT support DNS-over-HTTPS lookups?",
         answer:
           "Yes, `myrecon-cli` includes optional Cloudflare DNS-over-HTTPS JSON parsing alongside local resolution.",
       },
       {
         question: "How does this relate to PhishLens `.eml` checks?",
         answer:
-          "MyRecon checks public domain DNS/SPF posture, whereas PhishLens CLI inspects Authentication-Results inside received `.eml` emails.",
+          "MyOSINT checks public domain DNS/SPF posture, whereas PhishLens CLI inspects Authentication-Results inside received `.eml` emails.",
       },
     ],
     relatedSlugs: ["brand-protection-osint-myrecon", "corporate-security-osint-myrecon", "cloudflare-doh-myrecon"],
@@ -826,11 +826,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Workflows & Threats",
     breadcrumbLabel: "Subdomains & Passive IP",
-    title: "Subdomain & Passive IP Context via MyRecon",
+    title: "Subdomain & Passive IP Context via MyOSINT",
     description:
-      "Explore public subdomains, IP ownership, ASN context, and TLS SAN leads with MyRecon while keeping active pentest scopes separate.",
-    eyebrow: "MyRecon · Attack Surface Context",
-    h1: "Exploring Subdomains and Passive IP Context with MyRecon",
+      "Explore public subdomains, IP ownership, ASN context, and TLS SAN leads with MyOSINT while keeping active pentest scopes separate.",
+    eyebrow: "MyOSINT · Attack Surface Context",
+    h1: "Exploring Subdomains and Passive IP Context with MyOSINT",
     lead: "Surface forgotten subdomains, cloud-hosting IPs, and certificate SAN overlaps passively without noisy brute-force DNS floods.",
     updated: "2026-11-27",
     overview: {
@@ -838,7 +838,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Forgotten dev portals, legacy staging subdomains, and orphaned CNAME records create quiet exposure gaps for corporate security teams. Passive OSINT reveals what public TLS certificates, nameservers, and DNS records already advertise globally.",
       context:
-        "MyRecon aggregates passive IP, DNS, and domain context alongside `myrecon-cli` X.509 SAN inspection—helping researchers map public attack surfaces cleanly before deciding which owned subdomains warrant separate verified active testing. Infrastructure teams spot dangling third-party CNAMEs and legacy staging endpoints quickly.",
+        "MyOSINT aggregates passive IP, DNS, and domain context alongside `myrecon-cli` X.509 SAN inspection—helping researchers map public attack surfaces cleanly before deciding which owned subdomains warrant separate verified active testing. Infrastructure teams spot dangling third-party CNAMEs and legacy staging endpoints quickly.",
     },
     keyChecks: [
       {
@@ -869,7 +869,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Gather Passive DNS, IP & SAN Leads",
         detail:
-          "Review public records in MyRecon and export JSON/CSV inventories.",
+          "Review public records in MyOSINT and export JSON/CSV inventories.",
       },
       {
         title: "Decommission Unused Subdomains or Verify Separately",
@@ -882,16 +882,16 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Delete dangling DNS CNAME and A records pointing to decommissioned cloud apps or expired SaaS trials immediately to eliminate subdomain takeover exposure, and prune unused legacy hostnames quarterly.",
       scopeLimit:
-        "MyRecon discovers public infrastructure leads passively through DNS, WHOIS, and TLS SAN records and never automatically launches active MyPentest scans against discovered subdomains without independent verification.",
+        "MyOSINT discovers public infrastructure leads passively through DNS, WHOIS, and TLS SAN records and never automatically launches active MyPentest scans against discovered subdomains without independent verification.",
     },
     faqs: [
       {
-        question: "Does MyRecon run aggressive DNS brute-force wordlists?",
+        question: "Does MyOSINT run aggressive DNS brute-force wordlists?",
         answer:
-          "No, MyRecon focuses on passive OSINT context and bounded checks without noisy subdomain brute-forcing.",
+          "No, MyOSINT focuses on passive OSINT context and bounded checks without noisy subdomain brute-forcing.",
       },
       {
-        question: "If MyRecon finds an old staging subdomain, can MyPentest scan it right away?",
+        question: "If MyOSINT finds an old staging subdomain, can MyPentest scan it right away?",
         answer:
           "Only after you separately verify ownership of that hostname via DNS TXT inside your MyPentest account.",
       },
@@ -908,11 +908,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Workflows & Threats",
     breadcrumbLabel: "Executive Exposure Audits",
-    title: "Executive Digital Footprint Audit: MyRecon",
+    title: "Executive Digital Footprint Audit: MyOSINT",
     description:
-      "Audit public username traces, personal domain WHOIS clues, and email breach exposure for founders and executives using MyRecon.",
-    eyebrow: "MyRecon · Executive Protection",
-    h1: "Executive Digital Footprint and Breach Exposure Audits with MyRecon",
+      "Audit public username traces, personal domain WHOIS clues, and email breach exposure for founders and executives using MyOSINT.",
+    eyebrow: "MyOSINT · Executive Protection",
+    h1: "Executive Digital Footprint and Breach Exposure Audits with MyOSINT",
     lead: "Identify leaked historical credentials, public handle reuse, and exposed personal metadata that spear-phishers exploit.",
     updated: "2026-11-28",
     overview: {
@@ -920,7 +920,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Attackers targeting founders, CFOs, and board members spend time collecting old forum usernames, breached personal emails, and forgotten personal domains to craft convincing spear-phishing pretexts, hijack weak accounts, or attempt credential stuffing.",
       context:
-        "MyRecon helps security teams audit leadership's public exposure responsibly—checking username leads, supported email breach exposure, and domain WHOIS privacy posture across web (`myrecon.xyz`) and Android 11+. Executive protection leads remove dormant public profiles, enable registrar WHOIS privacy, and prioritize FIDO2 passkey enrollment.",
+        "MyOSINT helps security teams audit leadership's public exposure responsibly—checking username leads, supported email breach exposure, and domain WHOIS privacy posture across web (`myosintapp.com`) and Android 11+. Executive protection leads remove dormant public profiles, enable registrar WHOIS privacy, and prioritize FIDO2 passkey enrollment.",
     },
     keyChecks: [
       {
@@ -949,7 +949,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Confirm executive consent and list work/personal aliases and handles.",
       },
       {
-        title: "Check Breach & Handle Leads in MyRecon",
+        title: "Check Breach & Handle Leads in MyOSINT",
         detail:
           "Document exposed third-party breaches and legacy public profiles.",
       },
@@ -964,13 +964,13 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Delete unused legacy profiles, enforce password managers with unique credentials across all accounts, enable hardware passkeys, turn on registrar WHOIS privacy on personal domains, and audit executive aliases annually.",
       scopeLimit:
-        "MyRecon inspects public-source data only—such as supported breach records, WHOIS privacy status, and handle trails—and requires independent multi-source corroboration before attributing common handles to specific individuals.",
+        "MyOSINT inspects public-source data only—such as supported breach records, WHOIS privacy status, and handle trails—and requires independent multi-source corroboration before attributing common handles to specific individuals.",
     },
     faqs: [
       {
-        question: "Can executives run MyRecon checks themselves on mobile?",
+        question: "Can executives run MyOSINT checks themselves on mobile?",
         answer:
-          "Yes, via the MyRecon web app or Android 11+ app.",
+          "Yes, via the MyOSINT web app or Android 11+ app.",
       },
       {
         question: "Does BugSnaps publish guidance on personal footprint cleanup?",
@@ -990,11 +990,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Workflows & Threats",
     breadcrumbLabel: "Lookalike Domain Research",
-    title: "Lookalike Domain Infrastructure Checks: MyRecon",
+    title: "Lookalike Domain Infrastructure Checks: MyOSINT",
     description:
-      "Investigate suspected brand typosquats and lookalike domains with MyRecon WHOIS, DNS/MX, TLS SANs, and passive IP lookups.",
-    eyebrow: "MyRecon · Domain Investigation",
-    h1: "Investigating Suspected Lookalike Domains with MyRecon",
+      "Investigate suspected brand typosquats and lookalike domains with MyOSINT WHOIS, DNS/MX, TLS SANs, and passive IP lookups.",
+    eyebrow: "MyOSINT · Domain Investigation",
+    h1: "Investigating Suspected Lookalike Domains with MyOSINT",
     lead: "Inspect registrar timelines, mail records, and TLS certificates on suspicious lookalike domains before blocking or reporting abuse.",
     updated: "2026-11-30",
     overview: {
@@ -1002,7 +1002,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Not every similar-sounding domain is a malicious clone—some are parked specs, unrelated businesses in another industry, or defensive registrations. Security and brand teams need fast infrastructure evidence before escalating registrar takedowns.",
       context:
-        "MyRecon pairs WHOIS creation age, DNS/MX mail records, and passive IP context with `myrecon-cli` TLS certificate and HTTP header checks so investigators build verifiable, dated abuse packets. Brand teams separate harmless coincidental registrations from active lookalike infrastructure configured for spoofed mail or credential capture.",
+        "MyOSINT pairs WHOIS creation age, DNS/MX mail records, and passive IP context with `myrecon-cli` TLS certificate and HTTP header checks so investigators build verifiable, dated abuse packets. Brand teams separate harmless coincidental registrations from active lookalike infrastructure configured for spoofed mail or credential capture.",
     },
     keyChecks: [
       {
@@ -1031,7 +1031,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "If the domain arrived inside a URL, unpack its lexical signals in PhishLens without visiting it.",
       },
       {
-        title: "Profile Infrastructure in MyRecon",
+        title: "Profile Infrastructure in MyOSINT",
         detail:
           "Pull WHOIS creation date, MX/SPF records, and passive IP context.",
       },
@@ -1050,9 +1050,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "How do PhishLens and MyRecon work together on lookalike domains?",
+        question: "How do PhishLens and MyOSINT work together on lookalike domains?",
         answer:
-          "PhishLens checks suspicious URLs locally without loading them, while MyRecon investigates domain WHOIS timelines, DNS/MX records, and TLS metadata.",
+          "PhishLens checks suspicious URLs locally without loading them, while MyOSINT investigates domain WHOIS timelines, DNS/MX records, and TLS metadata.",
       },
       {
         question: "Can `myrecon-cli` inspect TLS certificates on a suspicious domain without rendering HTML?",
@@ -1060,9 +1060,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, it reads X.509 handshake metadata (expiry, SANs, protocol) directly over TLS.",
       },
       {
-        question: "Is lookalike investigation available in MyRecon?",
+        question: "Is lookalike investigation available in MyOSINT?",
         answer:
-          "Yes. MyRecon's free tier supports core lookups; higher limits are on its paid plans at myrecon.xyz.",
+          "Yes. MyOSINT's free tier supports core lookups; higher limits are on its paid plans at myosintapp.com.",
       },
     ],
     relatedSlugs: ["brand-protection-osint-myrecon", "whois-timeline-myrecon", "tls-x509-cli-myrecon"],
@@ -1072,11 +1072,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Workflows & Threats",
     breadcrumbLabel: "Public Attribution Limits",
-    title: "OSINT Attribution Limits & Corroboration: MyRecon",
+    title: "OSINT Attribution Limits & Corroboration: MyOSINT",
     description:
-      "Learn why MyRecon treats username hits, shared hosting IPs, and WHOIS clues as leads—never unproven identity guarantees.",
-    eyebrow: "MyRecon · Analytical Discipline",
-    h1: "Understanding Public-Source Attribution Limits in MyRecon OSINT",
+      "Learn why MyOSINT treats username hits, shared hosting IPs, and WHOIS clues as leads—never unproven identity guarantees.",
+    eyebrow: "MyOSINT · Analytical Discipline",
+    h1: "Understanding Public-Source Attribution Limits in MyOSINT OSINT",
     lead: "Avoid false accusations from handle collisions, CDN shared IPs, or redacted WHOIS records through multi-source corroboration.",
     updated: "2026-11-27",
     overview: {
@@ -1084,7 +1084,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Overconfident OSINT dashboards turn a coincidence—two people picking the same handle or two startups using the same Cloudflare IP—into false 'confirmed identity' claims. Bad attribution wastes investigation hours and creates legal liability.",
       context:
-        "MyRecon is intentionally designed around analytical honesty: matches are presented explicitly as public-source leads that depend on platform availability and require multi-source human corroboration before attribution. Analysts weigh shared hosting context, WHOIS redaction, and independent technical signals instead of overclaiming identity proof.",
+        "MyOSINT is intentionally designed around analytical honesty: matches are presented explicitly as public-source leads that depend on platform availability and require multi-source human corroboration before attribution. Analysts weigh shared hosting context, WHOIS redaction, and independent technical signals instead of overclaiming identity proof.",
     },
     keyChecks: [
       {
@@ -1108,9 +1108,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Collect Candidate Leads in MyRecon",
+        title: "Collect Candidate Leads in MyOSINT",
         detail:
-          "Gather username, breach, WHOIS, and DNS clues across `myrecon.xyz` or Android.",
+          "Gather username, breach, WHOIS, and DNS clues across `myosintapp.com` or Android.",
       },
       {
         title: "Apply the Two-Independent-Signals Rule",
@@ -1132,14 +1132,14 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "Why does BugSnaps state that MyRecon matches are leads, not proof of identity?",
+        question: "Why does BugSnaps state that MyOSINT matches are leads, not proof of identity?",
         answer:
           "Because identical usernames, recycled email domains, and shared cloud IPs routinely belong to unrelated people—claiming certainty without corroboration is inaccurate.",
       },
       {
-        question: "Does MyRecon scrape private password-protected social accounts?",
+        question: "Does MyOSINT scrape private password-protected social accounts?",
         answer:
-          "No. MyRecon focuses on public-source leads and supported exposure/domain lookups.",
+          "No. MyOSINT focuses on public-source leads and supported exposure/domain lookups.",
       },
       {
         question: "Can we verify scope rules locally before running automated CLI checks?",
@@ -1153,20 +1153,20 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     slug: "web-toolkit-myrecon",
     productId: "myrecon",
     category: "Tech Stacks",
-    breadcrumbLabel: "MyRecon Web Toolkit",
-    title: "MyRecon Web OSINT Toolkit (myrecon.xyz)",
+    breadcrumbLabel: "MyOSINT Web Toolkit",
+    title: "MyOSINT Web OSINT Toolkit (myosintapp.com)",
     description:
-      "Use MyRecon on the web (myrecon.xyz) for username lookups, email breach checks, WHOIS, DNS, and IP research with free and Pro plans.",
-    eyebrow: "MyRecon · Web Platform",
-    h1: "Digital Footprint and Domain Research on the MyRecon Web Platform",
-    lead: "Run username, breach-exposure, WHOIS, DNS, and IP lookups from one browser workspace at `myrecon.xyz`—free tier or 7-day Pro trial.",
+      "Use MyOSINT on the web (myosintapp.com) for username lookups, email breach checks, WHOIS, DNS, and IP research with free and Pro plans.",
+    eyebrow: "MyOSINT · Web Platform",
+    h1: "Digital Footprint and Domain Research on the MyOSINT Web Platform",
+    lead: "Run username, breach-exposure, WHOIS, DNS, and IP lookups from one browser workspace at `myosintapp.com`—free tier or 7-day Pro trial.",
     updated: "2026-12-01",
     overview: {
       heading: "Unified Browser OSINT Without Juggling Ten Broken Websites",
       summary:
         "Investigators normally bounce between separate browser tabs for WHOIS lookups, DNS record viewers, breach exposure checks, and username scripts—losing context, formatting, and history every time.",
       context:
-        "MyRecon (`myrecon.xyz`) consolidates these public-source research checks into a clean browser platform paired directly with the MyRecon Android 11+ app and Apache-2.0 Community Python CLI. Analysts run domain WHOIS, DNS, breach, and username checks together in one workspace without losing context across tabs.",
+        "MyOSINT (`myosintapp.com`) consolidates these public-source research checks into a clean browser platform paired directly with the MyOSINT Android 11+ app and Apache-2.0 Community Python CLI. Analysts run domain WHOIS, DNS, breach, and username checks together in one workspace without losing context across tabs.",
     },
     keyChecks: [
       {
@@ -1178,11 +1178,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Free Access + Pro Expansion",
         detail:
-          "Start immediately on MyRecon free on web and Android. Paid plans are on myrecon.xyz.",
+          "Start immediately on MyOSINT free on web and Android. Paid plans are on myosintapp.com.",
         signal: "Predictable individual and team pricing",
       },
       {
-        title: "Independent Canonical Domain (`myrecon.xyz`)",
+        title: "Independent Canonical Domain (`myosintapp.com`)",
         detail:
           "Operates cleanly on its own dedicated platform linked directly from BugSnaps product pages.",
         signal: "Purpose-built OSINT experience",
@@ -1190,7 +1190,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Open MyRecon Web (`myrecon.xyz`)",
+        title: "Open MyOSINT Web (`myosintapp.com`)",
         detail:
           "Launch browser-based OSINT lookups with zero local installation.",
       },
@@ -1208,25 +1208,25 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     remediationAndLimits: {
       heading: "Respecting Platform Terms and Authorized Research",
       remediation:
-        "Use MyRecon strictly for defensive security, fraud triage, personal digital exposure cleanup, or authorized domain investigations under clear governance.",
+        "Use MyOSINT strictly for defensive security, fraud triage, personal digital exposure cleanup, or authorized domain investigations under clear governance.",
       scopeLimit:
-        "MyRecon is a public-source OSINT research toolkit rather than an active web vulnerability scanner; use MyPentest separately on verified targets.",
+        "MyOSINT is a public-source OSINT research toolkit rather than an active web vulnerability scanner; use MyPentest separately on verified targets.",
     },
     faqs: [
       {
-        question: "Is `myrecon.xyz` an official BugSnaps product?",
+        question: "Is `myosintapp.com` an official BugSnaps product?",
         answer:
-          "Yes, MyRecon is one of BugSnaps' four core products alongside MyPentest (main flagship), PhishLens, and EndpointRadar (EDR).",
+          "Yes, MyOSINT is one of BugSnaps' four core products alongside MyPentest (main flagship), PhishLens, and EndpointRadar (EDR).",
       },
       {
-        question: "Do I need a paid plan to try MyRecon?",
+        question: "Do I need a paid plan to try MyOSINT?",
         answer:
-          "No. MyRecon has a free web and Android tier; paid plans are on myrecon.xyz.",
+          "No. MyOSINT has a free web and Android tier; paid plans are on myosintapp.com.",
       },
       {
-        question: "Can I bundle MyRecon with MyPentest, PhishLens, and EndpointRadar?",
+        question: "Can I bundle MyOSINT with MyPentest, PhishLens, and EndpointRadar?",
         answer:
-          "No. MyRecon is a separate product billed on myrecon.xyz; the BugSnaps tools are each sold on their own.",
+          "No. MyOSINT is a separate product billed on myosintapp.com; the BugSnaps tools are each sold on their own.",
       },
     ],
     relatedSlugs: ["android-mobile-osint-myrecon", "scope-cidr-guard-myrecon", "json-csv-exports-myrecon"],
@@ -1236,11 +1236,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Tech Stacks",
     breadcrumbLabel: "Android 11+ OSINT App",
-    title: "MyRecon Android 11+ OSINT & Footprint App",
+    title: "MyOSINT Android 11+ OSINT & Footprint App",
     description:
-      "Run WHOIS, DNS, IP, breach exposure, and username lookups from your phone with the MyRecon Android 11+ app alongside web access.",
-    eyebrow: "MyRecon · Mobile App",
-    h1: "Mobile OSINT and Digital Footprint Checks on MyRecon for Android",
+      "Run WHOIS, DNS, IP, breach exposure, and username lookups from your phone with the MyOSINT Android 11+ app alongside web access.",
+    eyebrow: "MyOSINT · Mobile App",
+    h1: "Mobile OSINT and Digital Footprint Checks on MyOSINT for Android",
     lead: "Investigate suspicious domains, sender infrastructure, and public exposure leads directly on Android 11+ devices.",
     updated: "2026-11-29",
     overview: {
@@ -1248,7 +1248,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "On-call SOC analysts, field journalists, and independent researchers frequently need to inspect a suspicious domain's WHOIS creation age, DNS records, or breach exposure directly from a phone without waiting to boot a laptop or configure CLI tools.",
       context:
-        "MyRecon supports Android 11+ via Google Play alongside `myrecon.xyz` on desktop browsers, giving mobile responders fast access to core OSINT checks while keeping Pro upgrades affordable. On-call analysts verify registrar creation dates, MX mail records, and email exposure directly from a phone.",
+        "MyOSINT supports Android 11+ via Google Play alongside `myosintapp.com` on desktop browsers, giving mobile responders fast access to core OSINT checks while keeping Pro upgrades affordable. On-call analysts verify registrar creation dates, MX mail records, and email exposure directly from a phone.",
     },
     keyChecks: [
       {
@@ -1266,13 +1266,13 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Consistent Free & Pro Access",
         detail:
-          "Starts free on Android 11+ with optional paid plans on myrecon.xyz.",
+          "Starts free on Android 11+ with optional paid plans on myosintapp.com.",
         signal: "Accessible mobile research without enterprise gates",
       },
     ],
     workflowSteps: [
       {
-        title: "Install MyRecon on Android 11+",
+        title: "Install MyOSINT on Android 11+",
         detail:
           "Download the official app linked from `/myrecon`.",
       },
@@ -1290,25 +1290,25 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     remediationAndLimits: {
       heading: "Mobile Convenience With Desktop Precision",
       remediation:
-        "Pair mobile domain and WHOIS checks in MyRecon Android with PhishLens mobile browser URL inspection before opening unfamiliar links on mobile devices, and escalate complex cases to desktop exports.",
+        "Pair mobile domain and WHOIS checks in MyOSINT Android with PhishLens mobile browser URL inspection before opening unfamiliar links on mobile devices, and escalate complex cases to desktop exports.",
       scopeLimit:
-        "MyRecon Mobile requires Android 11+ and active network connectivity; local scripted domain allowlists, private-IP blocking, and TLS/CSP CLI grading run on desktop Python 3.9+ via `myrecon-cli`.",
+        "MyOSINT Mobile requires Android 11+ and active network connectivity; local scripted domain allowlists, private-IP blocking, and TLS/CSP CLI grading run on desktop Python 3.9+ via `myrecon-cli`.",
     },
     faqs: [
       {
-        question: "Which Android version does the MyRecon mobile app require?",
+        question: "Which Android version does the MyOSINT mobile app require?",
         answer:
           "Android 11+ (available via the official Google Play link on `/myrecon`).",
       },
       {
-        question: "Is there an iOS app or should iPhone users use `myrecon.xyz`?",
+        question: "Is there an iOS app or should iPhone users use `myosintapp.com`?",
         answer:
-          "iOS and desktop users can use the MyRecon web platform at `myrecon.xyz` directly in their browser.",
+          "iOS and desktop users can use the MyOSINT web platform at `myosintapp.com` directly in their browser.",
       },
       {
         question: "Does the Android app stay free to try?",
         answer:
-          "Yes, MyRecon Free covers Web & Android access.",
+          "Yes, MyOSINT Free covers Web & Android access.",
       },
     ],
     relatedSlugs: ["web-toolkit-myrecon", "journalism-osint-myrecon", "apac-india-domain-myrecon"],
@@ -1318,10 +1318,10 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Tech Stacks",
     breadcrumbLabel: "Community CLI Scope Guard",
-    title: "Domain & CIDR Scope Guard CLI: MyRecon",
+    title: "Domain & CIDR Scope Guard CLI: MyOSINT",
     description:
-      "Enforce domain allowlists, CIDR checks, and private/loopback IP blocking locally using the open-source MyRecon Community Python CLI.",
-    eyebrow: "MyRecon · Community CLI",
+      "Enforce domain allowlists, CIDR checks, and private/loopback IP blocking locally using the open-source MyOSINT Community Python CLI.",
+    eyebrow: "MyOSINT · Community CLI",
     h1: "Enforcing Authorized Domain and CIDR Scope in MyRecon Community CLI",
     lead: "Keep automated TLS, DNS, and HTTP header scripts strictly within approved domain allowlists while blocking private, RFC 1918, and loopback IPs by default.",
     updated: "2026-12-01",
@@ -1400,11 +1400,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Tech Stacks",
     breadcrumbLabel: "TLS & X.509 Cert Inspection",
-    title: "TLS Certificate & X.509 SAN CLI: MyRecon",
+    title: "TLS Certificate & X.509 SAN CLI: MyOSINT",
     description:
       "Inspect TLS handshake versions, X.509 certificate expiry dates, and SAN hostnames locally using the Apache-2.0 MyRecon Community CLI.",
-    eyebrow: "MyRecon · TLS & Certificate Checks",
-    h1: "Inspecting TLS Handshakes and X.509 Certificate SANs with MyRecon CLI",
+    eyebrow: "MyOSINT · TLS & Certificate Checks",
+    h1: "Inspecting TLS Handshakes and X.509 Certificate SANs with MyOSINT CLI",
     lead: "Catch soon-to-expire certificates, legacy TLS protocols, and unexpected SAN hostnames locally using Python 3.9+ stdlib.",
     updated: "2026-11-30",
     overview: {
@@ -1482,11 +1482,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Tech Stacks",
     breadcrumbLabel: "Passive Header & CSP Grader",
-    title: "Passive HTTP Header & CSP Grader: MyRecon CLI",
+    title: "Passive HTTP Header & CSP Grader: MyOSINT CLI",
     description:
-      "Grade HSTS, Content-Security-Policy directives, X-Frame-Options, nosniff, and cookie flags locally using MyRecon Community Python CLI.",
-    eyebrow: "MyRecon · Passive Header Grading",
-    h1: "Passive HTTP Security Header and CSP Grading with MyRecon CLI",
+      "Grade HSTS, Content-Security-Policy directives, X-Frame-Options, nosniff, and cookie flags locally using MyOSINT Community Python CLI.",
+    eyebrow: "MyOSINT · Passive Header Grading",
+    h1: "Passive HTTP Security Header and CSP Grading with MyOSINT CLI",
     lead: "Evaluate HSTS, Content-Security-Policy directives, framing protections, nosniff headers, and cookie attributes passively on authorized web endpoints without active vulnerability fuzzing.",
     updated: "2026-11-29",
     overview: {
@@ -1564,11 +1564,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Tech Stacks",
     breadcrumbLabel: "JSON & CSV Exports",
-    title: "Structured OSINT JSON & CSV Exports: MyRecon",
+    title: "Structured OSINT JSON & CSV Exports: MyOSINT",
     description:
-      "Export clean JSON and CSV domain, WHOIS, DNS, and TLS research artifacts from MyRecon workflows for reproducible security reviews.",
-    eyebrow: "MyRecon · Portable Research Data",
-    h1: "Exporting Reproducible JSON and CSV OSINT Findings from MyRecon",
+      "Export clean JSON and CSV domain, WHOIS, DNS, and TLS research artifacts from MyOSINT workflows for reproducible security reviews.",
+    eyebrow: "MyOSINT · Portable Research Data",
+    h1: "Exporting Reproducible JSON and CSV OSINT Findings from MyOSINT",
     lead: "Keep investigation timestamps, DNS records, WHOIS registration timelines, and CLI TLS checks cleanly structured in JSON and CSV for reproducible case files.",
     updated: "2026-11-26",
     overview: {
@@ -1576,7 +1576,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "WHOIS details, DNS IP pointers, and TLS certificates change constantly. Saving only informal browser screenshots makes it hard to prove what an asset looked like on the exact day an incident or vendor audit occurred.",
       context:
-        "MyRecon and `myrecon-cli` emphasize structured JSON and CSV outputs so OSINT investigators, TPRM reviewers, and SOC analysts archive crisp timestamped artifacts for repeatable audits and case comparisons. Preserving raw SAN lists, headers, and registration timestamps avoids brittle screenshot-only documentation.",
+        "MyOSINT and `myrecon-cli` emphasize structured JSON and CSV outputs so OSINT investigators, TPRM reviewers, and SOC analysts archive crisp timestamped artifacts for repeatable audits and case comparisons. Preserving raw SAN lists, headers, and registration timestamps avoids brittle screenshot-only documentation.",
     },
     keyChecks: [
       {
@@ -1600,7 +1600,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Run Scoped Lookups in MyRecon or CLI",
+        title: "Run Scoped Lookups in MyOSINT or CLI",
         detail:
           "Collect WHOIS, DNS, TLS, and passive header observations.",
       },
@@ -1634,9 +1634,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, `myrecon-cli` supports structured JSON output suitable for local tooling and archiving.",
       },
       {
-        question: "Can MyRecon support larger research workflows?",
+        question: "Can MyOSINT support larger research workflows?",
         answer:
-          "Yes. MyRecon's paid plans on myrecon.xyz expand usage beyond the free tier.",
+          "Yes. MyOSINT's paid plans on myosintapp.com expand usage beyond the free tier.",
       },
     ],
     relatedSlugs: ["web-toolkit-myrecon", "threat-intel-osint-myrecon", "tprm-vendor-risk-myrecon"],
@@ -1646,10 +1646,10 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Team Roles",
     breadcrumbLabel: "OSINT Investigators",
-    title: "OSINT Investigator Workflow Using MyRecon",
+    title: "OSINT Investigator Workflow Using MyOSINT",
     description:
-      "Streamline username pivoting, WHOIS/DNS correlation, breach exposure checks, and TLS inspection in one workflow with MyRecon.",
-    eyebrow: "MyRecon · OSINT Analysts",
+      "Streamline username pivoting, WHOIS/DNS correlation, breach exposure checks, and TLS inspection in one workflow with MyOSINT.",
+    eyebrow: "MyOSINT · OSINT Analysts",
     h1: "End-to-End Public-Source Investigation Workflows for OSINT Analysts",
     lead: "Pivot cleanly across usernames, email breach leads, domains, WHOIS timelines, and TLS certificates while enforcing strict multi-source attribution guardrails.",
     updated: "2026-11-30",
@@ -1658,7 +1658,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Experienced OSINT investigators work in tight pivot loops: a suspicious email leads to a domain, the domain WHOIS points to a registrar window and nameserver, TLS SANs reveal companion hosts, and handles trace public footprint overlap across platforms.",
       context:
-        "MyRecon brings those foundational public-source pivots together on `myrecon.xyz` and Android 11+, backed by `myrecon-cli` for local TLS certificate inspection, CSP grading, and strict scope enforcement. Analysts trace leads systematically across registrars, mail routing, certificates, and public handles without inflating confidence.",
+        "MyOSINT brings those foundational public-source pivots together on `myosintapp.com` and Android 11+, backed by `myrecon-cli` for local TLS certificate inspection, CSP grading, and strict scope enforcement. Analysts trace leads systematically across registrars, mail routing, certificates, and public handles without inflating confidence.",
     },
     keyChecks: [
       {
@@ -1684,7 +1684,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Start With One Seed Clue (Handle, Email, or Domain)",
         detail:
-          "Run initial public lookups inside MyRecon web or Android.",
+          "Run initial public lookups inside MyOSINT web or Android.",
       },
       {
         title: "Verify Domain Scope Before Technical Probes",
@@ -1702,23 +1702,23 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Always record negative findings, redacted WHOIS fields, and ambiguous handle overlaps alongside positive matches so peer reviewers see complete analytical context and alternative hypotheses transparently.",
       scopeLimit:
-        "MyRecon surfaces public-source leads and passive technical telemetry only; it never bypasses login walls, accesses private social accounts, or guarantees identity attribution from handle overlap.",
+        "MyOSINT surfaces public-source leads and passive technical telemetry only; it never bypasses login walls, accesses private social accounts, or guarantees identity attribution from handle overlap.",
     },
     faqs: [
       {
-        question: "Can OSINT investigators run MyRecon on both desktop and Android?",
+        question: "Can OSINT investigators run MyOSINT on both desktop and Android?",
         answer:
-          "Yes, via `myrecon.xyz` on desktop browsers, the Android 11+ app, and `myrecon-cli` locally.",
+          "Yes, via `myosintapp.com` on desktop browsers, the Android 11+ app, and `myrecon-cli` locally.",
       },
       {
-        question: "How does MyRecon handle private corporate IP safety during automated scripts?",
+        question: "How does MyOSINT handle private corporate IP safety during automated scripts?",
         answer:
           "`myrecon-cli` blocks private and loopback IPs by default and enforces allowlists.",
       },
       {
-        question: "Is there a bundle combining MyRecon with PhishLens and EndpointRadar?",
+        question: "Is there a bundle combining MyOSINT with PhishLens and EndpointRadar?",
         answer:
-          "No. MyRecon is billed separately on myrecon.xyz, and PhishLens and EndpointRadar are each sold on their own.",
+          "No. MyOSINT is billed separately on myosintapp.com, and PhishLens and EndpointRadar are each sold on their own.",
       },
     ],
     relatedSlugs: ["multi-source-corroboration-myrecon", "public-attribution-limits-myrecon", "threat-intel-osint-myrecon"],
@@ -1728,10 +1728,10 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Team Roles",
     breadcrumbLabel: "SOC Alert Enrichment",
-    title: "SOC Domain & IP Enrichment Using MyRecon",
+    title: "SOC Domain & IP Enrichment Using MyOSINT",
     description:
-      "Enrich suspicious alert domains, DNS/MX records, WHOIS age, and TLS certificates rapidly in SOC workflows using MyRecon and CLI.",
-    eyebrow: "MyRecon · SOC Enrichment",
+      "Enrich suspicious alert domains, DNS/MX records, WHOIS age, and TLS certificates rapidly in SOC workflows using MyOSINT and CLI.",
+    eyebrow: "MyOSINT · SOC Enrichment",
     h1: "Fast Domain, DNS, and TLS Alert Enrichment for SOC Analysts",
     lead: "Turn unfamiliar alert hostnames into actionable WHOIS age, hosting context, and certificate metadata during incident triage.",
     updated: "2026-11-29",
@@ -1740,7 +1740,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "SOC analysts investigating unusual outbound DNS alerts or proxy logs constantly encounter unfamiliar hostnames. Knowing whether a domain was registered yesterday versus ten years ago immediately prioritizes incident response triage.",
       context:
-        "MyRecon gives SOC teams rapid WHOIS, DNS/MX, and passive IP lookups alongside `myrecon-cli` X.509 certificate inspection—complementing PhishLens URL lexical checks cleanly without active scanning. Shift analysts separate freshly spun-up phishing domains from legitimate cloud providers before pivoting to EndpointRadar (EDR).",
+        "MyOSINT gives SOC teams rapid WHOIS, DNS/MX, and passive IP lookups alongside `myrecon-cli` X.509 certificate inspection—complementing PhishLens URL lexical checks cleanly without active scanning. Shift analysts separate freshly spun-up phishing domains from legitimate cloud providers before pivoting to EndpointRadar (EDR).",
     },
     keyChecks: [
       {
@@ -1769,7 +1769,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "If the alert involves a full URL, check lexical traps in PhishLens without visiting the page.",
       },
       {
-        title: "Enrich Hostname in MyRecon",
+        title: "Enrich Hostname in MyOSINT",
         detail:
           "Check WHOIS registration timeline, DNS records, and passive IP ownership.",
       },
@@ -1788,19 +1788,19 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "How does SOC enrichment differ between PhishLens and MyRecon?",
+        question: "How does SOC enrichment differ between PhishLens and MyOSINT?",
         answer:
-          "PhishLens dissects suspicious URL strings (redirects, `@` traps, Punycode) locally, while MyRecon enriches underlying domains, WHOIS age, DNS, IP, and TLS metadata.",
+          "PhishLens dissects suspicious URL strings (redirects, `@` traps, Punycode) locally, while MyOSINT enriches underlying domains, WHOIS age, DNS, IP, and TLS metadata.",
       },
       {
-        question: "Can SOC analysts script MyRecon domain/TLS checks locally?",
+        question: "Can SOC analysts script MyOSINT domain/TLS checks locally?",
         answer:
           "Yes, via the zero-dependency Apache-2.0 `myrecon-cli` Python package.",
       },
       {
-        question: "Does MyRecon have team-friendly pricing?",
+        question: "Does MyOSINT have team-friendly pricing?",
         answer:
-          "MyRecon is a separate product. Its paid plans are sold on myrecon.xyz, not on BugSnaps.",
+          "MyOSINT is a separate product. Its paid plans are sold on myosintapp.com, not on BugSnaps.",
       },
     ],
     relatedSlugs: ["threat-intel-osint-myrecon", "whois-timeline-myrecon", "cloudflare-doh-myrecon"],
@@ -1810,10 +1810,10 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Team Roles",
     breadcrumbLabel: "Red-Team Scoping",
-    title: "Red-Team Passive Reconnaissance With MyRecon",
+    title: "Red-Team Passive Reconnaissance With MyOSINT",
     description:
-      "Gather authorized external footprint intelligence—WHOIS, DNS, TLS SANs, and breach exposure—using MyRecon with strict scope guards.",
-    eyebrow: "MyRecon · Offensive Scoping",
+      "Gather authorized external footprint intelligence—WHOIS, DNS, TLS SANs, and breach exposure—using MyOSINT with strict scope guards.",
+    eyebrow: "MyOSINT · Offensive Scoping",
     h1: "Disciplined Passive Footprint Gathering for Red-Team Exercises",
     lead: "Build accurate external target maps from public DNS, WHOIS, TLS certificates, and email exposure before active engagement windows open.",
     updated: "2026-11-28",
@@ -1822,7 +1822,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Effective red-team engagements start with quiet passive understanding: which mail gateways guard the org, which employee addresses appeared in public breaches, what TLS SANs reveal peripheral hosts, and how edge CSP/HSTS headers behave across customer-facing domains.",
       context:
-        "MyRecon provides web and Android OSINT queries alongside `myrecon-cli`'s domain/CIDR allowlist checks, ensuring operators stay strictly inside client-authorized boundaries before active phases start. Teams inventory public MX gateways, legacy email exposure, and X.509 SAN lists while preserving verifiable scope evidence.",
+        "MyOSINT provides web and Android OSINT queries alongside `myrecon-cli`'s domain/CIDR allowlist checks, ensuring operators stay strictly inside client-authorized boundaries before active phases start. Teams inventory public MX gateways, legacy email exposure, and X.509 SAN lists while preserving verifiable scope evidence.",
     },
     keyChecks: [
       {
@@ -1851,7 +1851,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Lock authorized domains and CIDRs into your local scope configuration.",
       },
       {
-        title: "Run Passive MyRecon & CLI Footprint Audit",
+        title: "Run Passive MyOSINT & CLI Footprint Audit",
         detail:
           "Collect WHOIS, DNS/SPF, breach exposure, and TLS certificate metadata quietly.",
       },
@@ -1866,13 +1866,13 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Archive timestamped passive recon outputs alongside written scope approvals as part of structured engagement rules-of-engagement evidence before launching any authorized active assessment window.",
       scopeLimit:
-        "MyRecon operates independently from MyPentest and does not automatically feed, pipe, or pass discovered hosts into active penetration tests.",
+        "MyOSINT operates independently from MyPentest and does not automatically feed, pipe, or pass discovered hosts into active penetration tests.",
     },
     faqs: [
       {
-        question: "Does MyRecon feed targets straight into MyPentest automated scans?",
+        question: "Does MyOSINT feed targets straight into MyPentest automated scans?",
         answer:
-          "No. MyPentest requires independent DNS TXT verification on every target domain and operates separately from MyRecon.",
+          "No. MyPentest requires independent DNS TXT verification on every target domain and operates separately from MyOSINT.",
       },
       {
         question: "Why use `myrecon-cli` if we already have larger recon suites?",
@@ -1880,9 +1880,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "It is lightweight, Apache-2.0, dependency-free Python with built-in allowlist/private-IP guards for clean TLS and header checks.",
       },
       {
-        question: "Does MyRecon test active exploitation?",
+        question: "Does MyOSINT test active exploitation?",
         answer:
-          "No—MyRecon handles public OSINT and passive configuration checks only.",
+          "No—MyOSINT handles public OSINT and passive configuration checks only.",
       },
     ],
     relatedSlugs: ["pentest-prep-osint-myrecon", "authorized-scope-myrecon", "scope-cidr-guard-myrecon"],
@@ -1892,11 +1892,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Team Roles",
     breadcrumbLabel: "Vendor & TPRM Reviews",
-    title: "Third-Party Vendor Risk OSINT Using MyRecon",
+    title: "Third-Party Vendor Risk OSINT Using MyOSINT",
     description:
-      "Assess prospective vendors' public DNS/SPF/DMARC, TLS cert health, HTTP headers, and WHOIS posture non-intrusively with MyRecon.",
-    eyebrow: "MyRecon · Third-Party Risk Management",
-    h1: "Non-Intrusive Vendor Security Screening for TPRM Teams with MyRecon",
+      "Assess prospective vendors' public DNS/SPF/DMARC, TLS cert health, HTTP headers, and WHOIS posture non-intrusively with MyOSINT.",
+    eyebrow: "MyOSINT · Third-Party Risk Management",
+    h1: "Non-Intrusive Vendor Security Screening for TPRM Teams with MyOSINT",
     lead: "Verify vendor domain age, email anti-spoofing (SPF/DMARC), TLS hygiene, and passive security headers before onboarding suppliers.",
     updated: "2026-11-30",
     overview: {
@@ -1904,7 +1904,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Third-party risk management (TPRM) teams receive glowing self-attested security questionnaires from vendors whose public domains still lack DMARC, run expired TLS certificates, or expose missing HSTS headers.",
       context:
-        "MyRecon and `myrecon-cli` give TPRM analysts quick, non-intrusive checks on public vendor infrastructure—verifying domain registration hygiene, mail authentication, and portal TLS posture objectively before signing contracts. Risk reviewers corroborate self-attested vendor questionnaires against real DNS SPF/DMARC records and upcoming certificate expiry dates cleanly.",
+        "MyOSINT and `myrecon-cli` give TPRM analysts quick, non-intrusive checks on public vendor infrastructure—verifying domain registration hygiene, mail authentication, and portal TLS posture objectively before signing contracts. Risk reviewers corroborate self-attested vendor questionnaires against real DNS SPF/DMARC records and upcoming certificate expiry dates cleanly.",
     },
     keyChecks: [
       {
@@ -1954,7 +1954,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can TPRM teams run active MyPentest scans on a vendor's website?",
         answer:
-          "No. Active scanning requires domain ownership (DNS TXT verification) or explicit written consent. Use passive MyRecon public checks during vendor screening.",
+          "No. Active scanning requires domain ownership (DNS TXT verification) or explicit written consent. Use passive MyOSINT public checks during vendor screening.",
       },
       {
         question: "Why check a vendor's SPF and DMARC posture during TPRM?",
@@ -1974,11 +1974,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Team Roles",
     breadcrumbLabel: "Trust & Safety Teams",
-    title: "Trust & Safety Abuse Triage Using MyRecon",
+    title: "Trust & Safety Abuse Triage Using MyOSINT",
     description:
-      "Investigate scam accounts, lookalike domains, WHOIS timelines, and public username footprints cleanly in Trust & Safety queues via MyRecon.",
-    eyebrow: "MyRecon · Trust & Safety",
-    h1: "Trust and Safety Infrastructure Triage with MyRecon",
+      "Investigate scam accounts, lookalike domains, WHOIS timelines, and public username footprints cleanly in Trust & Safety queues via MyOSINT.",
+    eyebrow: "MyOSINT · Trust & Safety",
+    h1: "Trust and Safety Infrastructure Triage with MyOSINT",
     lead: "Review reported scam domains, check public handle overlap leads, and inspect DNS/WHOIS infrastructure across Trust & Safety abuse queues.",
     updated: "2026-11-27",
     overview: {
@@ -1986,7 +1986,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Marketplace and SaaS Trust & Safety teams evaluate hundreds of user-reported scam profiles, spoofed support accounts, and off-platform phishing domains weekly, needing objective technical clues and registrar timelines without breaking privacy or attribution rules.",
       context:
-        "MyRecon unifies WHOIS registration timelines, DNS/MX mail posture, passive IP hosting context, and cross-platform handle leads in web and Android interfaces so moderators document consistent evidence. Trust & Safety reviewers combine off-platform infrastructure clues with internal behavioral signals rather than trusting raw handle matches alone.",
+        "MyOSINT unifies WHOIS registration timelines, DNS/MX mail posture, passive IP hosting context, and cross-platform handle leads in web and Android interfaces so moderators document consistent evidence. Trust & Safety reviewers combine off-platform infrastructure clues with internal behavioral signals rather than trusting raw handle matches alone.",
     },
     keyChecks: [
       {
@@ -2015,38 +2015,38 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Check URL structure and nested redirects safely in PhishLens without visiting unknown pages.",
       },
       {
-        title: "Enrich Domain & Handles in MyRecon",
+        title: "Enrich Domain & Handles in MyOSINT",
         detail:
           "Check WHOIS age, DNS resolution, and public handle leads.",
       },
       {
         title: "Apply Policy Thresholds With Corroboration",
         detail:
-          "Combine MyRecon technical leads with on-platform behavioral telemetry before taking account actions.",
+          "Combine MyOSINT technical leads with on-platform behavioral telemetry before taking account actions.",
       },
     ],
     remediationAndLimits: {
       heading: "Defensible Abuse Enforcement",
       remediation:
-        "Pair technical OSINT leads from MyRecon and PhishLens with internal account telemetry so legitimate marketplace users sharing common handles aren't unfairly penalized without corroboration.",
+        "Pair technical OSINT leads from MyOSINT and PhishLens with internal account telemetry so legitimate marketplace users sharing common handles aren't unfairly penalized without corroboration.",
       scopeLimit:
         "Public OSINT leads support human moderation, fraud triage, and risk decisions cleanly rather than replacing internal behavioral abuse telemetry, device signals, or automated account verification controls.",
     },
     faqs: [
       {
-        question: "Can Trust & Safety analysts use MyRecon without command-line setup?",
+        question: "Can Trust & Safety analysts use MyOSINT without command-line setup?",
         answer:
-          "Yes, `myrecon.xyz` and the Android 11+ app run directly without CLI setup.",
+          "Yes, `myosintapp.com` and the Android 11+ app run directly without CLI setup.",
       },
       {
-        question: "Does MyRecon prove two marketplace accounts share an operator from a username match?",
+        question: "Does MyOSINT prove two marketplace accounts share an operator from a username match?",
         answer:
           "No—handle matches are leads only and must be corroborated with internal behavioral or technical evidence.",
       },
       {
-        question: "Does MyRecon help scale abuse investigation volume?",
+        question: "Does MyOSINT help scale abuse investigation volume?",
         answer:
-          "Yes. MyRecon's paid plans on myrecon.xyz raise usage limits.",
+          "Yes. MyOSINT's paid plans on myosintapp.com raise usage limits.",
       },
     ],
     relatedSlugs: ["brand-protection-osint-myrecon", "public-attribution-limits-myrecon", "lookalike-domain-myrecon"],
@@ -2056,19 +2056,19 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Team Roles",
     breadcrumbLabel: "Independent Researchers",
-    title: "Independent Security Researcher OSINT: MyRecon",
+    title: "Independent Security Researcher OSINT: MyOSINT",
     description:
-      "Use MyRecon free web, Android 11+, and Apache-2.0 Community CLI for authorized domain, WHOIS, DNS, TLS, and breach research.",
-    eyebrow: "MyRecon · Independent Researchers",
+      "Use MyOSINT free web, Android 11+, and Apache-2.0 Community CLI for authorized domain, WHOIS, DNS, TLS, and breach research.",
+    eyebrow: "MyOSINT · Independent Researchers",
     h1: "Lightweight OSINT Tooling for Independent Security Researchers",
-    lead: "Combine MyRecon's free web and Android lookups with the Apache-2.0 open-source Python CLI for fast, strictly scoped public-source research.",
+    lead: "Combine MyOSINT's free web and Android lookups with the Apache-2.0 open-source Python CLI for fast, strictly scoped public-source research.",
     updated: "2026-11-29",
     overview: {
       heading: "Accessible OSINT Without Enterprise Subscription Barriers",
       summary:
         "Independent security researchers, university students, and bug-bounty learners often face steep enterprise paywalls blocking basic WHOIS, DNS, breach exposure, scope guardrails, and passive TLS inspection workflows during authorized learning.",
       context:
-        "MyRecon offers a free web (`myrecon.xyz`) and Android 11+ tier alongside the Apache-2.0 `myrecon-cli` Python package—plus an affordable ₹299/mo (US$3.99/mo) Pro plan with a 7-day trial when workflows scale. Independent analysts study real allowlist scoping, TLS SAN discovery, and header grading without expensive enterprise gates.",
+        "MyOSINT offers a free web (`myosintapp.com`) and Android 11+ tier alongside the Apache-2.0 `myrecon-cli` Python package—plus an affordable ₹299/mo (US$3.99/mo) Pro plan with a 7-day trial when workflows scale. Independent analysts study real allowlist scoping, TLS SAN discovery, and header grading without expensive enterprise gates.",
     },
     keyChecks: [
       {
@@ -2099,7 +2099,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Run Passive Domain & Handle Checks",
         detail:
-          "Use MyRecon web/Android and `myrecon-cli` to map DNS, WHOIS, TLS SANs, and headers.",
+          "Use MyOSINT web/Android and `myrecon-cli` to map DNS, WHOIS, TLS SANs, and headers.",
       },
       {
         title: "Report Valid Issues Responsibly",
@@ -2116,9 +2116,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "Is MyRecon free for students and independent researchers?",
+        question: "Is MyOSINT free for students and independent researchers?",
         answer:
-          "Yes, MyRecon Free Web & Android is free, and `myrecon-cli` is open source under Apache-2.0.",
+          "Yes, MyOSINT Free Web & Android is free, and `myrecon-cli` is open source under Apache-2.0.",
       },
       {
         question: "Can researchers run `myrecon-cli` unit tests to study how scope guards work?",
@@ -2126,9 +2126,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, run `python -m unittest discover -s open-source/community-tools/myrecon-cli/tests -v` locally.",
       },
       {
-        question: "Where do I get extra MyRecon research capacity?",
+        question: "Where do I get extra MyOSINT research capacity?",
         answer:
-          "MyRecon is a separate product. Its paid plans are sold on myrecon.xyz, not on BugSnaps.",
+          "MyOSINT is a separate product. Its paid plans are sold on myosintapp.com, not on BugSnaps.",
       },
     ],
     relatedSlugs: ["web-toolkit-myrecon", "scope-cidr-guard-myrecon", "authorized-scope-myrecon"],
@@ -2141,11 +2141,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Deployment & Regional",
     breadcrumbLabel: "Authorized Scope Boundaries",
-    title: "Authorized OSINT Scope Discipline via MyRecon",
+    title: "Authorized OSINT Scope Discipline via MyOSINT",
     description:
-      "Enforce authorized domain allowlists and responsible public-source research boundaries using MyRecon and the Community CLI scope guard.",
-    eyebrow: "MyRecon · Scope Governance",
-    h1: "Maintaining Authorized Scope Boundaries in MyRecon Research",
+      "Enforce authorized domain allowlists and responsible public-source research boundaries using MyOSINT and the Community CLI scope guard.",
+    eyebrow: "MyOSINT · Scope Governance",
+    h1: "Maintaining Authorized Scope Boundaries in MyOSINT Research",
     lead: "Keep automated domain, TLS, and HTTP header reconnaissance scripts confined strictly to approved hostnames, allowlists, and authorized CIDR ranges.",
     updated: "2026-11-30",
     overview: {
@@ -2226,10 +2226,10 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Deployment & Regional",
     breadcrumbLabel: "Private & Loopback IP Guard",
-    title: "Private & Loopback IP Blocking: MyRecon CLI",
+    title: "Private & Loopback IP Blocking: MyOSINT CLI",
     description:
       "Prevent SSRF-style internal resolution accidents in recon scripts with MyRecon Community CLI default private and loopback IP blocking.",
-    eyebrow: "MyRecon · SSRF-Safe Recon",
+    eyebrow: "MyOSINT · SSRF-Safe Recon",
     h1: "Default Private and Loopback IP Blocking in MyRecon Community CLI",
     lead: "Stop untrusted domain lookups from accidentally connecting to `127.0.0.1` loopback, RFC 1918 private subnets, or `169.254.169.254` cloud metadata endpoints.",
     updated: "2026-11-28",
@@ -2308,19 +2308,19 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Deployment & Regional",
     breadcrumbLabel: "Pre-Pentest Asset Inventory",
-    title: "Pre-Pentest Asset Inventory Using MyRecon",
+    title: "Pre-Pentest Asset Inventory Using MyOSINT",
     description:
-      "Build an accurate list of public domains, mail servers, and TLS SANs with MyRecon before verifying targets separately in MyPentest.",
-    eyebrow: "MyRecon · Asset Inventory",
-    h1: "Building a Pre-Pentest Asset Inventory with MyRecon",
-    lead: "Catalog your organization's domains, DNS records, and certificate hostnames in MyRecon, then choose which owned hosts to test in MyPentest.",
+      "Build an accurate list of public domains, mail servers, and TLS SANs with MyOSINT before verifying targets separately in MyPentest.",
+    eyebrow: "MyOSINT · Asset Inventory",
+    h1: "Building a Pre-Pentest Asset Inventory with MyOSINT",
+    lead: "Catalog your organization's domains, DNS records, and certificate hostnames in MyOSINT, then choose which owned hosts to test in MyPentest.",
     updated: "2026-12-01",
     overview: {
       heading: "Two Distinct Tools Working Cleanly Without Hidden Coupling",
       summary:
         "Before running an application penetration test, teams first have to remember every public domain, marketing portal, and regional endpoint they own. Relying on memory leaves older web assets untested.",
       context:
-        "MyRecon helps security leads inventory public WHOIS records, DNS entries, and TLS SAN hostnames cleanly—while MyPentest remains a completely separate tool that only tests domains after explicit DNS TXT verification. Teams prune dead CNAMEs and stale DNS pointers upfront before verifying active targets.",
+        "MyOSINT helps security leads inventory public WHOIS records, DNS entries, and TLS SAN hostnames cleanly—while MyPentest remains a completely separate tool that only tests domains after explicit DNS TXT verification. Teams prune dead CNAMEs and stale DNS pointers upfront before verifying active targets.",
     },
     keyChecks: [
       {
@@ -2338,13 +2338,13 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Explicit Verification Separation",
         detail:
-          "Maintains strict separation: MyRecon discovers public context, and teams separately verify authorized domains in MyPentest.",
+          "Maintains strict separation: MyOSINT discovers public context, and teams separately verify authorized domains in MyPentest.",
         signal: "Zero accidental or unverified scanning",
       },
     ],
     workflowSteps: [
       {
-        title: "Inventory Owned Assets in MyRecon",
+        title: "Inventory Owned Assets in MyOSINT",
         detail:
           "Review public DNS, WHOIS, and TLS SANs across your primary company domains.",
       },
@@ -2364,18 +2364,18 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       remediation:
         "Keep a living corporate domain inventory tied directly to DNS ownership records, prune unused records, and review TLS SAN expansions quarterly.",
       scopeLimit:
-        "MyRecon operates separately from MyPentest and never feeds, pipes, or pushes discovered domains into MyPentest automatically; every scan requires independent DNS verification.",
+        "MyOSINT operates separately from MyPentest and never feeds, pipes, or pushes discovered domains into MyPentest automatically; every scan requires independent DNS verification.",
     },
     faqs: [
       {
-        question: "Does MyRecon automatically send discovered domains into MyPentest for scanning?",
+        question: "Does MyOSINT automatically send discovered domains into MyPentest for scanning?",
         answer:
-          "No. MyRecon and MyPentest operate separately; engineers review their inventory and verify authorized targets independently via DNS TXT in MyPentest.",
+          "No. MyOSINT and MyPentest operate separately; engineers review their inventory and verify authorized targets independently via DNS TXT in MyPentest.",
       },
       {
-        question: "Can we get both MyRecon and MyPentest in one subscription?",
+        question: "Can we get both MyOSINT and MyPentest in one subscription?",
         answer:
-          "No. MyRecon is billed on myrecon.xyz and MyPentest on bugsnaps.in; each has its own plans.",
+          "No. MyOSINT is billed on myosintapp.com and MyPentest on bugsnaps.in; each has its own plans.",
       },
       {
         question: "Where can teams read an attack surface inventory checklist?",
@@ -2393,11 +2393,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Deployment & Regional",
     breadcrumbLabel: "Digital Footprint Cleanup",
-    title: "Personal Digital Footprint Cleanup: MyRecon",
+    title: "Personal Digital Footprint Cleanup: MyOSINT",
     description:
-      "Find old public usernames, breached emails, and forgotten profiles with MyRecon so you can delete unused accounts and tighten privacy.",
-    eyebrow: "MyRecon · Personal Privacy",
-    h1: "Auditing and Cleaning Up Your Digital Footprint with MyRecon",
+      "Find old public usernames, breached emails, and forgotten profiles with MyOSINT so you can delete unused accounts and tighten privacy.",
+    eyebrow: "MyOSINT · Personal Privacy",
+    h1: "Auditing and Cleaning Up Your Digital Footprint with MyOSINT",
     lead: "Locate legacy public accounts, check historical email breach exposures, and prioritize password and privacy cleanup.",
     updated: "2026-11-27",
     overview: {
@@ -2405,7 +2405,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Most people accumulate dozens of forgotten forum, developer, gaming, and shopping accounts over a decade. Even if you never log into them again, third-party breaches on those dormant sites still leak your email and old passwords.",
       context:
-        "MyRecon Free Web & Android makes it simple for individuals to inspect public username trails and supported email breach exposure, complementing BugSnaps Personal digital cleanup checklists cleanly. Annual self-audits reveal forgotten social or developer logins, unredacted personal WHOIS details, and legacy leaked passwords needing rotation.",
+        "MyOSINT Free Web & Android makes it simple for individuals to inspect public username trails and supported email breach exposure, complementing BugSnaps Personal digital cleanup checklists cleanly. Annual self-audits reveal forgotten social or developer logins, unredacted personal WHOIS details, and legacy leaked passwords needing rotation.",
     },
     keyChecks: [
       {
@@ -2429,9 +2429,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Search Your Primary Handles & Emails in MyRecon",
+        title: "Search Your Primary Handles & Emails in MyOSINT",
         detail:
-          "Use `myrecon.xyz` or the Android app to map public exposure leads.",
+          "Use `myosintapp.com` or the Android app to map public exposure leads.",
       },
       {
         title: "Close Unused Accounts & Rotate Reused Passwords",
@@ -2453,9 +2453,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "Is MyRecon free for personal digital footprint cleanup?",
+        question: "Is MyOSINT free for personal digital footprint cleanup?",
         answer:
-          "Yes, MyRecon Free Web & Android covers personal public-source lookups at no cost.",
+          "Yes, MyOSINT Free Web & Android covers personal public-source lookups at no cost.",
       },
       {
         question: "Does BugSnaps offer a personal security checklist too?",
@@ -2463,9 +2463,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, check `/personal` for practical digital footprint cleanup guidance.",
       },
       {
-        question: "Can MyRecon delete old accounts automatically?",
+        question: "Can MyOSINT delete old accounts automatically?",
         answer:
-          "No, MyRecon helps you discover where public profiles and breach exposures appear so you can close or secure accounts directly.",
+          "No, MyOSINT helps you discover where public profiles and breach exposures appear so you can close or secure accounts directly.",
       },
     ],
     relatedSlugs: ["username-correlation-myrecon", "email-breach-triage-myrecon", "executive-exposure-myrecon"],
@@ -2475,11 +2475,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Deployment & Regional",
     breadcrumbLabel: "APAC & India Domains",
-    title: "APAC & India Domain OSINT Checks via MyRecon",
+    title: "APAC & India Domain OSINT Checks via MyOSINT",
     description:
-      "Inspect .in, .co.in, and APAC domain WHOIS, DNS/SPF posture, TLS certs, and breach leads with MyRecon in INR or USD pricing.",
-    eyebrow: "MyRecon · APAC & India",
-    h1: "APAC and `.in` Domain Telemetry and OSINT Checks with MyRecon",
+      "Inspect .in, .co.in, and APAC domain WHOIS, DNS/SPF posture, TLS certs, and breach leads with MyOSINT in INR or USD pricing.",
+    eyebrow: "MyOSINT · APAC & India",
+    h1: "APAC and `.in` Domain Telemetry and OSINT Checks with MyOSINT",
     lead: "Audit regional domain registrations, mail authentication, and passive TLS/header posture with INR (₹299/mo) or USD (US$3.99/mo) plans.",
     updated: "2026-11-29",
     overview: {
@@ -2487,7 +2487,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Businesses operating across India and APAC face heavy `.in`, `.co.in`, and regional TLD typosquatting alongside partner domains missing basic SPF or DMARC email authentication protections and expiring certificates.",
       context:
-        "MyRecon supports global and regional domain research on web (`myrecon.xyz`), Android 11+, and `myrecon-cli`—free to start, with paid plans on myrecon.xyz. Security teams across India and APAC verify `.in` and `.co.in` registrar timelines, mail spoofing posture, and portal certificates cleanly.",
+        "MyOSINT supports global and regional domain research on web (`myosintapp.com`), Android 11+, and `myrecon-cli`—free to start, with paid plans on myosintapp.com. Security teams across India and APAC verify `.in` and `.co.in` registrar timelines, mail spoofing posture, and portal certificates cleanly.",
     },
     keyChecks: [
       {
@@ -2513,7 +2513,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Check Primary & Defensive `.in` Domains",
         detail:
-          "Verify WHOIS lock status, expiry, and SPF/DMARC records in MyRecon.",
+          "Verify WHOIS lock status, expiry, and SPF/DMARC records in MyOSINT.",
       },
       {
         title: "Audit Portal TLS & Headers Locally",
@@ -2523,7 +2523,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Choose INR or USD Plan When Scaling",
         detail:
-          "Start free, with paid plans on myrecon.xyz.",
+          "Start free, with paid plans on myosintapp.com.",
       },
     ],
     remediationAndLimits: {
@@ -2535,9 +2535,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "Does MyRecon support INR billing for teams in India?",
+        question: "Does MyOSINT support INR billing for teams in India?",
         answer:
-          "Yes. MyRecon's plans on myrecon.xyz can be paid in INR.",
+          "Yes. MyOSINT's plans on myosintapp.com can be paid in INR.",
       },
       {
         question: "Can we inspect `.in` and `.co.in` DNS/SPF records in `myrecon-cli`?",
@@ -2545,9 +2545,9 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
           "Yes, DNS resolution, optional DoH, TLS inspection, and header grading work across any standard public TLD.",
       },
       {
-        question: "Is the MyRecon Android app available globally?",
+        question: "Is the MyOSINT Android app available globally?",
         answer:
-          "Yes, via Google Play for Android 11+ alongside `myrecon.xyz` on the web.",
+          "Yes, via Google Play for Android 11+ alongside `myosintapp.com` on the web.",
       },
     ],
     relatedSlugs: ["android-mobile-osint-myrecon", "dns-mx-spf-myrecon", "brand-protection-osint-myrecon"],
@@ -2557,11 +2557,11 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Deployment & Regional",
     breadcrumbLabel: "Multi-Source Corroboration",
-    title: "Multi-Source OSINT Corroboration: MyRecon",
+    title: "Multi-Source OSINT Corroboration: MyOSINT",
     description:
-      "Combine WHOIS timelines, DNS/MX posture, TLS SANs, and breach/username leads in MyRecon for rigorous multi-source OSINT verification.",
-    eyebrow: "MyRecon · Verification Methodology",
-    h1: "Multi-Source OSINT Corroboration Workflows Using MyRecon",
+      "Combine WHOIS timelines, DNS/MX posture, TLS SANs, and breach/username leads in MyOSINT for rigorous multi-source OSINT verification.",
+    eyebrow: "MyOSINT · Verification Methodology",
+    h1: "Multi-Source OSINT Corroboration Workflows Using MyOSINT",
     lead: "Cross-check domain, DNS, certificate, and handle clues together so investigations rest on corroborated patterns rather than single hits.",
     updated: "2026-12-01",
     overview: {
@@ -2569,7 +2569,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Any single OSINT artifact can mislead: WHOIS privacy hides registrant names, CDNs share IPs across thousands of sites, and common handles collide globally. Reliable analysts layer independent signals—WHOIS age + DNS/MX + TLS SANs + handle context—before drawing conclusions.",
       context:
-        "MyRecon web, Android 11+, and `myrecon-cli` provide modular building blocks so analysts combine technical domain, DNS, and TLS checks with identity and breach leads cleanly. Documenting corroborating evidence alongside explicit uncertainty guards investigations against false attribution from shared CDNs or common handles.",
+        "MyOSINT web, Android 11+, and `myrecon-cli` provide modular building blocks so analysts combine technical domain, DNS, and TLS checks with identity and breach leads cleanly. Documenting corroborating evidence alongside explicit uncertainty guards investigations against false attribution from shared CDNs or common handles.",
     },
     keyChecks: [
       {
@@ -2617,19 +2617,19 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "Why combine `myrecon-cli` TLS checks with MyRecon WHOIS lookups?",
+        question: "Why combine `myrecon-cli` TLS checks with MyOSINT WHOIS lookups?",
         answer:
           "Comparing WHOIS registration timestamps with X.509 certificate issuance dates and SANs quickly exposes newly stood-up clone sites.",
       },
       {
-        question: "Does MyRecon support optional Cloudflare DNS-over-HTTPS in the CLI?",
+        question: "Does MyOSINT support optional Cloudflare DNS-over-HTTPS in the CLI?",
         answer:
           "Yes, `myrecon-cli` includes optional Cloudflare DoH JSON parsing alongside local socket lookups.",
       },
       {
         question: "Can teams try all BugSnaps security tools together?",
         answer:
-          "No. MyRecon is billed separately on myrecon.xyz; MyPentest, PhishLens and EndpointRadar are each sold on their own.",
+          "No. MyOSINT is billed separately on myosintapp.com; MyPentest, PhishLens and EndpointRadar are each sold on their own.",
       },
     ],
     relatedSlugs: ["public-attribution-limits-myrecon", "osint-investigator-myrecon", "tls-x509-cli-myrecon"],
@@ -2639,10 +2639,10 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
     productId: "myrecon",
     category: "Tech Stacks",
     breadcrumbLabel: "Cloudflare DoH & Local DNS",
-    title: "Local DNS & Cloudflare DoH Parsing: MyRecon",
+    title: "Local DNS & Cloudflare DoH Parsing: MyOSINT",
     description:
       "Compare local socket resolution and optional Cloudflare DNS-over-HTTPS JSON parsing inside the open-source MyRecon Community CLI.",
-    eyebrow: "MyRecon · DNS Tooling",
+    eyebrow: "MyOSINT · DNS Tooling",
     h1: "Local Resolution and Optional Cloudflare DoH in MyRecon Community CLI",
     lead: "Inspect DNS records locally or query structured Cloudflare DNS-over-HTTPS JSON cleanly while enforcing domain allowlists.",
     updated: "2026-11-27",

@@ -9,11 +9,11 @@ import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ToolPriceList, TrialCtaButton } from "@/components/pricing";
 import { TOOL_PRICING_PLANS, type ToolProductId, formatToolPrice } from "@/lib/plans";
 import { product } from "@/lib/products";
-import { MYRECON_ANDROID_URL, MYRECON_URL, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/site";
+import { MYOSINT_ANDROID_PAGE, MYOSINT_URL, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Security Tools: MyPentest, PhishLens, EDR & MyRecon",
-  description: "Explore MyPentest (flagship), PhishLens, EndpointRadar (EDR), and MyRecon with local video demos, and 7-day free trials.",
+  title: "Security Tools: MyPentest, PhishLens, EDR & MyOSINT",
+  description: "Explore MyPentest (flagship), PhishLens, EndpointRadar (EDR), and MyOSINT with local video demos, and 7-day free trials.",
   path: "/products",
 });
 
@@ -59,7 +59,7 @@ const showcases: {
   {
     id: "myrecon", number: "04", category: "OSINT & DIGITAL FOOTPRINT", platform: "WEB + ANDROID", icon: Fingerprint,
     headline: "There's more to your digital footprint.",
-    why: "Follow the clues you can actually investigate. MyRecon brings public-source research and breach exposure checks into one place.",
+    why: "Follow the clues you can actually investigate. MyOSINT brings public-source research and breach exposure checks into one place.",
     uses: ["Explore public username leads across platforms", "Check supported email breach exposure", "Investigate domains, WHOIS, DNS and IP context"],
     note: "Matches are leads, not proof of identity. Coverage varies by platform and provider.",
     color: "text-cyan-300", border: "border-cyan-400/20", tint: "bg-cyan-400/[0.08]", glow: "bg-cyan-500/15",
@@ -104,9 +104,9 @@ export default function ProductsPage() {
           <div className="mt-10 grid gap-9 lg:grid-cols-[1fr_.7fr] lg:items-end">
             <div>
               <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-coral"><Sparkles className="h-4 w-4" aria-hidden="true" /> The BugSnaps toolkit</p>
-              <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">Security tools led by <span className="text-coral">MyPentest</span>, plus PhishLens, EndpointRadar EDR, and MyRecon.</h1>
+              <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">Security tools led by <span className="text-coral">MyPentest</span>, plus PhishLens, EndpointRadar EDR, and MyOSINT.</h1>
               <SketchUnderline className="mt-3 h-8 w-48" />
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Start with MyPentest for automated web and API pentesting, or use PhishLens, EndpointRadar (EDR), and MyRecon—each with local product demos, 7-day free trials, and open-source editions.</p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Start with MyPentest for automated web and API pentesting, or use PhishLens, EndpointRadar (EDR), and MyOSINT—with local product demos and open-source editions.</p>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-6 sm:p-7">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">What&apos;s on your mind?</p>
@@ -153,7 +153,7 @@ export default function ProductsPage() {
                         <Link href={product.openSourceHref ?? "/open-source"} className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">
                           {product.openSourceHref === "/open-source" ? "Open-source EDR" : "Community CLI"}
                         </Link>
-                        {id === "myrecon" && <><a href={MYRECON_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">Website <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href={MYRECON_ANDROID_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">Android app <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></>}
+                        {id === "myrecon" && <><a href={MYOSINT_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">Website <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href={MYOSINT_ANDROID_PAGE} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">Android app <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></>}
                       </div>
                       <p className="mt-5 max-w-lg text-xs leading-relaxed text-muted-2">{note}</p>
                     </div>
@@ -173,7 +173,7 @@ export default function ProductsPage() {
           id="products-bundle-title"
           eyebrow="Pricing & open source"
           title="One price per tool, or run local Apache-2.0 editions."
-          lead="MyPentest, PhishLens Team and EndpointRadar Managed each start with a 7-day free trial. MyRecon is billed separately on myrecon.xyz. Or explore our open-source packages."
+          lead="MyPentest, PhishLens Team and EndpointRadar Managed each start with a 7-day free trial. MyOSINT is billed separately on myosintapp.com. Or explore our open-source packages."
           className="mb-10"
         />
         <ToolPriceList region="intl" />

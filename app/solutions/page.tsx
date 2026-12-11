@@ -23,7 +23,7 @@ import { collectionPageJsonLd, pageMetadata } from "@/lib/site";
 
 const HUB_TITLE = "BugSnaps Security Solutions & Tool Workflows";
 const HUB_DESCRIPTION =
-  "Explore role, industry, compliance, and threat playbooks across MyPentest automated pentesting, PhishLens, EndpointRadar (EDR), and MyRecon.";
+  "Explore role, industry, compliance, and threat playbooks across MyPentest automated pentesting, PhishLens, EndpointRadar (EDR), and MyOSINT.";
 
 export const metadata: Metadata = pageMetadata({
   title: HUB_TITLE,
@@ -78,10 +78,10 @@ const PRODUCT_SECTIONS: {
     id: "myrecon",
     sectionId: "myrecon-solutions",
     eyebrow: "Public OSINT & Scope-Guarded CLI",
-    title: "MyRecon Digital Footprint & OSINT Investigation Solutions",
-    lead: "Unified public-source WHOIS, DNS/MX, IP context, breach exposure, and username leads on web (myrecon.xyz) and Android 11+, paired with scope-guarded TLS and CSP CLI checks.",
+    title: "MyOSINT Digital Footprint & OSINT Investigation Solutions",
+    lead: "Unified public-source WHOIS, DNS/MX, IP context, breach exposure, and username leads on web (myosintapp.com) and Android 11+, paired with scope-guarded TLS and CSP CLI checks.",
     productHref: "/myrecon",
-    productLabel: "Explore MyRecon OSINT",
+    productLabel: "Explore MyOSINT OSINT",
     icon: Search,
   },
 ];
@@ -124,7 +124,7 @@ export default function SolutionsHubPage() {
         crumbs={[{ name: "Solutions", path: PROMO_HUB_PATH }]}
         eyebrow={`Security Solutions Hub · ${totalCount} Workflows`}
         title="Security Workflows Across All Four BugSnaps Tools"
-        lead="Browse industry playbooks, technical check deep-dives, compliance readiness workflows, and team guides across MyPentest (flagship web and API pentesting), PhishLens, EndpointRadar (EDR), and MyRecon."
+        lead="Browse industry playbooks, technical check deep-dives, compliance readiness workflows, and team guides across MyPentest (flagship web and API pentesting), PhishLens, EndpointRadar (EDR), and MyOSINT."
       >
         <div className="flex flex-wrap gap-3">
           {PRODUCT_SECTIONS.map((group) => (
@@ -151,7 +151,7 @@ export default function SolutionsHubPage() {
               id="overview-bundle-title"
               eyebrow="Unified Ecosystem"
               title="Pick the exact tool workflow matching your environment."
-              lead="BugSnaps separates active DNS-verified web and API penetration testing (MyPentest), local URL and .eml phishing triage (PhishLens), host EDR telemetry and Windows posture (EndpointRadar), and passive public OSINT (MyRecon) so each control stays transparent and honest about its boundaries."
+              lead="BugSnaps separates active DNS-verified web and API penetration testing (MyPentest), local URL and .eml phishing triage (PhishLens), host EDR telemetry and Windows posture (EndpointRadar), and passive public OSINT (MyOSINT) so each control stays transparent and honest about its boundaries."
             />
             <div className="mt-6 flex flex-wrap gap-4 text-sm">
               <Link href="/products" className="text-accent hover:underline">

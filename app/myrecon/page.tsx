@@ -14,17 +14,17 @@ import { newAssessmentUrl } from "@/lib/mypentest";
 export const metadata: Metadata = pageMetadata({
   title: "MyOSINT (MyRecon) | OSINT & Digital Footprint",
   description:
-    "MyOSINTApp.com is the official MyOSINT website. Explore the web toolkit and Android app from the developer of MyRecon.",
+    "MyOSINTApp.com is the official MyOSINT website. Explore the web toolkit and Android app built from MyRecon.",
   path: "/myrecon",
 });
 
 const faqs = [
   {
-    question: "Is MyRecon available as a mobile app?",
+    question: "Is MyOSINT available as a mobile app?",
     answer: "Yes. The Android app is available on Google Play for Android 11 and later and contains ads. MyOSINTApp.com connects to the official app listing and web toolkit. Features and access limits vary by platform.",
   },
   {
-    question: "What is MyRecon and how does it fit into the BugSnaps ecosystem?",
+    question: "What is MyOSINT and how does it fit into the BugSnaps ecosystem?",
     answer:
       "MyOSINT is the open-source intelligence toolkit built from the MyRecon project by Aryan Walia, who also founded BugSnaps. Use myosintapp.com for public username searches, breach exposure checks and domain, DNS and IP research.",
   },
@@ -36,10 +36,10 @@ const faqs = [
   {
     question: "How can I assess a web application after reconnaissance?",
     answer:
-      "Open MyPentest separately, enter a web application you own or are authorized to test, and complete its account-bound DNS verification. Configure the permitted scope and suitable test accounts. MyRecon results do not automatically import targets or bypass ownership verification.",
+      "Open MyPentest separately, enter a web application you own or are authorized to test, and complete its account-bound DNS verification. Configure the permitted scope and suitable test accounts. MyOSINT results do not automatically import targets or bypass ownership verification.",
   },
   {
-    question: "Where can I check the current MyRecon features?",
+    question: "Where can I check the current MyOSINT features?",
     answer:
       "Visit myosintapp.com for the current username, breach, domain, DNS and IP research tools and access limits. Coverage depends on the tool and its data sources.",
   },
@@ -124,7 +124,7 @@ export default async function MyReconPage({
       <PageHeader
         crumbs={[
           { name: "Products", path: "/products" },
-          { name: "MyRecon", path: "/myrecon" },
+          { name: "MyOSINT", path: "/myrecon" },
         ]}
         eyebrow="Reconnaissance & OSINT Engine"
         title="MyOSINT: digital footprint and OSINT research."
@@ -155,7 +155,7 @@ export default async function MyReconPage({
             <SectionTitle
               id="myrecon-video-title"
               eyebrow="Product walkthrough"
-              title="See MyRecon across web and Android."
+              title="See MyOSINT across web and Android."
               lead="Watch the 43-second vertical overview of username leads, email breach exposure checks, and digital footprint research."
             />
             <div className="mt-6 flex flex-wrap gap-4 text-sm font-medium">
@@ -175,8 +175,8 @@ export default async function MyReconPage({
         <SectionTitle
           id="myrecon-pricing-title"
           eyebrow="Pricing"
-          title="Free web & Android access. Paid plans on myrecon.xyz."
-          lead="Use MyRecon free under standard limits. MyRecon is a separate product: its paid plans are sold on myrecon.xyz and are not part of any BugSnaps plan."
+          title="Free web & Android access. Paid plans on myosintapp.com."
+          lead="Use MyOSINT free under standard limits. MyOSINT is a separate product: its paid plans are sold on myosintapp.com and are not part of any BugSnaps plan."
           className="mb-8"
         />
         <ProductPricingStrip productId="myrecon" region={region} allowRegionToggle={true} headingLevel="h3" />
@@ -232,7 +232,7 @@ export default async function MyReconPage({
             />
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
               <p>
-                OSINT research and web application testing answer different questions. Use MyRecon for supported public research, then open MyPentest separately when you have a web application you are authorized to assess.
+                OSINT research and web application testing answer different questions. Use MyOSINT for supported public research, then open MyPentest separately when you have a web application you are authorized to assess.
               </p>
               <p>
                 MyPentest requires account-bound DNS verification before testing. Its defined checks cover supported reachable surfaces, and supplied test accounts enable supported signed-in checks. Review the resulting evidence and coverage limits.
@@ -272,7 +272,7 @@ export default async function MyReconPage({
       </Section>
 
       <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Frequently asked questions about MyRecon." />
+        <SectionTitle id="faq-title" eyebrow="FAQ" title="Frequently asked questions about MyOSINT." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">
@@ -296,7 +296,7 @@ export default async function MyReconPage({
       </Section>
       <CtaBand
         title="Map your external attack surface today."
-        lead="Access MyRecon at myrecon.xyz or launch an automated penetration test across your verified domains."
+        lead="Access MyOSINT at myosintapp.com or launch an automated penetration test across your verified domains."
         secondary={{ label: "View all security products", href: "/products" }}
       />
       <ProductReading productId="myrecon" />

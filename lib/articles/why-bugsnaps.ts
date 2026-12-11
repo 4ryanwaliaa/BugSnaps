@@ -34,7 +34,7 @@ export const whyBugsnapsPosts: Post[] = [
       { type: "h2", text: "Pairing public reconnaissance with verified application testing" },
       {
         type: "p",
-        text: "Before testing a web application, security teams often review their public digital footprint to identify forgotten subdomains or staging hosts. BugSnaps also builds MyRecon (myrecon.xyz), a separate OSINT and public-source research tool. Once you identify which web applications and APIs you own and want to assess, you verify each authorized domain in MyPentest and run a scoped assessment with clear coverage boundaries.",
+        text: "Before testing a web application, security teams often review their public digital footprint to identify forgotten subdomains or staging hosts. BugSnaps also builds MyOSINT (myosintapp.com), a separate OSINT and public-source research tool. Once you identify which web applications and APIs you own and want to assess, you verify each authorized domain in MyPentest and run a scoped assessment with clear coverage boundaries.",
       },
       {
         type: "p",
@@ -340,7 +340,7 @@ export const whyBugsnapsPosts: Post[] = [
     slug: "reconnaissance-meets-penetration-testing",
     title: "Using Attack Surface Recon Before Web Pentests",
     description:
-      "How public-source reconnaissance with MyRecon helps teams inventory subdomains and exposed endpoints before verifying and testing them with MyPentest.",
+      "How public-source reconnaissance with MyOSINT helps teams inventory subdomains and exposed endpoints before verifying and testing them with MyPentest.",
     published: "2026-10-03",
     updated: "2026-11-21",
     author: "BugSnaps Security Research",
@@ -364,23 +364,23 @@ export const whyBugsnapsPosts: Post[] = [
           "Publicly indexed configuration files or environment clues visible in certificate transparency and DNS records.",
         ],
       },
-      { type: "h2", text: "How MyRecon and MyPentest complement each other as separate tools" },
+      { type: "h2", text: "How MyOSINT and MyPentest complement each other as separate tools" },
       {
         type: "p",
-        text: "BugSnaps provides two separate tools for different stages of security hygiene. MyRecon (available on the web at myrecon.xyz and on Android) is a public-source OSINT and digital-footprint research tool for investigating domains, DNS records, IP context, breach exposure, and public username leads across external internet data sources.",
+        text: "BugSnaps provides two separate tools for different stages of security hygiene. MyOSINT (available on the web at myosintapp.com and on Android) is a public-source OSINT and digital-footprint research tool for investigating domains, DNS records, IP context, breach exposure, and public username leads across external internet data sources.",
       },
       {
         type: "p",
-        text: "MyRecon does not automatically pipe targets into MyPentest or launch active scans. Instead, your team reviews the public domain and DNS leads surfaced during reconnaissance, confirms which web applications you own and are authorized to test, retires unused or dangling DNS records, completes DNS TXT verification for each chosen active hostname in MyPentest, and runs a dedicated web and API assessment with clear scope boundaries.",
+        text: "MyOSINT does not automatically pipe targets into MyPentest or launch active scans. Instead, your team reviews the public domain and DNS leads surfaced during reconnaissance, confirms which web applications you own and are authorized to test, retires unused or dangling DNS records, completes DNS TXT verification for each chosen active hostname in MyPentest, and runs a dedicated web and API assessment with clear scope boundaries.",
       },
       {
         type: "callout",
-        text: "Start by reviewing your public domain and DNS footprint with MyRecon, then verify your owned web applications in MyPentest for active security testing.",
+        text: "Start by reviewing your public domain and DNS footprint with MyOSINT, then verify your owned web applications in MyPentest for active security testing.",
       },
     ],
     related: [
       { label: "Explore MyPentest", href: "/mypentest" },
-      { label: "Explore MyRecon OSINT tools", href: "/myrecon" },
+      { label: "Explore MyOSINT OSINT tools", href: "/myrecon" },
       { label: "Attack surface inventory guide", href: "/guides/attack-surface-inventory" },
     ],
   },

@@ -13,7 +13,7 @@ const products = [
   { href: "/mypentest", label: "MyPentest", description: "Website and API security testing", id: "mypentest" },
   { href: "/phishing-detector", label: "PhishLens", description: "Suspicious link and phishing review", id: "phishlens" },
   { href: "/endpointradar", label: "EndpointRadar (EDR)", description: "Endpoint posture and inventory", id: "endpointradar" },
-  { href: "/myrecon", label: "MyRecon", description: "Public digital footprint research", id: "myrecon" },
+  { href: "/myrecon", label: "MyOSINT", description: "Public digital footprint research", id: "myrecon" },
   { href: "/products", label: "All products" },
 ];
 

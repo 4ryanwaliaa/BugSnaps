@@ -9,8 +9,10 @@ import type { Metadata } from "next";
 /** The canonical origin. www.bugsnaps.in redirects here (next.config.ts). */
 export const SITE_URL = "https://bugsnaps.in";
 
-/** MyRecon's canonical origin - its own site, linked, never proxied. */
-export const MYRECON_URL = "https://www.myrecon.xyz/";
+/** Official MyOSINT website and Android destinations. */
+export const MYOSINT_URL = "https://www.myosintapp.com/";
+export const MYOSINT_ANDROID_PAGE = `${MYOSINT_URL}app.html`;
+export const MYOSINT_PRICING_URL = `${MYOSINT_URL}pricing`;
 export const MYRECON_ANDROID_URL = "https://play.google.com/store/apps/details?id=com.Myrecon.osint";
 
 export const CONTACT_EMAIL = "aryan@bugsnaps.in";

@@ -18,7 +18,7 @@ export function ToolPriceList({ region = "intl", headingLevel = "h3" }: { region
                 </Heading>
                 <p className="mt-1 text-[13.5px] text-muted">
                   Free tier · {paid ? `${paid.name} ${paid.formattedPrice}/month${paid.formattedYearly ? ` or ${paid.formattedYearly}` : ""}` : ""}
-                  {tool.soldHere ? ` after a ${tool.trialDays}-day free trial` : " · sold separately on myrecon.xyz"}
+                  {tool.soldHere ? ` after a ${tool.trialDays}-day free trial` : " · sold separately on myosintapp.com"}
                 </p>
               </div>
               <TrialCtaButton targetId={tool.productId} variant={tool.isFlagship ? "primary" : "secondary"} />

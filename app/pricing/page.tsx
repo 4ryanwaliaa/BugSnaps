@@ -105,8 +105,8 @@ const FAQ = [
     a: "A free account can run 1 MyPentest scan with no card. The PhishLens link checker and the open-source EndpointRadar scanner and local workspace are free. The paid plans add the PhishLens shared team inbox and the EndpointRadar managed device workspace.",
   },
   {
-    q: "Is MyRecon part of these plans?",
-    a: "No. MyRecon is a separate product with its own plans on myrecon.xyz. It isn't included in any BugSnaps plan.",
+    q: "Is MyOSINT part of these plans?",
+    a: "No. MyOSINT is a separate product with its own plans on myosintapp.com. It isn't included in any BugSnaps plan.",
   },
   {
     q: "What if my payment goes through but something breaks?",
@@ -243,7 +243,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           id="per-tool-title"
           eyebrow="Per-tool pricing"
           title="Each tool: a free tier, a paid plan and a 7-day free trial."
-          lead="MyRecon is listed for reference: it is a separate product billed on myrecon.xyz."
+          lead="MyOSINT is listed for reference: it is a separate product billed on myosintapp.com."
           className="mb-10"
         />
         <PerToolPricingGrid region={region} highlightTool="mypentest" allowRegionToggle />
