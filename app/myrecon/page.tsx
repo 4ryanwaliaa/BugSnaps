@@ -14,7 +14,7 @@ import { newAssessmentUrl } from "@/lib/mypentest";
 export const metadata: Metadata = pageMetadata({
   title: "MyOSINT (MyRecon) | OSINT & Digital Footprint",
   description:
-    "MyOSINTApp.com is the official MyOSINT website. Explore the web toolkit and Android app built from MyRecon.",
+    "MyOSINT is the web and Android toolkit from the MyRecon project. Check your public usernames, breach exposure, domains, DNS and IP records.",
   path: "/myrecon",
 });
 
