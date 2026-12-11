@@ -12,21 +12,21 @@ import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
 import { newAssessmentUrl } from "@/lib/mypentest";
 
 export const metadata: Metadata = pageMetadata({
-  title: "OSINT & Digital Footprint Tool | MyRecon",
+  title: "MyOSINT (MyRecon) | OSINT & Digital Footprint",
   description:
-    "Explore MyRecon on web and Android. Research public usernames, breach exposure, WHOIS, DNS, and IP context for authorized investigations.",
+    "MyOSINTApp.com is the official MyOSINT website. Explore the web toolkit and Android app from the developer of MyRecon.",
   path: "/myrecon",
 });
 
 const faqs = [
   {
     question: "Is MyRecon available as a mobile app?",
-    answer: "Yes. MyRecon is available on Google Play for Android 11 and later and contains ads. Use the Android app for public username research, breach checks, domain tools, device security settings and link or QR checks. You can also use the web toolkit at myrecon.xyz. Features and access limits vary by platform.",
+    answer: "Yes. The Android app is available on Google Play for Android 11 and later and contains ads. MyOSINTApp.com connects to the official app listing and web toolkit. Features and access limits vary by platform.",
   },
   {
     question: "What is MyRecon and how does it fit into the BugSnaps ecosystem?",
     answer:
-      "MyRecon is a separate open-source intelligence platform at myrecon.xyz for public username searches, breach exposure checks and domain, DNS and IP research. MyPentest assesses a web application after you verify domain control. Reconnaissance results are context, not proof of a vulnerability or authorization to test a target.",
+      "MyOSINT is the open-source intelligence toolkit built from the MyRecon project by Aryan Walia, who also founded BugSnaps. Use myosintapp.com for public username searches, breach exposure checks and domain, DNS and IP research.",
   },
   {
     question: "Does an OSINT result prove an account or asset belongs to someone?",
@@ -41,14 +41,16 @@ const faqs = [
   {
     question: "Where can I check the current MyRecon features?",
     answer:
-      "Visit myrecon.xyz for its current username, breach, domain, DNS and IP research tools and access limits. Availability depends on the selected tool and its providers; a result is not a complete inventory of every account or internet-facing asset.",
+      "Visit myosintapp.com for the current username, breach, domain, DNS and IP research tools and access limits. Coverage depends on the tool and its data sources.",
   },
 ];
 
 const softwareJsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "MyRecon",
+  name: "MyOSINT",
+  alternateName: "MyRecon",
+  sameAs: "https://www.myosintapp.com/",
   applicationCategory: "SecurityApplication",
   operatingSystem: "Web, Android",
   url: `${SITE_URL}/myrecon`,
@@ -125,8 +127,8 @@ export default async function MyReconPage({
           { name: "MyRecon", path: "/myrecon" },
         ]}
         eyebrow="Reconnaissance & OSINT Engine"
-        title="MyRecon: digital footprint and OSINT research."
-        lead="Explore public username leads, breach exposure and domain, DNS and IP context. Review the evidence before drawing a conclusion or planning an authorized assessment."
+        title="MyOSINT: digital footprint and OSINT research."
+        lead="MyOSINTApp.com is the official website for MyOSINT, the web and Android toolkit built from the MyRecon project by BugSnaps founder Aryan Walia."
       >
         <div className="flex flex-col flex-wrap gap-3 sm:flex-row">
           <MyReconLinks />
@@ -185,7 +187,7 @@ export default async function MyReconPage({
           id="capabilities-title"
           eyebrow="Platform Capabilities"
           title="Research public signals with clear limits."
-          lead="Use the current tools at myrecon.xyz to answer a specific question. Results depend on provider coverage and do not establish a complete digital footprint."
+          lead="Use the current tools at myosintapp.com to answer a specific question. Coverage depends on the tool and its data sources."
         />
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {capabilities.map((c) => {
