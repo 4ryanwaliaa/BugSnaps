@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, ChevronDown, Globe, Loader2, Mail, Network, RotateCcw, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, ChevronDown, Copy, Globe, Loader2, Mail, Network, RotateCcw, ShieldCheck } from "lucide-react";
 import { SeverityPill } from "@/components/mypentest/severity";
 import { cleanTarget, newAssessmentUrl, routes } from "@/lib/mypentest";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import type { Category, Grade, SecurityCheckReport } from "@/lib/domain-intel/report";
+import type { ToolSample } from "@/lib/security-check-pages";
 
 /**
  * The instant, no-sign-up security check. Type a domain, get a graded report
@@ -32,14 +33,43 @@ const GRADE_STYLE: Record<Grade, string> = {
 
 type Filter = "all" | Category;
 
+function CopySnippetButton({ text, label = "Copy fix" }: { text: string; label?: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function onCopy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onCopy}
+      className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-foreground transition-colors hover:border-accent/50 hover:text-accent"
+      aria-label={copied ? "Copied snippet to clipboard" : `${label} to clipboard`}
+    >
+      {copied ? <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+      {copied ? "Copied" : label}
+    </button>
+  );
+}
+
 export function InstantSecurityCheck({
   focus,
+  sample,
   className,
   autoRunFromQuery = true,
   heading = "Enter your website",
 }: {
   /** Which group of results to open first on a tool page. */
   focus?: Category;
+  /** Sanitized RFC 2606 example output shown before a user submits a domain. */
+  sample?: ToolSample;
   className?: string;
   autoRunFromQuery?: boolean;
   heading?: string;
@@ -243,10 +273,13 @@ export function InstantSecurityCheck({
                       <p className="break-words rounded-lg bg-black/30 px-3 py-2 font-mono text-[12.5px] text-muted-2">{finding.evidence}</p>
                     ) : null}
                     {finding.remediation ? (
-                      <p>
-                        <span className="font-medium text-foreground">How to fix: </span>
-                        {finding.remediation}
-                      </p>
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <p className="min-w-0 flex-1">
+                          <span className="font-medium text-foreground">How to fix: </span>
+                          {finding.remediation}
+                        </p>
+                        <CopySnippetButton text={finding.remediation} label="Copy fix" />
+                      </div>
                     ) : null}
                   </div>
                 </details>
@@ -280,6 +313,82 @@ export function InstantSecurityCheck({
             How the grade works: start at 100, subtract 40 per critical, 20 per high, 8 per medium and 3 per low issue; notes cost nothing.
             It grades only what is visible from outside - not your application&apos;s code, logins or APIs.
           </p>
+        </div>
+      ) : null}
+
+      {!report && !loading && sample ? (
+        <div className="mt-8 rounded-3xl border border-white/[0.08] bg-surface/85 p-5 sm:p-7">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div
+                className={cn("flex h-16 w-16 flex-none flex-col items-center justify-center rounded-2xl border", GRADE_STYLE[sample.grade])}
+                aria-label={`Sample grade ${sample.grade}, score ${sample.score} out of 100`}
+              >
+                <span className="text-3xl font-semibold leading-none">{sample.grade}</span>
+                <span className="mt-1 font-mono text-[11px]">{sample.score}/100</span>
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
+                  Sanitized example output · RFC 2606
+                </p>
+                <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
+                  Sample report preview: {sample.domain}
+                </h2>
+                <p className="mt-1 text-xs text-muted sm:text-sm">{sample.summary}</p>
+              </div>
+            </div>
+            <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-muted-2">
+              Illustration only · enter your domain above for live checks
+            </span>
+          </div>
+
+          <ul className="mt-5 space-y-2.5">
+            {sample.findings.map((finding) => (
+              <li key={finding.title} className="rounded-2xl border border-white/[0.07] bg-background/40 p-4">
+                <div className="flex flex-wrap items-start gap-2.5">
+                  <SeverityPill severity={finding.severity} className="mt-0.5" />
+                  <p className="min-w-0 flex-1 text-sm font-medium text-foreground">{finding.title}</p>
+                </div>
+                <p className="mt-2.5 break-words rounded-lg bg-black/30 px-3 py-1.5 font-mono text-[12px] text-muted-2">
+                  {finding.evidence}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-muted sm:text-[13px]">
+                  <span className="font-medium text-foreground">Fix: </span>
+                  {finding.remediation}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-4 rounded-2xl border border-white/[0.06] bg-background/25 p-4">
+            <p className="text-xs font-medium text-success">
+              <CheckCircle2 className="mr-1.5 inline h-3.5 w-3.5" aria-hidden="true" />
+              Example passing checks
+            </p>
+            <ul className="mt-2 space-y-1 text-xs text-muted sm:text-[13px]">
+              {sample.passes.map((pass) => (
+                <li key={pass}>• {pass}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-5 rounded-2xl border border-accent/20 bg-background/50 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-2">
+                  {sample.remediationSnippet.language}
+                </p>
+                <h3 className="mt-0.5 text-sm font-semibold text-foreground">
+                  {sample.remediationSnippet.label}
+                </h3>
+              </div>
+              <CopySnippetButton text={sample.remediationSnippet.code} label="Copy snippet" />
+            </div>
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.06] bg-black/40 p-3.5 font-mono text-[12px] leading-relaxed text-zinc-200">
+              <code>{sample.remediationSnippet.code}</code>
+            </pre>
+            <p className="mt-2.5 text-xs leading-relaxed text-muted-2">{sample.remediationSnippet.note}</p>
+          </div>
         </div>
       ) : null}
     </div>

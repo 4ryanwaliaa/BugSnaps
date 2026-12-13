@@ -9,10 +9,11 @@ import { ALTERNATIVE_PAGES, alternativePath } from "@/lib/alternatives";
 import { HUB_FEATURES, competitors, formatCheckedOn, versusPath } from "@/lib/competitors";
 import { collectionPageJsonLd, pageMetadata } from "@/lib/site";
 
+const TOOL_COUNT = competitors.length;
+
 export const metadata: Metadata = pageMetadata({
   title: "Compare Pentest Tools, DAST & AI Security",
-  description:
-    "Compare MyPentest with 20 security tools including Burp, ZAP, Nuclei, Acunetix, Nessus, Snyk, and Strix. Sourced features, pricing, and fit.",
+  description: `Compare MyPentest with ${TOOL_COUNT} security tools including Burp, ZAP, Nuclei, Acunetix, Nessus, Snyk, and Strix. Sourced features, pricing, and fit.`,
   path: "/compare",
 });
 
@@ -29,8 +30,7 @@ export default function CompareHub() {
       <JsonLd
         data={collectionPageJsonLd({
           name: "Compare Automated Pentesting, Scanners & AI Security Tools",
-          description:
-            "Sourced comparisons of MyPentest against 20 security tools, vulnerability scanners, traditional pentesting, and AI assistants.",
+          description: `Sourced comparisons of MyPentest against ${TOOL_COUNT} security tools, vulnerability scanners, traditional pentesting, and AI assistants.`,
           path: "/compare",
           items: compareItems,
         })}

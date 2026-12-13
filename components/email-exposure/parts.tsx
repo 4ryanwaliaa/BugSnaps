@@ -15,10 +15,10 @@ export function formatDate(value: string | null) {
   if (!value) return "Unknown";
   if (/^\d{4}-\d{2}$/.test(value)) {
     const month = new Date(`${value}-01T00:00:00Z`);
-    return Number.isNaN(month.getTime()) ? value : month.toLocaleDateString("en-IN", { year: "numeric", month: "short", timeZone: "UTC" });
+    return Number.isNaN(month.getTime()) ? value : month.toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" });
   }
   const date = new Date(`${value.slice(0, 10)}T00:00:00Z`);
-  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-IN", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 }
 
 export function DataChip({ name, count }: { name: string; count?: number }) {
@@ -39,7 +39,7 @@ export function BreachHeader({ breach }: { breach: Breach }) {
         <p className="mt-0.5 text-xs text-zinc-500">
           {breach.domain ? <span className="break-all">{breach.domain} · </span> : null}
           {breach.breachDate ? formatDate(breach.breachDate) : "Date not reported"}
-          {breach.pwnCount > 0 ? ` · ${breach.pwnCount.toLocaleString("en-IN")} accounts` : null}
+          {breach.pwnCount > 0 ? ` · ${breach.pwnCount.toLocaleString("en-US")} accounts` : null}
         </p>
         <div className="mt-1.5 flex flex-wrap gap-1.5">
           {breach.verified === false && <Flag>Unverified</Flag>}

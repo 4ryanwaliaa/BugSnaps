@@ -5,10 +5,10 @@ import { LocationMap } from "@/components/site/location-map";
 import { absoluteUrl, ORG_ID, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact BugSnaps - Gurugram & Remote Penetration Testing",
+  title: "Contact BugSnaps - Remote US & Global Penetration Testing",
   absoluteTitle: true,
   description:
-    "Contact BugSnaps in Gurugram, India for remote website penetration testing, API security assessments, and scoped expert engagements.",
+    "Contact BugSnaps for remote US, India, and global penetration testing: web apps, APIs, and expert VAPT engagements from our Gurugram HQ.",
   path: "/contact",
 });
 
@@ -21,7 +21,10 @@ export default function ContactPage() {
         name: "Contact BugSnaps",
         url: absoluteUrl("/contact"),
         about: { "@id": ORG_ID },
-        spatialCoverage: { "@type": "Place", name: "Gurugram, India" },
+        spatialCoverage: [
+          { "@type": "Country", name: "United States" },
+          { "@type": "Place", name: "Worldwide" },
+        ],
       }} />
       <PageHeader
         crumbs={[{ name: "Contact", path: "/contact" }]}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { Clock, DollarSign, ArrowRight, Rocket } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/site";
@@ -163,6 +163,44 @@ export default function StartupPenetrationTestingPage() {
           ))}
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Tools & next steps"
+        title="Start with free checks before scoping a startup pentest"
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "MyPentest Automated Pentest",
+            href: "/mypentest",
+            badge: "Flagship",
+            description: "Verify your startup domain and run 56 web and API security checks.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample report",
+            description: "Review sample CVSS findings, evidence, and remediation steps.",
+          },
+          {
+            title: "Free Website Security Check",
+            href: "/free-website-security-check",
+            badge: "Free tool",
+            description: "Check HTTPS, security headers, cookies, and email DNS in one pass.",
+          },
+          {
+            title: "SSL Certificate Checker",
+            href: "/ssl-certificate-checker",
+            badge: "Free tool",
+            description: "Verify TLS certificate trust, expiry, HSTS, and CAA configuration.",
+          },
+          {
+            title: "Penetration Testing Services",
+            href: "/services",
+            badge: "Manual VAPT",
+            description: "Scope remote OWASP Top 10 manual testing from India (Gurugram HQ) and globally.",
+          },
+        ]}
+      />
 
       <CtaBand title="Start with evidence from your own application." lead="Run a free automated assessment or discuss the deeper review your customer requires." secondary={{ label: "Discuss expert-led startup testing", href: "/contact?topic=enterprise" }} />
     </SiteShell>

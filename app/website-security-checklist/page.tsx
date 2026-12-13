@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Download } from "lucide-react";
 import Link from "@/components/site/content-link";
-import { PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
-import { pageMetadata } from "@/lib/site";
+import { JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { howToJsonLd, pageMetadata, techArticleJsonLd } from "@/lib/site";
 
 const path = "/website-security-checklist";
 
@@ -92,8 +92,31 @@ const headerObservations = [
 ];
 
 export default function WebsiteSecurityChecklistPage() {
+  const checklistHowTo = howToJsonLd({
+    name: "Website Security Checklist Before Launch",
+    description:
+      "Pre-launch website security checklist covering domain ownership, HTTPS certificates, security headers and session cookies, secrets, backups, and monitoring.",
+    path,
+    steps: checks.map((check) => ({
+      name: check.title,
+      text: `${check.action} Evidence to keep: ${check.evidence}`,
+      url: "#pre-launch-checks-title",
+    })),
+  });
+  const checklistArticle = techArticleJsonLd({
+    headline: "Website Security Checklist Before Launch",
+    description:
+      "Pre-launch website security checklist for HTTPS, admin access, backups and alerts. Download a free CSV to record checks and sign off releases.",
+    path,
+    datePublished: "2026-11-26",
+    dateModified: "2026-11-26",
+    about: ["Website security checklist", "HTTPS", "HTTP security headers", "OWASP ASVS"],
+  });
+
   return (
     <SiteShell>
+      <JsonLd data={checklistHowTo} />
+      <JsonLd data={checklistArticle} />
       <PageHeader
         crumbs={[
           { name: "Resources", path: "/resources" },
@@ -206,6 +229,37 @@ export default function WebsiteSecurityChecklistPage() {
           <Link href="/blog/suspected-rce-website-incident-response-checklist" className="text-accent underline underline-offset-4">website incident response checklist and example timeline</Link>.
         </p>
       </Section>
+
+      <RelatedResources
+        eyebrow="Run the checks now"
+        title="Verify headers, TLS, email DNS, and live application posture"
+        items={[
+          {
+            title: "Free Website Security Check",
+            href: "/free-website-security-check",
+            badge: "Free tool",
+            description: "Run an instant passive check of HTTPS, headers, cookies, and email DNS records.",
+          },
+          {
+            title: "Security Headers Checker",
+            href: "/security-headers-checker",
+            badge: "Free tool",
+            description: "Verify CSP, HSTS, X-Frame-Options, and Referrer-Policy on your public site.",
+          },
+          {
+            title: "SSL Certificate Checker",
+            href: "/ssl-certificate-checker",
+            badge: "Free tool",
+            description: "Inspect TLS expiry, chain validity, HTTPS redirects, HSTS, and CAA posture.",
+          },
+          {
+            title: "Security Readiness & Methodology",
+            href: "/security-readiness",
+            badge: "Trust & E-E-A-T",
+            description: "Learn how to scope pre-launch and audit security assessments responsibly.",
+          },
+        ]}
+      />
     </SiteShell>
   );
 }

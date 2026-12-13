@@ -223,7 +223,7 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
-        <div><p className="font-mono text-[10px] uppercase tracking-[.18em] text-cyan-300">Full report · {new Date(report.checkedAt).toLocaleString("en-IN")}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Your email exposure report</h2></div>
+        <div><p className="font-mono text-[10px] uppercase tracking-[.18em] text-cyan-300">Full report · {new Date(report.checkedAt).toLocaleString("en-US")}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Your email exposure report</h2></div>
         <div className="flex flex-wrap gap-2"><button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-4 text-sm text-zinc-200 hover:bg-white/5"><Printer className="h-4 w-4" aria-hidden="true" /> Print or save PDF</button><SignOut /></div>
       </div>
       <ExposureDashboard email={report.email} summary={report.summary} breaches={report.breaches} />
@@ -264,7 +264,7 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
         {report.pastes !== null && <section aria-labelledby="paste-title" className={panel}>
           <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Pastes</p><h3 id="paste-title" className="mt-2 text-base font-semibold text-white">Public dumps that list your email</h3></div><FileWarning className="h-5 w-5 text-amber-300/80" aria-hidden="true" /></div>
           {report.pastes.length === 0 ? <p className="mt-3 flex gap-2 text-sm text-zinc-300"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" /> No known pastes include your email.</p>
-              : <ul className="mt-3 divide-y divide-white/[.06]">{report.pastes.map((p) => <li key={`${p.source}-${p.id}`} className="py-2.5 text-sm"><p className="text-zinc-200">{p.title ?? "Untitled paste"}</p><p className="mt-0.5 text-xs text-zinc-500">{p.source} · {p.date ? formatDate(p.date) : "date unknown"} · {p.emailCount.toLocaleString("en-IN")} emails</p></li>)}</ul>}
+              : <ul className="mt-3 divide-y divide-white/[.06]">{report.pastes.map((p) => <li key={`${p.source}-${p.id}`} className="py-2.5 text-sm"><p className="text-zinc-200">{p.title ?? "Untitled paste"}</p><p className="mt-0.5 text-xs text-zinc-500">{p.source} · {p.date ? formatDate(p.date) : "date unknown"} · {p.emailCount.toLocaleString("en-US")} emails</p></li>)}</ul>}
         </section>}
 
         <section aria-labelledby="profile-title" className={panel}>

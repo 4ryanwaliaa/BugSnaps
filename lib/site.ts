@@ -91,7 +91,12 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    // Single English site serving the US and the rest of the world: every
+    // hreflang variant points at the same canonical URL.
+    alternates: {
+      canonical: url,
+      languages: { "en-US": url, en: url, "x-default": url },
+    },
     openGraph: {
       type,
       url,
@@ -117,6 +122,12 @@ export function pageMetadata({
 
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const FOUNDER_ID = `${SITE_URL}/#founder`;
+
+/** Where BugSnaps sells: operated from India, serving the US and worldwide. */
+export const AREA_SERVED = [
+  { "@type": "Country", name: "United States", identifier: "US" },
+  { "@type": "Place", name: "Worldwide" },
+];
 
 export function organizationJsonLd() {
   return {
@@ -149,12 +160,14 @@ export function organizationJsonLd() {
           addressRegion: "Haryana",
           addressCountry: "IN",
         },
+        areaServed: AREA_SERVED,
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer support",
           email: CONTACT_EMAIL,
           url: `${SITE_URL}/contact`,
           availableLanguage: ["en"],
+          areaServed: AREA_SERVED,
         },
         sameAs: [LINKEDIN_URL],
         knowsAbout: [
@@ -221,7 +234,7 @@ export function serviceJsonLd({ name, description, path }: { name: string; descr
     description,
     url: absoluteUrl(path),
     serviceType: name,
-    areaServed: "Worldwide",
+    areaServed: AREA_SERVED,
     provider: { "@id": ORG_ID, "@type": "Organization", name: ORG.name, url: SITE_URL },
   };
 }
@@ -306,28 +319,87 @@ export function howToJsonLd({
   name,
   description,
   path,
+  url,
   totalTime,
   steps,
 }: {
   name: string;
   description: string;
-  path: string;
+  path?: string;
+  url?: string;
   totalTime?: string;
   steps: { name: string; text: string; url?: string }[];
 }) {
+  const targetUrl = absoluteUrl(url ?? path ?? "/");
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
     name,
     description,
     ...(totalTime ? { totalTime } : {}),
-    url: absoluteUrl(path),
+    url: targetUrl,
     step: steps.map((step, index) => ({
       "@type": "HowToStep",
       position: index + 1,
       name: step.name,
       text: step.text,
-      ...(step.url ? { url: absoluteUrl(step.url) } : {}),
+      ...(step.url
+        ? { url: step.url.startsWith("#") ? `${targetUrl}${step.url}` : absoluteUrl(step.url) }
+        : {}),
+    })),
+  };
+}
+
+export interface ProductOfferInput {
+  name?: string;
+  price: number | string;
+  priceCurrency: string;
+  description?: string;
+  url?: string;
+  availability?: string;
+}
+
+/**
+ * Product JSON-LD for eligible commercial SaaS products/plans (MyPentest,
+ * PhishLens, EndpointRadar) using verified Offer pricing from lib/plans.ts.
+ * Strictly omits aggregateRating and review nodes.
+ */
+export function productJsonLd({
+  name,
+  description,
+  path,
+  category,
+  sku,
+  image,
+  offers,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  category?: string;
+  sku?: string;
+  image?: string;
+  offers: ProductOfferInput[];
+}) {
+  const url = absoluteUrl(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name,
+    description,
+    url,
+    ...(sku ? { sku } : {}),
+    ...(category ? { category } : {}),
+    image: absoluteUrl(image ?? OG_IMAGE.url),
+    brand: { "@id": ORG_ID },
+    offers: offers.map((offer) => ({
+      "@type": "Offer",
+      ...(offer.name ? { name: offer.name } : {}),
+      price: typeof offer.price === "number" ? String(offer.price) : offer.price,
+      priceCurrency: offer.priceCurrency,
+      ...(offer.description ? { description: offer.description } : {}),
+      url: offer.url ? absoluteUrl(offer.url) : url,
+      availability: offer.availability ?? "https://schema.org/OnlineOnly",
     })),
   };
 }

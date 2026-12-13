@@ -15,7 +15,7 @@ import {
   formatToolPrice,
   getPlans,
 } from "@/lib/plans";
-import { CONTACT_EMAIL, ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
+import { CONTACT_EMAIL, ORG_ID, SITE_URL, faqJsonLd, pageMetadata, productJsonLd } from "@/lib/site";
 import { routes } from "@/lib/mypentest";
 import { visitorRegion } from "@/lib/region";
 
@@ -24,14 +24,16 @@ const monthlyUsd = `US$${(SUBSCRIPTION.usdCents / 100).toFixed(2)}`;
 const PL = TOOL_PRICING_PLANS.phishlens;
 const ER = TOOL_PRICING_PLANS.endpointradar;
 const ER_TIER = ER.tiers.find((tier) => tier.id === "endpointradar-managed")!;
-const both = (inr: number, usd: number) => `${formatToolPrice(inr, "in")} / ${formatToolPrice(usd, "intl")}`;
+// USD leads in crawlable copy (metadata, FAQ, schema); visitors still see their
+// own currency in the region-aware UI below (lib/region.ts).
+const both = (inr: number, usd: number) => `${formatToolPrice(usd, "intl")} / ${formatToolPrice(inr, "in")}`;
 const phishlensPrice = both(PL.inrPaise, PL.usdCents);
 const endpointMonthly = both(ER.inrPaise, ER.usdCents);
 const endpointYearly = both(ER_TIER.yearlyInrPaise ?? 0, ER_TIER.yearlyUsdCents ?? 0);
 
 export const metadata: Metadata = pageMetadata({
   title: "Security Tools & MyPentest Pricing",
-  description: "Compare MyPentest, PhishLens Team, and EndpointRadar Managed plans in INR and USD. See free options, pricing, and 7-day trial terms.",
+  description: `7-day free trials on BugSnaps: MyPentest ${monthlyUsd}/mo, PhishLens Team ${formatToolPrice(PL.usdCents, "intl")}/mo, EndpointRadar Managed ${formatToolPrice(ER.usdCents, "intl")}/mo & VAPT.`,
   path: "/pricing",
 });
 
@@ -86,7 +88,7 @@ const FAQ = [
   },
   {
     q: "What do the plans cost?",
-    a: `MyPentest Monthly: ${monthlyInr} / ${monthlyUsd} a month. PhishLens Team: ${phishlensPrice} a month. EndpointRadar Managed: ${endpointMonthly} a month, or ${endpointYearly} a year. Each one is sold on its own; there is no bundle.`,
+    a: `MyPentest Monthly: ${monthlyUsd} / ${monthlyInr} a month. PhishLens Team: ${phishlensPrice} a month. EndpointRadar Managed: ${endpointMonthly} a month, or ${endpointYearly} a year. Each one is sold on its own; there is no bundle.`,
   },
   {
     q: "Will I be charged automatically after the trial?",
@@ -115,19 +117,21 @@ const FAQ = [
 ];
 
 function offerPair(name: string, inrPaise: number, usdCents: number, description: string) {
+  // USD first: it is the primary offer for US and international searchers.
   return [
-    {
-      "@type": "Offer",
-      name: `${name} (INR)`,
-      price: (inrPaise / 100).toFixed(inrPaise % 100 ? 2 : 0),
-      priceCurrency: "INR",
-      description,
-    },
     {
       "@type": "Offer",
       name: `${name} (USD)`,
       price: (usdCents / 100).toFixed(2),
       priceCurrency: "USD",
+      description,
+    },
+    {
+      "@type": "Offer",
+      name: `${name} (INR)`,
+      price: (inrPaise / 100).toFixed(inrPaise % 100 ? 2 : 0),
+      priceCurrency: "INR",
+      eligibleRegion: { "@type": "Country", name: "India", identifier: "IN" },
       description,
     },
   ];
@@ -149,7 +153,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         operatingSystem: "Web",
         url: `${SITE_URL}/mypentest`,
         description:
-          "Automated web application penetration testing: 1 free scan, or a 7-day free trial followed by a monthly subscription in INR or USD.",
+          "Automated web application penetration testing: 1 free scan, or a 7-day free trial followed by a monthly subscription in USD or INR.",
         publisher: { "@id": ORG_ID },
         offers: [
           ...offerPair("MyPentest Free", 0, 0, "1 scan per account with medium and low findings in full. No card."),
@@ -211,9 +215,57 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
     ],
   };
 
+  const productSchemas = [
+    productJsonLd({
+      name: "MyPentest",
+      description:
+        "Automated web and API penetration testing: 1 free scan, or a 7-day free trial followed by a monthly subscription in USD or INR.",
+      path: "/mypentest",
+      category: "Web & API Security Software",
+      sku: "bugsnaps-mypentest",
+      offers: [
+        { name: "MyPentest Free (USD)", price: "0.00", priceCurrency: "USD", description: "1 scan per account with medium and low findings in full. No card.", url: "/mypentest/app/new" },
+        { name: "MyPentest Free (INR)", price: "0", priceCurrency: "INR", description: "1 scan per account with medium and low findings in full. No card.", url: "/mypentest/app/new" },
+        { name: "MyPentest Monthly (USD)", price: (SUBSCRIPTION.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.", url: "/mypentest/app/billing" },
+        { name: "MyPentest Monthly (INR)", price: (SUBSCRIPTION.inr / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.", url: "/mypentest/app/billing" },
+      ],
+    }),
+    productJsonLd({
+      name: TOOL_PRICING_PLANS.phishlens.productName,
+      description: TOOL_PRICING_PLANS.phishlens.tagline,
+      path: "/phishing-detector",
+      category: "Phishing Link Analysis Software",
+      sku: "bugsnaps-phishlens",
+      offers: [
+        { name: "PhishLens link checker (USD)", price: "0.00", priceCurrency: "USD", description: "Free in-browser phishing link checker, up to 100 links per batch.", url: "/phishing-detector" },
+        { name: "PhishLens link checker (INR)", price: "0", priceCurrency: "INR", description: "Free in-browser phishing link checker, up to 100 links per batch.", url: "/phishing-detector" },
+        { name: "PhishLens Team (USD)", price: (PL.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: shared team inbox for reported messages.", url: "/phishing-detector/team" },
+        { name: "PhishLens Team (INR)", price: (PL.inrPaise / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: shared team inbox for reported messages.", url: "/phishing-detector/team" },
+      ],
+    }),
+    productJsonLd({
+      name: TOOL_PRICING_PLANS.endpointradar.productName,
+      description: TOOL_PRICING_PLANS.endpointradar.tagline,
+      path: "/endpointradar",
+      category: "Security Software",
+      sku: "bugsnaps-endpointradar",
+      offers: [
+        { name: "EndpointRadar Community (USD)", price: "0.00", priceCurrency: "USD", description: "Open-source Windows scanner and in-browser workspace for imported scan files.", url: "/endpointradar/app" },
+        { name: "EndpointRadar Community (INR)", price: "0", priceCurrency: "INR", description: "Open-source Windows scanner and in-browser workspace for imported scan files.", url: "/endpointradar/app" },
+        { name: "EndpointRadar Managed Monthly (USD)", price: (ER.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: managed workspace (beta) for your devices' scans.", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Monthly (INR)", price: (ER.inrPaise / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: managed workspace (beta) for your devices' scans.", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Yearly (USD)", price: ((ER_TIER.yearlyUsdCents ?? 0) / 100).toFixed(2), priceCurrency: "USD", description: "Per year after a 7-day free trial: managed workspace (beta) for your devices' scans.", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Yearly (INR)", price: ((ER_TIER.yearlyInrPaise ?? 0) / 100).toFixed(0), priceCurrency: "INR", description: "Per year after a 7-day free trial: managed workspace (beta) for your devices' scans.", url: "/endpointradar/managed" },
+      ],
+    }),
+  ];
+
   return (
     <SiteShell>
       <JsonLd data={softwareGraphJsonLd} />
+      {productSchemas.map((schema) => (
+        <JsonLd key={schema.sku} data={schema} />
+      ))}
       <JsonLd data={faqJsonLd(faqItems)} />
       <PageHeader
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
@@ -236,6 +288,17 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           limits; paid monthly scans have no plan cap on URLs or pages, and each scan runs for at most one hour. India
           checkout is in ₹ through Razorpay, or in US$ through PayPal; international checkout is in US$ through PayPal.
         </p>
+        <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
+          <Link href="/mypentest" className="text-accent hover:underline">
+            Explore MyPentest 56 security checks →
+          </Link>
+          <Link href="/mypentest/example-report" className="text-accent hover:underline">
+            Inspect an example pentest report →
+          </Link>
+          <Link href="/free-website-security-check" className="text-accent hover:underline">
+            Run a free instant website security check →
+          </Link>
+        </div>
       </Section>
 
       <Section labelledBy="per-tool-title" className="border-t border-white/[0.05]">

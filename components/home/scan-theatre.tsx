@@ -221,7 +221,7 @@ export function ScanTheatre({ data, identities, className }: { data: TheatreData
       const findings = t >= T_REPORT ? data.findings : Math.round((data.findings * flashed) / Math.max(1, nodes.length));
       const values = [mapped, requests, findings];
       statRefs.current.forEach((el, i) => {
-        if (el) el.textContent = values[i].toLocaleString("en-IN");
+        if (el) el.textContent = values[i].toLocaleString("en-US");
       });
       const count = lines.filter((line) => line.at <= t).length;
       if (count !== lastShown) {
@@ -557,7 +557,7 @@ export function ScanTheatre({ data, identities, className }: { data: TheatreData
                   statRefs.current[i] = el;
                 }}
               >
-                {stat.value.toLocaleString("en-IN")}
+                {stat.value.toLocaleString("en-US")}
               </span>
             </dd>
           </div>

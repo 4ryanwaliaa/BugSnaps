@@ -1,5 +1,14 @@
 import Link from "@/components/site/content-link";
-import { JsonLd, PageHeader, Prose, Section, SiteShell } from "@/components/site/page-parts";
+import {
+  EditorialAttribution,
+  JsonLd,
+  PageHeader,
+  Prose,
+  RelatedResources,
+  Section,
+  SiteShell,
+  getContextualToolResources,
+} from "@/components/site/page-parts";
 import { guidePath, getSecurityGuide, type SecurityGuide } from "@/lib/security-guides";
 import { newAssessmentUrl } from "@/lib/mypentest";
 import { absoluteUrl, faqJsonLd, OG_IMAGE, ORG, ORG_ID } from "@/lib/site";
@@ -7,6 +16,17 @@ import { PreferredSource } from "@/components/site/preferred-source";
 
 export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
   const path = guidePath(guide.slug);
+  const updatedLabel = new Date(`${guide.updated}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+  const contextualTools = getContextualToolResources(
+    `${guide.slug} ${guide.title} ${guide.category}`,
+    undefined,
+    4,
+  );
   const isEndpoint = guide.category === "Endpoint security";
   const isPhishing = guide.category === "Phishing and fraud";
   const isRecon = guide.category === "Digital footprint";
@@ -48,9 +68,13 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
         title={guide.title}
         lead={guide.description}
       >
-        <p className="font-mono text-[12px] text-muted-2">
-          By BugSnaps · Updated <time dateTime={guide.updated}>{new Date(`${guide.updated}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
-        </p>
+        <EditorialAttribution
+          author="BugSnaps Security Research"
+          dateLabel="Updated"
+          dateTime={guide.updated}
+          formattedDate={updatedLabel}
+          compact
+        />
         <PreferredSource />
       </PageHeader>
 
@@ -183,10 +207,18 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
           <Link href="/guides/api-security-test-cases" className="text-accent hover:underline">API test-case template</Link>
           <Link href="/guides/pentest-report-template" className="text-accent hover:underline">Pentest report template</Link>
           <Link href="/mypentest/example-report" className="text-accent hover:underline">View an example assessment report</Link>
+          <Link href="/website-security-checklist" className="text-accent hover:underline">Website security checklist</Link>
           <Link href="/compare" className="text-accent hover:underline">Compare security testing approaches</Link>
           <Link href="/contact" className="text-accent hover:underline">Discuss assessment scope</Link>
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Free tools & testing"
+        title="Verify these controls with BugSnaps tools"
+        items={contextualTools}
+        includeMyPentestCta={false}
+      />
 
       <Section labelledBy="guide-cta-title" className="border-t border-white/[0.06]">
         <h2 id="guide-cta-title" className="text-2xl font-semibold tracking-tight">{cta.title}</h2>

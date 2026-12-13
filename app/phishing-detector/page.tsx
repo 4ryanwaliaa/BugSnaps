@@ -11,7 +11,7 @@ import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
 import { TOOL_PRICING_PLANS } from "@/lib/plans";
 import { visitorRegion } from "@/lib/region";
-import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
+import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata, productJsonLd } from "@/lib/site";
 
 const PhishLensWorkspace = dynamic(
   () => import("@/components/phishing-detector/workspace").then((m) => m.PhishLensWorkspace),
@@ -43,10 +43,39 @@ const layers = [
   { icon: Binary, label: "03", title: "Keep the evidence", detail: "Review the signals and their limits, then export a report that omits the complete URL and its query.", color: "text-violet-300", surface: "border-violet-400/20 bg-violet-400/10" },
 ];
 
-const phishlensOffers = TOOL_PRICING_PLANS.phishlens.tiers.flatMap((tier) => [
-  { "@type": "Offer", name: tier.name, price: (tier.usdCents / 100).toFixed(tier.usdCents === 0 ? 0 : 2), priceCurrency: "USD" },
-  { "@type": "Offer", name: tier.name, price: String(tier.inrPaise / 100), priceCurrency: "INR" },
+const phishlensOfferInputs = TOOL_PRICING_PLANS.phishlens.tiers.flatMap((tier) => [
+  {
+    name: `${tier.name} (USD)`,
+    price: (tier.usdCents / 100).toFixed(tier.usdCents === 0 ? 0 : 2),
+    priceCurrency: "USD",
+    description: tier.trialScope,
+    url: tier.ctaHref,
+  },
+  {
+    name: `${tier.name} (INR)`,
+    price: String(tier.inrPaise / 100),
+    priceCurrency: "INR",
+    description: tier.trialScope,
+    url: tier.ctaHref,
+  },
 ]);
+
+const phishlensOffers = phishlensOfferInputs.map(({ name, price, priceCurrency }) => ({
+  "@type": "Offer",
+  name,
+  price,
+  priceCurrency,
+}));
+
+const phishlensProduct = productJsonLd({
+  name: "PhishLens",
+  description:
+    "Browser-first suspicious URL and phishing link checker with up to 100 links per batch and optional PhishLens Team shared inbox.",
+  path: "/phishing-detector",
+  category: "Phishing Link Analysis Software",
+  sku: "bugsnaps-phishlens",
+  offers: phishlensOfferInputs,
+});
 
 export default async function PhishingDetectorPage({
   searchParams,
@@ -58,6 +87,7 @@ export default async function PhishingDetectorPage({
   return (
     <SiteShell>
       <JsonLd data={faqJsonLd(faqs)} />
+      <JsonLd data={phishlensProduct} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "PhishLens", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${SITE_URL}/phishing-detector`, description: "A browser-first tool for investigating suspicious links, with team triage and an offline community CLI.", featureList: ["Local URL lexical and Punycode inspection", "Batch URL review up to 100 links", "Optional Cloudflare DNS and PhishDestroy domain context", "Redacted evidence report export"], publisher: { "@id": ORG_ID }, offers: phishlensOffers }} />
       <div className="relative isolate overflow-hidden border-b border-white/[.07] bg-[#080e11]">
         <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
@@ -152,9 +182,11 @@ export default async function PhishingDetectorPage({
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-base font-medium text-emerald-300">
           <Link href="/guides/how-to-assess-a-suspicious-url-safely" className="hover:underline">Read the suspicious URL guide</Link>
           <Link href="/guides/lookalike-domain-triage" className="hover:underline">Check a lookalike delivery or retail domain</Link>
-          <Link href="/guides/phishing-click-incident-triage" className="hover:underline">What to do after clicking a phishing link</Link>
-          <Link href="/compare/phishing-link-checkers" className="hover:underline">Compare link checkers</Link>
+          <Link href="/compare/phishing-link-checkers" className="hover:underline">Compare phishing link checkers</Link>
           <Link href="/benchmarks/phishing-link-checker" className="hover:underline">See PhishLens benchmark results</Link>
+          <Link href="/spf-dmarc-checker" className="hover:underline">Check sender SPF &amp; DMARC records</Link>
+          <Link href="/email-breach-check" className="hover:underline">Run an email breach check</Link>
+          <Link href="/guides/phishing-click-incident-triage" className="hover:underline">What to do after clicking a phishing link</Link>
           <Link href="/community" className="hover:underline">Run PhishLens Community CLI offline</Link>
         </div>
       </Section>

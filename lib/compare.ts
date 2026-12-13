@@ -130,6 +130,11 @@ export const ROWS: Row[] = [
   },
 ];
 
+export interface CompareFaq {
+  question: string;
+  answer: string;
+}
+
 export interface ComparePage {
   slug: string;
   path: string;
@@ -140,7 +145,10 @@ export interface ComparePage {
   columns: ColumnId[];
   sections: { heading: string; paragraphs: string[] }[];
   verdict: { title: string; body: string }[];
+  faqs?: CompareFaq[];
 }
+
+export type ComparePageData = ComparePage;
 
 export const comparePages: ComparePage[] = [
   {
@@ -172,6 +180,23 @@ export const comparePages: ComparePage[] = [
       { title: "Choose a scanner", body: "for broad, continuous inventory of known vulnerabilities across infrastructure." },
       { title: "Choose MyPentest", body: "to find and confirm exploitable weaknesses in a web app and its API - access control, injection, secrets, sessions - with evidence." },
     ],
+    faqs: [
+      {
+        question: "How does MyPentest reduce false positives compared with a signature scanner?",
+        answer:
+          "MyPentest maps the application first, runs differential baseline, probe, and control comparisons on injection checks, and verifies cross-account read access twice before reporting a finding. Each finding carries a confidence level and reproduction evidence so your team can triage faster.",
+      },
+      {
+        question: "Does MyPentest replace an infrastructure vulnerability scanner?",
+        answer:
+          "No. Infrastructure scanners inventory patch levels across servers, containers, and cloud hosts. MyPentest focuses on verified web applications and their REST or GraphQL APIs, including authenticated object-level access checks.",
+      },
+      {
+        question: "What does it cost to test MyPentest against a vulnerability scanner?",
+        answer:
+          "Every account includes 1 free scan up to 200 targets with medium and low findings shown in full, no credit card required. Paid MyPentest Monthly starts with a 7-day free trial (2 full scans, all severities), then ₹999 / US$9.99 a month for 10 scans.",
+      },
+    ],
   },
   {
     slug: "bugsnaps-vs-traditional-pentest",
@@ -200,6 +225,23 @@ export const comparePages: ComparePage[] = [
     verdict: [
       { title: "A traditional pentest", body: "gives you an expert snapshot, commonly once a year." },
       { title: "BugSnaps", body: "gives you the expert test, retesting of fixes, and automated coverage for the months in between." },
+    ],
+    faqs: [
+      {
+        question: "Why pair MyPentest with a manual penetration test?",
+        answer:
+          "A traditional pentest captures your application at one point in time, while releases ship every week. Running MyPentest between engagements catches regressions in headers, endpoints, secrets, and access control so human testers can focus on business logic and chained risks.",
+      },
+      {
+        question: "Is retesting included in a BugSnaps manual penetration test?",
+        answer:
+          "Yes. BugSnaps expert-led engagements include fixed scoping quotes in writing before testing starts, retesting of fixes, a technical report with an executive summary, and a walkthrough call.",
+      },
+      {
+        question: "Can automated MyPentest scans replace a manual pentest for compliance or launches?",
+        answer:
+          "No. Automation cannot judge business intent, payment abuse, or complex multi-step workflows. Use MyPentest for frequent release checks and schedule a scoped manual engagement when you handle sensitive data or need auditor-facing deliverables.",
+      },
     ],
   },
   {
@@ -235,6 +277,23 @@ export const comparePages: ComparePage[] = [
     verdict: [
       { title: "Automated (MyPentest)", body: "every release, in minutes, starting free." },
       { title: "Manual (BugSnaps engagement)", body: "before launches, for compliance, and for business logic." },
+    ],
+    faqs: [
+      {
+        question: "Which vulnerabilities are better suited to automated testing?",
+        answer:
+          "Automated testing is effective and repeatable for exposed secrets and configuration files, missing security headers, known vulnerable components, injection indicators, and authenticated object-level access checks when test accounts are provided.",
+      },
+      {
+        question: "What vulnerabilities still require a human penetration tester?",
+        answer:
+          "Business-logic flaws—such as skipping workflow steps, abusing discounts or refunds, or chaining multiple low-severity behaviors into a high-impact path—require a person who understands what the application is built to do.",
+      },
+      {
+        question: "How often should teams run automated vs manual penetration testing?",
+        answer:
+          "Run automated testing on new releases or major changes—MyPentest Monthly includes 10 scans a month after a 7-day free trial—and schedule manual penetration testing before major launches, architecture changes, or formal customer security reviews.",
+      },
     ],
   },
 ];

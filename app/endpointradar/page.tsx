@@ -9,7 +9,7 @@ import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
 import { TOOL_PRICING_PLANS } from "@/lib/plans";
 import { visitorRegion } from "@/lib/region";
-import { ORG_ID, absoluteUrl, faqJsonLd, pageMetadata } from "@/lib/site";
+import { ORG_ID, absoluteUrl, faqJsonLd, howToJsonLd, pageMetadata, productJsonLd } from "@/lib/site";
 
 const endpointRadarPath = "/endpointradar";
 const endpointRadarUrl = absoluteUrl(endpointRadarPath);
@@ -22,10 +22,29 @@ export const metadata: Metadata = pageMetadata({
   path: endpointRadarPath,
 });
 
-const endpointRadarOffers = TOOL_PRICING_PLANS.endpointradar.tiers.flatMap((tier) => [
-  { "@type": "Offer", name: tier.name, price: (tier.usdCents / 100).toFixed(tier.usdCents === 0 ? 0 : 2), priceCurrency: "USD" },
-  { "@type": "Offer", name: tier.name, price: String(tier.inrPaise / 100), priceCurrency: "INR" },
+const endpointRadarProductOffers = TOOL_PRICING_PLANS.endpointradar.tiers.flatMap((tier) => [
+  {
+    name: `${tier.name} (USD)`,
+    price: (tier.usdCents / 100).toFixed(tier.usdCents === 0 ? 0 : 2),
+    priceCurrency: "USD",
+    description: tier.trialScope,
+    url: tier.ctaHref,
+  },
+  {
+    name: `${tier.name} (INR)`,
+    price: String(tier.inrPaise / 100),
+    priceCurrency: "INR",
+    description: tier.trialScope,
+    url: tier.ctaHref,
+  },
 ]);
+
+const endpointRadarOffers = endpointRadarProductOffers.map(({ name, price, priceCurrency }) => ({
+  "@type": "Offer",
+  name,
+  price,
+  priceCurrency,
+}));
 
 const endpointRadarJsonLd = {
   "@context": "https://schema.org",
@@ -72,6 +91,27 @@ const steps = [
   { n: "03", title: "Prioritise the work", body: "Filter MITRE ATT&CK process alerts, socket listeners, persistence entries, and Windows posture fixes." },
 ];
 
+const endpointRadarHowTo = howToJsonLd({
+  name: "How to Run EndpointRadar (EDR) Telemetry on Windows",
+  description: "Collect local or WinRM Windows EDR telemetry, import the JSON report into the browser workspace, and prioritize endpoint posture fixes.",
+  path: endpointRadarPath,
+  steps: steps.map((step) => ({
+    name: step.title,
+    text: step.body,
+    url: "#how-it-works",
+  })),
+});
+
+const endpointRadarProduct = productJsonLd({
+  name: "EndpointRadar (EDR)",
+  description:
+    "Open-source Windows EDR telemetry and endpoint posture scanner with a free browser workspace and an optional Managed workspace (beta).",
+  path: endpointRadarPath,
+  category: "Security Software",
+  sku: "bugsnaps-endpointradar",
+  offers: endpointRadarProductOffers,
+});
+
 export default async function EndpointRadarPage({
   searchParams,
 }: {
@@ -83,6 +123,8 @@ export default async function EndpointRadarPage({
   return (
     <SiteShell>
       <JsonLd data={endpointRadarJsonLd} />
+      <JsonLd data={endpointRadarProduct} />
+      <JsonLd data={endpointRadarHowTo} />
       <JsonLd data={faqJsonLd(faqs)} />
       <div className="relative overflow-hidden border-b border-white/[0.07]">
         <div aria-hidden="true" className="dot-grid absolute inset-0" />
@@ -91,9 +133,9 @@ export default async function EndpointRadarPage({
           <div>
             <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: "EndpointRadar (EDR)", path: "/endpointradar" }]} />
             <p className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[.2em] text-blue-400"><Radar className="h-4 w-4" aria-hidden="true" /> EndpointRadar (EDR) · by BugSnaps</p>
-            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Network inventory and endpoint posture.</h1>
+            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Windows EDR, network inventory and endpoint posture.</h1>
               <SketchUnderline className="mt-3 h-8 w-48" />
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Explore a device map, review a router client list, or inspect a saved packet capture privately in your browser. Open a posture report to investigate process activity, firewall settings and endpoint changes.</p>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Run open-source Windows EDR telemetry locally or over WinRM, review a device map or saved packet capture privately in your browser, and inspect LOLBin processes, sockets, persistence and Defender posture.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="/endpointradar-console/index.html" className="inline-flex h-12 items-center rounded-full bg-teal-300 px-6 text-sm font-semibold text-zinc-950 hover:bg-teal-200">Open network console</a>
               <a href="/endpointradar/app" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>

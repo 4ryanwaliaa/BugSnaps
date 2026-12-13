@@ -174,9 +174,12 @@ const nextConfig: NextConfig = {
       { source: "/email-breach-check/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/mypentest/app", headers: mypentestHeaders },
       { source: "/mypentest/app/:path*", headers: mypentestHeaders },
-      // The signed-in app is never indexed, whatever a crawler finds linking to it.
+      // The signed-in app and its proxy/console endpoints are never indexed, whatever a crawler finds linking to them.
       { source: "/mypentest/app/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/mypentest/app", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/mypentest/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/endpointradar/network", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/endpointradar-console/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
   },
   async redirects() {

@@ -39,7 +39,7 @@ export function PasswordCheck() {
         </div>
         <button disabled={busy || !password} className="min-h-12 rounded-xl border border-violet-300/30 bg-violet-300/10 px-5 text-sm font-semibold text-violet-100 hover:bg-violet-300/15 disabled:opacity-50">{busy ? "Checking…" : "Check password"}</button>
       </form>
-      {result?.status === "found" && <p role="status" className="mt-3 rounded-xl border border-rose-400/25 bg-rose-400/[.07] p-3.5 text-sm leading-relaxed text-rose-100">This password has appeared <strong>{result.count.toLocaleString("en-IN")}</strong> {result.count === 1 ? "time" : "times"} in leaked data. Stop using it everywhere, starting with your email account.</p>}
+      {result?.status === "found" && <p role="status" className="mt-3 rounded-xl border border-rose-400/25 bg-rose-400/[.07] p-3.5 text-sm leading-relaxed text-rose-100">This password has appeared <strong>{result.count.toLocaleString("en-US")}</strong> {result.count === 1 ? "time" : "times"} in leaked data. Stop using it everywhere, starting with your email account.</p>}
       {result?.status === "not-found" && <p role="status" className="mt-3 rounded-xl border border-emerald-400/25 bg-emerald-400/[.06] p-3.5 text-sm leading-relaxed text-emerald-100">Not found in known leaks. Good, but still use it on one site only.</p>}
       {result?.status === "error" && <p role="alert" className="mt-3 text-sm text-amber-200">{result.message}</p>}
       <p className="mt-3 flex gap-2 text-xs leading-relaxed text-zinc-500"><LockKeyhole className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" /> Your password never leaves this page. It’s hashed here, and only the first 5 characters of the hash go to Have I Been Pwned’s Pwned Passwords service.</p>

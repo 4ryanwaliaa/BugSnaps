@@ -126,8 +126,8 @@ export default async function MyReconPage({
           { name: "Products", path: "/products" },
           { name: "MyOSINT", path: "/myrecon" },
         ]}
-        eyebrow="Reconnaissance & OSINT Engine"
-        title="MyOSINT: digital footprint and OSINT research."
+        eyebrow="OSINT & Attack-Surface Discovery"
+        title="MyOSINT: digital footprint and attack-surface discovery."
         lead="MyOSINTApp.com is the official website for MyOSINT, the web and Android toolkit built from the MyRecon project by BugSnaps founder Aryan Walia."
       >
         <div className="flex flex-col flex-wrap gap-3 sm:flex-row">
@@ -287,10 +287,13 @@ export default async function MyReconPage({
       </Section>
 
       <Section labelledBy="research-guides" className="border-t border-white/[0.05]">
-        <h2 id="research-guides" className="text-2xl font-semibold">Investigate leads with care.</h2>
+        <h2 id="research-guides" className="text-2xl font-semibold">Investigate leads and attack-surface context with care.</h2>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <Link href="/guides/how-to-corroborate-public-username-search-results" className="text-accent hover:underline">Corroborate username search results</Link>
           <Link href="/guides/what-to-do-after-a-breach-exposure-result" className="text-accent hover:underline">Respond to a breach exposure result</Link>
+          <Link href="/reconnaissance" className="text-accent hover:underline">Scoped reconnaissance &amp; OSINT services</Link>
+          <Link href="/mypentest" className="text-accent hover:underline">Verify a domain in MyPentest</Link>
+          <Link href="/email-breach-check" className="text-accent hover:underline">Free email breach check</Link>
           <Link href="/community" className="text-accent hover:underline">Run MyRecon Community CLI locally</Link>
         </div>
       </Section>

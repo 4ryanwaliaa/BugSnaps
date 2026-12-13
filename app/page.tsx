@@ -81,12 +81,21 @@ export default function Home() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { path: "/mypentest", title: "MyPentest web & API scanner (Main)", text: "Run automated web application checks on a verified domain. Review evidence, severity and remediation within your plan limits." },
+            { path: "/free-website-security-check", title: "Free website security check", text: "Run an instant passive check of HTTPS, security headers, cookies, and email DNS posture without an account." },
             { path: "/phishing-detector", title: "PhishLens phishing link checker", text: "Inspect a suspicious URL for warning signs in your browser, without opening the destination. Results are signals, not a safety verdict." },
             { path: "/endpointradar", title: "EndpointRadar (EDR) for Windows", text: "Run open-source Python EDR telemetry (LOLBins, sockets, persistence, FIM) and Windows posture checks, then review reports in your browser." },
-            { path: "/myrecon", title: "MyRecon OSINT & digital footprint", text: "Research public username leads, breach exposure, WHOIS, DNS, and IP context on web and Android for authorized reviews." },
-            { path: "/api-security-testing", title: "API security testing for REST and GraphQL", text: "Scope a manual review of BOLA, IDOR, authentication and tenant boundaries with authorized test accounts." },
-            { path: "/open-source", title: "Open-source EDR & community CLI", text: "Inspect Apache-2.0 source code and run local Python/Node community editions for EndpointRadar EDR, PhishLens, MyRecon, and MyPentest." },
+            { path: "/myrecon", title: "MyOSINT digital footprint research", text: "Research public username leads, breach exposure, WHOIS, DNS, and IP context on web and Android for authorized reviews." },
+            { path: "/services", title: "Expert VAPT & API security services", text: "Scope manual OWASP Top 10 web, API, network, and cloud penetration tests delivered remotely from India and worldwide." },
           ].map((item) => <LinkCard key={item.path} {...item} />)}
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-2">Instant passive checks:</span>
+          <Link href="/security-headers-checker" className="text-accent hover:underline">Security headers checker</Link>
+          <Link href="/ssl-certificate-checker" className="text-accent hover:underline">SSL certificate checker</Link>
+          <Link href="/spf-dmarc-checker" className="text-accent hover:underline">SPF &amp; DMARC checker</Link>
+          <Link href="/email-breach-check" className="text-accent hover:underline">Email breach check</Link>
+          <Link href="/api-security-testing" className="text-accent hover:underline">API security testing</Link>
+          <Link href="/open-source" className="text-accent hover:underline">Open-source CLI &amp; EDR</Link>
         </div>
         <Link href="/free-tools" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
           Browse all free security tools <ArrowRight className="size-4" aria-hidden="true" />
@@ -98,7 +107,7 @@ export default function Home() {
           id="suite-bundle-title"
           eyebrow="Pricing, trials & open source"
           title="Every tool has a free tier and a 7-day free trial."
-          lead="MyPentest, PhishLens and EndpointRadar (EDR) each start with a 7-day free trial, then a monthly price. MyRecon is a separate product with its own plans. You can also run our Apache-2.0 community tooling."
+          lead="MyPentest, PhishLens and EndpointRadar (EDR) each start with a 7-day free trial, then a monthly price. MyOSINT is a separate product with its own plans. You can also run our Apache-2.0 community tooling."
           className="mb-10"
         />
         <ToolPriceList region="intl" />

@@ -13,7 +13,7 @@ const LEGAL_UTILITY_RE =
   /^\/(privacy|terms|cookies|cookie-policy|refund-policy|data-processing|responsible-disclosure|legal)(\/|$)/;
 
 const PRIVATE_PREFIX_RE =
-  /^\/(?:mypentest\/(?:app|api)|endpointradar\/(?:app|managed|api)|phishing-detector\/team)(\/|$)/;
+  /^\/(?:mypentest\/(?:app|api)|endpointradar\/(?:app|managed|api|network)|endpointradar-console|phishing-detector\/team|email-breach-check\/(?:report|api))(\/|$)/;
 
 const REQUIRED_ROBOTS_BOTS = [
   "*",

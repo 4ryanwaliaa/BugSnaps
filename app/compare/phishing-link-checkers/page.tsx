@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import Link from "@/components/site/content-link";
-import { PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
-import { pageMetadata } from "@/lib/site";
+import { JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { faqJsonLd, pageMetadata } from "@/lib/site";
 
 const pathname = "/compare/phishing-link-checkers";
 
@@ -12,6 +12,29 @@ export const metadata: Metadata = pageMetadata({
     "Compare PhishLens, Malwarebytes, CheckPhish, VirusTotal and Google Safe Browsing. See what each checks and which link details you share.",
   path: pathname,
 });
+
+const faqs = [
+  {
+    question: "How do I choose between a local URL inspector and a hosted link scanner?",
+    answer:
+      "Use a browser-first inspector like PhishLens when you want to check the URL structure, Punycode labels, and embedded redirects locally without sending private paths or tokens to a third-party service. Use a hosted scanner like CheckPhish or VirusTotal only for public URLs you are comfortable sharing externally.",
+  },
+  {
+    question: "Does a phishing link checker open the suspicious page in my browser?",
+    answer:
+      "PhishLens inspects the link text locally in your browser and never opens the destination or follows redirects. Optional Cloudflare DNS and PhishDestroy checks query only the hostname.",
+  },
+  {
+    question: "Should I paste password-reset or private invitation links into public URL scanners?",
+    answer:
+      "No. Keep sign-in links, password-reset URLs, and private file invitations out of public lookup services because tokens can appear in the URL path as well as query parameters.",
+  },
+  {
+    question: "Can any phishing link checker prove a link is completely safe?",
+    answer:
+      "No. A result with no warning signs is limited evidence and does not guarantee safety. Confirm unexpected sign-in, payment, or data requests by opening the official app or contacting the sender through a known channel.",
+  },
+];
 
 const providers = [
   {
@@ -63,6 +86,7 @@ const providers = [
 export default function PhishingLinkCheckerComparisonPage() {
   return (
     <SiteShell>
+      <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
         crumbs={[
           { name: "Compare", path: "/compare" },
@@ -127,6 +151,53 @@ export default function PhishingLinkCheckerComparisonPage() {
           <Link href="/benchmarks/phishing-link-checker" className="hover:underline">See the PhishLens benchmark results</Link>
         </div>
       </Section>
+
+      <Section labelledBy="faq-title" id="faq" className="border-t border-white/10">
+        <SectionTitle id="faq-title" eyebrow="FAQ" title="Questions about phishing link checkers" />
+        <div className="mt-8 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/10 bg-surface">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="group px-6 py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium">
+                <h3>{faq.question}</h3>
+                <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      <RelatedResources
+        eyebrow="Related defensive tools"
+        title="Inspect links, sender authentication, and email exposure"
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "PhishLens Link Checker",
+            href: "/phishing-detector",
+            badge: "Free tool",
+            description: "Inspect up to 100 suspicious URLs locally in your browser without opening destinations.",
+          },
+          {
+            title: "SPF & DMARC Checker",
+            href: "/spf-dmarc-checker",
+            badge: "Free tool",
+            description: "Verify sender domain SPF and DMARC records to spot email spoofing risks.",
+          },
+          {
+            title: "Email Breach Check",
+            href: "/email-breach-check",
+            badge: "Free tool",
+            description: "Check whether an email address appears in known breach exposures.",
+          },
+          {
+            title: "PhishLens Benchmark Results",
+            href: "/benchmarks/phishing-link-checker",
+            badge: "Benchmark",
+            description: "Inspect reproducible offline and .gov link-checking benchmark datasets.",
+          },
+        ]}
+      />
     </SiteShell>
   );
 }

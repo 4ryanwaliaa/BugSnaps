@@ -47,14 +47,79 @@ export function AdSlot({ placement, className = "" }: { placement: AdSlotPlaceme
     // Strict Mode and client navigation can run this twice for one element;
     // AdSense marks an element it has filled with data-adsbygoogle-status.
     if (!slot || !el || el.dataset.adsbygoogleStatus || el.dataset.requested) return;
-    el.dataset.requested = "true";
-    const ads = applyConsent();
-    loadScript();
-    try {
-      ads.push({});
-    } catch {
-      // An ad blocker or a failed request just leaves the reserved space empty.
+
+    let cancelled = false;
+    let triggered = false;
+    let observer: IntersectionObserver | undefined;
+    let timerId: number | undefined;
+    let idleId: number | undefined;
+
+    const triggerAd = () => {
+      if (cancelled || triggered) return;
+      const node = ins.current;
+      if (!node || node.dataset.adsbygoogleStatus || node.dataset.requested) return;
+      triggered = true;
+      cleanup();
+      node.dataset.requested = "true";
+      const ads = applyConsent();
+      loadScript();
+      try {
+        ads.push({});
+      } catch {
+        // An ad blocker or a failed request just leaves the reserved space empty.
+      }
+    };
+
+    const startObserverAndIdleFallback = () => {
+      if (cancelled || triggered) return;
+      if (typeof IntersectionObserver !== "undefined" && ins.current) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              triggerAd();
+            }
+          },
+          { rootMargin: "250px" },
+        );
+        observer.observe(ins.current);
+      }
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(() => triggerAd(), { timeout: 2500 });
+      } else {
+        timerId = window.setTimeout(triggerAd, 2500);
+      }
+    };
+
+    const onLoad = () => startObserverAndIdleFallback();
+
+    function cleanup() {
+      observer?.disconnect();
+      if (timerId !== undefined) window.clearTimeout(timerId);
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+      window.removeEventListener("load", onLoad);
+      window.removeEventListener("pointerdown", triggerAd);
+      window.removeEventListener("keydown", triggerAd);
+      window.removeEventListener("touchstart", triggerAd);
+      window.removeEventListener("scroll", triggerAd);
     }
+
+    window.addEventListener("pointerdown", triggerAd, { passive: true, once: true });
+    window.addEventListener("keydown", triggerAd, { passive: true, once: true });
+    window.addEventListener("touchstart", triggerAd, { passive: true, once: true });
+    window.addEventListener("scroll", triggerAd, { passive: true, once: true });
+
+    if (document.readyState === "complete") {
+      startObserverAndIdleFallback();
+    } else {
+      window.addEventListener("load", onLoad, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      cleanup();
+    };
   }, [slot, pathname]);
 
   if (!slot) return null;

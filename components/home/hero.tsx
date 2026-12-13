@@ -18,8 +18,8 @@ export function HomeHero() {
     <div className="relative overflow-hidden">
       <div aria-hidden="true" className="absolute inset-0">
         <div className="dot-grid absolute inset-0" />
-        <div className="animate-glow-drift absolute -top-48 left-[12%] h-[560px] w-[760px] rounded-full bg-primary/[0.13] blur-[150px]" />
-        <div className="animate-glow-drift absolute top-40 -right-40 h-[420px] w-[520px] rounded-full bg-coral/[0.09] blur-[140px] [animation-delay:-7s]" />
+        <div className="animate-glow-drift absolute -top-48 left-[12%] h-[560px] w-[760px] rounded-full bg-[radial-gradient(closest-side,rgb(37_99_235_/_0.14),transparent)]" />
+        <div className="animate-glow-drift absolute top-40 -right-40 h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgb(255_173_145_/_0.10),transparent)] [animation-delay:-7s]" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </div>
 
@@ -48,12 +48,12 @@ export function HomeHero() {
               </span>
             </span>
           </h1>
-          <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty" style={delay(0.55)}>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
             Run automated website security checks with MyPentest, review vulnerability evidence and suggested fixes,
             then rescan to confirm your fixes. Start free or scope an expert-led assessment.
           </p>
 
-          <div className="rise mt-9" style={delay(0.7)}>
+          <div className="rise mt-9" style={delay(0.08)}>
             <p className="mb-3 pl-1 text-sm font-medium text-foreground">
               Enter your website for a free instant security check
             </p>
@@ -61,21 +61,24 @@ export function HomeHero() {
             <ScanTrustPoints className="pl-1" />
           </div>
 
-          <p className="rise mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 pl-1 text-sm text-muted" style={delay(0.85)}>
+          <p className="rise mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 pl-1 text-sm text-muted" style={delay(0.14)}>
             <Link href={routes.exampleReport} className="inline-flex items-center gap-1.5 text-accent hover:underline">
               <FileText className="h-4 w-4" aria-hidden="true" />
               See an example report
             </Link>
-            <Link href="/contact" className="hover:text-foreground">
-              Manual pentest? Talk to us
+            <Link href="/free-website-security-check" className="hover:text-foreground">
+              Free instant security check
+            </Link>
+            <Link href="/services" className="hover:text-foreground">
+              Manual pentest services
             </Link>
           </p>
 
-          <p className="rise mt-6 pl-1 font-mono text-[12px] tracking-wide text-muted-2" style={delay(0.92)}>
+          <p className="rise mt-6 pl-1 font-mono text-[12px] tracking-wide text-muted-2" style={delay(0.18)}>
             {LAUNCH_OFFER.headline} · 2 scans, every finding shown · Only tests domains you prove you own
           </p>
 
-          <div className="rise mt-5 flex flex-wrap items-center gap-2 pl-1 text-xs text-muted" style={delay(0.98)}>
+          <div className="rise mt-5 flex flex-wrap items-center gap-2 pl-1 text-xs text-muted" style={delay(0.22)}>
             <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-2">BugSnaps suite:</span>
             <Link href="/mypentest" className="rounded-full border border-accent/35 bg-accent/10 px-2.5 py-1 text-foreground hover:border-accent/60">
               MyPentest (Flagship)
@@ -98,7 +101,7 @@ export function HomeHero() {
           </div>
         </div>
 
-        <div className="rise relative min-w-0" style={delay(0.35)}>
+        <div className="rise relative min-w-0" style={delay(0.12)}>
           <div aria-hidden="true" className="pointer-events-none mb-4 flex items-center justify-end gap-3 text-coral">
             <span className="sketch-note">a closer look</span>
             <svg className="sketch-arrow h-12 w-16" viewBox="0 0 70 50" fill="none">

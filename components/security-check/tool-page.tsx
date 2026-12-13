@@ -1,10 +1,10 @@
 import Link from "@/components/site/content-link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
-import { Breadcrumbs, CtaBand, JsonLd, Section, SiteShell } from "@/components/site/page-parts";
+import { Breadcrumbs, CtaBand, JsonLd, RelatedResources, Section, SiteShell } from "@/components/site/page-parts";
 import { SketchUnderline } from "@/components/ui/sketch-underline";
 import { AdSlot } from "@/components/site/ad-slot";
 import { InstantSecurityCheck } from "@/components/security-check/instant-check";
-import { ORG_ID, SITE_URL, faqJsonLd } from "@/lib/site";
+import { ORG_ID, SITE_URL, faqJsonLd, howToJsonLd } from "@/lib/site";
 import { TOOL_PAGES, type ToolPage } from "@/lib/security-check-pages";
 
 /** Shared layout for the free instant-check tool pages. */
@@ -13,6 +13,19 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
   return (
     <SiteShell>
       <JsonLd data={faqJsonLd(page.faqs)} />
+      <JsonLd
+        data={howToJsonLd({
+          name: `How to run ${page.h1}`,
+          description: page.description,
+          path: page.path,
+          totalTime: page.totalTime,
+          steps: page.steps.map((step) => ({
+            name: step.title,
+            text: step.text,
+            url: "#how-it-works",
+          })),
+        })}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -31,7 +44,7 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
         <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
         <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-[10%] h-[480px] w-[680px] rounded-full bg-primary/[0.13] blur-[150px]" />
         <div className="relative mx-auto max-w-4xl px-6 pt-24 pb-14 sm:pt-32 sm:pb-20 lg:px-8">
-          <Breadcrumbs items={[{ name: "Free tools", path: "/free-website-security-check" }, ...(page.path === "/free-website-security-check" ? [] : [{ name: page.h1, path: page.path }])]} />
+          <Breadcrumbs items={[{ name: "Free tools", path: "/free-tools" }, { name: page.h1, path: page.path }]} />
           <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
             {page.eyebrow}
@@ -40,7 +53,7 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
           <SketchUnderline className="mt-3 hidden h-8 w-48 sm:block" />
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{page.lead}</p>
           <div id="checker" className="mt-9 scroll-mt-24">
-            <InstantSecurityCheck focus={page.focus} />
+            <InstantSecurityCheck focus={page.focus} sample={page.sample} />
           </div>
         </div>
       </div>
@@ -85,6 +98,19 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
         </div>
       </Section>
 
+      <Section labelledBy="passive-vs-dast" className="border-t border-white/[.07] bg-surface/40">
+        <h2 id="passive-vs-dast" className="text-3xl font-semibold tracking-tight">{page.positioning.heading}</h2>
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted">{page.positioning.summary}</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {page.positioning.points.map((point) => (
+            <div key={point.title} className="rounded-2xl border border-white/[0.07] bg-surface p-6">
+              <h3 className="text-base font-semibold">{point.title}</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-muted">{point.detail}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
       <Section labelledBy="tool-faq" className="border-t border-white/[.07]">
         <h2 id="tool-faq" className="text-3xl font-semibold tracking-tight">Questions</h2>
         <div className="mt-8 space-y-7">
@@ -112,6 +138,18 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
           ))}
         </ul>
       </Section>
+
+      <RelatedResources
+        eyebrow="Further reading & next checks"
+        title="Guides and tools for fixing what you find"
+        lead="Use these technical guides and companion checks to harden headers, TLS, cookies, and email authentication."
+        items={page.guides.map((g) => ({
+          title: g.label,
+          href: g.path,
+          description: g.description,
+          badge: g.badge,
+        }))}
+      />
 
       <CtaBand />
     </SiteShell>

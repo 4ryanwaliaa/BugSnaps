@@ -241,20 +241,21 @@ const guides: Guide[] = [
   },
   {
     competitorSlug: "snyk",
-    answer: "For Snyk alternatives, name the product first. A runtime scanner is not a substitute for Snyk Code's source analysis or dependency workflows. MyPentest can serve a live-app assessment; developer DAST and enterprise platforms address other runtime needs.",
-    keepOriginal: "Keep the relevant Snyk code or dependency product if you need repository feedback. The current platform also lists API & Web DAST, which should be evaluated separately instead of describing all Snyk offerings as source-only.",
+    updated: "2026-12-13",
+    answer: "For Snyk and Probely alternatives, name the testing surface first. Probely was acquired by Snyk and rebranded as Snyk API & Web for dynamic runtime testing, separate from Snyk Code's static source analysis. MyPentest serves live web and API assessments with paired-account BOLA checks; StackHawk and Invicti address CI-embedded or enterprise runtime DAST.",
+    keepOriginal: "Keep Snyk Code if you need repository SAST and dependency scanning, or keep Snyk API & Web (formerly Probely) when your workflow depends on OpenAPI/Postman ingestion, scheduled incremental scans, and Snyk CLI/CI integrations.",
     options: [
       { slug: "stackhawk", fit: "Evaluate developer runtime tests close to the app and delivery workflow.", check: "This is a runtime alternative, not a substitute for every source-code or dependency analysis requirement." },
       { slug: "invicti", fit: "Evaluate web/API DAST and broader AppSec platform engines.", check: "Confirm separate code and runtime entitlements rather than assuming one package covers the whole programme." },
     ],
     checks: [
-      { title: "Testing surface", body: "List source, dependencies, containers, IaC and live endpoints separately. Identify the product responsible for each surface before changing tools." },
-      { title: "Entitlement", body: "Check whether the chosen plan includes the runtime product and authenticated scans. A free code offering does not establish free DAST access." },
+      { title: "Testing surface", body: "List source, dependencies, containers, IaC and live endpoints separately. Identify whether you need Snyk Code or Snyk API & Web (formerly Probely) before changing tools." },
+      { title: "Entitlement", body: "Check whether the chosen plan includes Snyk API & Web authenticated scans and scan-hour allowances. A free Snyk Code tier does not establish unlimited runtime DAST." },
       { title: "Reachability evidence", body: "Compare a source finding with its runtime exposure. Keep both code context and observed application evidence, including cases where the route cannot be reached." },
     ],
-    transition: "Migrate source and runtime workflows as separate decisions. Preserve repository checks until their replacement is verified, and pilot runtime tools against the same build and test accounts without claiming they replace static analysis.",
-    question: "Can MyPentest replace source-code and dependency scanning?",
-    response: "No. It does not read your repository or dependency manifests. Code analysis and live application testing cover different surfaces and can complement each other.",
+    transition: "Migrate source and runtime (Probely / Snyk API & Web) workflows as separate decisions. Preserve repository checks until their replacement is verified, and pilot runtime tools against the same build and test accounts without claiming they replace static analysis.",
+    question: "Can MyPentest replace Snyk Code or Probely (Snyk API & Web)?",
+    response: "MyPentest does not read repositories or dependency manifests, so it does not replace Snyk Code. For runtime web and API DAST (formerly Probely), MyPentest offers a self-serve browser alternative with paired-account BOLA read checks and a ₹999 / US$9.99 monthly plan.",
   },
   {
     competitorSlug: "hcl-appscan",
@@ -358,6 +359,24 @@ const guides: Guide[] = [
     question: "Does BugSnaps provide human penetration test reports like Cobalt?",
     response: "Yes. In addition to the automated MyPentest product, BugSnaps offers separately scoped expert-led manual penetration testing with controlled verification, executive and technical reports, and retesting of fixes.",
   },
+  {
+    competitorSlug: "hostedscan",
+    updated: "2026-12-13",
+    answer: "HostedScan alternatives depend on whether you want bundled network and web scanner orchestration or deeper authenticated web and API testing. Keep HostedScan when OpenVAS, Nmap, SSLyze, and OWASP ZAP in one scheduled dashboard fit your stack; choose MyPentest when you need self-serve browser discovery, paired-account BOLA read checks, and a ₹999 / US$9.99 monthly plan without jumping to a $109/mo tier for authenticated scans.",
+    keepOriginal: "Keep HostedScan if your team specifically wants managed cloud scheduling over OpenVAS, Nmap, SSLyze, Nuclei, and OWASP ZAP (plus Nessus on Pro at $189/mo) across both network IP targets and web URLs in one interface.",
+    options: [
+      { slug: "owasp-zap", fit: "Evaluate running OWASP ZAP directly in your own CI/CD or Docker workflow when you want full scanner control without SaaS tier limits.", check: "Your team must configure login contexts, session verification, and result triage yourself." },
+      { slug: "intruder", fit: "Evaluate for external attack-surface and cloud exposure monitoring paired with paid web DAST.", check: "Intruder's free tier excludes authenticated web DAST, and asset counts affect recurring pricing." },
+    ],
+    checks: [
+      { title: "Authentication tier gating", body: "Confirm which subscription tier enables authenticated web scanning and custom request headers. HostedScan gates authenticated DAST to Premium ($109/mo) and Pro ($189/mo), whereas Basic ($39/mo) is unauthenticated." },
+      { title: "Web app vs infrastructure scope", body: "Separate network port and OpenVAS CVE checks from layer-7 application testing. Verify how each candidate handles single-page apps, API discovery, and cross-account authorization (BOLA/IDOR) probes." },
+      { title: "Zero-signup passive baseline", body: "Before paying for external TLS, header, or DNS posture checks, test BugSnaps' free instant website security check, SSL checker, and security headers checker with no account required." },
+    ],
+    transition: "Export scan schedules, target lists, and open findings before switching. Keep network/OpenVAS coverage intact if you still scan servers, and pilot MyPentest on an authorized staging web app with supplied test accounts to verify route discovery and evidence quality.",
+    question: "Can MyPentest replace HostedScan's Nmap and OpenVAS network scans?",
+    response: "No. Automated MyPentest focuses on web applications and APIs rather than network port or host CVE scanning. For full infrastructure scope, keep a network scanner or book a separate BugSnaps Network Penetration Testing engagement.",
+  },
 ];
 
 const ALTERNATIVE_META: Record<string, { title: string; description: string }> = {
@@ -414,8 +433,8 @@ const ALTERNATIVE_META: Record<string, { title: string; description: string }> =
     description: "Compare Rapid7 InsightAppSec alternatives for runtime web testing and evidence replay: Invicti, HCL AppScan, and MyPentest browser assessments.",
   },
   snyk: {
-    title: "Snyk Alternatives: Code SAST vs Runtime DAST",
-    description: "Compare Snyk alternatives across static code analysis and Snyk API & Web runtime testing: StackHawk, Invicti, and MyPentest live web assessments.",
+    title: "Snyk & Probely Alternatives: SAST & DAST",
+    description: "Compare Snyk and Probely (Snyk API & Web) alternatives for code analysis and runtime DAST: StackHawk, Invicti, and MyPentest live web checks.",
   },
   "hcl-appscan": {
     title: "HCL AppScan Alternatives: Cloud & Web Tests",
@@ -441,6 +460,10 @@ const ALTERNATIVE_META: Record<string, { title: string; description: string }> =
     title: "Cobalt.io Alternatives: PTaaS & Hybrid Scans",
     description: "Compare Cobalt.io PTaaS alternatives for on-demand and compliance pentesting: Pentest-Tools.com, Astra Security, and BugSnaps hybrid assessments.",
   },
+  hostedscan: {
+    title: "HostedScan Alternatives: Web & Infra",
+    description: "Compare HostedScan alternatives for web DAST and network scans: OWASP ZAP, Intruder, and MyPentest authenticated checks with free instant tools.",
+  },
 };
 
 export function alternativePath(slug: string): string { return `/alternatives/${slug}` }
@@ -465,5 +488,5 @@ export function alternativePage(slug: string): AlternativePage | undefined { ret
 export const ALTERNATIVE_GROUPS = [
   { title: "Operator tools and open source", slugs: ["burp-suite", "owasp-zap", "nuclei", "pentest-tools", "nessus"] },
   { title: "Agent-driven and PTaaS testing", slugs: ["strix", "xbow", "cobalt-io"] },
-  { title: "Application-security programmes", slugs: ["astra-security", "intruder", "stackhawk", "invicti", "detectify", "qualys-was", "rapid7-insightappsec", "snyk", "hcl-appscan", "acunetix", "veracode", "checkmarx"] },
+  { title: "Application-security programmes", slugs: ["astra-security", "intruder", "hostedscan", "stackhawk", "invicti", "detectify", "qualys-was", "rapid7-insightappsec", "snyk", "hcl-appscan", "acunetix", "veracode", "checkmarx"] },
 ];

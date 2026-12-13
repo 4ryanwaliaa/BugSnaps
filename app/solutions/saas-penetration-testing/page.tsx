@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, Users, Key, Zap } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/site";
@@ -182,6 +182,44 @@ export default function SaasPenetrationTestingPage() {
           ))}
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Tools & next steps"
+        title="Verify baseline controls and inspect sample deliverables"
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "MyPentest Automated Pentest",
+            href: "/mypentest",
+            badge: "Flagship",
+            description: "Run 56 non-destructive web and API checks with paired-account BOLA testing.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample report",
+            description: "Inspect CVSS-scored evidence, confidence labels, and remediation output.",
+          },
+          {
+            title: "Free Website Security Check",
+            href: "/free-website-security-check",
+            badge: "Free tool",
+            description: "Check HTTPS, security headers, cookies, and email DNS records instantly.",
+          },
+          {
+            title: "Security Headers Checker",
+            href: "/security-headers-checker",
+            badge: "Free tool",
+            description: "Audit CSP, HSTS, X-Frame-Options, and cookie attributes for your SaaS app.",
+          },
+          {
+            title: "Expert Penetration Testing Services",
+            href: "/services",
+            badge: "Manual VAPT",
+            description: "Scope manual OWASP Top 10 and multi-tenant business-logic testing.",
+          },
+        ]}
+      />
 
       <CtaBand title="Assess the boundaries that matter to your SaaS." lead="Verify an authorized staging domain, configure representative test accounts and review the evidence before planning fixes." secondary={{ label: "Discuss manual SaaS testing", href: "/contact" }} />
     </SiteShell>

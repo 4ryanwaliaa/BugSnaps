@@ -40,7 +40,7 @@ export function CountUp({ value, className, duration = 1.6 }: { value: number; c
     const settle = window.setTimeout(() => setShown(value), duration * 1000 + 250);
     return () => { controls.stop(); window.clearTimeout(settle); };
   }, [inView, reduce, value, duration]);
-  return <span ref={ref} className={className}>{shown.toLocaleString("en-IN")}</span>;
+  return <span ref={ref} className={className}>{shown.toLocaleString("en-US")}</span>;
 }
 
 /** A half-circle meter whose needle swings to the exposure level. */
@@ -316,7 +316,7 @@ export function BreachInbox({ breaches }: { breaches: Breach[] }) {
                   {b.stealerLog && <span className="shrink-0 rounded bg-rose-400/15 px-1.5 font-mono text-[9px] uppercase tracking-wider text-rose-200">Stealer log</span>}
                   {b.spamList && <span className="shrink-0 rounded bg-white/10 px-1.5 font-mono text-[9px] uppercase tracking-wider text-zinc-300">Combined list</span>}
                 </p>
-                <p className="truncate text-xs text-zinc-500">Your email was in this breach{b.pwnCount > 0 ? ` · ${b.pwnCount.toLocaleString("en-IN")} accounts` : ""}</p>
+                <p className="truncate text-xs text-zinc-500">Your email was in this breach{b.pwnCount > 0 ? ` · ${b.pwnCount.toLocaleString("en-US")} accounts` : ""}</p>
               </div>
               <span className="shrink-0 font-mono text-[11px] text-zinc-500 tabular-nums">{b.breachDate ? formatDate(b.breachDate) : "No date"}</span>
             </motion.li>

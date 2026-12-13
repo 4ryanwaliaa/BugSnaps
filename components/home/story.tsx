@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /*
@@ -38,7 +37,6 @@ const MARK: Record<ConsoleTone, string> = {
 };
 
 function Console({ step, index, total, label }: { step: StoryStep; index: number; total: number; label: string }) {
-  const reduce = useReducedMotion();
   return (
     <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0b0e] shadow-[0_30px_90px_-40px_rgba(37,99,235,0.45)]">
       <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
@@ -50,42 +48,25 @@ function Console({ step, index, total, label }: { step: StoryStep; index: number
         </span>
       </div>
       <div className="relative min-h-[272px] px-5 py-5 font-mono text-[12.5px] leading-[1.9]">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={step.phase}
-            initial={reduce ? false : "hidden"}
-            animate="shown"
-            exit={reduce ? undefined : { opacity: 0, y: -8, transition: { duration: 0.18 } }}
-            variants={{ shown: { transition: { staggerChildren: 0.11 } } }}
-          >
-            {step.lines.map((line, i) => (
-              <motion.p
-                key={`${step.phase}-${i}`}
-                className={cn("truncate", TONE[line.tone])}
-                variants={{
-                  hidden: { opacity: 0, x: -10, filter: "blur(4px)" },
-                  shown: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: 0.35 } },
-                }}
-              >
-                <span className="text-muted-2">{MARK[line.tone]} </span>
-                {["critical", "high", "medium"].includes(line.tone) && (
-                  <span className="uppercase">[{line.tone}] </span>
-                )}
-                {line.text}
-                {i === step.lines.length - 1 && <span className="caret text-accent/80" />}
-              </motion.p>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+        <div key={step.phase} className="motion-safe:animate-[assessment-enter_240ms_ease-out_both]">
+          {step.lines.map((line, i) => (
+            <p key={`${step.phase}-${i}`} className={cn("truncate", TONE[line.tone])}>
+              <span className="text-muted-2">{MARK[line.tone]} </span>
+              {["critical", "high", "medium"].includes(line.tone) && (
+                <span className="uppercase">[{line.tone}] </span>
+              )}
+              {line.text}
+              {i === step.lines.length - 1 && <span className="caret text-accent/80" />}
+            </p>
+          ))}
+        </div>
       </div>
       <div className="flex gap-1 border-t border-white/[0.06] px-4 py-3" aria-hidden="true">
         {Array.from({ length: total }, (_, i) => (
           <span key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
-            <motion.span
-              className="block h-full origin-left rounded-full bg-accent"
-              initial={false}
-              animate={{ scaleX: i <= index ? 1 : 0 }}
-              transition={{ duration: reduce ? 0 : 0.5, ease: [0.65, 0, 0.35, 1] }}
+            <span
+              className="block h-full origin-left rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none"
+              style={{ transform: `scaleX(${i <= index ? 1 : 0})` }}
             />
           </span>
         ))}
@@ -98,24 +79,22 @@ function Console({ step, index, total, label }: { step: StoryStep; index: number
 function StepBlock({
   step,
   index,
-  onActive,
   active,
+  itemRef,
   children,
 }: {
   step: StoryStep;
   index: number;
-  onActive: (i: number) => void;
   active: boolean;
+  itemRef: (el: HTMLLIElement | null) => void;
   children: ReactNode;
 }) {
-  const ref = useRef<HTMLLIElement>(null);
-  const inView = useInView(ref, { margin: "-45% 0px -45% 0px" });
-  useEffect(() => {
-    if (inView) onActive(index);
-  }, [inView, index, onActive]);
-
   return (
-    <li ref={ref} className="flex flex-col justify-center py-10 lg:min-h-[62vh] lg:py-0">
+    <li
+      ref={itemRef}
+      data-step-index={index}
+      className="flex flex-col justify-center py-10 lg:min-h-[62vh] lg:py-0"
+    >
       <p
         className={cn(
           "font-mono text-[12px] uppercase tracking-[0.18em] transition-colors duration-500",
@@ -147,12 +126,42 @@ function StepBlock({
 
 export function ScanStory({ steps, label }: { steps: StoryStep[]; label: string }) {
   const [active, setActive] = useState(0);
+  const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const elements = itemRefs.current.filter((el): el is HTMLLIElement => Boolean(el));
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const idx = Number((entry.target as HTMLElement).dataset.stepIndex);
+          if (Number.isInteger(idx)) {
+            setActive((prev) => (prev === idx ? prev : idx));
+          }
+        }
+      },
+      { rootMargin: "-45% 0px -45% 0px" },
+    );
+
+    for (const el of elements) observer.observe(el);
+    return () => observer.disconnect();
+  }, [steps.length]);
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
       <ol className="min-w-0">
         {steps.map((step, i) => (
-          <StepBlock key={step.phase} step={step} index={i} active={i === active} onActive={setActive}>
+          <StepBlock
+            key={step.phase}
+            step={step}
+            index={i}
+            active={i === active}
+            itemRef={(el) => {
+              itemRefs.current[i] = el;
+            }}
+          >
             <Console step={step} index={i} total={steps.length} label={label} />
           </StepBlock>
         ))}

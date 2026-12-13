@@ -1,9 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
-const EASE = [0.21, 0.47, 0.32, 0.98] as const;
+const EASE = "cubic-bezier(0.21, 0.47, 0.32, 0.98)";
+
+type GroupState = { shown: boolean; ready: boolean; stagger: number };
+const RevealGroupContext = createContext<GroupState | null>(null);
+
+function prefersReducedMotion(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function Reveal({
   children,
@@ -16,18 +22,47 @@ export function Reveal({
   delay?: number;
   y?: number;
 }) {
-  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(true);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    setShown(false);
+    setReady(true);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -64px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      initial={reduceMotion ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-64px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
+      style={
+        ready
+          ? {
+              opacity: shown ? 1 : 0,
+              transform: shown ? "translate3d(0, 0, 0)" : `translate3d(0, ${y}px, 0)`,
+              transition: `opacity 0.7s ${EASE} ${delay}s, transform 0.7s ${EASE} ${delay}s`,
+            }
+          : undefined
+      }
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -41,35 +76,93 @@ export function RevealGroup({
   className?: string;
   stagger?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(true);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+
+    setShown(false);
+    setReady(true);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShown(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -64px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-64px" }}
-      transition={{ staggerChildren: stagger }}
-    >
-      {children}
-    </motion.div>
+    <RevealGroupContext.Provider value={{ shown, ready, stagger }}>
+      <div ref={ref} className={className}>
+        {children}
+      </div>
+    </RevealGroupContext.Provider>
   );
 }
 
 export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
-  const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const group = useContext(RevealGroupContext);
+  const [delay, setDelay] = useState(0);
+  const [standaloneShown, setStandaloneShown] = useState(true);
+  const [standaloneReady, setStandaloneReady] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || prefersReducedMotion()) return;
+    if (group) {
+      if (!group.ready) return;
+      const parent = el.parentElement;
+      if (parent) {
+        const idx = Array.prototype.indexOf.call(parent.children, el);
+        if (idx > 0) setDelay(idx * group.stagger);
+      }
+      return;
+    }
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setStandaloneShown(false);
+    setStandaloneReady(true);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setStandaloneShown(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -64px 0px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [group]);
+
+  const active = group ? group.shown : standaloneShown;
+  const ready = group ? group.ready : standaloneReady;
 
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      variants={{
-        hidden: reduceMotion ? { opacity: 1 } : { opacity: 0, y: 24 },
-        visible: {
-          opacity: 1,
-          y: 0,
-          transition: { duration: 0.7, ease: EASE },
-        },
-      }}
+      style={
+        ready
+          ? {
+              opacity: active ? 1 : 0,
+              transform: active ? "translate3d(0, 0, 0)" : "translate3d(0, 24px, 0)",
+              transition: `opacity 0.7s ${EASE} ${delay}s, transform 0.7s ${EASE} ${delay}s`,
+            }
+          : undefined
+      }
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

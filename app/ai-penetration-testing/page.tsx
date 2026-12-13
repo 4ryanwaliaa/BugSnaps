@@ -2,13 +2,13 @@ import { MyReconPromo } from "@/components/site/myrecon-promo";
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, BrainCircuit, Check, Layers, ShieldCheck, Terminal } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
 import { ENGINE_FACTS, newAssessmentUrl } from "@/lib/mypentest";
 
 export const metadata: Metadata = pageMetadata({
-  title: "AI Penetration Testing: Scope & Evidence",
-  description: "Evaluate AI penetration testing by evidence and scope. MyPentest runs 56 defined web checks with confidence labels, CVSS scores, and fixes.",
+  title: "AI Penetration Testing: How Automated Testing Works",
+  description: "Evaluate AI penetration testing: how automated security checks work, what evidence to verify, and when to choose manual testing with BugSnaps.",
   path: "/ai-penetration-testing",
 });
 
@@ -67,9 +67,9 @@ export default function AiPenetrationTestingPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
         crumbs={[{ name: "Products", path: "/products" }, { name: "AI Penetration Testing", path: "/ai-penetration-testing" }]}
-        eyebrow="AI pentesting and automated security"
-        title="AI penetration testing: choose evidence you can review."
-        lead="Assess your web application with MyPentest by BugSnaps. Get defined automated checks, observed evidence, confidence labels and a practical fix list for a target you own or are authorized to test."
+        eyebrow="Category & Evaluation Hub"
+        title="AI penetration testing: how automated testing works & what to verify."
+        lead="Evaluate automated penetration testing by its target verification, crawl depth, evidence quality, and limitations. MyPentest by BugSnaps runs 56 defined web checks with confidence labels and CVSS-scored remediation."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <a href={newAssessmentUrl()} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-white transition-colors hover:bg-accent">
@@ -143,6 +143,44 @@ export default function AiPenetrationTestingPage() {
           ))}
         </div>
       </Section>
+      <RelatedResources
+        eyebrow="Explore the AI pentesting cluster"
+        title="Continue evaluating automated pentesting workflows"
+        lead="Review free tier limits, SPA and authenticated testing coverage, and side-by-side AI assistant comparisons."
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "Free AI Pentesting & Limits",
+            href: "/free-ai-pentesting",
+            badge: "Free Tier",
+            description: "Review free plan scan allowances, URL caps, and severity visibility before starting.",
+          },
+          {
+            title: "Website Pentesting AI for SPAs",
+            href: "/website-pentesting-ai",
+            badge: "Technical Workflow",
+            description: "See how MyPentest discovers JavaScript-referenced APIs and tests authenticated flows.",
+          },
+          {
+            title: "MyPentest vs AI Assistants",
+            href: "/compare/mypentest-vs-ai-assistants",
+            badge: "Comparison",
+            description: "Compare MyPentest against ChatGPT, Claude Code, and workflow automation tools.",
+          },
+          {
+            title: "MyPentest Product Overview",
+            href: "/mypentest",
+            badge: "Flagship",
+            description: "Explore all 56 passive and safe-active checks, workflow steps, and pricing.",
+          },
+          {
+            title: "Benchmark Methodology",
+            href: "/benchmarks",
+            badge: "Methodology",
+            description: "Inspect how automated scanners should be evaluated on reproducible targets.",
+          },
+        ]}
+      />
       <MyReconPromo />
       <CtaBand title="See what an assessment tells you about your application." lead="Start free, verify your domain and review evidence with clear confidence labels." secondary={{ label: "Compare testing tools", href: "/us-vs-competitors" }} />
     </SiteShell>

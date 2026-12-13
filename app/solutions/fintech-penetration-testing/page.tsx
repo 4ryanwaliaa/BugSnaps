@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { DollarSign, ArrowRight, Lock, Activity } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/site";
@@ -161,6 +161,44 @@ export default function FintechPenetrationTestingPage() {
           ))}
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Tools & next steps"
+        title="Verify transport, email DNS, and automated baseline controls"
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "MyPentest Automated Pentest",
+            href: "/mypentest",
+            badge: "Flagship",
+            description: "Run automated web and API checks on authorized staging applications.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample report",
+            description: "Inspect CVSS-scored evidence, confidence labels, and fix guidance.",
+          },
+          {
+            title: "SSL Certificate Checker",
+            href: "/ssl-certificate-checker",
+            badge: "Free tool",
+            description: "Verify TLS certificates, HTTPS redirects, HSTS, and CAA posture.",
+          },
+          {
+            title: "SPF & DMARC Checker",
+            href: "/spf-dmarc-checker",
+            badge: "Free tool",
+            description: "Check email spoofing defenses for payment and transactional domains.",
+          },
+          {
+            title: "Expert Penetration Testing Services",
+            href: "/services",
+            badge: "Manual VAPT",
+            description: "Scope manual OWASP Top 10 and financial workflow sandbox testing.",
+          },
+        ]}
+      />
 
       <CtaBand title="Define your fintech testing scope." lead="Bring your payment architecture, sandbox access and expected transaction rules to a scoping conversation." secondary={{ label: "Discuss expert-led fintech testing", href: "/contact?topic=enterprise" }} />
     </SiteShell>

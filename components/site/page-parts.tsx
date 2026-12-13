@@ -8,6 +8,15 @@ import { breadcrumbJsonLd } from "@/lib/site";
 import { newAssessmentUrl } from "@/lib/mypentest";
 import { cn } from "@/lib/utils";
 
+export {
+  EditorialAttribution,
+  RelatedResources,
+  getContextualToolResources,
+  type EditorialAttributionProps,
+  type RelatedResourceItem,
+  type RelatedResourcesProps,
+} from "@/components/site/related-resources";
+
 /** Structured data, with "<" escaped so a value can never close the tag. */
 export function JsonLd({ data }: { data: unknown }) {
   return (

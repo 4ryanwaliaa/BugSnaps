@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, FileCheck, Award, RefreshCw } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/site";
@@ -160,6 +160,44 @@ export default function Soc2PenetrationTestingPage() {
           ))}
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Tools & next steps"
+        title="Prepare baseline evidence and review BugSnaps deliverables"
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "MyPentest Automated Pentest",
+            href: "/mypentest",
+            badge: "Flagship",
+            description: "Run repeatable web and API checks on verified targets between manual engagements.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample report",
+            description: "Review report formatting, severity classifications, and remediation details.",
+          },
+          {
+            title: "Free Website Security Check",
+            href: "/free-website-security-check",
+            badge: "Free tool",
+            description: "Inspect HTTPS, headers, cookies, and email DNS records before your review.",
+          },
+          {
+            title: "Security Readiness & Trust",
+            href: "/security-readiness",
+            badge: "Methodology",
+            description: "See how BugSnaps documents scope, confidence labels, and retesting.",
+          },
+          {
+            title: "Expert Penetration Testing Services",
+            href: "/services",
+            badge: "Manual VAPT",
+            description: "Scope an independent expert assessment aligned with OWASP Top 10 and PTES.",
+          },
+        ]}
+      />
 
       <CtaBand title="Plan the assessment your reviewer needs." lead="Start with the required targets, testing method and report contents. Agree on expert testing and any retest deliverables before booking." secondary={{ label: "Discuss an expert-led scope", href: "/contact?topic=enterprise" }} />
     </SiteShell>

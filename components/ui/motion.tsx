@@ -1,119 +1,124 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
 
 /*
  * Small motion primitives the marketing pages share. Each one degrades to a
  * still, fully readable element under prefers-reduced-motion.
  */
 
+function prefersReducedMotion(): boolean {
+  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 /** Pulls its child a little toward the cursor, and springs back. */
 export function Magnetic({ children, strength = 0.28 }: { children: ReactNode; strength?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
-  const x = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
-  const y = useSpring(useMotionValue(0), { stiffness: 220, damping: 18, mass: 0.4 });
-
-  if (reduce) return <span className="inline-flex">{children}</span>;
 
   return (
-    <motion.span
+    <span
       ref={ref}
-      className="inline-flex"
-      style={{ x, y }}
+      className="inline-flex transition-transform duration-200 ease-out motion-reduce:transition-none"
       onPointerMove={(event) => {
-        if (event.pointerType !== "mouse" || !ref.current) return;
+        if (event.pointerType !== "mouse" || !ref.current || prefersReducedMotion()) return;
         const box = ref.current.getBoundingClientRect();
-        x.set((event.clientX - (box.left + box.width / 2)) * strength);
-        y.set((event.clientY - (box.top + box.height / 2)) * strength);
+        const dx = (event.clientX - (box.left + box.width / 2)) * strength;
+        const dy = (event.clientY - (box.top + box.height / 2)) * strength;
+        ref.current.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
       }}
       onPointerLeave={() => {
-        x.set(0);
-        y.set(0);
+        if (ref.current) ref.current.style.transform = "";
       }}
     >
       {children}
-    </motion.span>
+    </span>
   );
 }
 
 /** A number that counts up the first time it scrolls into view. */
 export function CountUp({ to, duration = 1.6, className }: { to: number; duration?: number; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
-  const reduce = useReducedMotion();
   const [value, setValue] = useState(to);
   const started = useRef(false);
 
   useEffect(() => {
-    if (reduce || !inView || started.current) return;
-    started.current = true;
-    const controls = animate(0, to, {
-      duration,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (latest) => setValue(Math.round(latest)),
-    });
-    return () => controls.stop();
-  }, [inView, reduce, to, duration]);
+    const el = ref.current;
+    if (!el || started.current || prefersReducedMotion()) return;
 
-  // Server render and no-JS show the real value; the count starts from 0 only
-  // once the element is on screen with motion allowed.
-  useEffect(() => {
-    if (!reduce && !started.current) setValue(0);
-  }, [reduce]);
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting) || started.current) return;
+        started.current = true;
+        observer.disconnect();
+
+        const durationMs = Math.max(100, duration * 1000);
+        const start = performance.now();
+        setValue(0);
+
+        const step = (now: number) => {
+          const progress = Math.min(1, (now - start) / durationMs);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setValue(Math.round(to * eased));
+          if (progress < 1) {
+            frame = requestAnimationFrame(step);
+          }
+        };
+        frame = requestAnimationFrame(step);
+      },
+      { rootMargin: "0px 0px -40px 0px" },
+    );
+
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [to, duration]);
 
   return (
     <span ref={ref} className={className}>
-      {value.toLocaleString("en-IN")}
+      {value.toLocaleString("en-US")}
     </span>
   );
 }
 
 /** Tilts its child in 3D toward the cursor, with a glare that follows it. */
 export function Tilt({ children, className, max = 7 }: { children: ReactNode; className?: string; max?: number }) {
-  const reduce = useReducedMotion();
-  const rx = useSpring(0, { stiffness: 150, damping: 18 });
-  const ry = useSpring(0, { stiffness: 150, damping: 18 });
-  const glareX = useMotionValue(50);
-  const glareY = useMotionValue(50);
-  const glare = useTransform([glareX, glareY], ([x, y]) =>
-    `radial-gradient(600px circle at ${x}% ${y}%, rgba(147,197,253,0.10), transparent 45%)`,
-  );
-
-  if (reduce) return <div className={className}>{children}</div>;
+  const cardRef = useRef<HTMLDivElement>(null);
+  const glareRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className={className} style={{ perspective: 1200 }}>
-      <motion.div
-        className="relative"
-        style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
+      <div
+        ref={cardRef}
+        className="relative transition-transform duration-200 ease-out motion-reduce:transition-none"
+        style={{ transformStyle: "preserve-3d" }}
         onPointerMove={(event) => {
-          if (event.pointerType !== "mouse") return;
-          const box = event.currentTarget.getBoundingClientRect();
+          if (event.pointerType !== "mouse" || !cardRef.current || prefersReducedMotion()) return;
+          const box = cardRef.current.getBoundingClientRect();
           const px = (event.clientX - box.left) / box.width;
           const py = (event.clientY - box.top) / box.height;
-          ry.set((px - 0.5) * max * 2);
-          rx.set(-(py - 0.5) * max * 2);
-          glareX.set(px * 100);
-          glareY.set(py * 100);
+          const ry = (px - 0.5) * max * 2;
+          const rx = -(py - 0.5) * max * 2;
+          cardRef.current.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+          if (glareRef.current) {
+            glareRef.current.style.opacity = "1";
+            glareRef.current.style.background = `radial-gradient(600px circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(147,197,253,0.10), transparent 45%)`;
+          }
         }}
         onPointerLeave={() => {
-          rx.set(0);
-          ry.set(0);
+          if (cardRef.current) cardRef.current.style.transform = "";
+          if (glareRef.current) glareRef.current.style.opacity = "0";
         }}
       >
         {children}
-        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[22px]" style={{ background: glare }} />
-      </motion.div>
+        <div
+          ref={glareRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 rounded-[22px] opacity-0 transition-opacity duration-200 motion-reduce:hidden"
+        />
+      </div>
     </div>
   );
 }

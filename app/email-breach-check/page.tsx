@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EyeOff, Fingerprint, Hash, KeyRound, LockKeyhole, Mail, ShieldCheck, UserRoundSearch } from "lucide-react";
-import { Breadcrumbs, JsonLd, Section, SiteShell } from "@/components/site/page-parts";
+import { Breadcrumbs, JsonLd, RelatedResources, Section, SiteShell } from "@/components/site/page-parts";
 import { AdSlot } from "@/components/site/ad-slot";
 import { ExposureChecker } from "@/components/email-exposure/checker";
 import { HeroFeed, HeroTicker } from "@/components/email-exposure/hero-feed";
@@ -11,7 +11,7 @@ const PRICE = formatPrice(EMAIL_EXPOSURE_PRICE_INR, "INR");
 
 export const metadata: Metadata = pageMetadata({
   title: "Email Breach Check: Has My Email Been Leaked?",
-  description: "Check if your email appeared in a data breach, see what kinds of data leaked, test your passwords safely, and get a step-by-step fix list for your own email.",
+  description: "Check if your email appeared in public data breaches, review leaked data types, test passwords safely, and get a prioritized fix plan.",
   path: "/email-breach-check",
 });
 
@@ -119,6 +119,50 @@ export default function EmailBreachCheckPage() {
           ))}
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Next steps & companion tools"
+        title="Protect your email domain, links, and web apps"
+        lead="Follow up an exposure check by hardening domain spoofing controls, verifying suspicious links, and reviewing breach remediation steps."
+        items={[
+          {
+            title: "What to Do After a Breach Exposure Result",
+            href: "/guides/what-to-do-after-a-breach-exposure-result",
+            badge: "Remediation guide",
+            description: "Prioritize password changes, MFA, session revocation, and account cleanup after a breach match.",
+          },
+          {
+            title: "SPF & DMARC Checker",
+            href: "/spf-dmarc-checker",
+            badge: "Free tool",
+            description: "Verify your email domain's SPF, DKIM, and DMARC records to stop domain spoofing.",
+          },
+          {
+            title: "PhishLens Link Checker",
+            href: "/phishing-detector",
+            badge: "Free tool",
+            description: "Inspect suspicious URLs locally in your browser without opening the destination.",
+          },
+          {
+            title: "MyOSINT",
+            href: "/myrecon",
+            badge: "OSINT",
+            description: "Investigate public username leads, domain WHOIS, DNS, and digital footprint exposure.",
+          },
+          {
+            title: "All Free Cybersecurity Tools",
+            href: "/free-tools",
+            badge: "Hub",
+            description: "Access every BugSnaps free website, header, TLS, email DNS, and breach tool in one place.",
+          },
+          {
+            title: "MyPentest Automated Pentest",
+            href: "/mypentest",
+            badge: "Active DAST",
+            description: "Verify domain ownership and test your web applications and APIs for exploitable vulnerabilities.",
+          },
+        ]}
+      />
     </SiteShell>
   );
 }

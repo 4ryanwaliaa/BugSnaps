@@ -6,9 +6,11 @@ import { ALTERNATIVE_GROUPS, ALTERNATIVE_PAGES, alternativePage, alternativePath
 import { competitor } from "@/lib/competitors";
 import { absoluteUrl, faqJsonLd, pageMetadata } from "@/lib/site";
 
+const TOOL_COUNT = ALTERNATIVE_PAGES.length;
+
 export const metadata: Metadata = pageMetadata({
-  title: "20 Security Testing Tool Alternatives",
-  description: "Explore 20 security-tool selection guides for DAST, open-source scanners, manual toolkits, and AI pentesting. Compare scope, evidence, and fit.",
+  title: `${TOOL_COUNT} Security Testing Tool Alternatives`,
+  description: `Explore ${TOOL_COUNT} security-tool selection guides for DAST, open-source scanners, manual toolkits, and AI pentesting. Compare scope, evidence, and fit.`,
   path: "/alternatives",
 });
 const faq = [
@@ -31,8 +33,8 @@ export default function AlternativesHub() {
       <PageHeader
         crumbs={[{ name: "Alternatives", path: "/alternatives" }]}
         eyebrow="Selection guides"
-        title="Compare 20 Security Testing Tool Alternatives"
-        lead="Twenty practical guides for choosing a security tool by scope, evidence and operating effort. Each explains when to keep the original tool and where MyPentest has limits."
+        title={`Compare ${TOOL_COUNT} Security Testing Tool Alternatives`}
+        lead={`${TOOL_COUNT} practical guides for choosing a security tool by scope, evidence and operating effort. Each explains when to keep the original tool and where MyPentest has limits.`}
       />
       <Section labelledBy="decision-title">
         <h2 id="decision-title" className="text-2xl font-semibold tracking-tight">Start with the job, then the product.</h2>

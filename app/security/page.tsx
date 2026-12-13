@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, ArrowUpRight, Database, KeyRound, LockKeyhole, ShieldCheck } from "lucide-react";
-import { JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { CONTACT_EMAIL, faqJsonLd, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -223,8 +223,42 @@ export default function SecurityPage() {
           <Link href="/responsible-disclosure" className="inline-flex items-center gap-2 text-accent hover:underline">
             Responsible disclosure policy <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+          <a href="/.well-known/security.txt" className="text-accent hover:underline">
+            RFC 9116 security.txt
+          </a>
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Methodology, standards & governance"
+        title="Review BugSnaps trust, editorial, and testing documentation"
+        items={[
+          {
+            title: "About BugSnaps & Founder",
+            href: "/about",
+            badge: "Company & E-E-A-T",
+            description: "Meet founder Aryan Walia (CEH), our engineering principles, and standards alignment.",
+          },
+          {
+            title: "Security Readiness & Scope",
+            href: "/security-readiness",
+            badge: "Methodology",
+            description: "Understand authorization rules, non-destructive testing limits, and severity ratings.",
+          },
+          {
+            title: "Benchmark Methodology",
+            href: "/benchmarks",
+            badge: "Testing protocol",
+            description: "See how we structure reproducible scanner evaluations and phishing link benchmarks.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample output",
+            description: "Inspect how MyPentest formats findings, CVSS scores, and remediation evidence.",
+          },
+        ]}
+      />
     </SiteShell>
   );
 }

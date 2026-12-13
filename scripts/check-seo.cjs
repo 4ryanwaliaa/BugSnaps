@@ -261,7 +261,14 @@ async function audit(route) {
       const target = url.pathname.replace(/\/$/, "") || "/";
       if (expected.has(target === "/" ? SITE_URL : SITE_URL + target)) { linked.add(target); targets.add(target); }
       else if (/\.[a-z0-9]+$/i.test(target)) addAsset(url.pathname + url.search, route);
-      else if (target !== "/endpointradar/app" && target !== "/endpointradar/managed" && target !== "/phishing-detector/team" && !/^\/mypentest\/(app|api)(\/|$)/.test(target)) fail(route, `Unlisted internal page link: ${target}`);
+      else if (
+        target !== "/endpointradar/app" &&
+        target !== "/endpointradar/managed" &&
+        target !== "/endpointradar/network" &&
+        target !== "/phishing-detector/team" &&
+        target !== "/email-breach-check/report" &&
+        !/^\/mypentest\/(app|api)(\/|$)/.test(target)
+      ) fail(route, `Unlisted internal page link: ${target}`);
     }
     pages.push({ path: route, status: response.status, title, wordCount, canonical, schemaTypes: schema.map((d) => d["@type"]) });
   } catch (e) { fail(route, e.message); }
@@ -404,10 +411,19 @@ async function audit(route) {
     assert.equal(template.status, 200, "Download unavailable");
     assert(template.body.startsWith(field + ","), "Download must contain CSV data");
   }
-  const homepageFrames = frameSources(home.csp);
-  assert(homepageFrames.includes("https://www.youtube-nocookie.com"), "Privacy-enhanced YouTube player is blocked");
-  const approvedFrames = new Set(["https://www.youtube-nocookie.com", "https://*.googlesyndication.com", "https://*.doubleclick.net", "https://*.adtrafficquality.google", "https://www.google.com"]);
-  assert(homepageFrames.every(source => approvedFrames.has(source)), "Homepage CSP contains an unexpected frame source");
+  const allowedHomeFrames = new Set([
+    "https://www.youtube-nocookie.com",
+    "https://*.googlesyndication.com",
+    "https://*.doubleclick.net",
+    "https://*.adtrafficquality.google",
+    "https://www.google.com",
+  ]);
+  const homeFrameSources = frameSources(home.csp);
+  assert(homeFrameSources.includes("https://www.youtube-nocookie.com"), "Homepage must allow the privacy-enhanced YouTube player");
+  assert(
+    homeFrameSources.every((src) => allowedHomeFrames.has(src)),
+    `Homepage should allow only the privacy-enhanced YouTube player and documented AdSense frame origins; unexpected: ${homeFrameSources.filter((src) => !allowedHomeFrames.has(src)).join(", ")}`,
+  );
   for (const route of ["/", "/mypentest"]) {
     const tutorial = await get(route);
     assert(tutorial.body.includes("https://www.youtube.com/watch?v=wZM29H-GTvU"), `Missing tutorial video link on ${route}`);

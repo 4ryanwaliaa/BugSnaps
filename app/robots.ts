@@ -1,7 +1,20 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-const blockedPaths = ["/mypentest/app", "/mypentest/api", "/endpointradar/app", "/endpointradar/managed", "/endpointradar/api", "/api/"];
+// Signed-in applications, team inboxes, owner-only reports, and APIs are not content to index.
+const blockedPaths = [
+  "/mypentest/app",
+  "/mypentest/api",
+  "/endpointradar/app",
+  "/endpointradar/managed",
+  "/endpointradar/api",
+  "/endpointradar/network",
+  "/endpointradar-console",
+  "/phishing-detector/team",
+  "/email-breach-check/report",
+  "/email-breach-check/api",
+  "/api/",
+];
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, Code2, Database, Braces } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/site";
@@ -166,6 +166,44 @@ export default function ApiPenetrationTestingPage() {
           ))}
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Tools & next steps"
+        title="Inspect API surfaces, headers, and sample pentest output"
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "MyPentest Automated Pentest",
+            href: "/mypentest",
+            badge: "Flagship",
+            description: "Discover JS-referenced APIs and run paired-account BOLA read checks.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample report",
+            description: "See how API and web findings are documented with CVSS and evidence.",
+          },
+          {
+            title: "Security Headers Checker",
+            href: "/security-headers-checker",
+            badge: "Free tool",
+            description: "Check CSP, HSTS, CORS-adjacent browser protections, and header hygiene.",
+          },
+          {
+            title: "API Security Testing Service",
+            href: "/api-security-testing",
+            badge: "Manual VAPT",
+            description: "Scope manual OWASP API Security Top 10 testing for REST and GraphQL.",
+          },
+          {
+            title: "All Security Services",
+            href: "/services",
+            badge: "Services",
+            description: "Explore manual web, API, network, and cloud penetration testing.",
+          },
+        ]}
+      />
 
       <CtaBand title="Assess the API behind your application." lead="Start with a verified staging target and suitable test accounts. Review current plan limits, or discuss a separately scoped expert API engagement." secondary={{ label: "Scope expert API testing", href: "/contact" }} />
     </SiteShell>

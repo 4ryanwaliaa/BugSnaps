@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, Check, CheckCircle2, Lock, ShieldCheck, Sparkles, Zap } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, EditorialAttribution, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { faqJsonLd, pageMetadata } from "@/lib/site";
 import { newAssessmentUrl } from "@/lib/mypentest";
 
@@ -144,6 +144,15 @@ export default function SecurityReadinessPage() {
             Book Scoping Call
           </Link>
         </div>
+        <EditorialAttribution
+          className="mt-6 max-w-2xl"
+          compact={true}
+          author="BugSnaps Security Research"
+          dateLabel="Last reviewed"
+          dateTime="2026-10-08"
+          formattedDate="October 8, 2026"
+          showMethodologyLinks={true}
+        />
       </PageHeader>
 
       <Section labelledBy="trust-pillars-title">
@@ -218,10 +227,18 @@ export default function SecurityReadinessPage() {
               <Link href="/solutions/soc2-penetration-testing" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
                 Discuss testing for a SOC 2 review <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link href="/solutions/startup-penetration-testing" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground">
-                Startup penetration testing solutions <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <Link href="/security" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground">
+                Data handling &amp; infrastructure assurance <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
+            <p className="mt-4 text-xs leading-relaxed text-muted-2">
+              Standards references:{" "}
+              <a href="https://owasp.org/www-project-top-ten/" className="text-accent hover:underline">OWASP Top 10</a> ·{" "}
+              <a href="https://owasp.org/API-Security/" className="text-accent hover:underline">OWASP API Security Top 10</a> ·{" "}
+              <a href="https://asvs.owasp.org/" className="text-accent hover:underline">OWASP ASVS</a> ·{" "}
+              <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.50.pdf" className="text-accent hover:underline">NIST CSWP 50</a> ·{" "}
+              <a href="https://developer.mozilla.org/en-US/docs/Web/Security" className="text-accent hover:underline">MDN Web Security</a>
+            </p>
           </div>
           <div className="rounded-2xl border border-white/[0.08] bg-surface p-7">
             <h3 className="text-lg font-semibold tracking-tight">Assessment preparation checklist</h3>
@@ -261,6 +278,38 @@ export default function SecurityReadinessPage() {
           ))}
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Practical checks & trust links"
+        title="Inspect sample reports, checklists, and BugSnaps governance"
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample output",
+            description: "Review CVSS scores, attack paths, confidence levels, and fixes from our test app.",
+          },
+          {
+            title: "Website Security Checklist",
+            href: "/website-security-checklist",
+            badge: "Pre-launch",
+            description: "Download our CSV release checklist mapped to NIST, MDN, and OWASP guidance.",
+          },
+          {
+            title: "Free Website Security Check",
+            href: "/free-website-security-check",
+            badge: "Free tool",
+            description: "Run an instant passive check of HTTPS, headers, cookies, and email DNS posture.",
+          },
+          {
+            title: "About BugSnaps & Responsible Disclosure",
+            href: "/about",
+            badge: "Trust & E-E-A-T",
+            description: "Learn who builds BugSnaps, our testing principles, and how to report vulnerabilities.",
+          },
+        ]}
+      />
 
       <CtaBand
         title="Start with a scoped application assessment."

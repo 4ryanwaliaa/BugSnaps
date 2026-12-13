@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { notFound } from "next/navigation";
-import { CtaBand, JsonLd, PageHeader, Prose, SiteShell } from "@/components/site/page-parts";
+import {
+  CtaBand,
+  EditorialAttribution,
+  JsonLd,
+  PageHeader,
+  Prose,
+  RelatedResources,
+  SiteShell,
+  getContextualToolResources,
+} from "@/components/site/page-parts";
 import { post, posts, vulnerabilityPosts, type Block } from "@/lib/blog";
 import { OG_IMAGE, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/site";
 import { product } from "@/lib/products";
@@ -101,6 +110,7 @@ export default async function BlogPost({ params }: Params) {
   const inVulnerabilityCollection = vulnerabilityPosts.some((article) => article.slug === found.slug);
   const sources = found.related.filter((link) => link.href.startsWith("https://"));
   const related = found.related.filter((link) => !link.href.startsWith("https://"));
+  const contextualTools = getContextualToolResources(`${found.slug} ${found.title}`, found.productId, 4);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -134,9 +144,13 @@ export default async function BlogPost({ params }: Params) {
         title={found.title}
         lead={found.description}
       >
-        <p className="font-mono text-[12px] text-muted-2">
-          By {found.author} · {found.readingMinutes} min read · {found.updated ? "Updated " : "Published "}<time dateTime={found.updated ?? found.published}>{found.updated ?? found.published}</time>
-        </p>
+        <EditorialAttribution
+          author={found.author}
+          dateLabel={found.updated ? "Updated" : "Published"}
+          dateTime={found.updated ?? found.published}
+          readingMinutes={found.readingMinutes}
+          compact
+        />
         <PreferredSource />
       </PageHeader>
 
@@ -173,6 +187,13 @@ export default async function BlogPost({ params }: Params) {
             ))}
           </ul>
         </aside>
+        <RelatedResources
+          variant="embedded"
+          eyebrow="Free tools & testing"
+          title="Put these security checks into practice"
+          items={contextualTools}
+          includeMyPentestCta={false}
+        />
       </article>
 
       <CtaBand

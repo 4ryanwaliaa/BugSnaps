@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
-import { CtaBand, JsonLd, PageHeader, Prose, Section, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, EditorialAttribution, JsonLd, PageHeader, Prose, RelatedResources, Section, SiteShell } from "@/components/site/page-parts";
 import { MYOSINT_URL, aboutPageJsonLd, pageMetadata, personJsonLd } from "@/lib/site";
 import { SecurityReviewFigure } from "@/components/site/security-review-figure";
 
@@ -72,9 +72,21 @@ export default function AboutPage() {
 
           <h2>Who&apos;s behind it</h2>
           <p>
-            BugSnaps was founded by Aryan Walia, a CEH-certified penetration tester. You&apos;ll work directly with the
-            people who test your systems, not an account manager in between. Want to join us? See{" "}
+            BugSnaps was founded by Aryan Walia, a CEH-certified penetration tester based in Gurugram, Haryana, India,
+            serving teams in India, the United States, and worldwide. You&apos;ll work directly with the people who
+            build the tools and test your systems, not an account manager in between. Want to join us? See{" "}
             <Link href="/careers">careers</Link>.
+          </p>
+
+          <h2>Standards, methodology &amp; editorial transparency</h2>
+          <p>
+            Our assessments and defensive guides map to established security standards including the{" "}
+            <a href="https://owasp.org/www-project-top-ten/">OWASP Top 10</a>,{" "}
+            <a href="https://owasp.org/API-Security/">OWASP API Security Top 10</a>,{" "}
+            <a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP Web Security Testing Guide (WSTG)</a>,{" "}
+            <a href="https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.50.pdf">NIST cybersecurity guidance</a>, and{" "}
+            <a href="https://developer.mozilla.org/en-US/docs/Web/Security">MDN Web Security references</a>. We publish
+            explicit scope boundaries, avoid unverified claims, and separate automated observations from manual verification.
           </p>
 
           <h2>How we work</h2>
@@ -87,9 +99,19 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+        <EditorialAttribution
+          className="mt-8 max-w-3xl"
+          author="Aryan Walia, CEH"
+          dateLabel="Last updated"
+          dateTime="2026-10-08"
+          formattedDate="October 8, 2026"
+          reviewedNote="BugSnaps documentation and tool boundaries are reviewed directly against shipped product behavior."
+          showMethodologyLinks={true}
+        />
         <Prose>
           <p>
-            Found a vulnerability in something of ours? Please tell us - see our{" "}
+            Review how we protect assessment data on our <Link href="/security">Security &amp; Trust</Link> and{" "}
+            <Link href="/privacy">Privacy Policy</Link> pages. Found a vulnerability in something of ours? Please tell us - see our{" "}
             <Link href="/responsible-disclosure">responsible disclosure policy</Link> or our{" "}
             <a href="/.well-known/security.txt">RFC 9116 security.txt</a>.
           </p>
@@ -103,6 +125,31 @@ export default function AboutPage() {
         </p>
         <SecurityReviewFigure className="mt-7 max-w-4xl" />
       </Section>
+
+      <RelatedResources
+        eyebrow="Trust & methodology"
+        title="Inspect how BugSnaps operates, tests, and handles data"
+        items={[
+          {
+            title: "Security & Trust Architecture",
+            href: "/security",
+            badge: "Data handling",
+            description: "Review HTTPS transport, Firebase encryption, account isolation, and infrastructure assurances.",
+          },
+          {
+            title: "Security Readiness & Methodology",
+            href: "/security-readiness",
+            badge: "Methodology",
+            description: "See how domain verification, severity, confidence labels, and retesting work.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample output",
+            description: "Examine real MyPentest report output from our intentionally vulnerable test app.",
+          },
+        ]}
+      />
 
       <CtaBand />
     </SiteShell>

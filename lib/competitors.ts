@@ -125,12 +125,16 @@ const COMPARE_META: Record<string, { title: string; description: string }> = {
   description: "Compare MyPentest instant browser web assessments with Rapid7 InsightAppSec: Attack Replay, private scan engines, auth setup, and pricing model.",
  },
  snyk: {
-  title: "MyPentest vs Snyk: API & Web DAST vs Code",
-  description: "Compare MyPentest vs Snyk Code and Snyk API & Web DAST: REST and GraphQL API testing, authenticated checks, free trial scope, and pricing.",
+  title: "MyPentest vs Snyk (Probely): DAST & Code",
+  description: "Compare MyPentest vs Snyk Code and Snyk API & Web (formerly Probely): REST and GraphQL DAST, authenticated checks, free trial scope, and pricing.",
  },
  "hcl-appscan": {
   title: "MyPentest vs HCL AppScan: Cloud vs Suite",
   description: "Compare MyPentest hosted web assessments with HCL AppScan Standard, Cloud, and Enterprise editions: deployment models, auth setup, and licensing.",
+ },
+ hostedscan: {
+  title: "MyPentest vs HostedScan: App vs Bundle",
+  description: "Compare MyPentest authenticated web and BOLA checks with HostedScan's bundled ZAP, OpenVAS, Nmap, and SSLyze tiers: pricing, scope, and free tools.",
  },
 };
 function profile(input:Profile, checkedOn = "2026-10-02"):Competitor {
@@ -477,16 +481,16 @@ export const competitors:Competitor[]=[
  faq:[{question:"Does InsightAppSec include network scanning?",answer:"This comparison covers application DAST. Other Rapid7 infrastructure and exposure products should not be assumed to be included."},{question:"Does MyPentest provide Attack Replay?",answer:"No. Reports provide evidence and remediation without InsightAppSec's integrated developer replay workflow."}],
  }),
  profile({
- slug:"snyk",name:"Snyk",vendor:"Snyk",website:"https://snyk.io",category:"Code security and separate DAST",
- summary:"Snyk Code scans source code; the separate Snyk API & Web offering tests running applications.",
- sources:[{label:"Snyk Code source analysis",url:"https://snyk.io/product/snyk-code/"},{label:"Snyk API & Web DAST",url:"https://snyk.io/product/dast-api-web/"},{label:"Snyk platform products",url:"https://snyk.io/platform/"}],
- cells:{hosted:yes("Requirements vary by product"),freeStart:partial("Free Code offer; not proof of free DAST"),noLlmKey:yes("Core managed products"),pricePublic:partial("Review the selected product's offer"),webDast:partial("API & Web, not Snyk Code"),authTesting:partial("API & Web lists SSO/OpenID scans"),apiTesting:partial("API & Web"),sast:yes("Snyk Code"),cloud:partial("IaC code checks, not a cloud-account audit"),ci:yes("Repository and developer workflows")},
- theirPros:["Source feedback during development","Separate runtime API and web tests","Developer integrations and fix guidance"],
- theirCons:["Code tests do not replace runtime access control","Review entitlements by product","Check languages and authentication support"],
- pricing:["Snyk Code advertises a free offering with plan-dependent features.","Confirm API & Web entitlements separately; free Code does not imply free DAST."],
- chooseThem:"You need code and dependency feedback or its separate runtime scanner in a broader programme.",
- faq:[{question:"Does Snyk API & Web test REST and GraphQL APIs?",answer:"Snyk API & Web documents dynamic testing for running web applications and APIs, including REST and GraphQL surfaces, separate from Snyk Code static source analysis. Check your Snyk plan entitlements and authentication setup."},{question:"Is Snyk only a source-code scanner?",answer:"No. Snyk Code performs source analysis, but the current platform also lists Snyk API & Web DAST. Compare product-level scope."},{question:"Can MyPentest replace Snyk Code?",answer:"No. MyPentest does not read repositories or dependency manifests. Runtime and code tests can complement each other."}],
- }),
+ slug:"snyk",name:"Snyk (Probely)",vendor:"Snyk",website:"https://snyk.io",category:"Code security and API & Web DAST",
+ summary:"Snyk Code scans source code; Snyk API & Web (formerly Probely, acquired by Snyk) provides developer-first DAST for web applications and OpenAPI/GraphQL APIs.",
+ sources:[{label:"Snyk Code source analysis",url:"https://snyk.io/product/snyk-code/"},{label:"Snyk API & Web DAST (formerly Probely)",url:"https://snyk.io/product/dast-api-web/"},{label:"Snyk platform products",url:"https://snyk.io/platform/"}],
+ cells:{hosted:yes("Requirements vary by product"),freeStart:partial("Free Forever tier on Snyk Code and limited Snyk API & Web usage"),noLlmKey:yes("Core managed products"),pricePublic:partial("Review the selected product's offer"),webDast:yes("Snyk API & Web (formerly Probely)"),authTesting:partial("Snyk API & Web supports recorded/SSO authentication"),apiTesting:yes("OpenAPI, Swagger, Postman, REST, and GraphQL in Snyk API & Web"),sast:yes("Snyk Code"),cloud:partial("IaC code checks, not a cloud-account audit"),ci:yes("CI/CD, CLI, repository, and MCP workflows")},
+ theirPros:["Developer-first SAST in Snyk Code alongside Snyk API & Web (Probely) runtime testing","OpenAPI/Swagger/Postman API testing with CI/CD and CLI triggers","Developer integrations and fix guidance across code and runtime"],
+ theirCons:["Code tests do not replace runtime access-control checks","Snyk API & Web (Probely) entitlements are licensed separately from free Snyk Code","Check authentication, scan-hour limits, and enterprise pricing per module"],
+ pricing:["Snyk Code and Snyk API & Web advertise limited free tiers (1 app / limited scan capacity on API & Web).","Full team and enterprise entitlements are quoted separately; confirm Probely migration and module terms."],
+ chooseThem:"You want developer-first SAST in your repository or Probely's API & Web DAST integrated into CI/CD pipelines.",
+ faq:[{question:"What happened to Probely, and how does Snyk API & Web compare?",answer:"Probely was acquired by Snyk and integrated as Snyk API & Web, focusing on developer-first DAST for web apps and OpenAPI/Swagger/Postman/GraphQL APIs with CI/CD and CLI triggers. MyPentest focuses on browser-driven self-serve web assessments, paired-account BOLA read checks, and transparent monthly pricing (₹999 / US$9.99/mo after a 7-day trial) without requiring pipeline integration."},{question:"Is Snyk only a source-code scanner?",answer:"No. Snyk Code performs static source analysis, while Snyk API & Web (formerly Probely) performs dynamic testing on running web applications and APIs. Compare entitlements at the product level."},{question:"Can MyPentest replace Snyk Code?",answer:"No. MyPentest does not read repositories or dependency manifests. Runtime and code tests cover different surfaces and can complement each other."}],
+ }, "2026-12-13"),
  profile({
  slug:"hcl-appscan",name:"HCL AppScan",vendor:"HCLSoftware",website:"https://www.hcl-software.com/appscan",category:"Application security product family",
  summary:"A family of dynamic, static and other application tests, including Standard, on Cloud and enterprise deployments.",
@@ -498,6 +502,17 @@ export const competitors:Competitor[]=[
  chooseThem:"You need a specific AppScan deployment or multiple security-testing engines.",
  faq:[{question:"Are Standard and on Cloud interchangeable?",answer:"They use different deployments and packages. Standard focuses on dynamic web/API testing; the family also includes cloud and source-analysis products. Confirm the edition."},{question:"Does MyPentest include AppScan static analysis?",answer:"No. MyPentest tests reachable web surfaces and APIs. Source review requires separate tooling or a specifically scoped engagement."}],
  }),
+ profile({
+ slug:"hostedscan",name:"HostedScan",vendor:"HostedScan",website:"https://hostedscan.com",category:"Bundled cloud vulnerability scanner",
+ summary:"A cloud vulnerability management platform that wraps open-source scanners including OWASP ZAP, Nuclei, OpenVAS, Nmap, and SSLyze (plus Nessus on Pro).",
+ sources:[{label:"HostedScan platform overview",url:"https://hostedscan.com"},{label:"HostedScan pricing tiers",url:"https://hostedscan.com/pricing"},{label:"HostedScan documentation",url:"https://docs.hostedscan.com"}],
+ cells:{hosted:yes("Managed cloud orchestration for bundled open-source and Pro scanners"),freeStart:yes("Free tier with limited targets/scans; no-signup instant passive check is separate"),noLlmKey:yes("Uses bundled scanner engines without personal LLM keys"),pricePublic:yes("Public tiers: Free, Basic $39/mo, Premium $109/mo, Pro $189/mo"),webDast:yes("OWASP ZAP and Nuclei web application checks"),authTesting:yes("Authenticated web scanning and custom headers start on Premium ($109/mo)"),apiTesting:partial("ZAP/OpenAPI web and API checks depend on target configuration"),network:yes("OpenVAS, Nmap, and SSLyze network/TLS scanning; Nessus on Pro ($189/mo)"),ci:yes("API and webhook integrations for scan workflows"),compliance:partial("PDF/HTML scan reports; reports do not certify compliance"),openSource:partial("Orchestrates open-source engines (ZAP, OpenVAS, Nmap, Nuclei, SSLyze) in a commercial SaaS")},
+ theirPros:["Single dashboard combining web (OWASP ZAP, Nuclei) and network/TLS (OpenVAS, Nmap, SSLyze) scanners","Published transparent monthly tiers from Free to Pro ($189/mo)","Scheduled scanning, webhooks, and multi-target asset management"],
+ theirCons:["Authenticated DAST and custom headers require Premium ($109/mo) or higher, not Basic ($39/mo)","Relies on general-purpose scanner signatures rather than paired-account BOLA/IDOR authorization differential testing","Free tier requires an account and does not replace a zero-signup passive header/TLS/DNS check"],
+ pricing:["Published tiers: Free (limited targets and scans), Basic ($39/mo, unauthenticated scanning), Premium ($109/mo, adds authenticated DAST and custom headers), and Pro ($189/mo, adds Nessus-based scanning).","MyPentest starts with 1 free scan (or 7-day trial with 2 scans) and ₹999 / US$9.99 per month, alongside BugSnaps' free no-signup passive website check."],
+ chooseThem:"You want bundled cloud orchestration for OpenVAS, Nmap, SSLyze, and OWASP ZAP across network hosts and web URLs in one subscription.",
+ faq:[{question:"How does MyPentest differ from HostedScan?",answer:"HostedScan orchestrates bundled scanners (OWASP ZAP, Nuclei, OpenVAS, Nmap, SSLyze, and Nessus on Pro) across network and web targets, with authenticated DAST starting on its $109/mo Premium tier. MyPentest focuses on web applications and APIs with browser discovery, paired-account BOLA read checks, a free 7-day trial / ₹999 (US$9.99)/mo plan, plus BugSnaps' free instant no-signup passive perimeter checker."},{question:"Does HostedScan Basic ($39/mo) include authenticated web DAST?",answer:"HostedScan's published tier breakdown restricts authenticated web scanning and custom request headers to Premium ($109/mo) and Pro ($189/mo). Basic ($39/mo) covers unauthenticated scans."},{question:"Does MyPentest include network port and OpenVAS scanning like HostedScan?",answer:"No. The automated MyPentest product focuses on web applications and APIs. For infrastructure and network assessment, BugSnaps offers dedicated Network Penetration Testing services."}],
+ }, "2026-12-13"),
 ];
 export function competitor(slug:string):Competitor|undefined{return competitors.find(c=>c.slug===slug)}
 export function versusPath(slug:string):string{return `/compare/mypentest-vs-${slug}`}

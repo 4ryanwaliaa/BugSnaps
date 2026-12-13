@@ -17,21 +17,21 @@ export const serviceSummaries: ServiceSummary[] = [
   {
     title: "Penetration testing",
     description:
-      "Manual, scoped testing of your application, API or network by BugSnaps testers, with agreed remediation retesting.",
+      "Manual, scoped VAPT of your application, API, or network aligned with OWASP Top 10 and PTES—delivered remotely from India (Gurugram HQ) and globally with remediation retesting.",
     href: "/penetration-testing",
     deliverables: ["Technical report", "Executive summary", "Free retest of fixes"],
   },
   {
     title: "Web application pentesting",
     description:
-      "Manual testing of OWASP vulnerability classes and application-specific business logic, within an agreed scope.",
+      "Manual testing mapped to OWASP Top 10 and OWASP WSTG—evaluating access control, injection, sessions, and application-specific business logic within an agreed scope.",
     href: "/web-application-pentesting",
     deliverables: ["Reproduction steps", "Severity and fixes", "Retest"],
   },
   {
     title: "API security testing",
     description:
-      "REST and GraphQL testing focused on authorization, object-level access, rate limiting and data exposure.",
+      "REST and GraphQL testing aligned with the OWASP API Security Top 10—focused on BOLA/IDOR authorization, mass assignment, rate limiting, and data exposure.",
     href: "/api-security-testing",
     deliverables: ["Endpoint coverage map", "Authorization matrix", "Reproduction scripts"],
   },
@@ -125,10 +125,10 @@ export const servicePages: ServicePage[] = [
       "Expert-led penetration testing for web apps, APIs, and networks. Agree scope in writing, verify findings with evidence, and retest fixes.",
     h1: "Penetration testing by people who explain what they found.",
     lead:
-      "A BugSnaps penetration test is a scoped, manual attempt to break your application, API or network the way an attacker would - then a clear account of what worked, how bad it is, and how to fix it.",
+      "A BugSnaps penetration test is a scoped, manual VAPT engagement—delivered remotely from Gurugram, India and worldwide—mapped to OWASP Top 10, OWASP API Security Top 10, and PTES so you know what worked, how bad it is, and how to fix it.",
     tests: [
-      { title: "Web applications", body: "Authentication, authorization, input handling, sessions and business logic." },
-      { title: "APIs", body: "Object- and function-level authorization, data exposure, rate limiting, GraphQL." },
+      { title: "Web applications", body: "OWASP Top 10 categories: authentication, authorization, input handling, sessions and business logic." },
+      { title: "APIs", body: "OWASP API Security Top 10: object- and function-level authorization, data exposure, rate limiting, GraphQL." },
       { title: "Networks", body: "External exposure, internal segmentation, services and configuration." },
       { title: "Cloud and code", body: "Configuration and identity review, and security-focused code review, on request." },
     ],
@@ -173,7 +173,7 @@ export const servicePages: ServicePage[] = [
       "Manual web app penetration testing service for OWASP Top 10, auth, IDOR, injection, and business logic, with fixed quotes and retesting.",
     h1: "Web application penetration testing service.",
     lead:
-      "Our web app penetration testing service evaluates every role, workflow, and input the way an attacker would - looking for flaws that turn an ordinary account into unauthorized access.",
+      "Our web app penetration testing service maps every role, workflow, and input against the OWASP Top 10 and OWASP WSTG—looking for flaws that turn an ordinary account into unauthorized access.",
     tests: [
       { title: "Authentication", body: "Login, password reset, MFA and account recovery flows." },
       { title: "Access control", body: "Horizontal and vertical privilege checks across every role (IDOR/BOLA)." },

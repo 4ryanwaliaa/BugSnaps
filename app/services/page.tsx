@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, Check } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { serviceSummaries } from "@/lib/services";
 import { SERVICE_PRICING } from "@/lib/plans";
 import { ORG, ORG_ID, SITE_URL, absoluteUrl, pageMetadata, serviceJsonLd } from "@/lib/site";
@@ -46,10 +46,19 @@ export default function ServicesPage() {
         crumbs={[{ name: "Services", path: "/services" }]}
         eyebrow="Services"
         title="Expert-led security testing, scoped to what you've built."
-        lead="When automation isn't enough - business logic, compliance evidence, complex permissions - our testers take it from there. Every engagement is quoted in writing before it starts."
+        lead="When automation isn't enough - business logic, compliance evidence, complex permissions - our testers take it from there. Delivered remotely from Gurugram, India and worldwide, aligned with OWASP Top 10 and OWASP API Security Top 10, with every engagement quoted in writing."
       />
 
       <Section labelledBy="list-title">
+        <div className="mb-8 rounded-2xl border border-white/[0.08] bg-surface/70 p-6">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">Remote VAPT · India &amp; Global</p>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">
+            BugSnaps provides remote penetration testing services in India (headquartered in Gurugram, Haryana) and globally, mapping manual web and API engagements to the{" "}
+            <a href="https://owasp.org/www-project-top-ten/" className="text-accent underline-offset-4 hover:underline">OWASP Top 10</a>,{" "}
+            <a href="https://owasp.org/API-Security/" className="text-accent underline-offset-4 hover:underline">OWASP API Security Top 10</a>, and{" "}
+            <a href="https://owasp.org/www-project-web-security-testing-guide/" className="text-accent underline-offset-4 hover:underline">OWASP WSTG</a>.
+          </p>
+        </div>
         <h2 id="list-title" className="sr-only">
           All services
         </h2>
@@ -157,6 +166,31 @@ export default function ServicesPage() {
           </Link>
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Start with automated & passive checks"
+        title="Prepare for a penetration test with BugSnaps tools"
+        items={[
+          {
+            title: "Free Website Security Check",
+            href: "/free-website-security-check",
+            badge: "Free tool",
+            description: "Inspect HTTPS, security headers, cookies, and email DNS records in seconds.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample output",
+            description: "See CVSS-scored evidence, attack paths, and prioritized remediation formatting.",
+          },
+          {
+            title: "Security Readiness & Trust",
+            href: "/security-readiness",
+            badge: "Methodology",
+            description: "Review authorization rules, safe-active testing limits, and audit preparation steps.",
+          },
+        ]}
+      />
 
       <CtaBand />
     </SiteShell>

@@ -1,6 +1,6 @@
 import Link from "@/components/site/content-link";
 import { ArrowRight, Check } from "lucide-react";
-import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, RelatedResources, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import type { ServicePage } from "@/lib/services";
 import { faqJsonLd, serviceJsonLd } from "@/lib/site";
 import { newAssessmentUrl } from "@/lib/mypentest";
@@ -37,6 +37,9 @@ export function ServicePageView({ page }: { page: ServicePage }) {
 
       <Section labelledBy="tests-title">
         <SectionTitle id="tests-title" eyebrow="What we test" title="Scope, agreed in writing." />
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+          Engagements are led by CEH-certified testers from BugSnaps (Gurugram, India) and delivered remotely for teams in India, the United States, and globally, aligned with OWASP Top 10, OWASP API Security Top 10, OWASP WSTG, and PTES methodology.
+        </p>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {page.tests.map((item) => (
             <li key={item.title} className="spot rounded-2xl border border-white/[0.07] bg-surface p-6">
@@ -96,6 +99,32 @@ export function ServicePageView({ page }: { page: ServicePage }) {
           ))}
         </div>
       </Section>
+
+      <RelatedResources
+        eyebrow="Free checks & assessment resources"
+        title="Verify baseline security controls before scoping"
+        includeMyPentestCta={false}
+        items={[
+          {
+            title: "Free Website Security Check",
+            href: "/free-website-security-check",
+            badge: "Free tool",
+            description: "Inspect HTTPS, security headers, cookies, and email DNS records instantly.",
+          },
+          {
+            title: "Example MyPentest Report",
+            href: "/mypentest/example-report",
+            badge: "Sample output",
+            description: "Inspect CVSS-scored findings, attack paths, and remediation examples.",
+          },
+          {
+            title: "Security Readiness & Methodology",
+            href: "/security-readiness",
+            badge: "Methodology",
+            description: "Understand scope boundaries, authorization rules, and severity classification.",
+          },
+        ]}
+      />
 
       <CtaBand
         title="Talk to a tester, not a sales team."

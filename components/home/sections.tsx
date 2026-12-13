@@ -25,9 +25,8 @@ export function HomeMarquee() {
       {items.map((item, i) => (
         <li
           key={`${item}-${i}`}
-          className="flex items-center gap-3 whitespace-nowrap font-mono text-[12px] uppercase tracking-[0.14em] text-muted-2"
+          className="flex items-center gap-3 whitespace-nowrap font-mono text-[12px] uppercase tracking-[0.14em] text-muted-2 before:h-1 before:w-1 before:rounded-full before:bg-accent/70 before:content-['']"
         >
-          <span className="h-1 w-1 rounded-full bg-accent/70" aria-hidden="true" />
           {item}
         </li>
       ))}
