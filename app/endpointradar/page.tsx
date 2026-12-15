@@ -1,10 +1,13 @@
 
-import { SketchUnderline } from "@/components/ui/sketch-underline";
+import { Enrollment } from "./enrollment";
+import { RadarDemo } from "./radar-demo";
+import "@/components/home/suite.css";
+import "./endpoint.css";
 import { ProductReading } from "@/components/site/product-reading";
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
-import { ArrowRight, ArrowUpRight, FileJson, Laptop, LockKeyhole, Radar, ShieldCheck } from "lucide-react";
-import { Breadcrumbs, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { ArrowRight, ArrowUpRight, Github, Laptop, Wifi, Network } from "lucide-react";
+import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
 import { TOOL_PRICING_PLANS } from "@/lib/plans";
@@ -17,8 +20,8 @@ const endpointRadarRepository = "https://github.com/4ryanwalia/EndpointRadar";
 const endpointRadarId = `${endpointRadarUrl}#software`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "EndpointRadar (EDR) | Windows EDR & Posture Tool",
-  description: "Run EndpointRadar (EDR) locally or over WinRM. Inspect LOLBin processes, sockets, persistence, FIM, and Defender/firewall posture with a 7-day trial.",
+  title: "EndpointRadar | Free Windows EDR & Wi-Fi Device Checker",
+  description: "Check who is on your Wi-Fi with router lists, compare devices and review Windows security reports. Free browser tools and open-source EndpointRadar EDR.",
   path: endpointRadarPath,
 });
 
@@ -72,6 +75,10 @@ const endpointRadarJsonLd = {
 
 const faqs = [
   {
+    question: "Can I see who is connected to my Wi-Fi from my PC?",
+    answer: "Use the free Wi-Fi device checker with your router’s connected client list. A Windows neighbor cache can give a partial view. Neither source can tell you who is using a device, and an old entry may already be offline.",
+  },
+  {
     question: "Is EndpointRadar (EDR) free and open source?",
     answer: "Yes. The Apache-2.0 open-source Python 3.9+ EndpointRadar EDR package runs locally from open-source/endpointradar-edr/ with zero mandatory dependencies, and the browser workspace imports up to 100 JSON scan records free without an account.",
   },
@@ -88,7 +95,7 @@ const faqs = [
 const steps = [
   { n: "01", title: "Run local EDR telemetry", body: "Execute open-source/endpointradar-edr/ locally or over WinRM on a host you are authorized to inspect." },
   { n: "02", title: "Open the report", body: "Import the workspace JSON into the browser workspace or export SARIF 2.1.0 for code and security workflows." },
-  { n: "03", title: "Prioritise the work", body: "Filter MITRE ATT&CK process alerts, socket listeners, persistence entries, and Windows posture fixes." },
+  { n: "03", title: "Prioritize the work", body: "Filter MITRE ATT&CK process alerts, socket listeners, persistence entries, and Windows posture fixes." },
 ];
 
 const endpointRadarHowTo = howToJsonLd({
@@ -126,32 +133,39 @@ export default async function EndpointRadarPage({
       <JsonLd data={endpointRadarProduct} />
       <JsonLd data={endpointRadarHowTo} />
       <JsonLd data={faqJsonLd(faqs)} />
-      <div className="relative overflow-hidden border-b border-white/[0.07]">
-        <div aria-hidden="true" className="dot-grid absolute inset-0" />
-        <div aria-hidden="true" className="absolute -top-28 right-0 h-96 w-96 rounded-full bg-blue-600/15 blur-[120px]" />
-        <div className="relative mx-auto grid max-w-6xl gap-12 px-6 pt-28 pb-20 sm:pt-36 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8">
+      <section className="suite-hero er-hero">
+        <div className="suite-width suite-intro">
           <div>
-            <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: "EndpointRadar (EDR)", path: "/endpointradar" }]} />
-            <p className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[.2em] text-blue-400"><Radar className="h-4 w-4" aria-hidden="true" /> EndpointRadar (EDR) · by BugSnaps</p>
-            <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">Windows EDR, network inventory and endpoint posture.</h1>
-              <SketchUnderline className="mt-3 h-8 w-48" />
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Run open-source Windows EDR telemetry locally or over WinRM, review a device map or saved packet capture privately in your browser, and inspect LOLBin processes, sockets, persistence and Defender posture.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="/endpointradar-console/index.html" className="inline-flex h-12 items-center rounded-full bg-teal-300 px-6 text-sm font-semibold text-zinc-950 hover:bg-teal-200">Open network console</a>
-              <a href="/endpointradar/app" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
-              {managedReady && <a href="/endpointradar/managed" className="inline-flex h-12 items-center gap-2 rounded-full border border-blue-400/30 px-6 text-sm font-semibold text-blue-200 hover:bg-blue-500/10">Manage clients <ArrowRight className="h-4 w-4" aria-hidden="true" /></a>}
-              <Link href="/open-source#edr-package" className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">Open-source EDR package <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-              <a href={endpointRadarRepository} className="inline-flex h-12 items-center gap-2 rounded-full border border-white/15 px-6 text-sm font-medium hover:bg-white/5">GitHub source <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
+            <p className="suite-kicker">EndpointRadar · Windows EDR</p>
+            <h1>Know your PC.<br/><span>Know your Wi-Fi.</span></h1>
+            <p className="suite-sub">Check which devices appear on your router, compare network snapshots and review Windows security settings in your browser.</p>
+            <div className="suite-actions">
+              <Link href="/wifi-device-checker"><Wifi size={18}/> Check my Wi-Fi</Link>
+              <a href="/endpointradar/app">Open free workspace <ArrowRight size={16}/></a>
             </div>
-            <p className="mt-5 text-sm leading-relaxed text-muted-2">Apache-2.0 Python 3.9+ EDR package · Free browser workspace · 7-day Managed trial</p>
+            <div className="suite-trust">
+              <a href={endpointRadarRepository}><Github size={16}/> Apache-2.0 source</a>
+              <a href="/endpointradar-console/index.html"><Network size={16}/> Network console</a>
+            </div>
           </div>
-          <div className="rounded-3xl border border-white/10 bg-[#11151c] p-5 shadow-2xl shadow-black/30 sm:p-7" aria-label="Illustration of an EndpointRadar EDR report">
-            <div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="font-mono text-[11px] uppercase tracking-[.18em] text-blue-400">EDR &amp; posture overview</p><p className="mt-2 text-lg font-semibold">Your endpoint, in focus</p></div><Radar className="h-9 w-9 text-blue-400" aria-hidden="true" /></div>
-            <div className="mt-6 grid grid-cols-2 gap-3"><div className="rounded-2xl border border-blue-400/15 bg-blue-400/[.06] p-5"><ShieldCheck className="h-5 w-5 text-blue-400" aria-hidden="true" /><p className="mt-5 text-sm font-medium">EDR telemetry</p><p className="mt-1 text-xs leading-relaxed text-muted">LOLBins, sockets &amp; persistence</p></div><div className="rounded-2xl border border-white/10 bg-white/[.025] p-5"><FileJson className="h-5 w-5 text-emerald-400" aria-hidden="true" /><p className="mt-5 text-sm font-medium">Workspace &amp; SARIF</p><p className="mt-1 text-xs leading-relaxed text-muted">Evidence, FIM &amp; remediation</p></div></div>
-            <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/10 px-4 py-4 text-sm text-muted"><LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" /> Collect locally or over WinRM. Review JSON and SARIF reports in your browser.</div>
-          </div>
+          <RadarDemo/>
         </div>
-      </div>
+      </section>
+      <Section labelledBy="endpoint-start">
+        <h2 id="endpoint-start" className="text-3xl font-semibold tracking-tight">What would you like to check?</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {[
+            ["/wifi-device-checker","Wi-Fi devices","Import a router list or paste a Windows snapshot. Compare two lists to spot added and missing addresses."],
+            ["/open-source#edr-package","Windows endpoint security","Run the open-source Python collector on your PC. Review the exported report in the free workspace."],
+            ["#enrollment","EDR enrollment gaps","Compare device IDs from your asset inventory with your EDR console. Find unmatched devices and duplicate rows."],
+            ["/endpointradar-console/index.html","Saved network traffic","Inspect a saved PCAP or PCAPNG file locally. Review traffic volume and protocols without uploading the file."],
+          ].map(([href,title,body])=><a key={href} href={href} className="rounded-2xl border border-white/10 bg-[#0a141d] p-6 hover:border-teal-300/60">
+            <h3 className="flex items-center justify-between gap-2 font-semibold text-teal-200">{title}<ArrowUpRight size={18}/></h3>
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">{body}</p>
+          </a>)}
+        </div>
+        <p className="mt-6 text-sm leading-relaxed text-slate-400">These checks are free without an account. Only inspect devices and networks you own or manage. <a href="#endpointradar-pricing-title" className="text-teal-300">Compare Managed plans</a></p>
+      </Section>
       <Section labelledBy="endpointradar-video-title" className="border-b border-white/[0.07] bg-surface/40">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div>
@@ -172,6 +186,11 @@ export default async function EndpointRadarPage({
           </div>
           <LocalProductVideo productId="endpointradar" />
         </div>
+      </Section>
+      <Section id="enrollment" labelledBy="enrollment-title" className="border-b border-white/10">
+        <p className="suite-kicker">Free inventory comparison</p>
+        <h2 id="enrollment-title" className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">Reconcile EDR enrollment with your device inventory</h2>
+        <Enrollment/>
       </Section>
       <Section labelledBy="how-it-works">
         <p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">How it works</p>
@@ -200,8 +219,8 @@ export default async function EndpointRadarPage({
         <SectionTitle
           id="endpointradar-pricing-title"
           eyebrow="Pricing & 7-day trial"
-          title="Open-source CLI free, Managed with a 7-day trial."
-          lead="Run the Apache-2.0 Python EDR package and browser workspace free. EndpointRadar Managed (beta) gives you a shared workspace your enrolled devices upload scans to: ₹399 / US$3.99 a month or ₹2,999 / US$29.99 a year, after a 7-day free trial."
+          title="Free local tools and an optional Managed plan."
+          lead="The Wi-Fi checker, Apache-2.0 Python collector and local browser workspace are free. EndpointRadar Managed (beta) adds a shared workspace for enrolled devices after a 7-day free trial."
           className="mb-8"
         />
         <ProductPricingStrip productId="endpointradar" region={region} allowRegionToggle={true} headingLevel="h3" />

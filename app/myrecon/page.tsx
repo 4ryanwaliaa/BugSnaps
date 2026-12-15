@@ -14,7 +14,7 @@ import { newAssessmentUrl } from "@/lib/mypentest";
 export const metadata: Metadata = pageMetadata({
   title: "MyOSINT (MyRecon) | OSINT & Digital Footprint",
   description:
-    "MyOSINT is the web and Android toolkit from the MyRecon project. Check your public usernames, breach exposure, domains, DNS and IP records.",
+    "Use MyOSINT on the web or MyRecon on Android. Check your public usernames, breach exposure, domains, DNS and IP records.",
   path: "/myrecon",
 });
 
@@ -128,7 +128,7 @@ export default async function MyReconPage({
         ]}
         eyebrow="OSINT & Attack-Surface Discovery"
         title="MyOSINT: digital footprint and attack-surface discovery."
-        lead="MyOSINTApp.com is the official website for MyOSINT, the web and Android toolkit built from the MyRecon project by BugSnaps founder Aryan Walia."
+        lead="Use MyOSINT on the web and MyRecon on Android to review your public footprint. Both are built by BugSnaps founder Aryan Walia."
       >
         <div className="flex flex-col flex-wrap gap-3 sm:flex-row">
           <MyReconLinks />

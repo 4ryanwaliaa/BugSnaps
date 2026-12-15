@@ -1,5 +1,5 @@
 
-import { SketchUnderline } from "@/components/ui/sketch-underline";
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/site/content-link";
@@ -13,7 +13,7 @@ import { MYOSINT_ANDROID_PAGE, MYOSINT_URL, ORG_ID, absoluteUrl, pageMetadata } 
 
 export const metadata: Metadata = pageMetadata({
   title: "Security Tools: MyPentest, PhishLens, EDR & MyOSINT",
-  description: "Explore MyPentest (flagship), PhishLens, EndpointRadar (EDR), and MyOSINT with local video demos, and 7-day free trials.",
+  description: "Compare MyPentest, PhishLens, EndpointRadar, MyOSINT and MyRecon. Watch demos, review free tools and open-source editions, and compare US and India pricing.",
   path: "/products",
 });
 
@@ -104,9 +104,8 @@ export default function ProductsPage() {
           <div className="mt-10 grid gap-9 lg:grid-cols-[1fr_.7fr] lg:items-end">
             <div>
               <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-coral"><Sparkles className="h-4 w-4" aria-hidden="true" /> The BugSnaps toolkit</p>
-              <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">Security tools led by <span className="text-coral">MyPentest</span>, plus PhishLens, EndpointRadar EDR, and MyOSINT.</h1>
-              <SketchUnderline className="mt-3 h-8 w-48" />
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Start with MyPentest for automated web and API pentesting, or use PhishLens, EndpointRadar (EDR), and MyOSINT—with local product demos and open-source editions.</p>
+              <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">Cybersecurity products<span className="text-blue-400"> by BugSnaps.</span></h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Explore MyPentest for web and API testing, PhishLens for suspicious links, EndpointRadar for Windows and Wi-Fi, and MyOSINT and MyRecon for public footprint research.</p>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-6 sm:p-7">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">What&apos;s on your mind?</p>
@@ -121,8 +120,8 @@ export default function ProductsPage() {
       <section aria-labelledby="showcase-title" className="py-16 sm:py-24">
         <Container>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 sm:mb-14">
-            <div><p className="font-mono text-xs uppercase tracking-[0.2em] text-coral">Four tools. Different jobs.</p><h2 id="showcase-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Pick your starting point.</h2></div>
-            <p className="max-w-xs text-sm leading-relaxed text-muted">Watch each local product video, compare per-tool pricing, and start a 7-day free trial.</p>
+            <div><p className="font-mono text-xs uppercase tracking-[0.2em] text-coral">Product walkthroughs</p><h2 id="showcase-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Pick your starting point.</h2></div>
+            <p className="max-w-xs text-sm leading-relaxed text-muted">Watch each local product video, compare per-tool pricing, and find the free edition.</p>
           </div>
           <div className="space-y-5 sm:space-y-6">
             {showcaseEntries.map(({ id, number, category, platform, icon: Icon, headline, why, uses, note, color, border, tint, glow, product, pricing }, index) => {
@@ -141,7 +140,7 @@ export default function ProductsPage() {
                       </div>
                       <div className="mt-7 flex flex-wrap items-center gap-2">
                         <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-muted">{product.isMainTool ? "Flagship · Main tool" : product.status === "beta" ? "Beta · free plan" : product.status === "available" ? "Available" : "Coming soon"}</span>
-                        <span className="rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-xs text-success">7-day free trial</span>
+                        <span className="rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-xs text-success">{pricing.soldHere ? "7-day free trial" : "Separate plans"}</span>
                         <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-xs text-muted">Free · Paid from {paidUsd}{cadenceUnit} ({paidInr}{cadenceUnit})</span>
                       </div>
                       <p className="mt-5 max-w-lg text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl">{headline}</p>
@@ -149,11 +148,12 @@ export default function ProductsPage() {
                       <ul className="mt-6 space-y-3">{uses.map((use) => <li key={use} className="flex gap-3 text-sm leading-relaxed text-zinc-300"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />{use}</li>)}</ul>
                       <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
                         <Link href={product.href} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-blue-200">{product.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
-                        <TrialCtaButton targetId={id} region="intl" variant="secondary" />
+                        <TrialCtaButton targetId={id} variant="secondary" />
                         <Link href={product.openSourceHref ?? "/open-source"} className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">
                           {product.openSourceHref === "/open-source" ? "Open-source EDR" : "Community CLI"}
                         </Link>
-                        {id === "myrecon" && <><a href={MYOSINT_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">Website <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href={MYOSINT_ANDROID_PAGE} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">Android app <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></>}
+                        {id === "endpointradar" && <Link href="/wifi-device-checker" className="text-sm text-teal-300">Free Wi-Fi device checker</Link>}
+                        {id === "myrecon" && <><a href={MYOSINT_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">Website <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href={MYOSINT_ANDROID_PAGE} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">MyRecon for Android <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></>}
                       </div>
                       <p className="mt-5 max-w-lg text-xs leading-relaxed text-muted-2">{note}</p>
                     </div>

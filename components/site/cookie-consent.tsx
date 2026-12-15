@@ -51,12 +51,10 @@ export function CookieConsent() {
     >
       <div className={styles.heading}>
         <span className={styles.icon} aria-hidden="true"><ShieldCheck size={17} strokeWidth={1.8} /></span>
-        <h2 id="cookie-consent-title">Cookies, minus the fuss.</h2>
+        <h2 id="cookie-consent-title">Cookie preferences</h2>
       </div>
       <p className={styles.description}>
-        Essential storage keeps sign-in and checkout working and remembers your cookie choice.
-        With your permission, Google Analytics helps us see visits, and Google AdSense can show personalized
-        ads on our free tool pages. Choose essential only and any ads there are non-personalized.
+        Essential storage supports sign-in and checkout. Allow analytics and personalized ads, or choose essential only for non-personalized ads.
         {" "}<Link href="/privacy">Privacy details</Link>
       </p>
       <div className={styles.actions}>

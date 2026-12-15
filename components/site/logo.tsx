@@ -10,7 +10,7 @@ export function LogoMark({ className }: { className?: string }) {
       viewBox="0 0 512 512"
       fill="none"
       aria-hidden="true"
-      className={cn("h-7 w-7", className)}
+      className={cn("h-8 w-8", className)}
     >
       <rect width="512" height="512" rx="118" fill="#2563EB" />
       {/* top bar */}
@@ -51,7 +51,7 @@ export function Logo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <LogoMark />
-      <span className="text-[17px] font-semibold tracking-tight text-foreground">
+      <span className="text-[20px] font-semibold tracking-tight text-foreground">
         BugSnaps
       </span>
     </span>

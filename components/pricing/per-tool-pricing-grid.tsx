@@ -186,6 +186,7 @@ export function PerToolPricingGrid({
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/[0.06] pt-5">
                 <TrialCtaButton
                   targetId={tool.productId}
+                  region={activeRegion}
                   variant={isHighlighted ? "primary" : "secondary"}
                   className="flex-1 sm:flex-initial"
                 />

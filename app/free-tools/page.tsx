@@ -11,6 +11,7 @@ import {
   Mail,
   ShieldCheck,
   Terminal,
+  Wifi,
   UserRoundSearch,
 } from "lucide-react";
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
@@ -20,11 +21,19 @@ import { collectionPageJsonLd, faqJsonLd, pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Free Cybersecurity Tools Online - Instant Checks",
   description:
-    "Run free cybersecurity tools online with no sign-up: website security, headers, SSL certificates, SPF & DMARC, phishing links, and breach checks.",
+    "Run free cybersecurity tools online with no sign-up: Wi-Fi devices, website security, headers, SSL certificates, SPF & DMARC, phishing links, and breach checks.",
   path: "/free-tools",
 });
 
 const INSTANT_TOOLS = [
+  {
+    name: "Wi-Fi Device Checker",
+    href: "/wifi-device-checker",
+    badge: "Browser-local · Free",
+    icon: Wifi,
+    summary: "See which devices your router listed and compare two snapshots to find unfamiliar entries. Try sample data or use Windows network records.",
+    whatItChecks: "Device names, MAC and IP addresses in the lists you provide.",
+  },
   {
     name: "Free Website Security Check",
     href: "/free-website-security-check",
@@ -120,7 +129,7 @@ const FAQS = [
   {
     question: "Do these free cybersecurity tools require an account or credit card?",
     answer:
-      "No. All six instant checks—Website Security Check, Security Headers Checker, SSL Certificate Checker, SPF & DMARC Checker, PhishLens, and Email Breach Check—run immediately with no sign-up and no credit card.",
+      "No. All seven instant checks—Wi-Fi Device Checker, Website Security Check, Security Headers Checker, SSL Certificate Checker, SPF & DMARC Checker, PhishLens, and Email Breach Check—run immediately with no sign-up and no credit card.",
   },
   {
     question: "Are the instant checks safe to run on production websites?",
@@ -152,7 +161,7 @@ export default function FreeToolsHubPage() {
         data={collectionPageJsonLd({
           name: "Free Cybersecurity Tools Online",
           description:
-            "Run free cybersecurity tools online with no sign-up: website security, headers, SSL certificates, SPF & DMARC, phishing links, and breach checks.",
+            "Run free cybersecurity tools online with no sign-up: Wi-Fi devices, website security, headers, SSL certificates, SPF & DMARC, phishing links, and breach checks.",
           path: "/free-tools",
           items: collectionItems,
         })}
@@ -163,7 +172,7 @@ export default function FreeToolsHubPage() {
         crumbs={[{ name: "Products", path: "/products" }, { name: "Free tools", path: "/free-tools" }]}
         eyebrow="Free security tools online"
         title="Free cybersecurity tools online"
-        lead="Check your website headers, TLS certificates, SPF and DMARC records, suspicious links, and email breach exposure in seconds—with zero sign-up and clear, copy-ready remediation."
+        lead="Compare Wi-Fi devices, inspect suspicious links, and check website headers, certificates, email authentication and breach exposure without signing up."
       >
         <div className="flex flex-wrap items-center gap-3">
           <Link
@@ -185,7 +194,7 @@ export default function FreeToolsHubPage() {
       <Section labelledBy="instant-tools-title">
         <SectionTitle
           id="instant-tools-title"
-          eyebrow="6 instant tools · no sign-up"
+          eyebrow="7 instant tools · no sign-up"
           title="Diagnostic and defensive tools you can run right now."
           lead="Each tool focuses on one practical security task using passive lookups or browser-local inspection, then shows you exactly what to fix."
         />

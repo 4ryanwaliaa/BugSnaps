@@ -1,0 +1,429 @@
+.suite-hero,
+.suite-library,
+.wifi-main {
+  background: #060912;
+  color: #f5f8ff;
+}
+.suite-hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: 68px;
+  overflow: hidden;
+  border-bottom: 1px solid #ffffff17;
+  background: radial-gradient(ellipse 46% 85% at 75% 55%, #0d2657 0%, #09142b 48%, transparent 100%), #060912;
+}
+.suite-hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#a4cbff26 0.85px, transparent 1px) 0 0/23px 23px;
+  mask-image: linear-gradient(90deg, transparent, #0003 40%, black);
+}
+.suite-width {
+  width: min(1184px, 89%);
+  margin: auto;
+}
+.suite-intro {
+  display: grid;
+  grid-template-columns: 49fr 51fr;
+  align-items: center;
+  min-height: clamp(515px, 41vw, 610px);
+  padding-block: 28px;
+}
+.suite-intro > div:first-child {
+  position: relative;
+  z-index: 2;
+}
+.suite-kicker,
+.suite-card-top > span:nth-child(2) {
+  font:
+    500 11px var(--font-mono),
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.suite-kicker {
+  color: #8fbaff;
+  display: flex;
+  gap: 11px;
+  align-items: center;
+}
+.suite-kicker:before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: #438dff;
+  box-shadow: 0 0 12px #207aff;
+}
+.suite-hero h1,
+.wifi-main h1 {
+  font-size: clamp(52px, 5.4vw, 79px);
+  letter-spacing: -0.065em;
+  line-height: 1.035;
+  font-weight: 620;
+  margin: 23px 0;
+}
+.suite-hero h1 span,
+.wifi-main h1 span {
+  background: linear-gradient(104deg, #4e8dff 12%, #75bfff 72%, #90e6ff);
+  background-clip: text;
+  color: transparent;
+}
+.suite-sub {
+  font-size: clamp(16px, 1.29vw, 19px);
+  line-height: 1.65;
+  color: #afbbd0;
+  max-width: 485px;
+  letter-spacing: -0.01em;
+}
+.suite-actions,
+.suite-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+.suite-actions a,
+.suite-btn {
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  font-size: 14px;
+  min-height: 48px;
+  padding: 0 20px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  background: #101728;
+  border: 1px solid #343e52;
+  border-radius: 10px;
+  transition: 0.2s;
+  cursor: pointer;
+}
+.suite-actions a:first-child,
+.suite-btn.primary {
+  background: linear-gradient(#387eff, #1b5ff3);
+  border-color: #558eff;
+  box-shadow:
+    0 5px 25px #2068ff33,
+    inset 0 1px #ffffff25;
+  color: white;
+}
+.suite-actions a:hover,
+.suite-btn:hover {
+  filter: brightness(1.2);
+  border-color: #6baaff;
+}
+.suite-trust {
+  font-size: 13px;
+  color: #b0bbcd;
+  margin-top: 23px;
+  gap: 18px;
+}
+.suite-trust a,
+.suite-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.suite-trust a:hover {
+  color: white;
+}
+.suite-core {
+  width: 111%;
+  margin-left: -4%;
+  position: relative;
+}
+.suite-core > svg {
+  display: block;
+  width: 100%;
+}
+.suite-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 540;
+  font-size: 13px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1px solid #96baff42;
+  background: linear-gradient(140deg, #142540f5, #080f21f0);
+  box-shadow:
+    0 8px 25px #01081388,
+    inset 0 1px #ffffff0e;
+  transition: 0.22s;
+}
+.suite-node span {
+  color: #e5eeff;
+}
+.suite-node:hover,
+.suite-node:focus-visible {
+  border-color: currentColor;
+  translate: 0 -4px;
+  box-shadow: 0 0 24px color-mix(in srgb, currentColor 22%, transparent);
+}
+.suite-library {
+  padding: 50px 0 65px;
+}
+.suite-row,
+.suite-card-top,
+.suite-callout > div,
+.suite-callout a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.suite-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.suite-row h2 {
+  font-size: clamp(30px, 2.55vw, 38px);
+  font-weight: 590;
+  line-height: 1.2;
+  letter-spacing: -0.047em;
+}
+.suite-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.suite-filters button {
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #a7b4cb;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+.suite-filters button:hover {
+  color: #fff;
+}
+.suite-filters [aria-pressed="true"] {
+  background: #122344;
+  color: #95bdff;
+  border-color: #244479;
+}
+.suite-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-top: 28px;
+}
+.suite-card {
+  display: block;
+  padding: 26px;
+  border-radius: 17px;
+  border: 1px solid #ffffff1c;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 90% at 0 0, color-mix(in srgb, var(--tone) 13%, transparent), transparent), #0b101c;
+  transition: 0.22s;
+}
+.suite-card:before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 190px;
+  top: -65px;
+  right: -40px;
+  opacity: 0.2;
+  background: repeating-radial-gradient(
+    ellipse at center,
+    transparent 0 7px,
+    var(--tone) 8px,
+    transparent 9px 13px
+  );
+  mask-image: linear-gradient(50deg, transparent 22%, #000);
+  transform: rotate(-36deg) scaleX(1.45);
+}
+.suite-card-top {
+  gap: 13px;
+  position: relative;
+  color: var(--tone);
+}
+.suite-card-top > span:first-child {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--tone) 11%, #0d1528);
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  border-radius: 13px;
+}
+.suite-card-top > svg {
+  margin-left: auto;
+  color: #aebad1;
+}
+.suite-card h3,
+.suite-callout h3 {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  margin: 20px 0 6px;
+}
+.suite-card p,
+.suite-callout p {
+  font-size: 14px;
+  color: #aab6ca;
+  line-height: 1.65;
+}
+.suite-card:hover {
+  border-color: var(--tone);
+  transform: translateY(-3px);
+}
+.suite-callout {
+  background: linear-gradient(110deg, #0c202b, #0b1222);
+  border: 1px solid #273748;
+  border-radius: 16px;
+  margin-top: 18px;
+  padding: 21px 27px;
+}
+.suite-callout h3 {
+  font-size: 18px;
+  margin: 0;
+}
+.suite-callout a,
+.suite-callout > div > svg {
+  color: #67ebda;
+  flex-shrink: 0;
+  font-weight: 550;
+  font-size: 14px;
+}
+@keyframes suite-dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes suite-rise {
+  to {
+    transform: translateY(-9px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .suite-pulse {
+    stroke-dasharray: 6 94;
+    animation: suite-dash 3.1s linear infinite;
+  }
+  .suite-shield {
+    animation: suite-rise 3.5s ease-in-out alternate infinite;
+  }
+}
+@media (max-width: 1000px) {
+  .suite-width {
+    width: 92%;
+  }
+  .suite-node {
+    font-size: 11px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .suite-actions a {
+    padding: 0 14px;
+  }
+  .suite-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .suite-intro {
+    grid-template-columns: 1fr 1fr;
+  }
+  .suite-hero h1 {
+    font-size: 5.55vw;
+  }
+}
+@media (max-width: 760px) {
+  .suite-width {
+    width: 89%;
+  }
+  .suite-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 48px;
+    padding-bottom: 5px;
+  }
+  .suite-hero h1,
+  .wifi-main h1 {
+    font-size: clamp(36px, 10.45vw, 62px);
+    margin: 18px 0;
+  }
+  .suite-kicker {
+    font-size: 10px;
+  }
+  .suite-sub {
+    font-size: 16px;
+  }
+  .suite-actions {
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .suite-actions a {
+    font-size: 13px;
+    min-height: 45px;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .suite-trust {
+    font-size: 12px;
+    gap: 13px;
+    margin-top: 19px;
+  }
+  .suite-core {
+    margin: 14px auto 0;
+    width: min(100%, 480px);
+  }
+  .suite-node {
+    font-size: 10px;
+    padding: 7px;
+  }
+  .suite-node svg {
+    width: 15px;
+  }
+  .suite-library {
+    padding-top: 33px;
+  }
+  .suite-cards {
+    margin-top: 17px;
+    gap: 12px;
+  }
+  .suite-filters {
+    gap: 1px;
+  }
+  .suite-filters button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .suite-card {
+    padding: 21px;
+  }
+  .suite-callout {
+    padding: 20px;
+  }
+}
+@media (max-width: 570px) {
+  .suite-cards {
+    grid-template-columns: 1fr;
+  }
+  .suite-callout a {
+    margin-left: 41px;
+  }
+}
+@media (max-width: 370px) {
+  .suite-actions a {
+    padding: 0 9px;
+    font-size: 12px;
+  }
+  .suite-node {
+    font-size: 9px;
+    padding: 6px;
+  }
+  .suite-filters button {
+    font-size: 11px;
+  }
+}

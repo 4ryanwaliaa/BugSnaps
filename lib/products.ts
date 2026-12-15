@@ -111,14 +111,14 @@ export const products: Product[] = [
   },
   {
     id: "myrecon",
-    name: "MyRecon",
+    name: "MyOSINT & MyRecon",
     tagline: "Digital footprint research on web and Android",
     summary:
-      "Explore public username leads, breach exposure, WHOIS, DNS and IP context with the MyRecon website and Android app.",
+      "Explore public username leads, breach exposure, WHOIS, DNS and IP context with MyOSINT on the web and MyRecon on Android.",
     href: "/myrecon",
     external: false,
     status: "available",
-    cta: "Explore MyRecon",
+    cta: "Explore MyOSINT",
     category: "OSINT & Digital Footprint Research",
     isCoreProduct: true,
     openSourceHref: "/community",

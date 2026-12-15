@@ -144,6 +144,19 @@ const mypentestHeaders = [
   { key: "Permissions-Policy", value: permissionsPolicy('(self "https://api.razorpay.com")') },
 ];
 
+// Tool subscriptions redirect to PayPal and load Razorpay checkout in-page.
+const subscriptionHeaders = [
+  { key: "Content-Security-Policy", value: csp({
+    script: [...firebase.script, ...razorpay.script],
+    connect: [...firebase.connect, ...razorpay.connect],
+    frame: [...firebase.frame, ...razorpay.frame],
+    img: razorpay.img,
+  }) },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+  { key: "Permissions-Policy", value: permissionsPolicy('(self "https://api.razorpay.com")') },
+  { key: "X-Robots-Tag", value: "noindex, nofollow" },
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -159,12 +172,12 @@ const nextConfig: NextConfig = {
       // Only the contact page can load the optional city map frame.
       { source: "/contact", headers: [{ key: "Content-Security-Policy", value: csp({ ...adsense, frame: [...adsense.frame, "https://www.openstreetmap.org"] }) }] },
       { source: "/endpointradar/app", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
-      { source: "/endpointradar/managed", headers: [{ key: "Content-Security-Policy", value: csp(firebase) }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/endpointradar/managed", headers: subscriptionHeaders },
       { source: "/endpointradar/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Team pages need Firebase on the initial document; navigation into them
       // must use a full page load so the correct CSP is applied.
-      { source: "/phishing-detector/team", headers: [{ key: "Content-Security-Policy", value: csp({ script: firebase.script, connect: firebase.connect, frame: firebase.frame }) }, { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
-      { source: "/phishing-detector/team/:path*", headers: [{ key: "Content-Security-Policy", value: csp({ script: firebase.script, connect: firebase.connect, frame: firebase.frame }) }, { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/phishing-detector/team", headers: subscriptionHeaders },
+      { source: "/phishing-detector/team/:path*", headers: subscriptionHeaders },
       // Email Breach Check: the owner-only report signs in with Firebase and sells
       // its pass through Razorpay, so it gets both sets of origins; links into it
       // are full page loads so this policy applies. (Pwned Passwords is in the

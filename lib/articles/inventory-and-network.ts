@@ -29,7 +29,7 @@ export const inventoryAndNetworkPosts: Post[] = [
     title: "How to calculate EDR coverage from device inventory",
     description: "Divide active devices with a healthy sensor by all devices requiring EDR. See how stale sensors and duplicate registrations change the result.",
     published: "2026-12-04",
-    updated: "2026-12-08",
+    updated: "2026-12-16",
     author: "BugSnaps",
     readingMinutes: 2,
     body: [
@@ -50,6 +50,7 @@ export const inventoryAndNetworkPosts: Post[] = [
       { type: "p", text: "Save the reporting cutoff, eligibility rule, health window and exception owner with the result. Software inventory can help confirm what was installed on a device, while the sensor health record shows whether it reported successfully during the review window." },
     ],
     related: [
+      { label: "Compare enrollment IDs free in EndpointRadar", href: "/endpointradar#enrollment" },
       { label: "Windows device inventory reconciliation", href: "/guides/windows-device-inventory-reconciliation" },
       { label: "Windows software inventory review", href: "/guides/windows-software-inventory-review" },
     ],

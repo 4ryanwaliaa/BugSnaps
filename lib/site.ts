@@ -23,7 +23,7 @@ export const ORG = {
   legalName: "BugSnaps",
   slogan: "Find. Fix. Fortify.",
   description:
-    "BugSnaps provides cybersecurity tools and services, including MyPentest, MyRecon, PhishLens, EndpointRadar and expert-led security assessments.",
+    "BugSnaps provides cybersecurity tools and services, including MyPentest, MyOSINT, MyRecon, PhishLens, EndpointRadar and expert-led security assessments.",
 };
 
 /** The social card every page shares (app/opengraph-image.png). */
@@ -171,6 +171,10 @@ export function organizationJsonLd() {
         },
         sameAs: [LINKEDIN_URL],
         knowsAbout: [
+          "Endpoint detection and response",
+          "Wi-Fi device inventory",
+          "Phishing detection",
+          "Open-source intelligence",
           "Penetration testing",
           "Automated penetration testing",
           "Web application security",

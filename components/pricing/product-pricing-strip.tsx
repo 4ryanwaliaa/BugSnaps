@@ -148,14 +148,14 @@ export function ProductPricingStrip({
             <div className="mt-4 pt-3">
               {isFullPageNavHref(tier.ctaHref) ? (
                 <a
-                  href={tier.ctaHref}
+                  href={tier.cadence !== "free" && tool.soldHere ? tier.ctaHref + "?region=" + activeRegion : tier.ctaHref}
                   className="inline-flex h-10 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-4 text-xs font-medium text-foreground transition-colors hover:border-white/25"
                 >
                   {tier.ctaLabel}
                 </a>
               ) : (
                 <Link
-                  href={tier.ctaHref}
+                  href={tier.cadence !== "free" && tool.soldHere ? tier.ctaHref + "?region=" + activeRegion : tier.ctaHref}
                   className="inline-flex h-10 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-4 text-xs font-medium text-foreground transition-colors hover:border-white/25"
                 >
                   {tier.ctaLabel}
@@ -168,9 +168,9 @@ export function ProductPricingStrip({
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
         <div className="flex flex-wrap items-center gap-3">
-          <TrialCtaButton targetId={productId} />
+          <TrialCtaButton targetId={productId} region={activeRegion} />
           <Link
-            href="/pricing"
+            href={"/pricing?region=" + activeRegion}
             className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm font-medium text-foreground transition-colors hover:border-white/25"
           >
             <span>Full pricing page</span>

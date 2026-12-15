@@ -2,25 +2,23 @@ import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
-import { SecurityReviewFigure } from "@/components/site/security-review-figure";
-import { HomeHero } from "@/components/home/hero";
-import { ReadingPen } from "@/components/home/reading-pen";
+import { ScanForm } from "@/components/mypentest/scan-form";
 import { TutorialVideo } from "@/components/site/tutorial-video";
-import { HomeProducts } from "@/components/home/products";
-import { HomeHowItRuns, HomeMarquee, HomeReport, HomeStats } from "@/components/home/sections";
-import { HomeWhy } from "@/components/home/why";
+import { Github, ShieldCheck, ChevronDown, Wifi } from "lucide-react";
+import { SuiteCore } from "@/components/home/suite-core";
+import { ProductLibrary } from "@/components/home/product-library";
 import { HomeResearch } from "@/components/home/research";
-import { HomeSafety, HomeScanClosing, HomeScanPrompt } from "@/components/home/scan-start";
+import "@/components/home/suite.css";
 import { LegacyHashRedirect } from "@/components/home/legacy-hash-redirect";
 import { ToolPriceList } from "@/components/pricing";
-import { imageObjectJsonLd, pageMetadata } from "@/lib/site";
+import { absoluteUrl, MYOSINT_ANDROID_PAGE, pageMetadata } from "@/lib/site";
 import { recentAdvisoryPosts } from "@/lib/articles/recent-advisories";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Website Security Testing & API Pentesting | BugSnaps",
+  title: "BugSnaps | Cybersecurity Tools for Web, Wi-Fi, EDR & OSINT",
   absoluteTitle: true,
   description:
-    "Test your website with MyPentest, free to start. Review vulnerability evidence and fixes, explore API security testing, or scope a manual pentest.",
+    "Explore free cybersecurity tools for website and API testing, Windows EDR, Wi-Fi device checks, phishing detection and OSINT. Try open-source editions.",
   path: "/",
 });
 
@@ -45,69 +43,38 @@ function LinkCard({ path, title, text }: { path: string; title: string; text: st
 
 export default function Home() {
   return (
-    <SiteShell className="home-reading-pen">
-      <ReadingPen />
-      <JsonLd data={imageObjectJsonLd({
-        id: "/#security-review-image",
-        contentUrl: "/images/website-security-review.webp",
-        caption: "Review evidence, assign a fix and retest the affected path. AI-generated illustration; not a product screenshot or customer assessment.",
-        width: 1600,
-        height: 900,
-        creditText: "BugSnaps; AI-generated illustration",
-      })} />
+    <SiteShell>
       <LegacyHashRedirect />
-      <HomeHero />
-      <HomeMarquee />
-      <HomeHowItRuns />
-      <HomeSafety />
-      <TutorialVideo />
-      <div className="mx-auto -mt-10 mb-8 w-full max-w-6xl px-6 lg:px-8">
-        <Link href="/mypentest/how-to-use" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
-          Open the full step-by-step MyPentest video tutorial with 13 chapters <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </div>
-      <HomeStats />
-      <HomeReport />
-      <HomeScanPrompt />
-      <HomeProducts />
-
-      <Section labelledBy="choose-security-check" className="border-t border-white/5">
-        <SectionTitle
-          id="choose-security-check"
-          eyebrow="Pick a starting point"
-          title="Choose the security check for your task."
-          lead="Testing a website you own, inspecting suspicious links, auditing Windows endpoints with EDR telemetry, or researching a public footprint need dedicated workflows. Start with the tool that fits your scope."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { path: "/mypentest", title: "MyPentest web & API scanner (Main)", text: "Run automated web application checks on a verified domain. Review evidence, severity and remediation within your plan limits." },
-            { path: "/free-website-security-check", title: "Free website security check", text: "Run an instant passive check of HTTPS, security headers, cookies, and email DNS posture without an account." },
-            { path: "/phishing-detector", title: "PhishLens phishing link checker", text: "Inspect a suspicious URL for warning signs in your browser, without opening the destination. Results are signals, not a safety verdict." },
-            { path: "/endpointradar", title: "EndpointRadar (EDR) for Windows", text: "Run open-source Python EDR telemetry (LOLBins, sockets, persistence, FIM) and Windows posture checks, then review reports in your browser." },
-            { path: "/myrecon", title: "MyOSINT digital footprint research", text: "Research public username leads, breach exposure, WHOIS, DNS, and IP context on web and Android for authorized reviews." },
-            { path: "/services", title: "Expert VAPT & API security services", text: "Scope manual OWASP Top 10 web, API, network, and cloud penetration tests delivered remotely from India and worldwide." },
-          ].map((item) => <LinkCard key={item.path} {...item} />)}
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "ItemList", name: "BugSnaps security products",
+        itemListElement: [["MyPentest","/mypentest"],["EndpointRadar","/endpointradar"],["PhishLens","/phishing-detector"],["MyOSINT","/myrecon"],["MyRecon",MYOSINT_ANDROID_PAGE],["Email Breach Check","/email-breach-check"]]
+          .map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,url:absoluteUrl(path)}))
+      }} />
+      <section className="suite-hero">
+        <div className="suite-width suite-intro">
+          <div>
+            <p className="suite-kicker">BugSnaps security suite</p>
+            <h1>Security tools for<br/><span>every layer.</span></h1>
+            <p className="suite-sub">Test your websites and APIs, check devices on your Wi‑Fi, spot phishing links, and review your digital footprint.</p>
+            <div className="suite-actions">
+              <a href="#products">Explore products <ChevronDown size={17}/></a>
+              <Link href="/wifi-device-checker"><Wifi size={17}/> Check my Wi-Fi</Link>
+            </div>
+            <div className="suite-trust">
+              <Link href="/open-source"><Github size={16}/> Open-source editions</Link>
+              <Link href="/security-readiness"><ShieldCheck size={16}/> Trust center</Link>
+            </div>
+          </div>
+          <SuiteCore/>
         </div>
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-2">Instant passive checks:</span>
-          <Link href="/security-headers-checker" className="text-accent hover:underline">Security headers checker</Link>
-          <Link href="/ssl-certificate-checker" className="text-accent hover:underline">SSL certificate checker</Link>
-          <Link href="/spf-dmarc-checker" className="text-accent hover:underline">SPF &amp; DMARC checker</Link>
-          <Link href="/email-breach-check" className="text-accent hover:underline">Email breach check</Link>
-          <Link href="/api-security-testing" className="text-accent hover:underline">API security testing</Link>
-          <Link href="/open-source" className="text-accent hover:underline">Open-source CLI &amp; EDR</Link>
-        </div>
-        <Link href="/free-tools" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
-          Browse all free security tools <ArrowRight className="size-4" aria-hidden="true" />
-        </Link>
-      </Section>
-
+      </section>
+      <ProductLibrary/>
       <Section labelledBy="suite-bundle-title" className="border-t border-white/5 bg-surface/30">
         <SectionTitle
           id="suite-bundle-title"
           eyebrow="Pricing, trials & open source"
-          title="Every tool has a free tier and a 7-day free trial."
-          lead="MyPentest, PhishLens and EndpointRadar (EDR) each start with a 7-day free trial, then a monthly price. MyOSINT is a separate product with its own plans. You can also run our Apache-2.0 community tooling."
+          title="Start free. Upgrade one product at a time."
+          lead="MyPentest, PhishLens Team and EndpointRadar Managed offer 7-day trials. US customers can select USD and PayPal. MyOSINT has separate plans."
           className="mb-10"
         />
         <ToolPriceList region="intl" />
@@ -115,6 +82,7 @@ export default function Home() {
           <Link href="/pricing" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
             View per-tool pricing &amp; 7-day trials <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
+          <Link href="/small-business-cybersecurity-tools" className="font-medium text-blue-300">Small business security cost calculator</Link>
           <Link href="/solutions" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
             Browse all security solutions <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -160,28 +128,22 @@ export default function Home() {
         </div>
       </Section>
 
-      <HomeWhy />
-      <Section labelledBy="improve-security-title" className="border-t border-white/5">
-        <div className="grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <p className="font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-coral">From findings to fixes</p>
-            <h2 id="improve-security-title" className="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              Improve your website security with a clear next step.
-            </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              A useful web application security assessment gives your team an affected path, evidence, severity and remediation. Check access control, exposed secrets, injection and session handling on systems you are authorized to test, then rerun the relevant checks after fixing them.
-            </p>
-            <div className="mt-6 flex flex-col items-start gap-3 text-sm">
-              <Link href="/improvements" className="inline-flex items-center gap-2 text-accent hover:underline">
-                The security improvement checklist <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link href="/why-bugsnaps" className="text-accent hover:underline">Why give BugSnaps a try?</Link>
-              <Link href="/compare/mypentest-vs-ai-assistants" className="text-accent hover:underline">Compare MyPentest with AI assistants</Link>
-            </div>
-          </div>
-          <SecurityReviewFigure />
+      <Section labelledBy="choose-security-check" className="border-t border-white/5">
+        <SectionTitle id="choose-security-check" eyebrow="Free tools" title="Check a site before launch." />
+        <ScanForm mode="instant" className="mt-8"/>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { path: "/free-website-security-check", title: "Free website security check", text: "Review HTTPS, cookies and domain settings without creating an account." },
+            { path: "/security-headers-checker", title: "Security headers checker", text: "See how your site handles framing, scripts and referrers." },
+            { path: "/ssl-certificate-checker", title: "SSL certificate checker", text: "Check certificate expiration, hostname and the chain of trust." },
+            { path: "/spf-dmarc-checker", title: "SPF and DMARC checker", text: "Look for gaps in the records that protect your email domain." },
+            { path: "/mypentest/example-report", title: "Example pentest report", text: "See how a finding connects to evidence and a specific fix." },
+            { path: "/mypentest/how-to-use", title: "MyPentest video tutorial", text: "Walk through domain verification and your first website security test." },
+          ].map(item=><LinkCard key={item.path} {...item}/>)}
         </div>
+        <Link href="/free-tools" className="mt-6 inline-flex items-center gap-2 text-blue-300">All free tools <ArrowRight size={16}/></Link>
       </Section>
+      <TutorialVideo />
       <HomeResearch />
       <Section labelledBy="security-resources-title" className="border-t border-white/5">
         <SectionTitle
@@ -232,7 +194,7 @@ export default function Home() {
           <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
       </Section>
-      <HomeScanClosing />
+
     </SiteShell>
   );
 }

@@ -36,10 +36,11 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
     {
       heading: "Products",
       links: [
-        { label: "MyPentest (Main)", href: routes.product },
+        { label: "MyPentest", href: routes.product },
         { label: "PhishLens", href: "/phishing-detector" },
         { label: "EndpointRadar (EDR)", href: "/endpointradar" },
-        { label: "MyOSINT", href: "/myrecon" },
+        { label: "MyOSINT & MyRecon", href: "/myrecon" },
+        { label: "Wi-Fi device checker", href: "/wifi-device-checker" },
         { label: "Free cybersecurity tools", href: "/free-tools" },
         { label: "Free website security check", href: "/free-website-security-check" },
         { label: "Security headers checker", href: "/security-headers-checker" },

@@ -343,7 +343,7 @@ async function audit(route) {
     assert(!aiDirectoryUrls.has(canonical), `Duplicate AI discovery URL: ${canonical}`);
     aiDirectoryUrls.add(canonical);
   }
-  for (const path of ["/mypentest", "/phishing-detector", "/endpointradar", "/myrecon", "/free-tools", "/benchmarks/phishing-link-checker", "/compare/phishing-link-checkers", "/website-security-checklist", "/blog/browser-extension-security-assessment", "/blog/reconcile-windows-software-inventories"]) {
+  for (const path of ["/mypentest", "/phishing-detector", "/endpointradar", "/myrecon", "/free-tools", "/wifi-device-checker", "/small-business-cybersecurity-tools", "/benchmarks/phishing-link-checker", "/compare/phishing-link-checkers", "/website-security-checklist", "/blog/browser-extension-security-assessment", "/blog/reconcile-windows-software-inventories"]) {
     assert(aiDirectoryUrls.has(`${SITE_URL}${path}`), `Missing AI directory link to ${path}`);
   }
   const feedPath = "/resources/atom.xml";
@@ -395,6 +395,13 @@ async function audit(route) {
   const frameSources = (policy) => policy.split(";").map((part) => part.trim()).find((part) => part.startsWith("frame-src "))?.split(/\s+/).slice(1) ?? [];
   assert(frameSources(contact.csp).includes("https://www.openstreetmap.org"), "Contact map frame is blocked by CSP");
   const home = await get("/");
+  for (const region of ["intl", "in"]) {
+    const pricing = await get("/pricing?region=" + region);
+    const destinations = new Set(links(pricing.body));
+    for (const checkout of ["/mypentest/app/billing", "/phishing-detector/team", "/endpointradar/managed"]) {
+      assert(destinations.has(checkout + "?region=" + region), "Missing " + region + " checkout link for " + checkout);
+    }
+  }
   const teamInbox = await get("/phishing-detector/team");
   assert.equal(teamInbox.status, 200, "PhishLens team inbox must be reachable");
   assert(/noindex/i.test(teamInbox.robots), "PhishLens team inbox must remain noindex");

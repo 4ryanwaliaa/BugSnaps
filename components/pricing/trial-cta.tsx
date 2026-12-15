@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { TOOL_PRICING_PLANS, type ToolProductId } from "@/lib/plans";
+import { TOOL_PRICING_PLANS, type Region, type ToolProductId } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,12 +9,13 @@ import { cn } from "@/lib/utils";
  */
 export function TrialCtaButton({
   targetId,
+  region,
   label,
   variant = "primary",
   className,
 }: {
   targetId: ToolProductId;
-  region?: unknown;
+  region?: Region;
   label?: string;
   variant?: "primary" | "secondary";
   className?: string;
@@ -23,7 +24,7 @@ export function TrialCtaButton({
   const external = /^https?:\/\//.test(tool.checkoutHref);
   return (
     <a
-      href={tool.checkoutHref}
+      href={region && !external ? tool.checkoutHref + "?region=" + region : tool.checkoutHref}
       {...(external ? { target: "_blank", rel: "noopener" } : {})}
       className={cn(
         "inline-flex h-11 items-center justify-center gap-1.5 rounded-full px-5 text-sm font-medium transition-colors",

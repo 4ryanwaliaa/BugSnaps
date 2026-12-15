@@ -6,20 +6,22 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "@/components/site/content-link";
 import { Logo } from "@/components/site/logo";
 import { trackEvent } from "@/lib/analytics";
-import { newAssessmentUrl } from "@/lib/mypentest";
+import { MYOSINT_ANDROID_PAGE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const products = [
   { href: "/mypentest", label: "MyPentest", description: "Website and API security testing", id: "mypentest" },
   { href: "/phishing-detector", label: "PhishLens", description: "Suspicious link and phishing review", id: "phishlens" },
-  { href: "/endpointradar", label: "EndpointRadar (EDR)", description: "Endpoint posture and inventory", id: "endpointradar" },
+  { href: "/endpointradar", label: "EndpointRadar (EDR)", description: "Windows security and Wi-Fi inventory", id: "endpointradar" },
   { href: "/myrecon", label: "MyOSINT", description: "Public digital footprint research", id: "myrecon" },
+  { href: MYOSINT_ANDROID_PAGE, label: "MyRecon", description: "Digital footprint research on Android", id: "myrecon_android" },
+  { href: "/wifi-device-checker", label: "Wi-Fi Device Checker", description: "Compare device lists for free", id: "wifi" },
   { href: "/products", label: "All products" },
 ];
 
 const links = [
   { href: "/pricing", label: "Pricing" },
-  { href: "/free-tools", label: "Free Tools" },
+  { href: "/open-source", label: "Open source" },
   { href: "/services", label: "Services" },
   { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
@@ -92,13 +94,13 @@ export function Navbar() {
   const productActive = products.some(({ href }) => pathname === href || pathname.startsWith(href + "/"));
 
   return (
-    <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background/95 backdrop-blur-xl">
+    <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#060912]/95 backdrop-blur-xl">
       <nav
         aria-label="Main"
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) closeNavigation();
         }}
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:px-6 lg:gap-4 lg:px-8"
+        className="mx-auto flex h-16 w-full max-w-[1248px] items-center justify-between gap-2 px-4 sm:px-6 lg:gap-4 lg:px-8"
       >
         <Link href="/" aria-label="BugSnaps home" onClick={closeNavigation} className={cn("shrink-0 rounded-md", focusStyle)}>
           <Logo />
@@ -132,7 +134,7 @@ export function Navbar() {
             <ul
               id="product-navigation"
               hidden={!productsOpen}
-              className="ml-3 border-l border-white/10 pl-2 lg:absolute lg:left-0 lg:top-full lg:mt-2 lg:ml-0 lg:w-72 lg:rounded-xl lg:border lg:bg-surface lg:p-2 lg:shadow-2xl"
+              className="ml-3 border-l border-white/10 pl-2 lg:absolute lg:left-0 lg:top-full lg:mt-2 lg:ml-0 lg:w-72 lg:max-h-[calc(100dvh-6rem)] lg:overflow-auto lg:rounded-xl lg:border lg:bg-surface lg:p-2 lg:shadow-2xl"
             >
               {products.map(({ href, label, description, id }) => (
                 <li key={href}>
@@ -164,15 +166,14 @@ export function Navbar() {
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           <a
-            href={newAssessmentUrl()}
+            href="/free-tools"
             onClick={() => {
-              trackEvent("mypentest_start_click", { placement: "header" });
+              trackEvent("navigation_product_click", { product: "free_tools", placement: "header" });
               closeNavigation();
             }}
-            className={cn("site-button site-button-primary min-h-11 shrink-0 px-3 text-sm min-[480px]:px-4", focusStyle)}
+            className={cn("site-button site-button-primary rounded-[10px] min-h-10 shrink-0 px-3 text-sm min-[480px]:px-4", focusStyle)}
           >
-            <span className="min-[480px]:hidden">Run free<span className="sr-only"> with MyPentest</span></span>
-            <span className="hidden min-[480px]:inline">Run MyPentest free</span>
+            Free tools
             <ArrowRight className="hidden size-4 sm:block" aria-hidden="true" />
           </a>
           <button

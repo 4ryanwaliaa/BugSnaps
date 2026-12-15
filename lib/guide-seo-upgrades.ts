@@ -12,6 +12,8 @@ const windowsEventWorksheet = {
   href: "/guides/windows-endpoint-evidence-handling",
 };
 
+const compareEnrollment = { label: "Compare EDR enrollment and inventory IDs in your browser", href: "/endpointradar#enrollment" };
+
 export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
   // ── Top GSC High-Impression Guides (CTR + Search-Query Alignment + Depth) ──
   "secure-cookie-attribute-review": {
@@ -199,6 +201,7 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
   },
   "defender-sensor-health-assessment": {
     title: "Windows Defender Sensor Health Check Guide",
+    updated: "2026-12-16",
     description:
       "Investigate inactive or misconfigured Microsoft Defender endpoint sensors, review reporting gaps, and verify restored Windows security telemetry.",
     quickFacts: [
@@ -206,6 +209,7 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
       { label: "Local verification", value: "Check Windows Defender Antivirus and service status locally using EndpointRadar." },
     ],
     readNext: [
+      compareEnrollment,
       { label: "Review Windows endpoint posture with EndpointRadar", href: "/endpointradar" },
       { label: "Windows security posture checklist", href: "/blog/windows-security-posture-checklist" },
     ],
@@ -244,12 +248,13 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
     ],
   },
   "firewall-rule-cleanup-review": {
-    title: "Firewall Rule Cleanup: Retire Obsolete Rules",
+    title: "Firewall Rule Cleanup Checklist and Rollback Plan",
+    updated: "2026-12-16",
     description:
       "Perform a safe firewall rule cleanup: review rule ownership, hit counts, and shadow rules, then retire obsolete access with a tested rollback plan.",
     quickFacts: [
       { label: "Zero hit count caution", value: "A rule with zero recent hits may still be used by quarterly batch jobs, disaster recovery, or failover paths." },
-      { label: "Safe retirement workflow", value: "Confirm owner -> disable or log-only first -> observe across a full business cycle -> delete with a saved rollback artifact." },
+      { label: "Safe retirement workflow", value: "Confirm ownership, record a rollback plan, and review traffic across a full business cycle before retiring access." },
     ],
     readNext: [
       { label: "Windows firewall profile review guide", href: "/guides/windows-firewall-profile-review" },
@@ -402,7 +407,8 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
   },
   "windows-software-inventory-review": {
     title: "Windows Software Inventory: List Installed Apps",
-    readNext: [{ label: "Reconcile Windows software inventories", href: "/blog/reconcile-windows-software-inventories" }],
+    updated: "2026-12-16",
+    readNext: [compareEnrollment, { label: "Reconcile Windows software inventories", href: "/blog/reconcile-windows-software-inventories" }],
   },
   "edge-extension-permission-review": {
     readNext: [{ label: "Browser extension security assessment worked review", href: "/blog/browser-extension-security-assessment" }],
@@ -421,15 +427,16 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
       "Plan a representative Windows endpoint backup restore test, verify recovered files and permissions, and document recovery times and gaps.",
   },
   "windows-device-inventory-reconciliation": {
-    title: "Reconcile EDR Enrollment and Windows Device Inventory",
-    description: "Match EDR enrollment to your active Windows device inventory. Account for duplicate registrations, stale sensors, missing devices, and coverage exceptions.",
-    updated: "2026-12-08",
+    title: "Reconcile EDR Enrollment With Your Device Inventory",
+    description: "Compare EDR console enrollment with active Windows devices using a free ID matching tool. Review duplicates, stale sensors and missing devices.",
+    updated: "2026-12-16",
     quickFacts: [
       { label: "Start with the device list", value: "Use active devices that require protection as the denominator. Record the scope and reporting cutoff before comparing exports." },
       { label: "Match on stable identity", value: "Use a documented device ID or a second identifier after rebuilds and hostname reuse." },
       { label: "Check reporting health", value: "A registration counts toward healthy coverage only when it matches an in-scope device and meets the chosen sensor-health and last-contact criteria." },
     ],
     readNext: [
+      compareEnrollment,
       { label: "Calculate EDR coverage from device inventory", href: "/blog/calculate-edr-coverage-from-device-inventory" },
       { label: "Compare local and central software inventory", href: "/blog/reconcile-windows-software-inventories" },
     ],
@@ -456,6 +463,9 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
     title: "Windows Endpoint Security Onboarding Checklist",
   },
   "windows-local-group-addition-event-4732": {
+    title: "Event ID 4732: Who Added a Local Group Member?",
+    updated: "2026-12-16",
+    readNext: [windowsEventWorksheet, { label: "Check local administrator privileges", href: "/guides/windows-local-administrator-review" }],
     description:
       "Investigate Windows Security Event ID 4732 (member added to local security group): verify approval tickets and evaluate effective admin access.",
   },

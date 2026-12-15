@@ -9,6 +9,7 @@ export const endpointCommunityPosts: Post[] = [
   {
     ...defaults,
     slug: "who-is-connected-to-my-wifi",
+    updated: "2026-12-16",
     title: "How to see who is connected to your Wi-Fi",
     description: "Count connected phones and laptops from an access point, compare what your computer can see, and try a three-device inventory in EndpointRadar.",
     body: [
@@ -27,10 +28,13 @@ export const endpointCommunityPosts: Post[] = [
         ["Computer neighbor cache", "Addresses the computer learned on that link. A quiet phone can be missing and an older entry can persist."],
         ["Bluetooth observations", "Devices visible to a Bluetooth adapter. A single accessory can appear here while using no Wi-Fi connection."],
       ] },
+      { type: "h2", text: "Compare Wi-Fi devices from a Windows PC" },
+      { type: "p", text: "In the free Wi-Fi device checker, choose Windows PC to copy a read-only PowerShell command. The clipboard output includes an interface name. Filter for the wireless adapter so that a virtual network or a wired connection does not inflate the count. An empty list means there was no usable record in that cache." },
+      { type: "p", text: "For a more complete comparison, import two connected-client lists from the same router. Added and missing rows describe changes between the files. A familiar phone can appear under a new address, and an IP address can pass to another device. Verify unexpected changes using the router and the device together." },
       { type: "h2", text: "Check one change you can explain" },
       { type: "p", text: "With your own phone, compare its Wi-Fi address in network settings with one row in the access point’s list. Switch Wi-Fi off on that phone, allow the access point to refresh, and read the list again. If you still see the record in an exported file, take another export. Keep the two timestamps with your comparison." },
     ],
-    related: [wifiExample, {label:"View the tested three-client console screenshot",href:"/downloads/endpointradar/examples/network-console.png"}, consoleLink, { label: "Read a MikroTik client map", href: "/blog/read-a-mikrotik-wifi-client-map" }, { label: "Microsoft documentation on the neighbor cache", href: "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netneighbor?view=windowsserver2025-ps" }],
+    related: [{ label: "Compare Wi-Fi devices free in EndpointRadar", href: "/wifi-device-checker" }, wifiExample, {label:"View the tested three-client console screenshot",href:"/downloads/endpointradar/examples/network-console.png"}, consoleLink, { label: "Read a MikroTik client map", href: "/blog/read-a-mikrotik-wifi-client-map" }, { label: "Microsoft documentation on the neighbor cache", href: "https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netneighbor?view=windowsserver2025-ps" }],
   },
   {
     ...defaults,

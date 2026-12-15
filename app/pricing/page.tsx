@@ -270,9 +270,15 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <PageHeader
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
-        title="Security tools & MyPentest pricing."
-        lead={`Every paid plan starts with a 7-day free trial. MyPentest is ${monthly}/mo after it; PhishLens Team and EndpointRadar Managed are priced below. Each tool is sold on its own.`}
-      />
+        title="BugSnaps plans and pricing"
+        lead={`MyPentest starts at ${monthly}/month after a 7-day trial. PhishLens Team and EndpointRadar Managed have their own subscriptions. Wi-Fi device checks are always free.`}
+      >
+        <div className="flex flex-wrap gap-3 text-sm font-medium">
+          <a href="/pricing?region=intl#per-tool-title" className="site-button site-button-primary min-h-11 px-5">US &amp; international · USD via PayPal</a>
+          <Link href="/small-business-cybersecurity-tools" className="site-button site-button-secondary min-h-11 px-5">Calculate monthly cost</Link>
+          <a href="/pricing?region=in#per-tool-title" className="site-button site-button-secondary min-h-11 px-5">India · INR via Razorpay</a>
+        </div>
+      </PageHeader>
 
       <Section labelledBy="plans-title">
         <SectionTitle
@@ -305,7 +311,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         <SectionTitle
           id="per-tool-title"
           eyebrow="Per-tool pricing"
-          title="Each tool: a free tier, a paid plan and a 7-day free trial."
+          title="Compare free and paid plans by product."
           lead="MyOSINT is listed for reference: it is a separate product billed on myosintapp.com."
           className="mb-10"
         />
@@ -408,7 +414,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             Start your free scan
           </a>{" "}
           <a
-            href={routes.billing}
+            href={routes.billing + "?region=" + region}
             className="ml-2 inline-flex h-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-6 text-sm font-medium transition-colors hover:border-white/20"
           >
             Start 7-day free trial

@@ -116,3 +116,13 @@
   .closing { opacity: 0; }
   .actions button { transition: none; }
 }
+
+.toast { background:#0c1322; border-color:#344056; border-radius:14px; padding:16px; }
+.description { margin-top:8px; line-height:1.5; }
+.actions { margin-top:12px; }
+@media(min-width:950px) {
+  .toast { width:min(990px,95vw); inset-inline:0; margin:auto; display:flex; align-items:center; gap:18px; }
+  .heading,.actions { flex:none; }
+  .actions button { padding-inline:16px; white-space:nowrap; border-radius:9px; }
+  .actions,.description { margin:0; }
+}

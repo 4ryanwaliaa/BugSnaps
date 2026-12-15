@@ -1,0 +1,221 @@
+.wifi-main {
+  background: radial-gradient(ellipse 75% 530px at 50% 0, #092638, transparent), #060912;
+}
+.wifi-width {
+  width: min(89%, 850px);
+  margin: auto;
+  padding: 132px 0 80px;
+}
+.wifi-main h1 {
+  font-size: clamp(36px, 6vw, 68px);
+  margin: 18px 0;
+}
+.wifi-main .suite-sub {
+  max-width: 680px;
+  font-size: 17px;
+}
+.wifi-main h1 span {
+  background: linear-gradient(100deg, #62efd0, #80ccff);
+  background-clip: text;
+}
+.wifi-box {
+  background: #0c1421;
+  border: 1px solid #28384a;
+  border-radius: 20px;
+  margin-top: 32px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px #0003;
+}
+.wifi-tabs,
+.wifi-actions,
+.wifi-tabs button,
+.wifi-actions span,
+.wifi-code button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.wifi-tabs {
+  background: #080f1b;
+  padding: 14px 22px;
+  border-bottom: 1px solid #243041;
+  gap: 4px;
+}
+.wifi-tabs button,
+.wifi-code button {
+  font-size: 14px;
+  font-weight: 520;
+  color: #b2c1d5;
+  padding: 11px 16px;
+  border-radius: 10px;
+}
+.wifi-tabs button:last-child {
+  margin-left: auto;
+  color: #7af5d8;
+}
+.wifi-tabs button:hover,
+.wifi-tabs [aria-pressed="true"] {
+  background: #173043;
+  color: #a6fff0;
+}
+.wifi-main button {
+  cursor: pointer;
+}
+.wifi-main button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wifi-body {
+  padding: 28px 32px;
+}
+.wifi-body h2,
+.wifi-faq h2 {
+  font-size: 24px;
+  font-weight: 590;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.wifi-body p,
+.wifi-faq p {
+  color: #adbed2;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+.wifi-body a,
+.wifi-faq a {
+  color: #75e7d2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.wifi-body label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+  margin-top: 22px;
+}
+.wifi-body textarea,
+.wifi-body input[type="search"],
+.wifi-code {
+  border: 1px solid #324358;
+  border-radius: 11px;
+  background: #060d17;
+  padding: 14px;
+  width: 100%;
+  font-size: 14px;
+  margin: 10px 0 14px;
+}
+.wifi-body textarea {
+  height: 104px;
+  display: block;
+}
+.wifi-actions span {
+  margin-left: auto;
+  font-size: 13px;
+  color: #b3c4d6;
+}
+.wifi-code {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: #aff7e8;
+}
+.wifi-code button {
+  flex: none;
+  font-size: 13px;
+  background: #152437;
+  padding: 9px;
+}
+.wifi-output {
+  border-top: 1px solid #34485e;
+  scroll-margin-top: 90px;
+}
+.wifi-output input[type="search"] {
+  margin-top: 20px;
+}
+.wifi-output ul {
+  margin-top: 15px;
+}
+.wifi-output li {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid #223142;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.wifi-output small {
+  display: block;
+  font-size: 12px;
+  color: #99aec7;
+  line-height: 1.6;
+}
+.wifi-output li span {
+  font-size: 13px;
+  color: #b2c6de;
+}
+.wifi-output [data-change="Added"] {
+  color: #76f8d6;
+}
+.wifi-output [data-change="Changed"],
+.wifi-output [data-change="Missing"] {
+  color: #ffcc8d;
+}
+.wifi-faq {
+  margin-top: 64px;
+}
+.wifi-faq h3 {
+  margin-top: 26px;
+  font-size: 18px;
+  font-weight: 550;
+}
+.wifi-faq p {
+  font-size: 16px;
+}
+@media (max-width: 650px) {
+  .wifi-width {
+    padding-top: 105px;
+    width: 92%;
+  }
+  .wifi-body {
+    padding: 18px;
+  }
+  .wifi-tabs {
+    padding: 10px;
+  }
+  .wifi-tabs button {
+    padding: 9px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .wifi-tabs button:last-child,
+  .wifi-actions span {
+    margin-left: 0;
+  }
+  .wifi-body h2 {
+    font-size: 20px;
+  }
+  .wifi-main .suite-btn {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+  .wifi-code {
+    align-items: start;
+    flex-direction: column;
+  }
+  .wifi-output li {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wifi-output li span {
+    grid-column: 1/-1;
+  }
+  .wifi-body textarea,
+  .wifi-body input[type="search"] {
+    font-size: 16px;
+  }
+}

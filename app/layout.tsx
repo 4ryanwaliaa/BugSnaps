@@ -29,11 +29,11 @@ const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "G-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "BugSnaps - Penetration Testing, Automated and Expert-Led",
+    default: "BugSnaps | Cybersecurity Products and Services",
     template: "%s - BugSnaps",
   },
   description:
-    "BugSnaps is a penetration-testing company. Run MyPentest, our automated pentest, free to start - or bring in our testers for a manual engagement.",
+    "Explore BugSnaps cybersecurity tools for web and API testing, phishing detection, Windows endpoint security, Wi-Fi inventory and public footprint research.",
   applicationName: "BugSnaps",
   authors: [{ name: "BugSnaps" }],
   openGraph: {
