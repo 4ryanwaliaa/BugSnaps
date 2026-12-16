@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 2, 2026">
+    <LegalPage title="Privacy Policy" updated="December 16, 2026">
       <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>
@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           <li>MyPentest assessment data: the domains you verify, how you configure assessments, and their results.</li>
           <li>PhishLens team account and review data that you choose to submit, including links, senders, message text, decisions and notes.</li>
           <li>Standard request logs kept by our hosting providers (such as IP address and pages requested) for security and reliability.</li>
-          <li>With your permission, Google Analytics collects public-page visits and basic browser, device and approximate location information.</li>
+          <li>With your permission, Google Analytics counts public-page visits and product link clicks and collects basic browser, device and approximate location information.</li>
           <li>On our free tool pages, Google AdSense collects information to show ads, as described under Advertising below.</li>
         </ul>
       </section>
@@ -150,11 +150,12 @@ export default function PrivacyPage() {
         <p className="mt-3">
           Essential browser storage supports MyPentest sign-in, payment verification after a page reload, and your
           cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
-          you choose “Allow analytics” and uses first-party analytics cookies to help us understand visits to our public pages.
+          you choose “Allow all” and uses first-party analytics cookies to help us understand visits to our public pages.
+          When you click a priced subscription link, we count the product and displayed currency. This click does not indicate a purchase.
           We do not use Google Signals. Advertising cookies are described under Advertising below.
         </p>
         <p className="mt-3">
-          Analytics excludes the private MyPentest app, assessment targets, account details, form contents, URL query
+          Analytics excludes private checkout pages, the private MyPentest app, device lists, assessment targets, account details, form contents, URL query
           strings and fragments. Google processes analytics data as our service provider. See{" "}
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.
           You can withdraw permission at any time through Cookie settings in the footer by choosing “Essential only.”

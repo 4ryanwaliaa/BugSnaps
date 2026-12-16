@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { usePathname } from "next/navigation";
 import { COOKIE_CONSENT_CHANGE_EVENT, COOKIE_CONSENT_KEY, readCookieConsent } from "@/lib/cookie-consent";
 
@@ -147,6 +148,22 @@ export function GoogleAnalytics({ measurementId, pages, origin }: {
       lastPage.current = location;
     }
 
+    // Only the six explicitly priced public offers. Workspace links and
+    // arbitrary URLs are excluded. A click never signals a trial or purchase.
+    function countPlanLink(event: MouseEvent) {
+      if (!enabled.current || !event.isTrusted || event.defaultPrevented || !(event.target instanceof Element)) return;
+      if (lastPage.current !== origin + window.location.pathname || isNoindexDocument()) return;
+      const href = event.target.closest("a")?.getAttribute("href");
+      if (!href) return;
+      const offer = /^\/(mypentest\/app\/billing|phishing-detector\/team|endpointradar\/managed)\?region=(intl|in)$/.exec(href);
+      if (!offer) return;
+      trackEvent("plan_link_click", {
+        product: offer[1] === "mypentest/app/billing" ? "mypentest" :
+          offer[1] === "phishing-detector/team" ? "phishlens" : "endpointradar",
+        display_currency: offer[2] === "intl" ? "USD" : "INR",
+      });
+    }
+
     function storageChanged(event: StorageEvent) {
       if (event.key === COOKIE_CONSENT_KEY || event.key === null) sync();
     }
@@ -154,10 +171,12 @@ export function GoogleAnalytics({ measurementId, pages, origin }: {
     synchronize.current = sync;
     sync();
     window.addEventListener(COOKIE_CONSENT_CHANGE_EVENT, sync);
+    document.addEventListener("click", countPlanLink);
     window.addEventListener("storage", storageChanged);
     return () => {
       synchronize.current = null;
       window.removeEventListener(COOKIE_CONSENT_CHANGE_EVENT, sync);
+      document.removeEventListener("click", countPlanLink);
       window.removeEventListener("storage", storageChanged);
     };
   }, [measurementId, origin, pages, pathname]);

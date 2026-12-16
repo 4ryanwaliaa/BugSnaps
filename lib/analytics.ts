@@ -11,6 +11,7 @@ import { readCookieConsent } from "@/lib/cookie-consent";
 
 export type FunnelEvent =
   | "navigation_product_click"
+  | "plan_link_click"
   | "mypentest_start_click"
   | "scan_cta_submit"
   | "security_check_submit"
