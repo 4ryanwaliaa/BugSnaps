@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import Link from "@/components/site/content-link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { type Region, type ToolProductId, listToolPricing } from "@/lib/plans";
@@ -30,14 +27,7 @@ export function PerToolPricingGrid({
   headingLevel?: "h2" | "h3";
   className?: string;
 }) {
-  const [overrideRegion, setOverrideRegion] = useState<Region | null>(null);
-  const [prevPropRegion, setPrevPropRegion] = useState(region);
-  if (region !== prevPropRegion) {
-    setPrevPropRegion(region);
-    setOverrideRegion(null);
-  }
-  const activeRegion = overrideRegion ?? region;
-  const tools = listToolPricing(activeRegion);
+  const tools = listToolPricing(region);
   const HeadingTag = headingLevel;
 
   return (
@@ -45,30 +35,34 @@ export function PerToolPricingGrid({
       {allowRegionToggle && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-muted">
-            Showing prices in {activeRegion === "in" ? "Indian Rupees (₹ INR)" : "US Dollars (US$ USD)"}.
+            Showing prices in {region === "in" ? "Indian Rupees (₹ INR)" : "US Dollars (US$ USD)"}.
           </p>
-          <div className="inline-flex rounded-full border border-white/10 bg-surface p-0.5 text-xs">
+          <form method="get" action="/pricing#per-tool-title" aria-label="Display currency" className="inline-flex rounded-full border border-white/10 bg-surface p-0.5 text-xs">
             <button
-              type="button"
-              onClick={() => setOverrideRegion("in")}
+              type="submit"
+              name="region"
+              value="in"
+              aria-pressed={region === "in"}
               className={cn(
                 "rounded-full px-3 py-1 transition-colors",
-                activeRegion === "in" ? "bg-primary text-white" : "text-muted hover:text-foreground",
+                region === "in" ? "bg-primary text-white" : "text-muted hover:text-foreground",
               )}
             >
               ₹ INR
             </button>
             <button
-              type="button"
-              onClick={() => setOverrideRegion("intl")}
+              type="submit"
+              name="region"
+              value="intl"
+              aria-pressed={region === "intl"}
               className={cn(
                 "rounded-full px-3 py-1 transition-colors",
-                activeRegion === "intl" ? "bg-primary text-white" : "text-muted hover:text-foreground",
+                region === "intl" ? "bg-primary text-white" : "text-muted hover:text-foreground",
               )}
             >
               US$ USD
             </button>
-          </div>
+          </form>
         </div>
       )}
 
@@ -186,7 +180,7 @@ export function PerToolPricingGrid({
               <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-white/[0.06] pt-5">
                 <TrialCtaButton
                   targetId={tool.productId}
-                  region={activeRegion}
+                  region={region}
                   variant={isHighlighted ? "primary" : "secondary"}
                   className="flex-1 sm:flex-initial"
                 />

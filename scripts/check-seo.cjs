@@ -398,7 +398,10 @@ async function audit(route) {
   for (const region of ["intl", "in"]) {
     const pricing = await get("/pricing?region=" + region);
     const destinations = new Set(links(pricing.body));
+    assert(/<form[^>]*action="\/pricing#per-tool-title"/i.test(pricing.body), "Currency selector must change the whole page");
     for (const checkout of ["/mypentest/app/billing", "/phishing-detector/team", "/endpointradar/managed"]) {
+      const other = region === "in" ? "intl" : "in";
+      assert(!destinations.has(checkout + "?region=" + other), "Mixed currencies on " + checkout);
       assert(destinations.has(checkout + "?region=" + region), "Missing " + region + " checkout link for " + checkout);
     }
   }
