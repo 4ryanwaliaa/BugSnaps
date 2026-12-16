@@ -1,0 +1,25 @@
+name: Regional storefront check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the live site from this runner's network
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/storefront" --ignore-scripts --no-audit --no-fund playwright-core@1.66.0
+          export NODE_PATH="$RUNNER_TEMP/storefront/node_modules"
+          node scripts/check-regional-storefront.cjs --production
