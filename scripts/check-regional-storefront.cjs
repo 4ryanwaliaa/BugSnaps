@@ -44,11 +44,6 @@ async function run() {
     assert.equal(await page.locator(".wifi-output li").count(), 5);
     console.log("PASS six products, EndpointRadar demo and Wi-Fi comparison");
 
-    await visit("/small-business-cybersecurity-tools");
-    for (const box of await page.getByRole("checkbox").all()) await box.check();
-    await page.getByText("US$14.97", { exact: true }).first().waitFor();
-    console.log("PASS USD monthly calculator");
-
     async function checkOffers(choice) {
       const usd = choice === "intl";
       const grid = page.locator('section[aria-labelledby="per-tool-title"]');
@@ -78,6 +73,17 @@ async function run() {
       assert.doesNotMatch(await page.locator("body").innerText(), /setup is pending/i);
       console.log("PASS public sign-in screen", path);
     }
+    await visit("/small-business-cybersecurity-tools");
+    const calculator = page.locator("#estimate");
+    const boxes = calculator.getByRole("checkbox");
+    await boxes.first().waitFor();
+    assert.equal(await boxes.count(), 3);
+    const totals = ["US$9.99", "US$10.98", "US$14.97"];
+    for (const [index, total] of totals.entries()) {
+      await boxes.nth(index).check();
+      await calculator.getByText(total, { exact: true }).and(calculator.locator("[aria-live]")).waitFor();
+    }
+    console.log("PASS USD monthly calculator and all intermediate totals");
     assert.deepEqual(errors, [], "Unexpected browser exception");
     console.log("PASS storefront from " + country + ". No financial transaction attempted.");
   } finally {

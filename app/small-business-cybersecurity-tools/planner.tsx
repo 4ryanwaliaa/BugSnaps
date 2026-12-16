@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { formatToolPrice, getProductPricing } from "@/lib/plans";
 import { TrialCtaButton } from "@/components/pricing";
 
@@ -11,6 +11,9 @@ const choices = [
 ] as const;
 
 export function Planner() {
+  // Native checkboxes can otherwise change before React can update the quote.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [selected, setSelected] = useState<string[]>([]);
   const tools = choices.map(({ id, use }) => ({ ...getProductPricing(id, "intl"), use }));
   const chosen = tools.filter((t) => selected.includes(t.productId));
@@ -19,10 +22,11 @@ export function Planner() {
       id="estimate"
       className="mt-9 grid gap-6 rounded-2xl border border-blue-200/15 bg-[#0c1421] p-5 sm:p-8 lg:grid-cols-[1.3fr_1fr]"
     >
-      <fieldset>
+      <fieldset disabled={!ready} aria-busy={!ready}>
         <legend className="mb-3 text-lg font-semibold">Which paid features would you use?</legend>
+        <noscript>Enable JavaScript to calculate a total, or <a href="/pricing?region=intl">view the USD plans</a>.</noscript>
         {tools.map((t) => (
-          <label key={t.productId} className="flex cursor-pointer items-start gap-3 border-t border-white/10 py-4">
+          <label key={t.productId} className="flex cursor-pointer items-start gap-3 border-t border-white/10 py-4 has-disabled:cursor-wait">
             <input
               type="checkbox"
               checked={selected.includes(t.productId)}
