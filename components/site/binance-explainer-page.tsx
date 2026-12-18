@@ -5,6 +5,7 @@ import { Breadcrumbs, JsonLd, Prose, SiteShell } from "@/components/site/page-pa
 import type { Block, Post } from "@/lib/blog";
 import { faqJsonLd } from "@/lib/site";
 import { BinanceAttackPlayer } from "./binance-attack-player";
+import { BreachSummaryCard } from "@/components/site/breach-summary-card";
 import styles from "./binance-explainer.module.css";
 
 const BINANCE_FAQS = [
@@ -36,12 +37,71 @@ const BINANCE_FAQS = [
 ];
 
 function renderBlock(block: Block, index: number) {
-  if (block.type === "h2") return <h2 key={index}>{block.text}</h2>;
-  if (block.type === "p") return <p key={index}>{block.text}</p>;
-  if (block.type === "callout") return <p key={index} className={styles.reportCallout}>{block.text}</p>;
-  if (block.type === "table") return null;
-  const Tag = block.type === "ol" ? "ol" : "ul";
-  return <Tag key={index}>{block.items.map((item) => <li key={item}>{item}</li>)}</Tag>;
+  switch (block.type) {
+    case "h2":
+      return <h2 key={index} id={`section-${index}`}>{block.text}</h2>;
+    case "h3":
+      return <h3 key={index} id={`section-${index}`}>{block.text}</h3>;
+    case "p":
+      return <p key={index}>{block.text}</p>;
+    case "callout":
+      return <p key={index} className={styles.reportCallout}>{block.text}</p>;
+    case "quote":
+      return (
+        <figure key={index} className={styles.reportQuote}>
+          <blockquote>{block.text}</blockquote>
+          {block.attribution && <figcaption>— {block.attribution}</figcaption>}
+        </figure>
+      );
+    case "ul":
+      return (
+        <ul key={index}>
+          {block.items.map((item, itemIndex) => (
+            <li key={`${index}-${itemIndex}`}>{item}</li>
+          ))}
+        </ul>
+      );
+    case "ol":
+      return (
+        <ol key={index}>
+          {block.items.map((item, itemIndex) => (
+            <li key={`${index}-${itemIndex}`}>{item}</li>
+          ))}
+        </ol>
+      );
+    case "table":
+      return (
+        <div key={index} className={styles.reportTableWrap}>
+          <table className={styles.reportTable}>
+            <caption>{block.caption}</caption>
+            <thead>
+              <tr>
+                {block.head.map((cell, cellIndex) => (
+                  <th key={`${index}-head-${cellIndex}`} scope="col">{cell}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.rows.map((row, rowIndex) => (
+                <tr key={`${index}-${rowIndex}`}>
+                  {row.map((cell, cellIndex) =>
+                    cellIndex === 0 ? (
+                      <th key={`${index}-${rowIndex}-${cellIndex}`} scope="row">{cell}</th>
+                    ) : (
+                      <td key={`${index}-${rowIndex}-${cellIndex}`}>{cell}</td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    default: {
+      const exhaustive: never = block;
+      return exhaustive;
+    }
+  }
 }
 
 export function BinanceExplainerPage({ article, articleJsonLd }: { article: Post; articleJsonLd: unknown }) {
@@ -85,6 +145,10 @@ export function BinanceExplainerPage({ article, articleJsonLd }: { article: Post
             <div><span>02 / FROZEN ON-CHAIN</span><strong>~$3B</strong><p>Binance report; frozen is not returned</p></div>
             <div><span>03 / USER LOSSES</span><strong>PLEDGED</strong><p>Binance says it will cover losses</p></div>
           </div>
+
+          {article.breachSummary && (
+            <BreachSummaryCard summary={article.breachSummary} variant="editorial" />
+          )}
 
           <BinanceAttackPlayer />
 

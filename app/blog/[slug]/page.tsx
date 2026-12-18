@@ -16,6 +16,7 @@ import { OG_IMAGE, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/site";
 import { product } from "@/lib/products";
 import { PreferredSource } from "@/components/site/preferred-source";
 import { BinanceExplainerPage } from "@/components/site/binance-explainer-page";
+import { BreachSummaryCard } from "@/components/site/breach-summary-card";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -53,19 +54,21 @@ function render(block: Block, index: number) {
       return <p key={index}>{block.text}</p>;
     case "h2":
       return <h2 key={index} id={`section-${index}`} className="scroll-mt-24">{block.text}</h2>;
+    case "h3":
+      return <h3 key={index} id={`section-${index}`} className="scroll-mt-24">{block.text}</h3>;
     case "ul":
       return (
         <ul key={index}>
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
+          {block.items.map((item, itemIndex) => (
+            <li key={`${index}-${itemIndex}`}>{item}</li>
           ))}
         </ul>
       );
     case "ol":
       return (
         <ol key={index}>
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
+          {block.items.map((item, itemIndex) => (
+            <li key={`${index}-${itemIndex}`}>{item}</li>
           ))}
         </ol>
       );
@@ -75,6 +78,19 @@ function render(block: Block, index: number) {
           {block.text}
         </p>
       );
+    case "quote":
+      return (
+        <figure key={index} className="not-prose !my-6 rounded-xl border-l-4 border-accent bg-surface px-5 py-4">
+          <blockquote className="text-[16px] leading-relaxed italic text-foreground/90">
+            {block.text}
+          </blockquote>
+          {block.attribution && (
+            <figcaption className="mt-2 font-mono text-[12px] text-muted-2">
+              — {block.attribution}
+            </figcaption>
+          )}
+        </figure>
+      );
     case "table":
       return (
         <div key={index} className="not-prose !my-8 overflow-x-auto rounded-xl border border-white/10">
@@ -82,23 +98,27 @@ function render(block: Block, index: number) {
             <caption className="px-4 pt-4 text-left text-sm font-semibold text-foreground/90">{block.caption}</caption>
             <thead>
               <tr className="border-b border-white/10">
-                {block.head.map((cell) => (
-                  <th key={cell} scope="col" className="px-4 py-3 font-semibold text-foreground/90">{cell}</th>
+                {block.head.map((cell, cellIndex) => (
+                  <th key={`${index}-head-${cellIndex}`} scope="col" className="px-4 py-3 font-semibold text-foreground/90">{cell}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="divide-y divide-white/[0.06]">
-              {block.rows.map((row) => (
-                <tr key={row.join("|")}>
+              {block.rows.map((row, rowIndex) => (
+                <tr key={`${index}-${rowIndex}`}>
                   {row.map((cell, cellIndex) => cellIndex === 0
-                    ? <th key={cellIndex} scope="row" className="px-4 py-3 align-top font-mono text-[13px] font-medium text-foreground/90">{cell}</th>
-                    : <td key={cellIndex} className="px-4 py-3 align-top leading-relaxed text-muted">{cell}</td>)}
+                    ? <th key={`${index}-${rowIndex}-${cellIndex}`} scope="row" className="px-4 py-3 align-top font-mono text-[13px] font-medium text-foreground/90">{cell}</th>
+                    : <td key={`${index}-${rowIndex}-${cellIndex}`} className="px-4 py-3 align-top leading-relaxed text-muted">{cell}</td>)}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       );
+    default: {
+      const exhaustive: never = block;
+      return exhaustive;
+    }
   }
 }
 
@@ -127,6 +147,13 @@ export default async function BlogPost({ params }: Params) {
         ? absoluteUrl("/images/binance-hack-2026-explained.png")
         : absoluteUrl(OG_IMAGE.url),
     ...(sources.length ? { citation: sources.map((source) => source.href) } : {}),
+    ...(found.keywords?.length ? { keywords: found.keywords } : {}),
+    ...(found.breachSummary
+      ? {
+          abstract: `What happened: ${found.breachSummary.whatHappened} Why it happened: ${found.breachSummary.whyItHappened}`,
+          about: [{ "@type": "Thing", name: found.breachSummary.incident }],
+        }
+      : {}),
   };
 
   if (found.slug === "binance-crypto-hack-october-2026-explained") {
@@ -155,6 +182,7 @@ export default async function BlogPost({ params }: Params) {
       </PageHeader>
 
       <article className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 lg:px-8">
+        {found.breachSummary && <BreachSummaryCard summary={found.breachSummary} />}
         {inVulnerabilityCollection && <p className="mb-6 text-sm"><Link href="/vulnerability-guides" className="text-accent hover:underline">Explore all React2Shell and framework vulnerability guides →</Link></p>}
         <nav aria-label="On this page" className="mb-10 max-w-3xl rounded-2xl border border-white/10 bg-surface p-6">
           <p className="text-sm font-semibold">On this page</p>
