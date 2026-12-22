@@ -61,11 +61,11 @@ Checked on one Windows 11 PC on 22 and 23 December 2026:
 | --- | --- | --- |
 | 28 October version | inside a packaged app | `0xFFFD0000` |
 | `5b2150c` (adds a working directory) | inside a packaged app | `0x8007010B`, invalid directory |
-| `5b2150c` | normal Windows PowerShell | started, result 0, scan received |
+| `5b2150c` | a terminal that is not redirected | started, result 0, scan received |
 | fixed version | inside a packaged app | refused before creating a task |
-| fixed version | normal Windows PowerShell | started, result 0, scan received |
+| fixed version | a terminal that is not redirected | started, result 0, scan received |
 
-The files from 28 October were already deleted, so its cause cannot be proven after the fact. The same installer version gave the same code in this test, which fits. PowerShell opened from the Start menu or in Windows Terminal was not redirected. Neither was a scanner installed with Microsoft Store Python.
+The files from 28 October were already deleted, so its cause cannot be proven after the fact. The same installer version gave the same code in this test, which fits. The terminal that was not redirected was Windows PowerShell 5.1 in the Claude app's Terminal panel; a script outside the app saw the files it wrote. Folders created by PowerShell in Windows Terminal, and by PowerShell started through Windows Explorer, were not redirected either. The scanner ran from a virtual environment made with Microsoft Store Python and worked; installing it directly into Store Python was not tested.
 
 The installer now looks for its own marker file in those private copies and stops if it finds it. After creating the task it waits up to three minutes for Windows to start the helper by itself, and undoes the install if Windows cannot open it. The helper holds a lock file, so a scan started by hand cannot overlap the task's own. The task still runs with limited privileges as the signed-in user, and no machine execution policy was changed.
 
@@ -73,7 +73,7 @@ Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-endpointra
 
 ### Automatic launches verified
 
-On 23 December 2026 the fixed installer was run twice from normal Windows PowerShell on that PC, against the local emulators. The test copies changed only the service address, folder name and task name. The first install used revision `609374a`; the second used `777c347`, which differs only in how the installer confirms the first launch. Both kept the shipped 15-minute trigger, and nobody started a task by hand. The parent process of the first install's first helper run was the Task Scheduler service.
+On 23 December 2026 the fixed installer was run twice from the terminal that is not redirected, against the local emulators. The test copies changed only the service address, folder name and task name. The first install used revision `609374a`; the second used `777c347`, which differs only in how the installer confirms the first launch. Both kept the shipped 15-minute trigger, and nobody started a task by hand. The parent process of the first install's first helper run was the Task Scheduler service.
 
 | Launch (IST) | Install | Expected | Result |
 | --- | --- | --- | --- |
