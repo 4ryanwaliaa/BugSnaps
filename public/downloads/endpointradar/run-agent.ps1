@@ -8,7 +8,12 @@ $url = "https://bugsnaps.in/endpointradar/api/device/$($config.workspaceId)/$($c
 Add-Type -AssemblyName System.Security
 $encrypted = [IO.File]::ReadAllBytes((Join-Path $base 'secret.bin'))
 $secretBytes = [Security.Cryptography.ProtectedData]::Unprotect($encrypted, $null, [Security.Cryptography.DataProtectionScope]::CurrentUser)
+$lock = $null
 try {
+    # One run at a time: a scan started by hand must not overlap the task's own.
+    # Windows releases the lock when the process ends, however it ends.
+    try { $lock = [IO.File]::Open((Join-Path $base 'agent.lock'), 'OpenOrCreate', 'ReadWrite', 'None') }
+    catch [IO.IOException] { Write-Host 'A scan is already running on this PC. Give it a few minutes, then refresh the workspace.'; return }
     $secret = [Text.Encoding]::UTF8.GetString($secretBytes)
     $headers = @{ Authorization = "Bearer $secret" }
     $queuePath = Join-Path $base 'pending.json'
@@ -111,6 +116,7 @@ try {
     try { $null = Invoke-WebRequest -Uri $url -Headers $headers -Method Post -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes('{"event":"scan_error"}')) -UseBasicParsing -MaximumRedirection 0 -TimeoutSec 15 } catch { }
     throw
 } finally {
+    if ($lock) { $lock.Dispose() }
     [Array]::Clear($secretBytes, 0, $secretBytes.Length)
     $secret = $null
     $headers = $null

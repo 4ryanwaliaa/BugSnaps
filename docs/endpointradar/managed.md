@@ -4,7 +4,7 @@ The managed API is separate from the existing browser-only importer. All server 
 
 Server-only environment: `ENDPOINTRADAR_DATABASE_URL`, `ENDPOINTRADAR_SERVICE_ACCOUNT_JSON`, and `ENDPOINTRADAR_DATABASE_LOCKED=true`. Restrict service account access and never expose those values as `NEXT_PUBLIC_*`. The service account belongs to the Firebase Auth project `mypentest-bugsnaps`; its administrative RTDB permissions are broad, and application code scopes requests to the EndpointRadar subtree. Verified Firebase email is mandatory. Workspace membership is enforced by the server. Invitations are bound to verified email and expire after seven days; administrators deliver invite codes themselves. Device secrets are generated once, stored only as SHA-256 digests, and must be installed securely on the matching machine.
 
-Limits: 10 workspaces per account, 25 workspaces per service, 20 devices per workspace (maximum 500 total), 128 KiB request, last 10 scan records per device, 100 alerts per event stream. Only the last 10 scan IDs are retained; duplicate retained IDs are idempotent, and unique scans must have a valid, non-future capture timestamp newer than the last accepted capture. Completing a review saves an independent snapshot per device for future reports; it survives scan-history rotation and is replaced by the next completed review. Reports reject mixed review revisions. The watchdog reads a separate compact monitor record. Device records are transacted together; this bounded design is for small workspaces and needs load testing. Scans and alert contents can contain sensitive information. Local emulator HTTP tests cover basic tenant isolation, invite replay and member revocation, viewer access, device authentication and revocation, schedules and retest requests, persistent review comparisons, idempotent upload, concurrent upload limiting, and direct database denial. Production integration, end-to-end Windows scheduled scans, load tests and security review remain required.
+Limits: 10 workspaces per account, 25 workspaces per service, 20 devices per workspace (maximum 500 total), 128 KiB request, last 10 scan records per device, 100 alerts per event stream. Only the last 10 scan IDs are retained; duplicate retained IDs are idempotent, and unique scans must have a valid, non-future capture timestamp newer than the last accepted capture. Completing a review saves an independent snapshot per device for future reports; it survives scan-history rotation and is replaced by the next completed review. Reports reject mixed review revisions. The watchdog reads a separate compact monitor record. Device records are transacted together; this bounded design is for small workspaces and needs load testing. Scans and alert contents can contain sensitive information. Local emulator HTTP tests cover basic tenant isolation, invite replay and member revocation, viewer access, device authentication and revocation, schedules and retest requests, persistent review comparisons, idempotent upload, concurrent upload limiting, and direct database denial. Production integration, Windows scheduled scans against the live service, load tests and security review remain required.
 
 ## Emulator integration test (PowerShell)
 
@@ -62,4 +62,44 @@ On 28 October 2026, the local Windows scanner completed successfully. The instal
 
 A simulated failure event produced one in-app alert without changing the successful-report timestamp. A separately named synthetic overdue fixture had only its own monitor timestamp backdated by 47 minutes. [First watchdog run](https://github.com/4ryanwaliaa/BugSnaps/actions/runs/40745216778) and [second watchdog run](https://github.com/4ryanwaliaa/BugSnaps/actions/runs/40745258051) succeeded, produced one outage alert without duplication, and reporting again cleared the missing marker. The fixture did not represent an actual 47-minute physical-device outage. Temporary users, workspace records, task and agent directory were removed and cleanup checked.
 
-Automatic task launches on this device returned `0xFFFD0000` before a successful helper run, while direct helper execution succeeded. A separate metadata-only Task Scheduler diagnostic was rejected by automatic approval review with only `blocked by policy` as its reason; it was not retried through another mechanism. The later working-directory and battery-setting changes are source-validated but have not been reverified through a scheduled launch. Windows scheduled scans and scheduled retests remain unresolved on this device; do not describe this installation as operational.
+Automatic task launches on this device returned `0xFFFD0000` before a successful helper run, while direct helper execution succeeded. The cause was not known then. See the next section.
+
+### Why the task did not start, and the fix
+
+Some packaged (MSIX) apps give every program they start a private copy of new files under `%LOCALAPPDATA%`. An installer run from a terminal inside such an app creates the agent directory in that private copy. The files look normal in that terminal, so running the helper directly works. Task Scheduler runs outside the app, cannot find them, and every launch fails before the helper starts.
+
+Checked on one Windows 11 PC on 22 and 23 December 2026:
+
+| Installer | Run from | Result of the task's own trigger |
+| --- | --- | --- |
+| 28 October version | inside a packaged app | `0xFFFD0000` |
+| `5b2150c` (adds a working directory) | inside a packaged app | `0x8007010B`, invalid directory |
+| `5b2150c` | a terminal that is not redirected | started, result 0, scan received |
+| fixed version | inside a packaged app | refused before creating a task |
+| fixed version | a terminal that is not redirected | started, result 0, scan received |
+
+The files from 28 October were already deleted, so its cause cannot be proven after the fact. The same installer version gave the same code in this test, which fits. The terminal that was not redirected was Windows PowerShell 5.1 in the Claude app's Terminal panel; a script outside the app saw the files it wrote. Folders created by PowerShell in Windows Terminal, and by PowerShell started through Windows Explorer, were not redirected either. The scanner ran from a virtual environment made with Microsoft Store Python and worked; installing it directly into Store Python was not tested.
+
+The installer now looks for its own marker file in those private copies and stops if it finds it. After creating the task it waits up to three minutes for Windows to start the helper by itself, and undoes the install if Windows cannot open it. The helper holds a lock file, so a scan started by hand cannot overlap the task's own. The task still runs with limited privileges as the signed-in user, and no machine execution policy was changed.
+
+Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-endpointradar-installer.ps1` from a normal window to test the installer. It replaces Task Scheduler and the network with stand-ins. CI does not run it, because the installer refuses the elevated account CI uses.
+
+### Automatic launches verified
+
+On 23 December 2026 the fixed installer was run twice from the terminal that is not redirected, against the local emulators. The test copies changed only the service address, folder name and task name. The first install used revision `609374a`; the second used `777c347`, which differs only in how the installer confirms the first launch. Both kept the shipped 15-minute trigger, and nobody started a task by hand. The parent process of the first install's first helper run was the Task Scheduler service.
+
+| Launch (IST) | Install | Expected | Result |
+| --- | --- | --- | --- |
+| 00:45:02 | first | first scan | code 0, scan received 00:51:01 |
+| 00:51:42 | second | first scan | code 0, scan received 00:54:07 |
+| 01:00:03 | first | not due yet | code 0, no scan |
+| 01:06:43 | second | retest | code 1, test server was stopped |
+| 01:15:03 | first | scheduled scan | code 1, test server was restarting; failure alert raised |
+| 01:21:43 | second | retest | code 0, scan received 01:25:36 |
+| 01:30:03 | first | scheduled scan | code 0, scan received 01:31:20 |
+
+The second install's schedule was set to 1,440 minutes before the retest was requested, so only the request could make that scan due. The restarted server was given the same test device records, because emulator data is lost when it stops.
+
+Not covered: the live service, other PCs or Windows versions, sign-out, restart, sleep, battery power, or runs longer than an hour.
+
+The interval counts from the start of the scan, not the launch. On a busy PC the scan can start more than a minute after the launch, so the next launch can fall just short of a 15-minute interval and the scan waits for the one after. That is why 01:00:03 did not scan. The 46-minute overdue threshold allows for this.

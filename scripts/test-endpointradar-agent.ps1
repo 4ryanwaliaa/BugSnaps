@@ -59,6 +59,12 @@ try {
     if ($global:scanCalls -ne 2) { throw 'Retest request was not honored' }
     & $runner
     if ($global:scanCalls -ne 2) { throw 'Retest request was repeated' }
+    # The task and a scan started by hand must not run at the same time.
+    $global:fakeSchedule.scanRequestedAt = [DateTimeOffset]::UtcNow.AddSeconds(30).ToString('o')
+    $failuresBefore = $global:failureEvents
+    $held = [IO.File]::Open((Join-Path $base 'agent.lock'), 'OpenOrCreate', 'ReadWrite', 'None')
+    try { & $runner } finally { $held.Dispose() }
+    if ($global:scanCalls -ne 2 -or $global:failureEvents -ne $failuresBefore) { throw 'A second run overlapped the first' }
     $global:fakeSchedule.enabled = $false
     $global:fakeSchedule.scanRequestedAt = [DateTimeOffset]::UtcNow.AddMinutes(1).ToString('o')
     & $runner
@@ -131,7 +137,7 @@ try {
     @{ lastScanStartedAt='invalid'; lastSuccess=$clock.AddDays(1).ToString('o'); lastRequest='' } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $base 'state.json') -Encoding UTF8
     & $runner
     if ($global:scanCalls -ne $previousCount + 1) { throw 'Invalid and future anchors suppressed a scan' }
-    Write-Output 'PASS: retry, schedule, retest, disabled state, permanent validation recovery, temporary rate limits, and failure reporting.'
+    Write-Output 'PASS: retry, schedule, retest, single run at a time, disabled state, permanent validation recovery, temporary rate limits, and failure reporting.'
 } finally {
     $env:LOCALAPPDATA = $originalLocalAppData
     if (([IO.Path]::GetFullPath($testRoot)).StartsWith([IO.Path]::GetTempPath(), [StringComparison]::OrdinalIgnoreCase)) { Remove-Item -LiteralPath $testRoot -Recurse -Force -ErrorAction SilentlyContinue }
