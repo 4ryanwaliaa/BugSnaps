@@ -13,7 +13,11 @@ export function ToolPriceList({
   region?: Region;
   headingLevel?: "h2" | "h3";
 }) {
-  const [region, setRegion] = useState(initialRegion);
+  // The pages using this are cached for everyone, so their currency is a
+  // default, not where the visitor is. The checkout works that out itself,
+  // unless the visitor picks one here.
+  const [chosen, setChosen] = useState<Region | null>(null);
+  const region = chosen ?? initialRegion;
   const Heading = headingLevel;
   return (
     <div className="rounded-2xl border border-white/[0.08] bg-surface p-6 sm:p-8">
@@ -23,7 +27,7 @@ export function ToolPriceList({
             key={value}
             type="button"
             aria-pressed={value === region}
-            onClick={() => setRegion(value)}
+            onClick={() => setChosen(value)}
             className="cursor-pointer rounded-lg border border-white/15 px-4 py-2 text-sm text-slate-300 aria-pressed:border-blue-400/50 aria-pressed:bg-blue-500/15 aria-pressed:text-blue-200"
           >
             {value === "intl" ? "USD · PayPal" : "INR · Razorpay"}
@@ -56,7 +60,8 @@ export function ToolPriceList({
               </div>
               <TrialCtaButton
                 targetId={tool.productId}
-                region={region}
+                region={chosen ?? undefined}
+                displayedRegion={region}
                 variant={tool.isFlagship ? "primary" : "secondary"}
               />
             </li>

@@ -69,7 +69,7 @@ export function Planner() {
                 key={t.productId}
                 targetId={t.productId}
                 label={"Review " + t.productName}
-                region="intl"
+                displayedRegion="intl"
                 variant="secondary"
               />
             ))

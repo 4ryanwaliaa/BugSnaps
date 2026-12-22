@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CalendarClock, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { ApiError, api } from "@/lib/mypentest/api";
 import { openSubscriptionCheckout } from "@/lib/mypentest/checkout";
+import { isRunning, recheckUntilRunning } from "@/lib/mypentest/subscription-recovery";
 import type { ToolCycle, ToolMembership, ToolProduct } from "@/lib/mypentest/types";
 import { Notice, buttonClass } from "@/components/mypentest/app/ui";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,8 @@ import type { Region } from "@/lib/plans";
 
 /**
  * The PhishLens Team / EndpointRadar Managed subscription: a 7-day free trial
- * that renews by itself, through Razorpay (₹, India) or PayPal (US$).
+ * that renews by itself, through Razorpay (₹, India) or PayPal (US$). Both are
+ * always offered; the region only decides which one comes first.
  *
  * Every state shown is what the engine read back from the provider; the page
  * never decides on its own that someone has paid. PayPal returns the customer
@@ -20,10 +22,10 @@ import type { Region } from "@/lib/plans";
 
 const NAMES: Record<ToolProduct, { plan: string; unlocks: string }> = {
   phishlens: { plan: "PhishLens Team", unlocks: "the shared team inbox" },
-  endpointradar: { plan: "EndpointRadar Managed", unlocks: "the managed device workspace" },
+  endpointradar: { plan: "EndpointRadar Managed", unlocks: "unlimited PC checks and the managed device workspace" },
 };
 
-type Status = { tone: "info" | "ok" | "warn" | "error"; title: string; text: string } | null;
+type Status = { tone: "info" | "ok" | "warn" | "error"; title: string; text: string; recheck?: boolean } | null;
 
 function day(iso: string | null): string {
   if (!iso) return "the end of the period";
@@ -64,23 +66,50 @@ export function ToolSubscriptionPanel({
     onAccessRef.current?.(next.access);
   }, []);
 
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
+
+  /** Says what a plan the provider has just confirmed means for the customer. */
+  const welcome = useCallback((next: ToolMembership) => {
+    const currency = next.provider === "razorpay" ? "INR" : "USD";
+    const price = next.cycle && next.prices[next.cycle] ? money(next.prices[next.cycle]![currency], currency) : "";
+    setStatus({
+      tone: "ok",
+      title: next.status === "trialing" ? "Your 7-day free trial has started" : "Your subscription is active",
+      text: next.status === "trialing"
+        ? `${names.plan} is open now. ${price} is charged automatically on ${day(next.period_end)} unless you cancel before then.`
+        : `${names.plan} is open. It renews on ${day(next.period_end)}.`,
+    });
+  }, [names.plan]);
+
   const load = useCallback(async () => {
     try {
-      accept(await api.toolSubscription(product));
+      const next = await api.toolSubscription(product);
+      accept(next);
       setLoadError(null);
+      if (next.status !== "pending") return;
+      // A checkout was opened and never confirmed: it may have been approved since.
+      try {
+        const latest = await api.refreshToolSubscription(product);
+        accept(latest);
+        if (isRunning(latest)) welcome(latest);
+      } catch {
+        // Still shown as not started; starting asks the provider again first.
+      }
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : "Couldn't load your plan.");
     }
-  }, [accept, product]);
+  }, [accept, product, welcome]);
 
   useEffect(() => { void load(); }, [load]);
 
-  const fail = useCallback((err: unknown, fallback: string) => {
+  const fail = useCallback((err: unknown, fallback: string, recheck = false) => {
     const pending = err instanceof ApiError && err.status === 409 && err.data?.code === "not_confirmed";
     setStatus({
       tone: pending ? "info" : "error",
       title: pending ? "Waiting for the payment provider" : fallback,
       text: err instanceof Error ? err.message : "Please try again in a minute.",
+      recheck: recheck || pending,
     });
     const latest = err instanceof ApiError ? (err.data?.membership as ToolMembership | undefined) : undefined;
     if (latest) accept(latest);
@@ -92,21 +121,18 @@ export function ToolSubscriptionPanel({
     try {
       const next = await api.confirmToolSubscription(product, body);
       accept(next);
-      const currency = next.provider === "razorpay" ? "INR" : "USD";
-      const price = next.cycle && next.prices[next.cycle] ? money(next.prices[next.cycle]![currency], currency) : "";
-      setStatus({
-        tone: "ok",
-        title: next.status === "trialing" ? "Your 7-day free trial has started" : "Your subscription is active",
-        text: next.status === "trialing"
-          ? `${names.plan} is open now. ${price} is charged automatically on ${day(next.period_end)} unless you cancel before then.`
-          : `${names.plan} is open. It renews on ${day(next.period_end)}.`,
-      });
+      welcome(next);
     } catch (err) {
-      fail(err, "We couldn't confirm the subscription yet");
+      fail(err, "We couldn't confirm the subscription yet", true);
+      void recheckUntilRunning(() => api.refreshToolSubscription(product), () => mounted.current).then((next) => {
+        if (!next || !mounted.current) return;
+        accept(next);
+        welcome(next);
+      });
     } finally {
       setBusy(null);
     }
-  }, [accept, fail, names.plan, product]);
+  }, [accept, fail, product, welcome]);
 
   // Back from PayPal's approval page.
   useEffect(() => {
@@ -145,10 +171,11 @@ export function ToolSubscriptionPanel({
     ? current.provider
     : null;
   const provider = subscribed ?? (choice && current.available[choice] ? choice : preferred);
+  // Always offered: the region is a guess, and it is wrong for travellers and VPNs.
   const alternative: "razorpay" | "paypal" | null =
-    region === "in" && provider === "razorpay" && current.available.paypal
+    provider === "razorpay" && current.available.paypal
       ? "paypal"
-      : region === "in" && provider === "paypal" && current.available.razorpay
+      : provider === "paypal" && current.available.razorpay
       ? "razorpay"
       : null;
   const currency = provider === "razorpay" ? "INR" : "USD";
@@ -167,6 +194,17 @@ export function ToolSubscriptionPanel({
     setBusy("start");
     setStatus(null);
     try {
+      // Starting cancels an earlier unconfirmed checkout, so first make sure that one wasn't approved.
+      try {
+        const latest = await api.refreshToolSubscription(product);
+        accept(latest);
+        if (isRunning(latest)) {
+          welcome(latest);
+          return;
+        }
+      } catch (err) {
+        if (current?.status === "pending") throw err;
+      }
       const checkout = await api.startToolSubscription(product, using, shownCycle);
       if (checkout.provider === "paypal") {
         window.location.assign(checkout.approve_url);
@@ -214,10 +252,14 @@ export function ToolSubscriptionPanel({
   async function refresh() {
     setBusy("refresh");
     try {
-      accept(await api.refreshToolSubscription(product));
-      setStatus(null);
+      const next = await api.refreshToolSubscription(product);
+      accept(next);
+      if (isRunning(next)) welcome(next);
+      else if (next.status === "pending") {
+        setStatus({ tone: "info", title: "Not approved yet", text: "The payment provider doesn't show an approval. If you did approve it, wait a minute and check again.", recheck: true });
+      } else setStatus(null);
     } catch (err) {
-      fail(err, "Couldn't check the subscription");
+      fail(err, "Couldn't check the subscription", true);
     } finally {
       setBusy(null);
     }
@@ -252,7 +294,7 @@ export function ToolSubscriptionPanel({
           {!live && current.status !== "canceled" && current.status !== "past_due" && (
             <ul className="mt-3 space-y-1.5 text-[13.5px] text-muted">
               <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-success" aria-hidden="true" />{trialOffer ? `Nothing is charged today. ${price} is charged on day ${current.trial_days}.` : `${price} today, then every ${unit}.`}</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-success" aria-hidden="true" />Cancel anytime here{trialOffer ? " - cancel during the trial and you're never charged" : ""}.</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-success" aria-hidden="true" />Cancel anytime{trialOffer ? ". Cancel during the trial and you're never charged" : ""}.</li>
               <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-success" aria-hidden="true" />{provider === "paypal" ? "Approved in your PayPal account." : "Approved with UPI Autopay or your card. Razorpay may hold a small refundable amount to check the mandate."}</li>
             </ul>
           )}
@@ -289,7 +331,7 @@ export function ToolSubscriptionPanel({
             <button type="button" onClick={() => void start(alternative)} disabled={busy !== null || blocked} className={cn(buttonClass.secondary, "w-full")}>
               {alternative === "paypal"
                 ? `Pay with PayPal instead · ${priceOf(shownCycle, "USD")}`
-                : `Pay with UPI or card instead · ${priceOf(shownCycle, "INR")}`}
+                : `In India? UPI or card · ${priceOf(shownCycle, "INR")}`}
             </button>
           )}
           <p className="text-center text-[12.5px] text-muted-2">
@@ -306,7 +348,7 @@ export function ToolSubscriptionPanel({
       {status && (
         <Notice tone={status.tone} title={status.title} className="mt-5">
           {status.text}
-          {status.tone === "info" && busy === null && current.status !== "none" && (
+          {status.recheck && busy === null && (
             <button type="button" onClick={() => void refresh()} className="ml-2 text-accent hover:underline">Check again</button>
           )}
         </Notice>

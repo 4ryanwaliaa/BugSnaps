@@ -343,7 +343,7 @@ async function audit(route) {
     assert(!aiDirectoryUrls.has(canonical), `Duplicate AI discovery URL: ${canonical}`);
     aiDirectoryUrls.add(canonical);
   }
-  for (const path of ["/mypentest", "/phishing-detector", "/endpointradar", "/myrecon", "/free-tools", "/wifi-device-checker", "/small-business-cybersecurity-tools", "/benchmarks/phishing-link-checker", "/compare/phishing-link-checkers", "/website-security-checklist", "/blog/browser-extension-security-assessment", "/blog/reconcile-windows-software-inventories"]) {
+  for (const path of ["/mypentest", "/phishing-detector", "/endpointradar", "/myrecon", "/free-tools", "/wifi-device-checker", "/endpointradar/scan", "/suspicious-command-checker", "/small-business-cybersecurity-tools", "/benchmarks/phishing-link-checker", "/compare/phishing-link-checkers", "/website-security-checklist", "/blog/browser-extension-security-assessment", "/blog/reconcile-windows-software-inventories"]) {
     assert(aiDirectoryUrls.has(`${SITE_URL}${path}`), `Missing AI directory link to ${path}`);
   }
   const feedPath = "/resources/atom.xml";

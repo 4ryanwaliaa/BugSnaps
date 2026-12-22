@@ -75,6 +75,8 @@ const names = new Map<string, string>([
   ["/endpointradar", "EndpointRadar (EDR): Windows EDR Telemetry & Posture"],
   ["/phishing-detector", "PhishLens: Free Phishing Link Assessment"],
   ["/small-business-cybersecurity-tools", "Small business cybersecurity tools and US cost calculator"],
+  ["/endpointradar/scan", "Is something hiding on my PC? Free Windows PC check"],
+  ["/suspicious-command-checker", "Suspicious Command Checker"],
   ["/wifi-device-checker", "Who is on my Wi-Fi? Free device checker"],
   ["/free-tools", "Free Cybersecurity Tools Online"],
   ["/free-website-security-check", "Free Website Security Check"],

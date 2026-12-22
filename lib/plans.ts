@@ -1,3 +1,4 @@
+import { FREE_CHECKS_PER_MONTH, GUEST_CHECKS } from "@/lib/endpointradar/pc-check-limits";
 import { MYOSINT_PRICING_URL, MYOSINT_URL } from "@/lib/site";
 /*
  * Pricing and plans - the ONE place the site gets them.
@@ -605,6 +606,9 @@ export const SERVICE_PRICING = {
  * checkout at myosintapp.com; it is listed here, never bundled.
  */
 
+/** Browser PC checks: how many are free. The same numbers the checks API enforces. */
+const FREE_PC_CHECKS = `The browser PC check: ${GUEST_CHECKS} without an account, then ${FREE_CHECKS_PER_MONTH} a month with a free account`;
+
 export type ToolProductId = "mypentest" | "phishlens" | "endpointradar" | "myrecon";
 
 export type ToolBillingCadence = "free" | "monthly";
@@ -791,7 +795,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     productId: "endpointradar",
     productName: "EndpointRadar (EDR)",
     category: "Windows endpoint posture",
-    tagline: "Open-source Windows endpoint scanner, plus a managed workspace (beta) where your enrolled devices upload their scans.",
+    tagline: "Check a Windows PC in your browser. The paid plan has no limit on checks and adds a managed workspace (beta) for several PCs.",
     isFlagship: false,
     soldHere: true,
     productHref: "/endpointradar",
@@ -802,11 +806,12 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     inrPaise: 39_900,
     usdCents: 399,
     freeTierSummary:
-      "The open-source Windows scanner and the in-browser workspace are free: import scan files and compare them locally.",
+      "The browser PC check is free a few times a month. The open-source scanner and the workspace for its files are free too.",
     trialDays: TOOL_TRIAL_DAYS,
     trialHeadline: "7-day EndpointRadar Managed free trial",
-    trialSummary: "Enrol devices that upload their scans to a shared workspace, with alerts and teammates. Automatic scheduled scans are still in beta.",
+    trialSummary: "Unlimited PC checks in your browser, plus a shared workspace your enrolled devices upload scans to. Automatic scheduled scans are still in beta.",
     features: [
+      "PC check in your browser: free every month, unlimited on the paid plan",
       "Open-source Windows scanner and free local workspace",
       "Managed workspace (beta): enrolled devices upload scans to it",
       "Posture alerts, retest requests and review snapshots",
@@ -815,20 +820,22 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     tiers: [
       {
         id: "endpointradar-free",
-        name: "Open source & local workspace",
+        name: "Free PC check & open source",
         cadence: "free",
-        cadenceLabel: "Free · open source",
+        cadenceLabel: "Free · no card",
         inrPaise: 0,
         usdCents: 0,
         trialDays: 0,
-        trialScope: "Run the scanner yourself and import results into the in-browser workspace.",
+        trialScope: "Check a Windows PC in your browser a few times a month, or run the open-source scanner yourself.",
         features: [
+          FREE_PC_CHECKS,
+          "Suspicious command checker, with no limit",
           "Open-source Windows scanner",
           "In-browser workspace for imported scan files",
           "Compare a device's scans side by side",
         ],
-        ctaLabel: "Open free workspace",
-        ctaHref: "/endpointradar/app",
+        ctaLabel: "Check my PC free",
+        ctaHref: "/endpointradar/scan",
       },
       {
         id: "endpointradar-managed",
@@ -841,9 +848,10 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
         yearlyInrPaise: 299_900,
         yearlyUsdCents: 2_999,
         trialDays: TOOL_TRIAL_DAYS,
-        trialScope: "7-day free trial of the managed workspace, monthly or yearly.",
+        trialScope: "7-day free trial of unlimited PC checks and the managed workspace, monthly or yearly.",
         highlight: true,
         features: [
+          "Unlimited PC checks in your browser",
           "Enrol up to 20 devices per workspace; they upload their scans to it",
           "Posture-change alerts and retest requests (scheduled scans are in beta)",
           "Invite teammates as admins or viewers",

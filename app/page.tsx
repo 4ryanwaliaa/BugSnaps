@@ -60,7 +60,7 @@ export default function Home() {
             <div className="suite-paths">
               <p id="other-checks">Or check something else</p>
               <ul aria-labelledby="other-checks">
-                <li><Link href="/endpointradar#check-my-pc"><Laptop size={16} aria-hidden="true"/> My Windows PC</Link></li>
+                <li><a href="/endpointradar/scan"><Laptop size={16} aria-hidden="true"/> My Windows PC</a></li>
                 <li><Link href="/phishing-detector"><Link2 size={16} aria-hidden="true"/> A suspicious link</Link></li>
                 <li><Link href="/email-breach-check"><Mail size={16} aria-hidden="true"/> My email</Link></li>
                 <li><Link href="/wifi-device-checker"><Wifi size={16} aria-hidden="true"/> My Wi-Fi</Link></li>

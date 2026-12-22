@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 16, 2026">
+    <LegalPage title="Privacy Policy" updated="December 22, 2026">
       <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>
@@ -110,6 +110,13 @@ export default function PrivacyPage() {
       <section>
         <h2>EndpointRadar</h2>
         <p className="mt-3">
+          The browser PC check and the suspicious command checker read what you paste in the current browser tab. Neither
+          sends it to us. To count free PC checks, the page sends a random number for each check and, if you are signed in,
+          your sign-in token. We keep the number of checks per account per month under a one-way code made from your account
+          ID, and daily totals that name nobody. Without an account, a cookie on the EndpointRadar pages remembers for 30 days
+          that the free check was used, and our server briefly holds your IP address in memory to limit repeated use.
+        </p>
+        <p className="mt-3">
           The local import workspace reads files in the current browser tab. The optional managed workspace
           uses Firebase sign-in and stores client workspace names, membership and invitation email addresses,
           device names, reporting schedules, security posture evidence, findings and timestamps. The Windows
@@ -149,7 +156,7 @@ export default function PrivacyPage() {
         <h2>Browser storage and cookies</h2>
         <p className="mt-3">
           Essential browser storage supports MyPentest sign-in, payment verification after a page reload, a domain you
-          have started but not finished verifying (kept in your browser for up to 14 days), and your cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
+          have started but not finished verifying (kept in your browser for up to 14 days), the count of EndpointRadar PC checks used without an account, and your cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
           you choose “Allow all” and uses first-party analytics cookies to help us understand visits to our public pages.
           When you click a priced subscription link, we count the product and displayed currency. This click does not indicate a purchase.
           We do not use Google Signals. Advertising cookies are described under Advertising below.

@@ -137,6 +137,7 @@ function fixture({ uid = "alice", providers = true, paypalEnabled = true, paymen
   }
   load("lib/mypentest/types.ts", "@/lib/mypentest/types");
   load("lib/site.ts", "@/lib/site");
+  load("lib/endpointradar/pc-check-limits.ts", "@/lib/endpointradar/pc-check-limits");
   const plans = load("lib/plans.ts", "@/lib/plans");
   const apiModule = load("lib/mypentest/api.ts", "@/lib/mypentest/api");
   const Billing = load("components/mypentest/app/billing.tsx").Billing;

@@ -153,6 +153,27 @@ export async function consumeRedirectResult(): Promise<void> {
   await getRedirectResult(auth);
 }
 
+/** Sends the confirmation link again to the signed-in address. */
+export async function resendVerification(): Promise<void> {
+  const user = await currentUser();
+  if (!user) return;
+  const { sendEmailVerification } = await import("firebase/auth");
+  await sendEmailVerification(user);
+}
+
+/**
+ * Whether the signed-in address is confirmed now. The confirmation happens in
+ * another tab, so the account is read again and the token (which carries the
+ * same fact to our API) is replaced.
+ */
+export async function checkVerified(): Promise<boolean> {
+  const user = await currentUser();
+  if (!user) return false;
+  await user.reload();
+  if (user.emailVerified) await user.getIdToken(true);
+  return user.emailVerified;
+}
+
 export async function resetPassword(email: string): Promise<void> {
   const auth = await loadAuth();
   const { sendPasswordResetEmail } = await import("firebase/auth");
@@ -163,6 +184,17 @@ export async function signOutUser(): Promise<void> {
   const auth = await loadAuth();
   const { signOut } = await import("firebase/auth");
   await signOut(auth);
+}
+
+/**
+ * The form to offer after a failed attempt. Someone who types a new email into
+ * "Sign in" is told it is incorrect, with no hint that they need an account.
+ * Offered for any wrong email or password, so it reveals nothing.
+ */
+export function otherWayIn(error: unknown): "signin" | "signup" | undefined {
+  const code = (error as { code?: string } | null)?.code ?? "";
+  if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(code)) return "signup";
+  return code === "auth/email-already-in-use" ? "signin" : undefined;
 }
 
 /**
@@ -179,7 +211,7 @@ export function friendlyError(error: unknown): string {
     "auth/invalid-email": "That doesn't look like an email address.",
     "auth/missing-password": "Enter your password.",
     "auth/weak-password": "Use at least 8 characters for your password.",
-    "auth/email-already-in-use": "That email already has an account. Sign in instead.",
+    "auth/email-already-in-use": "That email already has an account.",
     "auth/too-many-requests": "Too many attempts. Wait a minute and try again.",
     "auth/user-disabled": "This account has been disabled.",
     "auth/network-request-failed": "Couldn't reach the sign-in service. Check your connection.",

@@ -15,17 +15,34 @@ import {
   UserRoundSearch,
 } from "lucide-react";
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { FREE_CHECKS_PER_MONTH } from "@/lib/endpointradar/pc-check-limits";
 import { newAssessmentUrl, routes } from "@/lib/mypentest";
 import { collectionPageJsonLd, faqJsonLd, pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Free Cybersecurity Tools Online - Instant Checks",
   description:
-    "Run free cybersecurity tools online with no sign-up: Wi-Fi devices, website security, headers, SSL certificates, SPF & DMARC, phishing links, and breach checks.",
+    "Run free cybersecurity tools online: check your Windows PC, a suspicious command, Wi-Fi devices, website security, SSL, SPF & DMARC, phishing links and breaches.",
   path: "/free-tools",
 });
 
 const INSTANT_TOOLS = [
+  {
+    name: "Windows PC Check",
+    href: "/endpointradar/scan",
+    badge: "Windows · 1st check free",
+    icon: Laptop,
+    summary: `See what is running on your PC, what starts with Windows and what is open to your network. Run one line and paste the result. One check without an account, then ${FREE_CHECKS_PER_MONTH} a month with a free one.`,
+    whatItChecks: "Running programs, open ports, startup items, antivirus and firewall. Read in your browser, never uploaded.",
+  },
+  {
+    name: "Suspicious Command Checker",
+    href: "/suspicious-command-checker",
+    badge: "Browser-local · Free",
+    icon: Terminal,
+    summary: "Told to press Windows+R and paste something? Paste it here first and read what it would do, in plain words.",
+    whatItChecks: "Hidden windows, scrambled text, downloads that run straight away and fake “prove you’re human” tricks.",
+  },
   {
     name: "Wi-Fi Device Checker",
     href: "/wifi-device-checker",
@@ -129,7 +146,7 @@ const FAQS = [
   {
     question: "Do these free cybersecurity tools require an account or credit card?",
     answer:
-      "No. All seven instant checks—Wi-Fi Device Checker, Website Security Check, Security Headers Checker, SSL Certificate Checker, SPF & DMARC Checker, PhishLens, and Email Breach Check—run immediately with no sign-up and no credit card.",
+      "No. All nine checks work right away with no credit card. Eight need no account at all: Suspicious Command Checker, Wi-Fi Device Checker, Website Security Check, Security Headers Checker, SSL Certificate Checker, SPF & DMARC Checker, PhishLens and Email Breach Check. The Windows PC Check works once without an account, and a free account adds 3 checks a month.",
   },
   {
     question: "Are the instant checks safe to run on production websites?",
@@ -161,7 +178,7 @@ export default function FreeToolsHubPage() {
         data={collectionPageJsonLd({
           name: "Free Cybersecurity Tools Online",
           description:
-            "Run free cybersecurity tools online with no sign-up: Wi-Fi devices, website security, headers, SSL certificates, SPF & DMARC, phishing links, and breach checks.",
+            "Run free cybersecurity tools online: check your Windows PC, a suspicious command, Wi-Fi devices, website security, SSL, SPF & DMARC, phishing links and breaches.",
           path: "/free-tools",
           items: collectionItems,
         })}
@@ -194,7 +211,7 @@ export default function FreeToolsHubPage() {
       <Section labelledBy="instant-tools-title">
         <SectionTitle
           id="instant-tools-title"
-          eyebrow="7 instant tools · no sign-up"
+          eyebrow="9 free tools · no card"
           title="Diagnostic and defensive tools you can run right now."
           lead="Each tool focuses on one practical security task using passive lookups or browser-local inspection, then shows you exactly what to fix."
         />

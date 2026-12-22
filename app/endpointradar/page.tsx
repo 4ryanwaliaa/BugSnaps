@@ -11,6 +11,7 @@ import { PcCheckSteps } from "@/components/endpointradar/pc-check-steps";
 import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ProductPricingStrip } from "@/components/pricing";
+import { FREE_CHECKS_PER_MONTH, GUEST_CHECKS } from "@/lib/endpointradar/pc-check-limits";
 import { TOOL_PRICING_PLANS } from "@/lib/plans";
 import { visitorRegion } from "@/lib/region";
 import { ORG_ID, absoluteUrl, faqJsonLd, howToJsonLd, pageMetadata, productJsonLd } from "@/lib/site";
@@ -76,7 +77,11 @@ const endpointRadarJsonLd = {
 
 const faqs = [
   {
-    question: "Is the PC check safe to run?",
+    question: "How many PC checks are free?",
+    answer: `The PC check in your browser works ${GUEST_CHECKS === 1 ? "once" : `${GUEST_CHECKS} times`} without an account and ${FREE_CHECKS_PER_MONTH} times a month with a free one. EndpointRadar Managed has no limit. The settings check, the command checker, the Wi-Fi checker and the open-source scanner are free with no limit.`,
+  },
+  {
+    question: "Is the settings check safe to run?",
     answer: "It is one PowerShell file you can read before you run it. It reads Windows settings, saves a result file on your Desktop, and makes no changes and no network requests. It does not need administrator rights.",
   },
   {
@@ -143,9 +148,9 @@ export default async function EndpointRadarPage({
           <div>
             <p className="suite-kicker">EndpointRadar · Windows EDR</p>
             <h1>Know your PC.<br/><span>Know your Wi-Fi.</span></h1>
-            <p className="suite-sub">See if your Windows PC is set up safely and which devices are on your Wi-Fi. Free, no account, and you get steps to fix what’s wrong.</p>
+            <p className="suite-sub">See what’s running on your Windows PC and which devices are on your Wi-Fi. Start free, without an account, and get steps to fix what’s wrong.</p>
             <div className="suite-actions">
-              <a href="#check-my-pc"><Laptop size={18}/> Check my PC</a>
+              <a href="/endpointradar/scan"><Laptop size={18}/> Check my PC</a>
               <Link href="/wifi-device-checker"><Wifi size={18}/> Check my Wi-Fi</Link>
             </div>
             <div className="suite-trust">
@@ -156,10 +161,24 @@ export default async function EndpointRadarPage({
           <RadarDemo/>
         </div>
       </section>
-      <Section id="check-my-pc" labelledBy="check-my-pc-title">
+      <Section labelledBy="pick-a-check">
+        <h2 id="pick-a-check" className="text-3xl font-semibold tracking-tight sm:text-4xl">What do you want to check?</h2>
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {[
+            ["/endpointradar/scan","Something feels wrong","See what’s running, what starts with Windows and what’s open to your network. Paste one line, no install.",`In your browser · ${GUEST_CHECKS} check without an account, then ${FREE_CHECKS_PER_MONTH} a month free`],
+            ["/suspicious-command-checker","I was told to paste a command","Fake “prove you’re human” pages do this. Check the command before you run it.","Free, no limit · works on a phone"],
+            ["#check-my-pc","Is my PC set up safely?","Look at antivirus, firewall, updates, drive encryption and Remote Desktop.","Free, no limit · one small download"],
+          ].map(([href,title,body,cost])=><a key={href} href={href} className="group flex flex-col rounded-2xl border border-white/10 bg-[#0a141d] p-6 transition-colors hover:border-teal-300/60">
+            <h3 className="flex items-start justify-between gap-3 text-lg font-semibold">{title}<ArrowRight size={18} aria-hidden="true" className="mt-1 flex-none text-teal-200 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"/></h3>
+            <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-300">{body}</p>
+            <p className="mt-5 text-sm text-teal-200">{cost}</p>
+          </a>)}
+        </div>
+      </Section>
+      <Section id="check-my-pc" labelledBy="check-my-pc-title" className="border-t border-white/[0.07]">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <h2 id="check-my-pc-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Check your PC in three steps</h2>
+            <h2 id="check-my-pc-title" className="text-3xl font-semibold tracking-tight sm:text-4xl">Check your PC’s settings</h2>
             <p className="mt-4 leading-relaxed text-muted">It looks at antivirus, firewall, updates, drive encryption, permission prompts and Remote Desktop. Then it tells you what to change and where to click.</p>
             <p className="mt-4 text-sm leading-relaxed text-muted-2">It’s a one-time look at your settings. It doesn’t search for viruses or watch your PC.</p>
             <a href="/endpointradar/app?example=1" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-300 hover:underline">See an example result first <ArrowRight size={16} aria-hidden="true"/></a>
@@ -237,8 +256,8 @@ export default async function EndpointRadarPage({
         <SectionTitle
           id="endpointradar-pricing-title"
           eyebrow="Pricing & 7-day trial"
-          title="Free local tools and an optional Managed plan."
-          lead="The Wi-Fi checker, Apache-2.0 Python collector and local browser workspace are free. EndpointRadar Managed (beta) adds a shared workspace for enrolled devices after a 7-day free trial."
+          title="Free checks, and a plan with no limit."
+          lead="Start free. EndpointRadar Managed takes the limit off PC checks and adds a shared workspace (beta) for several PCs. The first 7 days are free."
           className="mb-8"
         />
         <ProductPricingStrip productId="endpointradar" region={region} allowRegionToggle={true} headingLevel="h3" />

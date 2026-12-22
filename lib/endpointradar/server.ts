@@ -56,6 +56,13 @@ export async function user(request: Request) {
   try { const identity = await auth.verifyIdToken(token(request), true); if (!identity.email || !identity.email_verified) throw new HttpError(403, "Verify your email before using managed workspaces."); return identity; }
   catch(e) { if (e instanceof HttpError) throw e; throw new HttpError(401, "Sign in again."); }
 }
+/** Any signed-in account, or null when nobody is signed in. Free tools don't need a verified email. */
+export async function optionalUser(request: Request): Promise<string | null> {
+  if (!request.headers.get("authorization")) return null;
+  const {auth} = server();
+  const bearer = token(request);
+  try { return (await auth.verifyIdToken(bearer, true)).uid; } catch { throw new HttpError(401, "Sign in again."); }
+}
 export const digest = (secret: string) => createHash("sha256").update(secret).digest("hex");
 export function secretMatches(secret: string, hash: string) {
   if (!/^[a-f0-9]{64}$/.test(hash)) return false;
@@ -74,7 +81,7 @@ export async function requirePlan(firebaseUid: string, request?: Request) {
   if (request && await askEngineToRefresh(firebaseUid, request) && await entitled(firebaseUid)) return;
   throw new HttpError(402, PLAN_REQUIRED);
 }
-async function askEngineToRefresh(owner: string, request: Request) {
+export async function askEngineToRefresh(owner: string, request: Request) {
   const engine = process.env.MYPENTEST_ENGINE_URL?.trim(); const authorization = request.headers.get("authorization");
   if (!engine || !authorization) return false;
   try {

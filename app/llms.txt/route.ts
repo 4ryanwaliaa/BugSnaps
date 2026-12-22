@@ -1,3 +1,4 @@
+import { FREE_CHECKS_PER_MONTH, GUEST_CHECKS } from "@/lib/endpointradar/pc-check-limits";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -10,7 +11,9 @@ export function GET() {
     "> BugSnaps builds automated web & API pentesting (MyPentest), phishing link inspection (PhishLens), open-source EndpointRadar (EDR), OSINT research (MyOSINT), and practical security guides.",
     "",
     "## Security tools & open source",
-    `- [Free cybersecurity tools online](${absoluteUrl("/free-tools")}): Hub of 7 free no-sign-up defensive checks (Wi-Fi devices, website security, HTTP headers, SSL certificates, SPF & DMARC, phishing links, email breach exposure).`,
+    `- [Free cybersecurity tools online](${absoluteUrl("/free-tools")}): Hub of 9 free defensive checks (Windows PCs, suspicious commands, Wi-Fi devices, website security, HTTP headers, SSL certificates, SPF & DMARC, phishing links, email breach exposure).`,
+    `- [Windows PC check in the browser](${absoluteUrl("/endpointradar/scan")}): Run one read-only PowerShell line and paste the result to review running programs, open ports, startup items, antivirus and firewall. The result is read in the browser and never uploaded. ${GUEST_CHECKS} check without an account, ${FREE_CHECKS_PER_MONTH} a month with a free account.`,
+    `- [Suspicious command checker](${absoluteUrl("/suspicious-command-checker")}): Paste a command a website or caller told you to run (ClickFix, fake CAPTCHA) and read in plain words what it would do. Free, no account.`,
     `- [Wi-Fi device checker](${absoluteUrl("/wifi-device-checker")}): Compare router client lists or Windows neighbor records in a browser with no account.`,
     `- [Small business cybersecurity tools](${absoluteUrl("/small-business-cybersecurity-tools")}): Free checklist and USD monthly cost calculator for US teams.`,
     `- [MyPentest automated penetration testing](${absoluteUrl("/mypentest")}): Flagship automated web and API penetration testing with DNS verification, 56 checks, and CVSS-scored evidence.`,

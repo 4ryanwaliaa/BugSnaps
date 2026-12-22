@@ -37,7 +37,7 @@ const adsense = {
   img: ["https:"],
 };
 
-function csp(extra: { script?: string[]; style?: string[]; connect?: string[]; frame?: string[]; img?: string[] } = {}) {
+function csp(extra: { script?: string[]; style?: string[]; connect?: string[]; frame?: string[]; img?: string[]; form?: string[] } = {}) {
   return [
     "default-src 'self'",
     // 'unsafe-inline' for script/style is required by Next.js App Router
@@ -57,7 +57,7 @@ function csp(extra: { script?: string[]; style?: string[]; connect?: string[]; f
     ["frame-src https://www.youtube-nocookie.com", ...(extra.frame ?? [])].join(" "),
     "frame-ancestors 'none'",
     "base-uri 'self'",
-    "form-action 'self'",
+    ["form-action 'self'", ...(extra.form ?? [])].join(" "),
     "upgrade-insecure-requests",
   ].join("; ");
 }
@@ -122,6 +122,8 @@ const razorpay = {
   connect: ["https://api.razorpay.com", "https://lumberjack.razorpay.com"],
   frame: ["https://api.razorpay.com", "https://checkout.razorpay.com"],
   img: ["https://cdn.razorpay.com"],
+  // Where pop-ups aren't available (some in-app browsers), checkout continues by submitting a form.
+  form: ["https://api.razorpay.com"],
 };
 
 // The official JS SDK opens the buyer's PayPal approval window. Secrets and
@@ -137,24 +139,28 @@ const mypentestHeaders = [
       connect: [...firebase.connect, ...razorpay.connect, ...paypalOrigins],
       frame: [...firebase.frame, ...razorpay.frame, ...paypalOrigins],
       img: [...razorpay.img, ...paypalOrigins],
+      form: razorpay.form,
     }),
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "Permissions-Policy", value: permissionsPolicy('(self "https://api.razorpay.com")') },
 ];
 
-// Tool subscriptions redirect to PayPal and load Razorpay checkout in-page.
-const subscriptionHeaders = [
+// Sign-in and Razorpay checkout in the page (PayPal is a redirect).
+const checkoutHeaders = [
   { key: "Content-Security-Policy", value: csp({
     script: [...firebase.script, ...razorpay.script],
     connect: [...firebase.connect, ...razorpay.connect],
     frame: [...firebase.frame, ...razorpay.frame],
     img: razorpay.img,
+    form: razorpay.form,
   }) },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "Permissions-Policy", value: permissionsPolicy('(self "https://api.razorpay.com")') },
-  { key: "X-Robots-Tag", value: "noindex, nofollow" },
 ];
+const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
+// Signed-in tool pages are never indexed.
+const subscriptionHeaders = [...checkoutHeaders, noindex];
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -172,6 +178,8 @@ const nextConfig: NextConfig = {
       { source: "/contact", headers: [{ key: "Content-Security-Policy", value: csp({ ...adsense, frame: [...adsense.frame, "https://www.openstreetmap.org"] }) }] },
       { source: "/endpointradar/app", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/endpointradar/managed", headers: subscriptionHeaders },
+      // A public page that people also sign in and start a trial on. Links to it are full page loads.
+      { source: "/endpointradar/scan", headers: checkoutHeaders },
       { source: "/endpointradar/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       // Team pages need Firebase on the initial document; navigation into them
       // must use a full page load so the correct CSP is applied.
@@ -182,7 +190,7 @@ const nextConfig: NextConfig = {
       // are full page loads so this policy applies. (Pwned Passwords is in the
       // base connect-src: the password check must work after client-side
       // navigation, which keeps the previous page's policy.)
-      { source: "/email-breach-check/report", headers: [{ key: "Content-Security-Policy", value: csp({ script: [...firebase.script, ...razorpay.script], connect: [...firebase.connect, ...razorpay.connect], frame: [...firebase.frame, ...razorpay.frame], img: razorpay.img }) }, { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" }, { key: "Permissions-Policy", value: permissionsPolicy('(self "https://api.razorpay.com")') }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/email-breach-check/report", headers: subscriptionHeaders },
       { source: "/email-breach-check/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/mypentest/app", headers: mypentestHeaders },
       { source: "/mypentest/app/:path*", headers: mypentestHeaders },

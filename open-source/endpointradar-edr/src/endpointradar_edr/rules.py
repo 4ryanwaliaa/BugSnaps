@@ -73,7 +73,7 @@ PROCESS_RULES: Tuple[Tuple[EdrRule, re.Pattern, Optional[re.Pattern]], ...] = (
         ),
         re.compile(r"(?:^|[\\/])(?:powershell|pwsh)(?:\.exe)?$", re.IGNORECASE),
         re.compile(
-            r"(?:^|\s)(?:-enc(?:odedcommand)?\b|-ec\b|-e\s+[A-Za-z0-9+/=]{8,}|-w(?:indowstyle)?[\s=]+hidden\b|-nop(?:rofile)?\s+.*?(?:-ec\b|-enc|iex|downloadstring|frombase64string))",
+            r"(?:^|\s)(?:-enc(?:odedcommand)?\b|-ec\b|-e\s+[A-Za-z0-9+/=]{8,}|-w(?:indowstyle)?[\s=]+hidden\b|-nop(?:rofile)?\s+.*?(?:-ec\b|-enc(?!oding)|iex|downloadstring|frombase64string))",
             re.IGNORECASE,
         ),
     ),
@@ -293,7 +293,7 @@ SUSPICIOUS_PERSISTENCE_PATH_RE = re.compile(
     re.IGNORECASE,
 )
 SUSPICIOUS_PERSISTENCE_CMD_RE = re.compile(
-    r"(?:powershell[^\n]*(?:-enc|-w\s+hidden|downloadstring|iex)|mshta\b|wscript\b|cscript\b|rundll32[^\n]*javascript:|(?:curl|wget)\s+[^\n]*\|\s*(?:sh|bash))",
+    r"(?:powershell[^\n]*(?:-enc(?!oding)|-w\s+hidden|downloadstring|iex)|mshta\b|wscript\b|cscript\b|rundll32[^\n]*javascript:|(?:curl|wget)\s+[^\n]*\|\s*(?:sh|bash))",
     re.IGNORECASE,
 )
 

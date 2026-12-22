@@ -1,0 +1,65 @@
+.er-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid #ffffff26;
+  background: #ffffff0d;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: #f1f7fa;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.12s ease;
+}
+.er-button:hover {
+  background: #ffffff1a;
+}
+.er-button:active {
+  transform: scale(0.98);
+}
+.er-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.er-button-main {
+  border-color: #91ffeb;
+  background: #62f1d1;
+  color: #051a20;
+}
+.er-button-main:hover {
+  background: #8bf7df;
+}
+.er-page kbd {
+  border: 1px solid #ffffff2e;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: #ffffff0f;
+  padding: 1px 6px;
+  font: 500 12px var(--font-mono), monospace;
+  color: #f1f7fa;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .er-rise {
+    animation: er-rise 0.38s ease-out both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .er-button {
+    transition: none;
+  }
+  .er-button:active {
+    transform: none;
+  }
+}
+@keyframes er-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

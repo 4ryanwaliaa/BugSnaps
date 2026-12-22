@@ -27,6 +27,19 @@ node node_modules/next/dist/bin/next dev -p 3018
 
 Then run `node scripts/check-endpointradar-managed.cjs`. Emulator data persists for that emulator session; start with fresh emulator state if capacity limits are hit. The test creates temporary accounts and workspace records in the emulator only. The `ENDPOINTRADAR_ALLOW_EMULATOR` bypass is ignored by production builds.
 
+## Browser PC check
+
+`/endpointradar/scan` reads a pasted snapshot in the visitor's tab. The snapshot is never uploaded; `/endpointradar/api/checks` only counts checks. The limits are in `lib/endpointradar/pc-check-limits.ts` and every page reads them from there.
+
+- Without an account: a cookie, plus a daily ceiling per network held in memory.
+- Free account: `endpointRadar/browserChecks/{hashed account}/{YYYY-MM}`. A confirmed email is not required.
+- EndpointRadar Managed (trial included): no limit, nothing counted against the account.
+- `endpointRadar/browserStats/{YYYY-MM-DD}` holds daily totals per outcome (`guest`, `free`, `paid`, `sign_in`, `upgrade`) and names nobody. `upgrade` against `paid` shows whether the limit leads to trials.
+
+Someone who edits the page can skip the count. Enforcing it on the server would mean uploading process lists, whose command lines can contain passwords.
+
+The detection rules in `lib/endpointradar/detections.ts` mirror the Python scanner's. `node scripts/check-endpointradar-browser.cjs` compares the two, so change both together. `node scripts/check-endpointradar-checks.cjs` tests the limits against the emulators above.
+
 ## Production setup
 
 The project pins Node 22 and Firebase Admin 13.10.0. The newer SDK's ESM dependency failed under Vercel's runtime loader even after a successful build; CI explicitly checks server imports with `require(ESM)` disabled. Dashboard entry links load a new document so Firebase receives the managed page's CSP.

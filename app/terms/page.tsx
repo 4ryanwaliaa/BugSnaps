@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="September 2026">
+    <LegalPage title="Terms of Service" updated="December 22, 2026">
       <Breadcrumbs items={[{ name: "Terms of Service", path: "/terms" }]} />
       <section>
         <h2>Agreement</h2>
@@ -40,6 +40,16 @@ export default function TermsPage() {
           <a href="/refund-policy">refund and cancellation policy</a>. MyPentest runs non-destructive checks, but no
           automated tool finds every vulnerability; results are provided as-is and do not replace a manual penetration
           test. Run assessments against staging environments where you can.
+        </p>
+      </section>
+      <section>
+        <h2>EndpointRadar Managed and PhishLens Team</h2>
+        <p className="mt-3">
+          These are separate subscriptions with the prices and inclusions shown on the pricing page, billed through Razorpay
+          (in ₹, India) or PayPal (in US$). After a 7-day free trial each renews automatically every month, or every year on
+          EndpointRadar&apos;s yearly plan, until you cancel. Free tools and free usage limits are described on each
+          tool&apos;s page. Results are provided as-is: a check that finds nothing does not prove that a computer or a link
+          is safe.
         </p>
       </section>
       <section>

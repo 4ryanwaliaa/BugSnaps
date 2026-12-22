@@ -1,18 +1,11 @@
 import Link from "@/components/site/content-link";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { type Region, type ToolProductId, listToolPricing } from "@/lib/plans";
+import { needsFullPageLoad } from "@/lib/document-routes";
 import { cn } from "@/lib/utils";
 import { TrialCtaButton } from "./trial-cta";
 
-function isFullPageNavHref(href: string): boolean {
-  return (
-    /^https?:\/\//.test(href) ||
-    href.startsWith("/mypentest/app") ||
-    href.startsWith("/endpointradar/app") ||
-    href.startsWith("/endpointradar/managed") ||
-    href.startsWith("/phishing-detector/team")
-  );
-}
+const isFullPageNavHref = (href: string) => /^https?:\/\//.test(href) || needsFullPageLoad(href);
 
 export function PerToolPricingGrid({
   region = "intl",
@@ -118,6 +111,13 @@ export function PerToolPricingGrid({
                     </div>
                     <p className="mt-1.5 text-xl font-semibold text-foreground">{freeTier.formattedPrice}</p>
                     <p className="mt-1 text-xs leading-relaxed text-muted">{freeTier.trialScope}</p>
+                    <Link
+                      href={freeTier.ctaHref}
+                      className="group mt-2 inline-flex min-h-8 items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                    >
+                      {freeTier.ctaLabel}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                    </Link>
                   </div>
                 )}
 

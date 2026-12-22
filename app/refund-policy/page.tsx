@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Refund and Cancellation Policy" updated="November 2026">
+    <LegalPage title="Refund and Cancellation Policy" updated="December 22, 2026">
       <Breadcrumbs items={[{ name: "Refund Policy", path: "/refund-policy" }]} />
       <section>
         <h2>The short version</h2>
@@ -33,6 +33,12 @@ export default function RefundPolicyPage() {
             mandate.
           </li>
           <li>
+            <strong>EndpointRadar Managed</strong>: ₹399 or US$3.99 a month, or ₹2,999 or US$29.99 a year.{" "}
+            <strong>PhishLens Team</strong>: ₹99 or US$0.99 a month. Each is its own subscription with its own 7-day free
+            trial, once per account. The first charge is taken automatically on day 7, then every month (or year) until
+            you cancel.
+          </li>
+          <li>
             <strong>Earlier purchases</strong>: scan packs (Plus, Operator) and report unlocks are no longer sold. Scans
             left from a pack you bought stay on your account until you use them.
           </li>
@@ -46,6 +52,11 @@ export default function RefundPolicyPage() {
           until the trial ends. If you cancel after a monthly payment, you keep that month&apos;s scans until the end of
           the month you paid for; that month is not refunded unless one of the cases below applies. You can also cancel
           the mandate from your UPI app or your PayPal account. Unused monthly scans don&apos;t carry over.
+        </p>
+        <p className="mt-3">
+          Cancel EndpointRadar Managed on the EndpointRadar managed page and PhishLens Team on the PhishLens team page. The
+          same rules apply: cancel during the trial and you are never charged; cancel after a payment and you keep access
+          until the end of the period you paid for.
         </p>
       </section>
       <section>

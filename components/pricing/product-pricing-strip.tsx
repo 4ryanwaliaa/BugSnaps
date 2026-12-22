@@ -9,18 +9,11 @@ import {
   type ToolProductId,
   getProductPricing,
 } from "@/lib/plans";
+import { needsFullPageLoad } from "@/lib/document-routes";
 import { cn } from "@/lib/utils";
 import { TrialCtaButton } from "./trial-cta";
 
-function isFullPageNavHref(href: string): boolean {
-  return (
-    /^https?:\/\//.test(href) ||
-    href.startsWith("/mypentest/app") ||
-    href.startsWith("/endpointradar/app") ||
-    href.startsWith("/endpointradar/managed") ||
-    href.startsWith("/phishing-detector/team")
-  );
-}
+const isFullPageNavHref = (href: string) => /^https?:\/\//.test(href) || needsFullPageLoad(href);
 
 export function ProductPricingStrip({
   productId,
@@ -44,6 +37,9 @@ export function ProductPricingStrip({
     setOverrideRegion(null);
   }
   const activeRegion = overrideRegion ?? region;
+  // Only a currency the visitor picked goes along to the checkout; otherwise it
+  // works out where they are. Cached pages show US$ to everyone.
+  const regionQuery = overrideRegion ? `?region=${overrideRegion}` : "";
   const tool = getProductPricing(productId, activeRegion);
   const HeadingTag = headingLevel;
 
@@ -148,14 +144,15 @@ export function ProductPricingStrip({
             <div className="mt-4 pt-3">
               {isFullPageNavHref(tier.ctaHref) ? (
                 <a
-                  href={tier.cadence !== "free" && tool.soldHere ? tier.ctaHref + "?region=" + activeRegion : tier.ctaHref}
+                  data-display-region={activeRegion}
+                  href={tier.cadence !== "free" && tool.soldHere ? tier.ctaHref + regionQuery : tier.ctaHref}
                   className="inline-flex h-10 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-4 text-xs font-medium text-foreground transition-colors hover:border-white/25"
                 >
                   {tier.ctaLabel}
                 </a>
               ) : (
                 <Link
-                  href={tier.cadence !== "free" && tool.soldHere ? tier.ctaHref + "?region=" + activeRegion : tier.ctaHref}
+                  href={tier.cadence !== "free" && tool.soldHere ? tier.ctaHref + regionQuery : tier.ctaHref}
                   className="inline-flex h-10 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-4 text-xs font-medium text-foreground transition-colors hover:border-white/25"
                 >
                   {tier.ctaLabel}
@@ -168,9 +165,9 @@ export function ProductPricingStrip({
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
         <div className="flex flex-wrap items-center gap-3">
-          <TrialCtaButton targetId={productId} region={activeRegion} />
+          <TrialCtaButton targetId={productId} region={overrideRegion ?? undefined} displayedRegion={activeRegion} />
           <Link
-            href={"/pricing?region=" + activeRegion}
+            href={"/pricing" + regionQuery}
             className="inline-flex h-11 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm font-medium text-foreground transition-colors hover:border-white/25"
           >
             <span>Full pricing page</span>

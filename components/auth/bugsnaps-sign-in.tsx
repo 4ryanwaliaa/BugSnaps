@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import {
   friendlyError,
+  otherWayIn,
   prepareProviderSignIn,
   resetPassword,
   signInEmail,
@@ -24,21 +25,24 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function BugSnapsSignIn({
   product,
   note,
+  initialMode = "signin",
   className,
 }: {
   /** Shown as "Sign in to {product}". */
   product: string;
   /** One line under the heading, e.g. why an account is needed here. */
   note?: string;
+  /** "signup" where most visitors are new, such as the page a trial starts on. */
+  initialMode?: "signin" | "signup";
   className?: string;
 }) {
-  const [mode, setMode] = useState<Mode>("signin");
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState<null | "form" | "google" | "github">(null);
   const [providers, setProviders] = useState<"preparing" | "ready" | "failed">("preparing");
   const [attempt, setAttempt] = useState(0);
-  const [message, setMessage] = useState<{ kind: "err" | "ok"; text: string } | null>(null);
+  const [message, setMessage] = useState<{ kind: "err" | "ok"; text: string; next?: "signin" | "signup" } | null>(null);
 
   // Firebase's popup helper must be loaded before the click, or the first popup is blocked.
   useEffect(() => {
@@ -88,7 +92,7 @@ export function BugSnapsSignIn({
         await signInEmail(email, password);
       }
     } catch (err) {
-      setMessage({ kind: "err", text: friendlyError(err) });
+      setMessage({ kind: "err", text: friendlyError(err), next: otherWayIn(err) });
     } finally {
       setBusy(null);
     }
@@ -118,6 +122,14 @@ export function BugSnapsSignIn({
           )}
         >
           {message.text}
+          {message.next && message.next !== mode && (
+            <>
+              {message.next === "signup" ? " New here? " : " "}
+              <button type="button" onClick={() => switchTo(message.next!)} className="font-medium underline underline-offset-2">
+                {message.next === "signup" ? "Create a free account" : "Sign in"}
+              </button>
+            </>
+          )}
         </p>
       )}
 

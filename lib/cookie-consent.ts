@@ -9,7 +9,7 @@ export const COOKIE_CONSENT_CHANGE_EVENT = "bugsnaps:cookie-consent-change";
 export const COOKIE_SETTINGS_EVENT = "bugsnaps:open-cookie-settings";
 /** Signed-in and workspace pages: never measured, never carry ads. */
 export const PRIVATE_PATH_RE =
-  /^\/(?:mypentest\/(?:app|api)|endpointradar\/(?:app|managed|api)|phishing-detector\/team)(\/|$)/;
+  /^\/(?:mypentest\/(?:app|api)|endpointradar\/(?:app|managed|api)|phishing-detector\/team|email-breach-check\/report)(\/|$)/;
 let pageChoice: CookieConsentChoice | null = null;
 
 export function readCookieConsent(): CookieConsentChoice | null {

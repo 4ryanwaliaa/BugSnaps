@@ -1,3 +1,4 @@
+import { FREE_CHECKS_PER_MONTH } from "@/lib/endpointradar/pc-check-limits";
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { Check, CreditCard, LockOpen, Mail, RotateCcw, ScanSearch, ShieldCheck, Timer } from "lucide-react";
@@ -47,7 +48,7 @@ function buildSteps(monthly: string) {
     {
       icon: Timer,
       title: "Use the paid features",
-      text: "MyPentest gives 2 scans with every finding shown. PhishLens Team opens the shared team inbox. EndpointRadar Managed opens the managed device workspace (beta).",
+      text: "MyPentest gives 2 scans with every finding shown. PhishLens Team opens the shared team inbox. EndpointRadar Managed opens unlimited PC checks and the managed device workspace (beta).",
     },
     {
       icon: LockOpen,
@@ -77,7 +78,7 @@ const PROMISES = [
   {
     icon: Timer,
     title: "Private by design",
-    text: "MyPentest scan results are deleted 24 hours after completion. The free PhishLens link checker and EndpointRadar workspace run in your browser.",
+    text: "MyPentest scan results are deleted 24 hours after completion. The free PhishLens link checker and the EndpointRadar PC check read your links and results in your browser.",
   },
 ];
 
@@ -104,7 +105,7 @@ const FAQ = [
   },
   {
     q: "What stays free?",
-    a: "A free account can run 1 MyPentest scan with no card. The PhishLens link checker and the open-source EndpointRadar scanner and local workspace are free. The paid plans add the PhishLens shared team inbox and the EndpointRadar managed device workspace.",
+    a: `A free account can run 1 MyPentest scan with no card. The PhishLens link checker and the open-source EndpointRadar scanner are free. The EndpointRadar PC check is free ${FREE_CHECKS_PER_MONTH} times a month. The paid plans add the PhishLens shared team inbox, unlimited PC checks and the EndpointRadar managed device workspace.`,
   },
   {
     q: "Is MyOSINT part of these plans?",
@@ -193,22 +194,22 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         publisher: { "@id": ORG_ID },
         offers: [
           ...offerPair(
-            "EndpointRadar open source & local workspace",
+            "EndpointRadar free PC check & open source",
             0,
             0,
-            "Open-source Windows scanner and in-browser workspace for imported scan files.",
+            "A few browser PC checks a month, the open-source Windows scanner and its local workspace.",
           ),
           ...offerPair(
             "EndpointRadar Managed (monthly)",
             ER.inrPaise,
             ER.usdCents,
-            "Per month after a 7-day free trial: managed workspace (beta) for your devices' scans.",
+            "Per month after a 7-day free trial: unlimited PC checks and the managed workspace (beta).",
           ),
           ...offerPair(
             "EndpointRadar Managed (yearly)",
             ER_TIER.yearlyInrPaise ?? 0,
             ER_TIER.yearlyUsdCents ?? 0,
-            "Per year after a 7-day free trial: managed workspace (beta) for your devices' scans.",
+            "Per year after a 7-day free trial: unlimited PC checks and the managed workspace (beta).",
           ),
         ],
       },
@@ -250,12 +251,12 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       category: "Security Software",
       sku: "bugsnaps-endpointradar",
       offers: [
-        { name: "EndpointRadar Community (USD)", price: "0.00", priceCurrency: "USD", description: "Open-source Windows scanner and in-browser workspace for imported scan files.", url: "/endpointradar/app" },
-        { name: "EndpointRadar Community (INR)", price: "0", priceCurrency: "INR", description: "Open-source Windows scanner and in-browser workspace for imported scan files.", url: "/endpointradar/app" },
-        { name: "EndpointRadar Managed Monthly (USD)", price: (ER.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: managed workspace (beta) for your devices' scans.", url: "/endpointradar/managed" },
-        { name: "EndpointRadar Managed Monthly (INR)", price: (ER.inrPaise / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: managed workspace (beta) for your devices' scans.", url: "/endpointradar/managed" },
-        { name: "EndpointRadar Managed Yearly (USD)", price: ((ER_TIER.yearlyUsdCents ?? 0) / 100).toFixed(2), priceCurrency: "USD", description: "Per year after a 7-day free trial: managed workspace (beta) for your devices' scans.", url: "/endpointradar/managed" },
-        { name: "EndpointRadar Managed Yearly (INR)", price: ((ER_TIER.yearlyInrPaise ?? 0) / 100).toFixed(0), priceCurrency: "INR", description: "Per year after a 7-day free trial: managed workspace (beta) for your devices' scans.", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Community (USD)", price: "0.00", priceCurrency: "USD", description: "A few browser PC checks a month, the open-source Windows scanner and its local workspace.", url: "/endpointradar/app" },
+        { name: "EndpointRadar Community (INR)", price: "0", priceCurrency: "INR", description: "A few browser PC checks a month, the open-source Windows scanner and its local workspace.", url: "/endpointradar/app" },
+        { name: "EndpointRadar Managed Monthly (USD)", price: (ER.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Monthly (INR)", price: (ER.inrPaise / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Yearly (USD)", price: ((ER_TIER.yearlyUsdCents ?? 0) / 100).toFixed(2), priceCurrency: "USD", description: "Per year after a 7-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Yearly (INR)", price: ((ER_TIER.yearlyInrPaise ?? 0) / 100).toFixed(0), priceCurrency: "INR", description: "Per year after a 7-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
       ],
     }),
   ];

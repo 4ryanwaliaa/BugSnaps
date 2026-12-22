@@ -151,14 +151,17 @@ export function GoogleAnalytics({ measurementId, pages, origin }: {
     function countPlanLink(event: MouseEvent) {
       if (!enabled.current || !event.isTrusted || event.defaultPrevented || !(event.target instanceof Element)) return;
       if (lastPage.current !== origin + window.location.pathname || isNoindexDocument()) return;
-      const href = event.target.closest("a")?.getAttribute("href");
-      if (!href) return;
-      const offer = /^\/(mypentest\/app\/billing|phishing-detector\/team|endpointradar\/managed)\?region=(intl|in)$/.exec(href);
-      if (!offer) return;
+      const link = event.target.closest("a");
+      const href = link?.getAttribute("href");
+      if (!link || !href) return;
+      const offer = /^\/(mypentest\/app\/billing|phishing-detector\/team|endpointradar\/managed)(?:\?region=(intl|in))?$/.exec(href);
+      // A plain link to one of these pages isn't an offer: a priced one says which currency it showed.
+      const shown = offer?.[2] ?? link.dataset.displayRegion;
+      if (!offer || (shown !== "intl" && shown !== "in")) return;
       trackEvent("plan_link_click", {
         product: offer[1] === "mypentest/app/billing" ? "mypentest" :
           offer[1] === "phishing-detector/team" ? "phishlens" : "endpointradar",
-        display_currency: offer[2] === "intl" ? "USD" : "INR",
+        display_currency: shown === "intl" ? "USD" : "INR",
       });
     }
 
