@@ -22,6 +22,11 @@ const react = {
     return [view.hooks[i].value, (value) => { view.hooks[i].value = typeof value === "function" ? value(view.hooks[i].value) : value; }];
   },
   useMemo: (fn) => fn(),
+  useRef(initial) {
+    const view = active, i = view.cursor++;
+    view.hooks[i] ??= { current: initial };
+    return view.hooks[i];
+  },
   useEffect(fn) {
     const view = active, i = view.cursor++;
     if (!view.hooks[i]) { view.hooks[i] = {}; view.effects.push(fn); }
@@ -74,6 +79,7 @@ function wizard() {
     "@/components/mypentest/app/auth": { useAuth: () => ({ status: "signed-in", user: { email: "fixture@example.test", emailVerified: true } }) },
     "@/components/mypentest/app/upgrade": { useUpgrade: () => ({ open: async () => false }) },
     "@/components/mypentest/app/ui": { Notice: marker("Notice"), Panel: marker("Panel"), inputClass: "input", buttonClass: { primary: "primary", secondary: "secondary", small: "small" } },
+    "@/components/mypentest/app/shared-host-notice": { SharedHostNotice: marker("SharedHostNotice") },
     "@/components/mypentest/app/test-accounts": { TestAccounts: marker("TestAccounts") },
     "@/lib/mypentest/api": { ApiError, scanQuota: () => null, api: {
       state: async () => ({ dns_verification: true }),

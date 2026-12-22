@@ -23,6 +23,7 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run check:guides
       - run: node scripts/check-assessments.cjs
+      - run: node scripts/check-dns-setup.cjs
       - run: node scripts/check-payments.cjs
       - run: npm run build
       - name: Audit rendered public pages and sitemap

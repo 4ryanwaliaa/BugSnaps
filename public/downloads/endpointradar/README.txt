@@ -18,12 +18,16 @@ findings and recommended actions. It excludes the full software inventory.
    device ID and one-time device secret. Store the secret securely.
 3. Download install-agent.ps1 and run-agent.ps1 into the same directory.
 4. Open Windows PowerShell 5.1 in a normal, non-elevated window as that account
-   and run:
+   and run this. Windows blocks downloaded scripts by default; the command
+   allows this one file to run once:
 
-   .\install-agent.ps1 -WorkspaceId YOUR_WORKSPACE_ID -DeviceId YOUR_DEVICE_ID -ScannerPath 'C:\path\to\endpointradar.exe'
+   powershell -ExecutionPolicy Bypass -File .\install-agent.ps1 -WorkspaceId YOUR_WORKSPACE_ID -DeviceId YOUR_DEVICE_ID -ScannerPath 'C:\path\to\endpointradar.exe'
 
 5. Paste the device secret into the hidden prompt. Do not put it on the command
    line. The installer verifies the credentials before creating the task.
+6. Send the first scan without waiting for the task:
+
+   powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\EndpointRadarAgent\run-agent.ps1"
 
 The task checks the server every 15 minutes and follows its device schedule.
 Intervals are measured from the successful scan's start, with a five-second

@@ -271,13 +271,20 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
         title="BugSnaps plans and pricing"
-        lead={`MyPentest starts at ${monthly}/month after a 7-day trial. PhishLens Team and EndpointRadar Managed have their own subscriptions. Wi-Fi device checks are always free.`}
+        lead={`Start with one free MyPentest scan. No card needed. If you want more, MyPentest starts at ${monthly}/month after a 7-day trial.`}
       >
-        <div className="flex flex-wrap gap-3 text-sm font-medium">
-          <a href="/pricing?region=intl#per-tool-title" className="site-button site-button-primary min-h-11 px-5">US &amp; international · USD via PayPal</a>
-          <Link href="/small-business-cybersecurity-tools" className="site-button site-button-secondary min-h-11 px-5">Calculate monthly cost</Link>
-          <a href="/pricing?region=in#per-tool-title" className="site-button site-button-secondary min-h-11 px-5">India · INR via Razorpay</a>
+        <div className="flex flex-wrap items-center gap-3 text-sm font-medium">
+          <a href={routes.newAssessment} className="site-button site-button-primary min-h-11 px-5">Start free scan</a>
+          <a href="#plans-title" className="site-button site-button-secondary min-h-11 px-5">Compare plans</a>
         </div>
+        <p className="mt-4 text-sm text-muted">
+          Showing prices in {region === "in" ? "₹ (India)" : "US$"}.{" "}
+          <a href={`/pricing?region=${region === "in" ? "intl" : "in"}#per-tool-title`} rel="nofollow" className="text-accent hover:underline">
+            {region === "in" ? "Show US$ instead" : "In India? Show ₹"}
+          </a>
+          {" · "}
+          <Link href="/small-business-cybersecurity-tools" className="text-accent hover:underline">Work out a monthly cost</Link>
+        </p>
       </PageHeader>
 
       <Section labelledBy="plans-title">
@@ -285,7 +292,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           id="plans-title"
           eyebrow="Flagship tool"
           title="MyPentest automated pentest plans."
-          lead="Try MyPentest free for 7 days with 2 full scans, then monthly for 10 scans, or run 1 free scan with no card."
+          lead="Not sure yet? Run the free scan first. The trial needs a payment method, the free scan does not."
           className="mb-10"
         />
         <PricingPlans plans={plans} region={region} />

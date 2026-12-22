@@ -148,8 +148,8 @@ export default function PrivacyPage() {
       <section>
         <h2>Browser storage and cookies</h2>
         <p className="mt-3">
-          Essential browser storage supports MyPentest sign-in, payment verification after a page reload, and your
-          cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
+          Essential browser storage supports MyPentest sign-in, payment verification after a page reload, a domain you
+          have started but not finished verifying (kept in your browser for up to 14 days), and your cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
           you choose “Allow all” and uses first-party analytics cookies to help us understand visits to our public pages.
           When you click a priced subscription link, we count the product and displayed currency. This click does not indicate a purchase.
           We do not use Google Signals. Advertising cookies are described under Advertising below.

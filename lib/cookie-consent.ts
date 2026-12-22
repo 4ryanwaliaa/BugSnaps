@@ -7,6 +7,9 @@ const LEGACY_COOKIE_CONSENT_KEYS = ["bugsnaps:cookie-consent:v1", "bugsnaps:cook
 const LEGACY_PRICING_CYCLE_KEY = "bugsnaps:pricing-cycle";
 export const COOKIE_CONSENT_CHANGE_EVENT = "bugsnaps:cookie-consent-change";
 export const COOKIE_SETTINGS_EVENT = "bugsnaps:open-cookie-settings";
+/** Signed-in and workspace pages: never measured, never carry ads. */
+export const PRIVATE_PATH_RE =
+  /^\/(?:mypentest\/(?:app|api)|endpointradar\/(?:app|managed|api)|phishing-detector\/team)(\/|$)/;
 let pageChoice: CookieConsentChoice | null = null;
 
 export function readCookieConsent(): CookieConsentChoice | null {

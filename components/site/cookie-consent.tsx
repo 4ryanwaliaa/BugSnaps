@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "@/components/site/content-link";
 import { ShieldCheck } from "lucide-react";
 import {
   COOKIE_SETTINGS_EVENT,
+  PRIVATE_PATH_RE,
   readCookieConsent,
   saveCookieConsent,
   type CookieConsentChoice,
@@ -12,12 +14,17 @@ import {
 import styles from "./cookie-consent.module.css";
 
 export function CookieConsent() {
+  const pathIsPrivate = PRIVATE_PATH_RE.test(usePathname() ?? "");
   const [visible, setVisible] = useState(false);
   const [closing, setClosing] = useState(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    if (!readCookieConsent()) setVisible(true);
+    // Signed-in and workspace pages run no analytics or ads (see
+    // google-analytics.tsx), so there is nothing to ask there, and on a phone
+    // the notice covered the sign-in buttons. Cookie settings still opens it.
+    if (!pathIsPrivate && !readCookieConsent()) setVisible(true);
+    if (pathIsPrivate) setVisible(false);
 
     function openSettings() {
       if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -30,7 +37,7 @@ export function CookieConsent() {
       window.removeEventListener(COOKIE_SETTINGS_EVENT, openSettings);
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
-  }, []);
+  }, [pathIsPrivate]);
 
   function choose(choice: CookieConsentChoice) {
     saveCookieConsent(choice);

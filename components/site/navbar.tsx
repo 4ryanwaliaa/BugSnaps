@@ -6,6 +6,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "@/components/site/content-link";
 import { Logo } from "@/components/site/logo";
 import { trackEvent } from "@/lib/analytics";
+import { newAssessmentUrl, routes } from "@/lib/mypentest";
 import { MYOSINT_ANDROID_PAGE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -20,8 +21,8 @@ const products = [
 ];
 
 const links = [
+  { href: "/free-tools", label: "Free tools" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/open-source", label: "Open source" },
   { href: "/services", label: "Services" },
   { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
@@ -162,18 +163,23 @@ export function Navbar() {
               </Link>
             </li>
           ))}
+          <li className="lg:hidden">
+            <a href={routes.app} className={cn(navItem, focusStyle)}>Sign in</a>
+          </li>
         </ul>
 
+        {/* Signed-in pages need their own document (different CSP), so these are plain links. */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <a href={routes.app} className={cn(navItem, focusStyle, "max-lg:hidden")}>Sign in</a>
           <a
-            href="/free-tools"
+            href={newAssessmentUrl()}
             onClick={() => {
-              trackEvent("navigation_product_click", { product: "free_tools", placement: "header" });
+              trackEvent("mypentest_start_click", { placement: "header" });
               closeNavigation();
             }}
             className={cn("site-button site-button-primary rounded-[10px] min-h-10 shrink-0 px-3 text-sm min-[480px]:px-4", focusStyle)}
           >
-            Free tools
+            Start free scan
             <ArrowRight className="hidden size-4 sm:block" aria-hidden="true" />
           </a>
           <button

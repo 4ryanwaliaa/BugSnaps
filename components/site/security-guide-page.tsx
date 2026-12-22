@@ -33,7 +33,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
   const cta = guide.slug === "secure-cookie-attribute-review"
     ? { title: "Review the rest of your release.", body: "Use the pre-launch checklist to verify HTTPS, browser security headers, backups, and incident ownership alongside your session settings.", href: "/website-security-checklist", label: "Open the website security checklist" }
     : isEndpoint
-    ? { title: "Review your Windows endpoint.", body: "EndpointRadar provides a point-in-time view of an authorized Windows machine. Review the report alongside its collection limits and your organization's policy.", href: "/endpointradar", label: "Explore EndpointRadar" }
+    ? { title: "Check these settings on your own PC.", body: "The free PC check looks at antivirus, firewall, updates, drive encryption and Remote Desktop, then shows what to change. It takes one download, no account, and changes nothing on your PC.", href: "/endpointradar#check-my-pc", label: "Check my PC free" }
     : isPhishing
       ? { title: "Examine an unfamiliar link.", body: "PhishLens inspects URL structure locally in your browser. Verify the sender independently; a URL check cannot establish that a link is safe.", href: "/phishing-detector", label: "Explore PhishLens" }
       : isRecon
@@ -88,6 +88,13 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
               <p className="mt-3 text-lg leading-relaxed text-foreground/90">{guide.answer}</p>
               {guide.download && <a href={guide.download.path} download className="mt-5 inline-flex rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-accent">{guide.download.label}</a>}
             </section>
+
+            {isEndpoint && /^(windows|defender)-/.test(guide.slug) && (
+              <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-muted">
+                Looking at one PC? <a href={cta.href} className="font-medium text-accent hover:underline">Run the free PC check</a> to see
+                which Windows security settings are on and how to fix the rest. No account needed.
+              </p>
+            )}
 
             {guide.quickFacts && guide.quickFacts.length > 0 && (
               <section aria-labelledby="quick-facts-title" className="mt-8 max-w-3xl">

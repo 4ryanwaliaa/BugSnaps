@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { usePathname } from "next/navigation";
-import { COOKIE_CONSENT_CHANGE_EVENT, COOKIE_CONSENT_KEY, readCookieConsent } from "@/lib/cookie-consent";
+import { COOKIE_CONSENT_CHANGE_EVENT, COOKIE_CONSENT_KEY, PRIVATE_PATH_RE, readCookieConsent } from "@/lib/cookie-consent";
 
 type Gtag = (...args: unknown[]) => void;
 type AnalyticsWindow = Window & {
@@ -12,8 +12,6 @@ type AnalyticsWindow = Window & {
 } & Partial<Record<`ga-disable-${string}`, boolean>>;
 
 const SCRIPT_ID = "bugsnaps-google-analytics";
-const PRIVATE_PATH_RE =
-  /^\/(?:mypentest\/(?:app|api)|endpointradar\/(?:app|managed|api)|phishing-detector\/team)(\/|$)/;
 const deniedConsent = {
   analytics_storage: "denied",
   ad_storage: "denied",

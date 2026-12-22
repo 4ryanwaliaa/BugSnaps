@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { ScanForm } from "@/components/mypentest/scan-form";
 import { TutorialVideo } from "@/components/site/tutorial-video";
-import { Github, ShieldCheck, ChevronDown, Wifi } from "lucide-react";
+import { Github, Laptop, Link2, Mail, ShieldCheck, Wifi } from "lucide-react";
 import { SuiteCore } from "@/components/home/suite-core";
 import { ProductLibrary } from "@/components/home/product-library";
 import { HomeResearch } from "@/components/home/research";
@@ -55,10 +55,16 @@ export default function Home() {
           <div>
             <p className="suite-kicker">BugSnaps security suite</p>
             <h1>Security tools for<br/><span>every layer.</span></h1>
-            <p className="suite-sub">Test your websites and APIs, check devices on your Wi‑Fi, spot phishing links, and review your digital footprint.</p>
-            <div className="suite-actions">
-              <a href="#products">Explore products <ChevronDown size={17}/></a>
-              <Link href="/wifi-device-checker"><Wifi size={17}/> Check my Wi-Fi</Link>
+            <p className="suite-sub">Start with your website. Type its address to get a security grade and a list of what to fix. Free, and no account needed.</p>
+            <ScanForm mode="instant" className="suite-scan" />
+            <div className="suite-paths">
+              <p id="other-checks">Or check something else</p>
+              <ul aria-labelledby="other-checks">
+                <li><Link href="/endpointradar#check-my-pc"><Laptop size={16} aria-hidden="true"/> My Windows PC</Link></li>
+                <li><Link href="/phishing-detector"><Link2 size={16} aria-hidden="true"/> A suspicious link</Link></li>
+                <li><Link href="/email-breach-check"><Mail size={16} aria-hidden="true"/> My email</Link></li>
+                <li><Link href="/wifi-device-checker"><Wifi size={16} aria-hidden="true"/> My Wi-Fi</Link></li>
+              </ul>
             </div>
             <div className="suite-trust">
               <Link href="/open-source"><Github size={16}/> Open-source editions</Link>
@@ -130,7 +136,6 @@ export default function Home() {
 
       <Section labelledBy="choose-security-check" className="border-t border-white/5">
         <SectionTitle id="choose-security-check" eyebrow="Free tools" title="Check a site before launch." />
-        <ScanForm mode="instant" className="mt-8"/>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { path: "/free-website-security-check", title: "Free website security check", text: "Review HTTPS, cookies and domain settings without creating an account." },

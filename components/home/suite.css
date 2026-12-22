@@ -116,6 +116,37 @@
   filter: brightness(1.2);
   border-color: #6baaff;
 }
+.suite-scan {
+  margin-top: 28px;
+  max-width: 540px;
+}
+.suite-paths p {
+  font-size: 13px;
+  color: #b0bbcd;
+}
+.suite-paths ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.suite-paths a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid #ffffff1f;
+  border-radius: 10px;
+  background: #ffffff08;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.18s, background-color 0.18s;
+}
+.suite-paths a:hover {
+  border-color: #6baaff;
+  background: #ffffff12;
+}
 .suite-trust {
   font-size: 13px;
   color: #b0bbcd;
