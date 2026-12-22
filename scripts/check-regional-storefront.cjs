@@ -69,7 +69,8 @@ async function run() {
     console.log("PASS both currency changes and subscription links");
     for (const path of destinations) {
       await visit(path + "?region=intl");
-      await page.getByText(/sign in|log in|continue with google/i).first().waitFor();
+      // The header also says "Sign in", hidden in the menu on phones.
+      await page.getByRole("button", { name: /continue with google/i }).first().waitFor();
       assert.doesNotMatch(await page.locator("body").innerText(), /setup is pending/i);
       console.log("PASS public sign-in screen", path);
     }
