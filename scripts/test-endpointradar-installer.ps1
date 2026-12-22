@@ -27,7 +27,8 @@ function Get-ScheduledTaskInfo {
     param($TaskName,$ErrorAction)
     $next = $global:results[0]
     if ($global:results.Count -gt 1) { $global:results = @($global:results[1..($global:results.Count - 1)]) }
-    return @{ LastTaskResult=[uint32]$next; LastRunTime=$(if ($next -eq 267011) { [datetime]'1999-11-30' } else { (Get-Date).AddSeconds($global:startedAgo) }) }
+    if ($next -eq 267009 -and $global:helperStarts) { [IO.File]::WriteAllText((Join-Path $base 'agent.lock'), '') }
+    return @{ LastTaskResult=[uint32]$next; LastRunTime=$(if ($next -eq 267011) { [datetime]'1999-11-30' } else { Get-Date }) }
 }
 function Start-Sleep { param($Seconds) }
 function Write-Host { param($Object) $global:messages += [string]$Object }
@@ -37,8 +38,8 @@ function Assert-StandIns {
         if ((Get-Command $name).ScriptBlock.File -ne $PSCommandPath) { throw "$name is not a stand-in; refusing to touch this PC" }
     }
 }
-function Install([long[]]$Results, [int]$StartedAgo = 0) {
-    $global:results = $Results; $global:startedAgo = $StartedAgo; $global:messages = @(); $global:tasks = 0
+function Install([long[]]$Results, [switch]$HelperStarts) {
+    $global:results = $Results; $global:helperStarts = [bool]$HelperStarts; $global:messages = @(); $global:tasks = 0
     Assert-StandIns
     & $installer -WorkspaceId 'workspace' -DeviceId 'device' -ScannerPath $scanner
 }
@@ -63,13 +64,14 @@ try {
     Assert ($global:principal.RunLevel -eq 'Limited' -and $global:principal.LogonType -eq 'Interactive') 'The task is not limited to the signed-in user'
     Assert ((Get-Acl -LiteralPath $base).AreAccessRulesProtected) 'The agent directory inherits access'
     Reset-Agent
-    Install @(267011,267009) -StartedAgo -30
+    Install 267011,267009 -HelperStarts
     Assert ($global:messages -match 'it is working now') 'A running first launch was not reported'
     Reset-Agent
     # Task Scheduler cannot open the helper: undo everything.
     foreach ($code in 4294770688, 2147942667, 2147942402, 2147942403) {
         $text = '0x{0:X8}' -f $code
-        try { Install 267011,$code; throw 'Expected a rollback' } catch { if ($_.Exception.Message -notlike "*$text*install was undone*Start menu*") { throw } }
+        # Shown as running at first, without the helper ever starting.
+        try { Install 267011,267009,267009,$code; throw 'Expected a rollback' } catch { if ($_.Exception.Message -notlike "*$text*install was undone*Start menu*") { throw } }
         Assert ($global:tasks -eq 0 -and -not (Test-Path -LiteralPath $base)) "A helper Windows cannot open ($text) stayed installed"
     }
     # Any other failure keeps the install and says what happened.

@@ -69,14 +69,16 @@ try {
     # Task Scheduler reports 267009 while the helper runs and 267011 before the
     # first launch. When it cannot find the installed files the launch fails at
     # once: 0x8007010B, 0x80070002 or 0x80070003 for the folder or program, and
-    # 0xFFFD0000 when PowerShell starts but cannot open the helper.
+    # 0xFFFD0000 when PowerShell starts but cannot open the helper. On a busy PC
+    # that failure can show as running for a while, so running only counts once
+    # the helper has created its own lock file.
     $launch = $null
     $deadline = (Get-Date).AddMinutes(3)
     while ($null -eq $launch -and (Get-Date) -lt $deadline) {
         Start-Sleep -Seconds 2
         $info = Get-ScheduledTaskInfo -TaskName 'EndpointRadar Agent' -ErrorAction SilentlyContinue
         if (-not $info -or -not $info.LastRunTime -or $info.LastRunTime -lt $installedAt -or $info.LastTaskResult -eq 267011) { continue }
-        if ($info.LastTaskResult -eq 267009 -and ((Get-Date) - $info.LastRunTime).TotalSeconds -lt 10) { continue }
+        if ($info.LastTaskResult -eq 267009 -and -not (Test-Path -LiteralPath (Join-Path $base 'agent.lock'))) { continue }
         $launch = [long]$info.LastTaskResult
     }
     if ($launch -in @(2147942667, 2147942402, 2147942403, 4294770688)) { throw ('Windows could not open the installed helper (0x{0:X8}), so the install was undone. ' -f $launch) + 'Open Windows PowerShell from the Start menu and run the installer there.' }
