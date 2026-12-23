@@ -3,6 +3,7 @@ import Link from "@/components/site/content-link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { ScanForm } from "@/components/mypentest/scan-form";
+import { FilmFeature } from "@/components/site/tool-films";
 import { TutorialVideo } from "@/components/site/tutorial-video";
 import { Github, Laptop, Link2, Mail, ShieldCheck, Wifi } from "lucide-react";
 import { SuiteCore } from "@/components/home/suite-core";
@@ -75,6 +76,11 @@ export default function Home() {
         </div>
       </section>
       <ProductLibrary/>
+      <Section labelledBy="crew-film-title" className="border-t border-white/5">
+        <FilmFeature film="bs1" titleId="crew-film-title" placement="home" title="Meet the tools in 25 seconds.">
+          <p>One film for all of them: what looks after your website, your PC and Wi-Fi, the links you get, and what the public web shows about you.</p>
+        </FilmFeature>
+      </Section>
       <Section labelledBy="suite-bundle-title" className="border-t border-white/5 bg-surface/30">
         <SectionTitle
           id="suite-bundle-title"

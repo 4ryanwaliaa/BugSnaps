@@ -22,7 +22,9 @@ export type FunnelEvent =
   | "pc_check_example"
   | "pc_check_result"
   | "pc_check_limit"
-  | "command_check_pc_click";
+  | "command_check_pc_click"
+  | "film_play"
+  | "film_end";
 
 type Params = Record<string, string | number | boolean>;
 

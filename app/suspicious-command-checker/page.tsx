@@ -1,5 +1,6 @@
 import Link from "@/components/site/content-link";
 import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { FilmFeature } from "@/components/site/tool-films";
 import { absoluteUrl, faqJsonLd, ORG_ID, pageMetadata } from "@/lib/site";
 import { CommandChecker } from "./checker";
 import "@/components/home/suite.css";
@@ -57,6 +58,9 @@ export default function SuspiciousCommandPage() {
           Fake &ldquo;prove you&apos;re human&rdquo; pages and fake support calls ask you to paste a command. Put it here instead and see what it would do.
         </p>
         <CommandChecker />
+        <FilmFeature film="er2" placement="command_checker" title="How the fake “prove you're human” trick works" className="mt-16">
+          <p>A page asks you to press Windows + R, paste and press Enter. That is a command, not a test. Watch it happen in 26 seconds. The scam page in the film is a drawing.</p>
+        </FilmFeature>
         <section aria-labelledby="command-faq" className="mt-16">
           <h2 id="command-faq" className="text-2xl font-semibold tracking-tight">Common questions</h2>
           <div className="mt-5 space-y-7">

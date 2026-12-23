@@ -1,5 +1,6 @@
 import Link from "@/components/site/content-link";
 import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { FilmFeature } from "@/components/site/tool-films";
 import { absoluteUrl, faqJsonLd, ORG_ID, pageMetadata } from "@/lib/site";
 import { Checker } from "./checker";
 import "@/components/home/suite.css";
@@ -74,6 +75,9 @@ export default function WifiPage() {
           Only use networks you own or administer. Never paste passwords or router backups. For current
           connections, check your router’s live client list.
         </p>
+        <FilmFeature film="er3" placement="wifi_checker" title="See how comparing two lists works" className="mt-16">
+          <p>Save your router&apos;s device list today and again next week. This 26-second film shows how the checker points at what is new. A new device is not always a stranger: it might be your new speaker.</p>
+        </FilmFeature>
         <section className="wifi-faq">
           <h2>Reading your Wi-Fi device list</h2>
           {faqs.map((f) => (

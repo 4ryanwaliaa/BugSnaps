@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.707
+Should you type your password into a website,
+
+00:00:02.737 --> 00:00:03.953
+just to see if it leaked?
+
+00:00:03.983 --> 00:00:05.740
+Normally? No.
+
+00:00:05.898 --> 00:00:08.066
+So we hired three monkeys.
+
+00:00:08.289 --> 00:00:09.722
+This one won't look.
+
+00:00:09.752 --> 00:00:11.982
+Your password never leaves your browser.
+
+00:00:12.012 --> 00:00:13.582
+This one won't listen.
+
+00:00:13.612 --> 00:00:16.726
+Only 5 characters of its scrambled hash are sent.
+
+00:00:16.756 --> 00:00:18.819
+And this one won't tell.
+
+00:00:18.849 --> 00:00:20.303
+Nothing gets saved.
+
+00:00:20.460 --> 00:00:22.639
+If your password shows up in a known leak,
+
+00:00:22.669 --> 00:00:24.543
+change it everywhere you use it.
+
+00:00:24.573 --> 00:00:27.910
+Ask the monkeys, at myosintapp.com

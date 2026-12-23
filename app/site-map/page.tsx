@@ -28,6 +28,7 @@ const names = new Map<string, string>([
   ["/mypentest/how-to-use", "How to use MyPentest: step-by-step tutorial"],
   ["/mypentest/php2shell", "How MyPentest Checks for PHP2Shell (CVE-2026-109618 & CVE-2026-109619)"],
   ["/products", "Security Tools: MyPentest, PhishLens, EndpointRadar & MyOSINT"],
+  ["/watch", "Security Tool Videos"],
   ["/pricing", "BugSnaps Plans and Pricing"],
   ["/services", "Security Testing Services"],
   ["/penetration-testing", "Manual Penetration Testing Services"],

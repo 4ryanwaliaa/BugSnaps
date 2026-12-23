@@ -3,6 +3,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Breadcrumbs, CtaBand, JsonLd, RelatedResources, Section, SiteShell } from "@/components/site/page-parts";
 import { SketchUnderline } from "@/components/ui/sketch-underline";
 import { AdSlot } from "@/components/site/ad-slot";
+import { FilmFeature } from "@/components/site/tool-films";
 import { InstantSecurityCheck } from "@/components/security-check/instant-check";
 import { ORG_ID, SITE_URL, faqJsonLd, howToJsonLd } from "@/lib/site";
 import { TOOL_PAGES, type ToolPage } from "@/lib/security-check-pages";
@@ -74,6 +75,14 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
           ))}
         </dl>
       </Section>
+
+      {page.path === "/free-website-security-check" ? (
+        <Section labelledBy="report-card-film-title" className="border-t border-white/[.07]">
+          <FilmFeature film="bs2" titleId="report-card-film-title" placement="website_check" title="A report card for your website.">
+            <p>This 23-second film shows what you get: a grade, and a list of what to fix. The report in it is a sample.</p>
+          </FilmFeature>
+        </Section>
+      ) : null}
 
       <Section labelledBy="how-it-works" className="border-t border-white/[.07]">
         <h2 id="how-it-works" className="text-3xl font-semibold tracking-tight">How it works</h2>

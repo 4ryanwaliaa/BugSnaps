@@ -5,6 +5,7 @@ import Link from "@/components/site/content-link";
 import { ArrowRight, Check, Database, Globe, Key, ShieldAlert } from "lucide-react";
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
+import { ToolFilms } from "@/components/site/tool-films";
 import { ProductPricingStrip } from "@/components/pricing";
 import { TOOL_PRICING_PLANS } from "@/lib/plans";
 import { visitorRegion } from "@/lib/region";
@@ -170,6 +171,19 @@ export default async function MyReconPage({
           <LocalProductVideo productId="myrecon" />
         </div>
       </Section>
+
+      <ToolFilms
+        group="myosint"
+        className="border-t border-white/[0.05] bg-surface/40"
+        title="What MyOSINT shows you on the web."
+        lead="Look for one username on 100 public sites, see what a photo file gives away, and check a password without sending it."
+      />
+      <ToolFilms
+        group="myrecon-app"
+        className="border-t border-white/[0.05]"
+        title="Meet Pip, the face of the Android app."
+        lead="Pip checks usernames on more than 560 sites from your phone, and looks at a QR code before you open it. The app is free, with a short ad before each search."
+      />
 
       <Section labelledBy="myrecon-pricing-title" className="border-t border-white/[0.05] bg-surface/40">
         <SectionTitle

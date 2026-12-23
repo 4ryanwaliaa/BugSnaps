@@ -23,25 +23,26 @@ export interface IndexableRoute {
 }
 
 export const INDEXABLE_ROUTES: IndexableRoute[] = [
-  { path: "/", changeFrequency: "weekly", priority: 1.0, lastModified: "2026-12-16" },
+  { path: "/", changeFrequency: "weekly", priority: 1.0, lastModified: "2026-12-24" },
   { path: "/vulnerability-guides", changeFrequency: "weekly", priority: 0.8, lastModified: "2026-10-22" },
 
   // Product
-  ...(["mypentest", "phishlens", "endpointradar", "myrecon"] as const).map((id) => ({ path: `/watch/${id}`, changeFrequency: "monthly" as const, priority: 0.6, lastModified: "2026-12-04" })),
-  { path: "/phishing-detector", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-13" },
+  { path: "/watch", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-24" },
+  ...(["mypentest", "phishlens", "endpointradar", "myrecon"] as const).map((id) => ({ path: `/watch/${id}`, changeFrequency: "monthly" as const, priority: 0.6, lastModified: "2026-12-24" })),
+  { path: "/phishing-detector", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-24" },
   { path: "/small-business-cybersecurity-tools", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-16" },
-  { path: "/wifi-device-checker", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-16" },
+  { path: "/wifi-device-checker", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/endpointradar/scan", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-22" },
-  { path: "/suspicious-command-checker", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-22" },
+  { path: "/suspicious-command-checker", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/free-tools", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-22" },
-  { path: "/free-website-security-check", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-13" },
+  { path: "/free-website-security-check", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/security-headers-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-13" },
   { path: "/spf-dmarc-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-13" },
   { path: "/ssl-certificate-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-13" },
-  { path: "/mypentest", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-13" },
-  { path: "/endpointradar", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-22" },
-  { path: "/email-breach-check", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-13" },
-  { path: "/myrecon", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-16" },
+  { path: "/mypentest", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-24" },
+  { path: "/endpointradar", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-24" },
+  { path: "/email-breach-check", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-24" },
+  { path: "/myrecon", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/free-ai-pentesting", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-01" },
   { path: "/website-pentesting-ai", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-23" },
   { path: "/ai-penetration-testing", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-23" },
@@ -117,7 +118,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/personal", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-11-21" },
 
   // Legal
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-10-16" },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-12-24" },
   { path: "/terms", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-11-21" },
   { path: "/refund-policy", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-11-16" },
   { path: "/responsible-disclosure", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-11-21" },

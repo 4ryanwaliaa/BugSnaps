@@ -121,7 +121,7 @@ export default function ProductsPage() {
         <Container>
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 sm:mb-14">
             <div><p className="font-mono text-xs uppercase tracking-[0.2em] text-coral">Product walkthroughs</p><h2 id="showcase-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Pick your starting point.</h2></div>
-            <p className="max-w-xs text-sm leading-relaxed text-muted">Watch each local product video, compare per-tool pricing, and find the free edition.</p>
+            <p className="max-w-xs text-sm leading-relaxed text-muted">Watch each local product video, compare per-tool pricing, and find the free edition. Short on time? <Link href="/watch" className="text-accent underline underline-offset-4 hover:no-underline">See our 30-second films</Link>.</p>
           </div>
           <div className="space-y-5 sm:space-y-6">
             {showcaseEntries.map(({ id, number, category, platform, icon: Icon, headline, why, uses, note, color, border, tint, glow, product, pricing }, index) => {

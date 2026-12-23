@@ -8,6 +8,7 @@ import Link from "@/components/site/content-link";
 import { ArrowDown, ArrowUpRight, Binary, Eye, LockKeyhole, ScanSearch, ShieldAlert, Sparkles, Waypoints } from "lucide-react";
 import { Breadcrumbs, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
+import { ToolFilms } from "@/components/site/tool-films";
 import { ProductPricingStrip } from "@/components/pricing";
 import { TOOL_PRICING_PLANS } from "@/lib/plans";
 import { visitorRegion } from "@/lib/region";
@@ -164,6 +165,13 @@ export default async function PhishingDetectorPage({
           <LocalProductVideo productId="phishlens" />
         </div>
       </Section>
+
+      <ToolFilms
+        group="phishlens"
+        className="border-t border-white/[0.07]"
+        title="Learn to read a link in under 30 seconds."
+        lead="How scam messages hide where a link goes, and how PhishLens finds the real address without opening it."
+      />
 
       <Section labelledBy="phishlens-pricing-title" className="border-t border-white/[0.07]">
         <SectionTitle

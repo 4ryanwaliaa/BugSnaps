@@ -10,6 +10,7 @@ import { ArrowRight, ArrowUpRight, Github, Laptop, Wifi, Network } from "lucide-
 import { PcCheckSteps } from "@/components/endpointradar/pc-check-steps";
 import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
+import { ToolFilms } from "@/components/site/tool-films";
 import { ProductPricingStrip } from "@/components/pricing";
 import { FREE_CHECKS_PER_MONTH, GUEST_CHECKS } from "@/lib/endpointradar/pc-check-limits";
 import { TOOL_PRICING_PLANS } from "@/lib/plans";
@@ -224,6 +225,12 @@ export default async function EndpointRadarPage({
           <LocalProductVideo productId="endpointradar" />
         </div>
       </Section>
+      <ToolFilms
+        group="endpointradar"
+        className="border-b border-white/[0.07]"
+        title="Three things worth checking on your PC."
+        lead="A program that doesn't belong, a command a web page told you to paste, and a device on your Wi-Fi you don't know. Each one has a free check."
+      />
       <Section id="enrollment" labelledBy="enrollment-title" className="border-b border-white/10">
         <p className="suite-kicker">Free inventory comparison</p>
         <h2 id="enrollment-title" className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight sm:text-4xl">Find PCs that are missing from your EDR</h2>

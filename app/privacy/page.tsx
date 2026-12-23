@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           <li>MyPentest assessment data: the domains you verify, how you configure assessments, and their results.</li>
           <li>PhishLens team account and review data that you choose to submit, including links, senders, message text, decisions and notes.</li>
           <li>Standard request logs kept by our hosting providers (such as IP address and pages requested) for security and reliability.</li>
-          <li>With your permission, Google Analytics counts public-page visits and product link clicks and collects basic browser, device and approximate location information.</li>
+          <li>With your permission, Google Analytics counts public-page visits, product link clicks and plays of our short films, and collects basic browser, device and approximate location information.</li>
           <li>On our free tool pages, Google AdSense collects information to show ads, as described under Advertising below.</li>
         </ul>
       </section>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EyeOff, Fingerprint, Hash, KeyRound, LockKeyhole, Mail, ShieldCheck, UserRoundSearch } from "lucide-react";
 import { Breadcrumbs, JsonLd, RelatedResources, Section, SiteShell } from "@/components/site/page-parts";
 import { AdSlot } from "@/components/site/ad-slot";
+import { FilmFeature } from "@/components/site/tool-films";
 import { ExposureChecker } from "@/components/email-exposure/checker";
 import { HeroFeed, HeroTicker } from "@/components/email-exposure/hero-feed";
 import { ORG_ID, SITE_URL, faqJsonLd, pageMetadata } from "@/lib/site";
@@ -83,6 +84,12 @@ export default function EmailBreachCheckPage() {
             </article>
           ))}
         </div>
+      </Section>
+
+      <Section labelledBy="breach-film-title" className="border-t border-white/[.07]">
+        <FilmFeature film="bs3" titleId="breach-film-title" placement="email_breach_check" title="Your email address gets around.">
+          <p>Shops, games, that one quiz about cheese. Some of those places got broken into. This 23-second film shows what the check tells you, and what it never shows. The results in it are made up.</p>
+        </FilmFeature>
       </Section>
 
       <Section labelledBy="privacy-title" className="border-t border-white/[.07] bg-[#0d1115]">
