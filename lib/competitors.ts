@@ -26,9 +26,9 @@ export const FEATURES: { id: FeatureId; label: string; group: string }[] = [
 ];
 export const MYPENTEST_CELLS: Record<FeatureId,Cell> = {
  hosted:{v:"yes",note:"Browser workflow at bugsnaps.in"},
- freeStart:{v:"yes",note:"7-day trial with 2 full scans, critical and high findings included"},
+ freeStart:{v:"yes",note:"3-day trial with 2 full scans, critical and high findings included"},
  noLlmKey:{v:"yes",note:"No personal model key for scanning"},
- pricePublic:{v:"yes",note:"MyPentest Monthly is ₹999 / US$9.99 a month after a 7-day free trial; current prices appear below"},
+ pricePublic:{v:"yes",note:"MyPentest Monthly is ₹999 / US$9.99 a month after a 3-day free trial; current prices appear below"},
  webDast:{v:"yes",note:`Discovery and ${CHECKS} defined checks, subject to scan mode and reachable endpoints`},
  authTesting:{v:"partial",note:"Supported logins and supplied test accounts; cross-user checks need suitable accounts and reachable records"},
  apiTesting:{v:"partial",note:"Discovered REST, GraphQL and OpenAPI surfaces; discovery and permissions limit coverage"},
@@ -178,7 +178,7 @@ export const competitors:Competitor[]=[
     faq: [
       {
         question: "How does MyPentest compare to Acunetix?",
-        answer: "Acunetix is an established enterprise scanner requiring annual per-target licensing and configuration. BugSnaps MyPentest offers self-serve browser assessments, a monthly plan with a 7-day free trial, and supported paired-account BOLA read checks with supplied test accounts.",
+        answer: "Acunetix is an established enterprise scanner requiring annual per-target licensing and configuration. BugSnaps MyPentest offers self-serve browser assessments, a monthly plan with a 3-day free trial, and supported paired-account BOLA read checks with supplied test accounts.",
       },
       {
         question: "Does Acunetix validate all vulnerabilities with proof?",
@@ -252,7 +252,7 @@ export const competitors:Competitor[]=[
     faq: [
       {
         question: "How does BugSnaps differ from Veracode?",
-        answer: "Veracode is a broad enterprise governance platform covering SAST, SCA, and DAST under annual contracts. BugSnaps MyPentest gives developers self-serve browser assessments of verified web apps with reproducible HTTP probe evidence, confidence labels, and a monthly plan with a 7-day free trial.",
+        answer: "Veracode is a broad enterprise governance platform covering SAST, SCA, and DAST under annual contracts. BugSnaps MyPentest gives developers self-serve browser assessments of verified web apps with reproducible HTTP probe evidence, confidence labels, and a monthly plan with a 3-day free trial.",
       },
       {
         question: "Does Veracode DAST test client-side single page applications?",
@@ -328,7 +328,7 @@ export const competitors:Competitor[]=[
     faq: [
       {
         question: "How does BugSnaps compare to Cobalt.io?",
-        answer: "Cobalt connects you with human testers through an annual credit model. BugSnaps MyPentest provides on-demand automated web assessments with a monthly plan with a 7-day free trial, while BugSnaps expert services deliver separately scoped manual penetration tests with written fixed quotes.",
+        answer: "Cobalt connects you with human testers through an annual credit model. BugSnaps MyPentest provides on-demand automated web assessments with a monthly plan with a 3-day free trial, while BugSnaps expert services deliver separately scoped manual penetration tests with written fixed quotes.",
       },
       {
         question: "Can BugSnaps provide human penetration testing like Cobalt?",
@@ -489,7 +489,7 @@ export const competitors:Competitor[]=[
  theirCons:["Code tests do not replace runtime access-control checks","Snyk API & Web (Probely) entitlements are licensed separately from free Snyk Code","Check authentication, scan-hour limits, and enterprise pricing per module"],
  pricing:["Snyk Code and Snyk API & Web advertise limited free tiers (1 app / limited scan capacity on API & Web).","Full team and enterprise entitlements are quoted separately; confirm Probely migration and module terms."],
  chooseThem:"You want developer-first SAST in your repository or Probely's API & Web DAST integrated into CI/CD pipelines.",
- faq:[{question:"What happened to Probely, and how does Snyk API & Web compare?",answer:"Probely was acquired by Snyk and integrated as Snyk API & Web, focusing on developer-first DAST for web apps and OpenAPI/Swagger/Postman/GraphQL APIs with CI/CD and CLI triggers. MyPentest focuses on browser-driven self-serve web assessments, paired-account BOLA read checks, and transparent monthly pricing (₹999 / US$9.99/mo after a 7-day trial) without requiring pipeline integration."},{question:"Is Snyk only a source-code scanner?",answer:"No. Snyk Code performs static source analysis, while Snyk API & Web (formerly Probely) performs dynamic testing on running web applications and APIs. Compare entitlements at the product level."},{question:"Can MyPentest replace Snyk Code?",answer:"No. MyPentest does not read repositories or dependency manifests. Runtime and code tests cover different surfaces and can complement each other."}],
+ faq:[{question:"What happened to Probely, and how does Snyk API & Web compare?",answer:"Probely was acquired by Snyk and integrated as Snyk API & Web, focusing on developer-first DAST for web apps and OpenAPI/Swagger/Postman/GraphQL APIs with CI/CD and CLI triggers. MyPentest focuses on browser-driven self-serve web assessments, paired-account BOLA read checks, and transparent monthly pricing (₹999 / US$9.99/mo after a 3-day trial) without requiring pipeline integration."},{question:"Is Snyk only a source-code scanner?",answer:"No. Snyk Code performs static source analysis, while Snyk API & Web (formerly Probely) performs dynamic testing on running web applications and APIs. Compare entitlements at the product level."},{question:"Can MyPentest replace Snyk Code?",answer:"No. MyPentest does not read repositories or dependency manifests. Runtime and code tests cover different surfaces and can complement each other."}],
  }, "2026-12-13"),
  profile({
  slug:"hcl-appscan",name:"HCL AppScan",vendor:"HCLSoftware",website:"https://www.hcl-software.com/appscan",category:"Application security product family",
@@ -509,9 +509,9 @@ export const competitors:Competitor[]=[
  cells:{hosted:yes("Managed cloud orchestration for bundled open-source and Pro scanners"),freeStart:yes("Free tier with limited targets/scans; no-signup instant passive check is separate"),noLlmKey:yes("Uses bundled scanner engines without personal LLM keys"),pricePublic:yes("Public tiers: Free, Basic $39/mo, Premium $109/mo, Pro $189/mo"),webDast:yes("OWASP ZAP and Nuclei web application checks"),authTesting:yes("Authenticated web scanning and custom headers start on Premium ($109/mo)"),apiTesting:partial("ZAP/OpenAPI web and API checks depend on target configuration"),network:yes("OpenVAS, Nmap, and SSLyze network/TLS scanning; Nessus on Pro ($189/mo)"),ci:yes("API and webhook integrations for scan workflows"),compliance:partial("PDF/HTML scan reports; reports do not certify compliance"),openSource:partial("Orchestrates open-source engines (ZAP, OpenVAS, Nmap, Nuclei, SSLyze) in a commercial SaaS")},
  theirPros:["Single dashboard combining web (OWASP ZAP, Nuclei) and network/TLS (OpenVAS, Nmap, SSLyze) scanners","Published transparent monthly tiers from Free to Pro ($189/mo)","Scheduled scanning, webhooks, and multi-target asset management"],
  theirCons:["Authenticated DAST and custom headers require Premium ($109/mo) or higher, not Basic ($39/mo)","Relies on general-purpose scanner signatures rather than paired-account BOLA/IDOR authorization differential testing","Free tier requires an account and does not replace a zero-signup passive header/TLS/DNS check"],
- pricing:["Published tiers: Free (limited targets and scans), Basic ($39/mo, unauthenticated scanning), Premium ($109/mo, adds authenticated DAST and custom headers), and Pro ($189/mo, adds Nessus-based scanning).","MyPentest starts with 1 free scan (or 7-day trial with 2 scans) and ₹999 / US$9.99 per month, alongside BugSnaps' free no-signup passive website check."],
+ pricing:["Published tiers: Free (limited targets and scans), Basic ($39/mo, unauthenticated scanning), Premium ($109/mo, adds authenticated DAST and custom headers), and Pro ($189/mo, adds Nessus-based scanning).","MyPentest starts with 1 free scan (or 3-day trial with 2 scans) and ₹999 / US$9.99 per month, alongside BugSnaps' free no-signup passive website check."],
  chooseThem:"You want bundled cloud orchestration for OpenVAS, Nmap, SSLyze, and OWASP ZAP across network hosts and web URLs in one subscription.",
- faq:[{question:"How does MyPentest differ from HostedScan?",answer:"HostedScan orchestrates bundled scanners (OWASP ZAP, Nuclei, OpenVAS, Nmap, SSLyze, and Nessus on Pro) across network and web targets, with authenticated DAST starting on its $109/mo Premium tier. MyPentest focuses on web applications and APIs with browser discovery, paired-account BOLA read checks, a free 7-day trial / ₹999 (US$9.99)/mo plan, plus BugSnaps' free instant no-signup passive perimeter checker."},{question:"Does HostedScan Basic ($39/mo) include authenticated web DAST?",answer:"HostedScan's published tier breakdown restricts authenticated web scanning and custom request headers to Premium ($109/mo) and Pro ($189/mo). Basic ($39/mo) covers unauthenticated scans."},{question:"Does MyPentest include network port and OpenVAS scanning like HostedScan?",answer:"No. The automated MyPentest product focuses on web applications and APIs. For infrastructure and network assessment, BugSnaps offers dedicated Network Penetration Testing services."}],
+ faq:[{question:"How does MyPentest differ from HostedScan?",answer:"HostedScan orchestrates bundled scanners (OWASP ZAP, Nuclei, OpenVAS, Nmap, SSLyze, and Nessus on Pro) across network and web targets, with authenticated DAST starting on its $109/mo Premium tier. MyPentest focuses on web applications and APIs with browser discovery, paired-account BOLA read checks, a free 3-day trial / ₹999 (US$9.99)/mo plan, plus BugSnaps' free instant no-signup passive perimeter checker."},{question:"Does HostedScan Basic ($39/mo) include authenticated web DAST?",answer:"HostedScan's published tier breakdown restricts authenticated web scanning and custom request headers to Premium ($109/mo) and Pro ($189/mo). Basic ($39/mo) covers unauthenticated scans."},{question:"Does MyPentest include network port and OpenVAS scanning like HostedScan?",answer:"No. The automated MyPentest product focuses on web applications and APIs. For infrastructure and network assessment, BugSnaps offers dedicated Network Penetration Testing services."}],
  }, "2026-12-13"),
 ];
 export function competitor(slug:string):Competitor|undefined{return competitors.find(c=>c.slug===slug)}

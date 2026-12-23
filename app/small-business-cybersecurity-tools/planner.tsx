@@ -55,7 +55,7 @@ export function Planner() {
           )}
         </p>
         <p className="my-4 text-sm leading-relaxed text-slate-300">
-          Each selection is a separate monthly subscription. A 7-day trial requires approval and renews
+          Each selection is a separate monthly subscription. A 3-day trial requires approval and renews
           automatically unless canceled. Check final terms at PayPal.
         </p>
         <div className="flex flex-col items-start gap-2">

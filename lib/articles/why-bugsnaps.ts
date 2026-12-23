@@ -1769,7 +1769,7 @@ export const whyBugsnapsPosts: Post[] = [
       {
         type: "ol",
         items: [
-          "First, prove domain ownership and run your free trial scan—no credit card entered, no trial timer auto-charging you seven days later.",
+          "First, prove domain ownership and run your free trial scan—no credit card entered, no trial timer auto-charging you days later.",
           "Second, inspect what discovery actually reached! Did the crawler map your staging pages, JavaScript bundles, and authenticated endpoints? Do the medium and low findings already show clear, reproducible HTTP evidence and stack-relevant remediation steps?",
           "Third, check the Critical and High counts. Zero Critical or High issues found on a well-covered run? Awesome—you owe nothing and walk away with all Medium and Low findings in full.",
           "Fourth, if Critical or High issues *were* discovered, decide right then whether to spend ₹299 / US$2.99 to unlock that specific report, or ₹499 / US$4.99 for Plus so you unlock the existing report *and* keep two full non-expiring scans for fix verification.",

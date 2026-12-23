@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="December 22, 2026">
+    <LegalPage title="Terms of Service" updated="December 23, 2026">
       <Breadcrumbs items={[{ name: "Terms of Service", path: "/terms" }]} />
       <section>
         <h2>Agreement</h2>
@@ -35,8 +35,9 @@ export default function TermsPage() {
         <p className="mt-3">
           MyPentest has a free plan and paid plans, with the prices, usage limits and inclusions shown on the pricing
           page. MyPentest Monthly is a subscription billed through Razorpay (in ₹, India) or PayPal (in US$): after a
-          7-day free trial it renews automatically every month at the price shown when you subscribed until you cancel,
-          which you can do at any time from the Plans page. Cancellations and refunds follow our{" "}
+          3-day free trial it renews automatically every month at the price shown when you subscribed until you cancel,
+          which you can do at any time from the Plans page. If a payment fails, the payment provider tries it again
+          automatically. Cancellations and refunds follow our{" "}
           <a href="/refund-policy">refund and cancellation policy</a>. MyPentest runs non-destructive checks, but no
           automated tool finds every vulnerability; results are provided as-is and do not replace a manual penetration
           test. Run assessments against staging environments where you can.
@@ -46,8 +47,11 @@ export default function TermsPage() {
         <h2>EndpointRadar Managed and PhishLens Team</h2>
         <p className="mt-3">
           These are separate subscriptions with the prices and inclusions shown on the pricing page, billed through Razorpay
-          (in ₹, India) or PayPal (in US$). After a 7-day free trial each renews automatically every month, or every year on
-          EndpointRadar&apos;s yearly plan, until you cancel. Free tools and free usage limits are described on each
+          (in ₹, India) or PayPal (in US$). After a 3-day free trial each renews automatically every month, or every year on
+          EndpointRadar&apos;s yearly plan, until you cancel. EndpointRadar Managed can also be bought as a one-time pass
+          for a set number of days, which is charged once and never renews. If a subscription payment fails, the payment
+          provider tries it again automatically, as described in our{" "}
+          <a href="/refund-policy">refund and cancellation policy</a>. Free tools and free usage limits are described on each
           tool&apos;s page. Results are provided as-is: a check that finds nothing does not prove that a computer or a link
           is safe.
         </p>

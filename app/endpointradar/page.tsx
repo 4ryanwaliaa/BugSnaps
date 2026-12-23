@@ -255,9 +255,9 @@ export default async function EndpointRadarPage({
       <Section labelledBy="endpointradar-pricing-title" className="border-t border-white/[.07] bg-surface/40">
         <SectionTitle
           id="endpointradar-pricing-title"
-          eyebrow="Pricing & 7-day trial"
+          eyebrow="Pricing & 3-day trial"
           title="Free checks, and a plan with no limit."
-          lead="Start free. EndpointRadar Managed takes the limit off PC checks and adds a shared workspace (beta) for several PCs. The first 7 days are free."
+          lead="Start free. EndpointRadar Managed takes the limit off PC checks and adds a shared workspace (beta) for several PCs. The first 3 days are free."
           className="mb-8"
         />
         <ProductPricingStrip productId="endpointradar" region={region} allowRegionToggle={true} headingLevel="h3" />

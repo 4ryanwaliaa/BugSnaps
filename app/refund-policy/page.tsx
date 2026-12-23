@@ -6,18 +6,18 @@ import { CONTACT_EMAIL, pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Refund and Cancellation Policy",
   description:
-    "MyPentest Monthly renews monthly after a 7-day free trial until you cancel. Cancel anytime; if a paid scan fails on our side, get a rescan or refund.",
+    "MyPentest Monthly renews monthly after a 3-day free trial until you cancel. Cancel anytime; if a paid scan fails on our side, get a rescan or refund.",
   path: "/refund-policy",
 });
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Refund and Cancellation Policy" updated="December 22, 2026">
+    <LegalPage title="Refund and Cancellation Policy" updated="December 23, 2026">
       <Breadcrumbs items={[{ name: "Refund Policy", path: "/refund-policy" }]} />
       <section>
         <h2>The short version</h2>
         <p className="mt-3">
-          MyPentest Monthly is a subscription. After a 7-day free trial it is charged automatically every month until
+          MyPentest Monthly is a subscription. After a 3-day free trial it is charged automatically every month until
           you cancel, and you can cancel at any time in one click. Cancel during the trial and you are never charged. If
           what you paid for doesn&apos;t work because of us, you get it again or you get your money back.
         </p>
@@ -27,16 +27,24 @@ export default function RefundPolicyPage() {
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>
             <strong>MyPentest Monthly</strong>: ₹999 a month through Razorpay (India) or US$9.99 a month through PayPal
-            (anywhere, India included), for 10 scans a month with every finding shown. It starts with a 7-day free trial (2 scans,
-            one trial per account). On day 7 the first monthly charge is taken automatically, without asking again, and
+            (anywhere, India included), for 10 scans a month with every finding shown. It starts with a 3-day free trial (2 scans,
+            one trial per account). On day 3 the first monthly charge is taken automatically, without asking again, and
             then on the same date every month. Razorpay may place a small refundable authorisation when you set up the
             mandate.
           </li>
           <li>
             <strong>EndpointRadar Managed</strong>: ₹399 or US$3.99 a month, or ₹2,999 or US$29.99 a year.{" "}
-            <strong>PhishLens Team</strong>: ₹99 or US$0.99 a month. Each is its own subscription with its own 7-day free
-            trial, once per account. The first charge is taken automatically on day 7, then every month (or year) until
+            <strong>PhishLens Team</strong>: ₹99 or US$0.99 a month. Each is its own subscription with its own 3-day free
+            trial, once per account. The first charge is taken automatically on day 3, then every month (or year) until
             you cancel.
+          </li>
+          <li>
+            <strong>EndpointRadar one-time passes</strong>: 7 days for ₹149 or US$1.99, or 30 days for ₹399 or US$3.99.
+            A pass is charged once when you buy it, opens straight away, ends by itself and never renews, so there is
+            nothing to cancel. Days bought while you still have access are added to the end of it.
+          </li>
+          <li>
+            <strong>Trials that began with 7 free days</strong>, under our earlier offer, keep all 7.
           </li>
           <li>
             <strong>Earlier purchases</strong>: scan packs (Plus, Operator) and report unlocks are no longer sold. Scans
@@ -56,7 +64,17 @@ export default function RefundPolicyPage() {
         <p className="mt-3">
           Cancel EndpointRadar Managed on the EndpointRadar managed page and PhishLens Team on the PhishLens team page. The
           same rules apply: cancel during the trial and you are never charged; cancel after a payment and you keep access
-          until the end of the period you paid for.
+          until the end of the period you paid for. A one-time pass is not refunded for unused days unless one of the
+          cases below applies.
+        </p>
+      </section>
+      <section>
+        <h2>If a payment fails</h2>
+        <p className="mt-3">
+          If a subscription payment is declined, PayPal or Razorpay tries it again automatically over the following days.
+          On a monthly PayPal plan it can also try the next month&apos;s payment before it pauses the subscription. The plan
+          stays closed until a payment goes through, and a month you didn&apos;t pay for is never added to a later bill. Cancel
+          at any time and the retries stop.
         </p>
       </section>
       <section>

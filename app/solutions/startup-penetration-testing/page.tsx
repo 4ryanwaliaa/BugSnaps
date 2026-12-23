@@ -78,7 +78,7 @@ export default function StartupPenetrationTestingPage() {
             <DollarSign className="h-5 w-5 text-emerald-400" />
             <h3 className="mt-3 font-semibold">Predictable Flat Pricing</h3>
             <p className="mt-2 text-sm text-muted">
-              MyPentest Monthly is one flat monthly price after a 7-day free trial, cancelled anytime. Check current pricing for scan allowances and report access.
+              MyPentest Monthly is one flat monthly price after a 3-day free trial, cancelled anytime. Check current pricing for scan allowances and report access.
             </p>
           </div>
           <div className="rounded-xl border border-white/[0.08] bg-surface p-5">
@@ -137,8 +137,8 @@ export default function StartupPenetrationTestingPage() {
         <SectionTitle
           id="pricing-title"
           eyebrow="MyPentest Plans"
-          title="Start free, then try MyPentest Monthly free for 7 days."
-          lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 7-day free trial, then 10 scans a month with every finding shown."
+          title="Start free, then try MyPentest Monthly free for 3 days."
+          lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 3-day free trial, then 10 scans a month with every finding shown."
         />
         <div className="mt-8">
           <ProductPricingStrip

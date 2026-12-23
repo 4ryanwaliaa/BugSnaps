@@ -166,6 +166,11 @@ export function PerToolPricingGrid({
               <div className="mt-4 rounded-xl border border-white/[0.06] bg-background/40 p-3.5">
                 <p className="text-xs font-semibold text-foreground">{tool.trialHeadline}</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted">{tool.trialSummary}</p>
+                {tool.formattedPasses && (
+                  <p className="mt-2 text-xs leading-relaxed text-muted">
+                    <strong className="font-semibold text-foreground">Or pay once, no renewal:</strong> {tool.formattedPasses}.
+                  </p>
+                )}
               </div>
 
               <ul className="mt-4 flex-1 space-y-2">

@@ -71,7 +71,7 @@ export function secretMatches(secret: string, hash: string) {
 export function randomSecret() { return randomBytes(32).toString("base64url"); }
 export function boundedName(v: unknown, label: string) { if (typeof v !== "string" || !v.trim() || v.trim().length > 100) throw new HttpError(400, `${label} must be 1 to 100 characters.`); return v.trim(); }
 export function interval(v: unknown) { if (!Number.isInteger(v) || Number(v) < 15 || Number(v) > 10080) throw new HttpError(400, "Interval must be 15 to 10080 minutes."); return Number(v); }
-export const PLAN_REQUIRED = "EndpointRadar Managed needs an active plan. Start the 7-day free trial or renew it on this page.";
+export const PLAN_REQUIRED = "EndpointRadar Managed needs an active plan. Start the 3-day free trial or renew it on this page.";
 /** Managed workspaces are a paid feature: the payer is the workspace's billing owner (its creator). */
 export async function requirePlan(firebaseUid: string, request?: Request) {
   const {entitled} = server();

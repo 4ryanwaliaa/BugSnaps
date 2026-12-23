@@ -369,9 +369,9 @@ function NextCheck({ allowance, onNext }: { allowance: CheckAllowance; onNext: (
           ? `A free account gives you ${FREE_CHECKS_PER_MONTH} checks every month. No card.`
           : left
             ? "Use one after you fix something, or on another PC you own."
-            : `You get ${FREE_CHECKS_PER_MONTH} more on ${nextMonth()}. EndpointRadar Managed has no limit, and the first 7 days are free.`}
+            : `You get ${FREE_CHECKS_PER_MONTH} more on ${nextMonth()}. EndpointRadar Managed has no limit, and the first 3 days are free.`}
       </p>
-      {(guest || !left) && <button type="button" onClick={onNext} className="er-button mt-3">{guest ? "Create a free account" : "See the 7-day trial"}</button>}
+      {(guest || !left) && <button type="button" onClick={onNext} className="er-button mt-3">{guest ? "Create a free account" : "See the 3-day trial"}</button>}
     </aside>
   );
 }
@@ -397,13 +397,13 @@ function Gate({ code, message, held, busy, error, region, onAccess, onExample, o
       <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-slate-300">
         {signIn
           ? `${message || "You've used the check that works without an account."} A free account gives you ${FREE_CHECKS_PER_MONTH} every month. No card.`
-          : `You get ${FREE_CHECKS_PER_MONTH} more on ${nextMonth()}. Need one now? The 7-day trial opens unlimited checks straight away.`}
+          : `You get ${FREE_CHECKS_PER_MONTH} more on ${nextMonth()}. Need one now? The 3-day free trial or a one-time pass opens unlimited checks straight away.`}
       </p>
       {held && (
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-teal-100">
           {signIn
             ? "The result you pasted is still in this tab. It opens as soon as you sign in."
-            : "The result you pasted is still in this tab and opens when the trial starts. PayPal takes you to another page, so after PayPal you'd paste it again."}
+            : "The result you pasted is still in this tab and opens when your plan starts. If you pay on PayPal's own page, you'd paste it again afterwards."}
         </p>
       )}
       {busy && <p role="status" className="mt-4 flex items-center gap-2 text-sm text-slate-300"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />Opening your result…</p>}

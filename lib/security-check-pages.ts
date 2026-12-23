@@ -148,7 +148,7 @@ example.com.  IN  CAA  0 issue "letsencrypt.org"`,
         {
           title: "Direct path to authenticated MyPentest checks",
           detail:
-            "Move from external posture to testing login flows, BOLA/IDOR with paired test accounts, SQLi, XSS, and discovered API endpoints with 1 free scan or a 7-day free trial.",
+            "Move from external posture to testing login flows, BOLA/IDOR with paired test accounts, SQLi, XSS, and discovered API endpoints with 1 free scan or a 3-day free trial.",
         },
       ],
     },
@@ -156,7 +156,7 @@ example.com.  IN  CAA  0 issue "letsencrypt.org"`,
       {
         question: "Is this website security check really free?",
         answer:
-          "Yes. The instant check is free with no sign-up and no limit beyond a few checks per minute to keep it fair. The deeper MyPentest scan offers 1 free scan with no card, or a 7-day free trial with 2 scans and every finding shown, then an optional monthly plan.",
+          "Yes. The instant check is free with no sign-up and no limit beyond a few checks per minute to keep it fair. The deeper MyPentest scan offers 1 free scan with no card, or a 3-day free trial with 2 scans and every finding shown, then an optional monthly plan.",
       },
       {
         question: "Is it legal to check any website?",

@@ -140,7 +140,7 @@ export default function ProductsPage() {
                       </div>
                       <div className="mt-7 flex flex-wrap items-center gap-2">
                         <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-muted">{product.isMainTool ? "Flagship · Main tool" : product.status === "beta" ? "Beta · free plan" : product.status === "available" ? "Available" : "Coming soon"}</span>
-                        <span className="rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-xs text-success">{pricing.soldHere ? "7-day free trial" : "Separate plans"}</span>
+                        <span className="rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-xs text-success">{pricing.soldHere ? "3-day free trial" : "Separate plans"}</span>
                         <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-xs text-muted">Free · Paid from {paidUsd}{cadenceUnit} ({paidInr}{cadenceUnit})</span>
                       </div>
                       <p className="mt-5 max-w-lg text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl">{headline}</p>
@@ -173,7 +173,7 @@ export default function ProductsPage() {
           id="products-bundle-title"
           eyebrow="Pricing & open source"
           title="One price per tool, or run local Apache-2.0 editions."
-          lead="MyPentest, PhishLens Team and EndpointRadar Managed each start with a 7-day free trial. MyOSINT is billed separately on myosintapp.com. Or explore our open-source packages."
+          lead="MyPentest, PhishLens Team and EndpointRadar Managed each start with a 3-day free trial. MyOSINT is billed separately on myosintapp.com. Or explore our open-source packages."
           className="mb-10"
         />
         <ToolPriceList region="intl" />

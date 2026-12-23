@@ -33,7 +33,7 @@ export function HomeProducts() {
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">Products · The BugSnaps toolkit</p>
           <h2 id="products-title" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Four security tools, one unified suite.</h2>
           <SketchUnderline className="mt-2 h-7 w-40" />
-          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">Start with MyPentest as our flagship pentester, alongside PhishLens, EndpointRadar (EDR), and MyOSINT—each with a 7-day free trial and local open-source tooling.</p>
+          <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-muted">Start with MyPentest as our flagship pentester, alongside PhishLens, EndpointRadar (EDR), and MyOSINT—each with a 3-day free trial and local open-source tooling.</p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <Link href="/pricing" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted hover:text-foreground">Compare pricing</Link>
@@ -71,7 +71,7 @@ export function HomeProducts() {
                 <p className="relative mt-3 flex-1 text-[15px] leading-relaxed text-muted">{description}</p>
                 <div className="relative mt-5 flex flex-wrap items-center gap-2 text-xs">
                   <span className="rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 font-mono text-success">
-                    7-day free trial
+                    3-day free trial
                   </span>
                   <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-muted">
                     Free entry · Paid from {paidPriceUsd}{cadenceUnit} ({paidPriceInr}{cadenceUnit})

@@ -80,13 +80,13 @@ export default function Home() {
           id="suite-bundle-title"
           eyebrow="Pricing, trials & open source"
           title="Start free. Upgrade one product at a time."
-          lead="MyPentest, PhishLens Team and EndpointRadar Managed offer 7-day trials. US customers can select USD and PayPal. MyOSINT has separate plans."
+          lead="MyPentest, PhishLens Team and EndpointRadar Managed offer 3-day trials. US customers can select USD and PayPal. MyOSINT has separate plans."
           className="mb-10"
         />
         <ToolPriceList region="intl" />
         <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
           <Link href="/pricing" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
-            View per-tool pricing &amp; 7-day trials <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            View per-tool pricing &amp; 3-day trials <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <Link href="/small-business-cybersecurity-tools" className="font-medium text-blue-300">Small business security cost calculator</Link>
           <Link href="/solutions" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">

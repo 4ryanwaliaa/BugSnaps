@@ -134,8 +134,8 @@ export default function Soc2PenetrationTestingPage() {
         <SectionTitle
           id="pricing-title"
           eyebrow="MyPentest Plans"
-          title="Start free, then try MyPentest Monthly free for 7 days."
-          lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 7-day free trial, then 10 scans a month with every finding shown."
+          title="Start free, then try MyPentest Monthly free for 3 days."
+          lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 3-day free trial, then 10 scans a month with every finding shown."
         />
         <div className="mt-8">
           <ProductPricingStrip

@@ -307,7 +307,7 @@ export default function FreeToolsHubPage() {
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
               With <Link href="/mypentest" className="text-accent hover:underline">MyPentest</Link>, you verify domain ownership with a DNS TXT record
               and run 56 non-destructive automated checks—including paired-account access-control probes when you supply test credentials. New accounts
-              get 1 free scan with no credit card, or a 7-day free trial with 2 full scans.
+              get 1 free scan with no credit card, or a 3-day free trial with 2 full scans.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a

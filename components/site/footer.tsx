@@ -54,7 +54,7 @@ const COLUMNS: Record<FooterBrand, Column[]> = {
         { label: "How to use MyPentest", href: "/mypentest/how-to-use" },
         { label: "Example report", href: routes.exampleReport },
         { label: "All products", href: "/products" },
-        { label: "Pricing & 7-day trials", href: "/pricing" },
+        { label: "Pricing & 3-day trials", href: "/pricing" },
       ],
     },
     {

@@ -3,7 +3,7 @@ import { TOOL_PRICING_PLANS, type Region, type ToolProductId } from "@/lib/plans
 import { cn } from "@/lib/utils";
 
 /**
- * Starts a tool's real 7-day free trial: a link to the page where the
+ * Starts a tool's real 3-day free trial: a link to the page where the
  * customer approves the Razorpay mandate or PayPal subscription. MyRecon is
  * sold on its own site, so its button goes there instead.
  */

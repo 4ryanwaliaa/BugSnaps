@@ -54,12 +54,12 @@ const PRODUCT_META: Record<
     videoLead:
       "Watch how MyPentest verifies domain ownership, executes 56 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence.",
     pricingEyebrow: "MyPentest Plans",
-    pricingTitle: "Start free, then try MyPentest Monthly free for 7 days.",
+    pricingTitle: "Start free, then try MyPentest Monthly free for 3 days.",
     pricingLead:
-      "A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 7-day free trial, then 10 scans a month with every finding shown.",
+      "A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 3-day free trial, then 10 scans a month with every finding shown.",
     ctaTitle: "Verify your domain and run a real MyPentest scan.",
     ctaLead:
-      "Start with 1 free scan (up to 200 URLs) or a 7-day free trial of MyPentest Monthly.",
+      "Start with 1 free scan (up to 200 URLs) or a 3-day free trial of MyPentest Monthly.",
     ctaPrimaryHref: "/mypentest",
     ctaPrimaryLabel: "Launch MyPentest",
   },
@@ -74,10 +74,10 @@ const PRODUCT_META: Record<
     pricingEyebrow: "PhishLens Plans",
     pricingTitle: "Free browser link inspection, plus a shared team inbox.",
     pricingLead:
-      "Inspect links free in your browser, or start a 7-day free trial of PhishLens Team for a shared review inbox.",
+      "Inspect links free in your browser, or start a 3-day free trial of PhishLens Team for a shared review inbox.",
     ctaTitle: "Check suspicious links locally before anyone clicks.",
     ctaLead:
-      "Use PhishLens free in your browser, run the offline .eml Python CLI, or start a 7-day PhishLens Team trial.",
+      "Use PhishLens free in your browser, run the offline .eml Python CLI, or start a 3-day PhishLens Team trial.",
     ctaPrimaryHref: "/phishing-detector",
     ctaPrimaryLabel: "Open PhishLens",
   },
@@ -92,7 +92,7 @@ const PRODUCT_META: Record<
     pricingEyebrow: "EndpointRadar (EDR) Plans",
     pricingTitle: "Apache-2.0 CLI & local workspace free, or go managed.",
     pricingLead:
-      "Audit endpoint JSON snapshots free in your browser, or start a 7-day free trial of EndpointRadar Managed (beta), a shared workspace for your devices' scans.",
+      "Audit endpoint JSON snapshots free in your browser, or start a 3-day free trial of EndpointRadar Managed (beta), a shared workspace for your devices' scans.",
     ctaTitle: "Audit workstation processes, sockets, and Windows posture today.",
     ctaLead:
       "Download the open-source Apache-2.0 Python CLI or open the free 100-record EndpointRadar (EDR) browser workspace.",

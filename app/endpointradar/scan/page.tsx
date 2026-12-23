@@ -13,6 +13,7 @@ export const metadata = pageMetadata({ path, title: "Is My PC Hacked? Free Windo
 
 const plan = TOOL_PRICING_PLANS.endpointradar;
 const prices = `${formatToolPrice(plan.inrPaise, "in")} or ${formatToolPrice(plan.usdCents, "intl")} a month`;
+const passes = (plan.passes ?? []).map((pass) => `${pass.days} days for ${formatToolPrice(pass.inrPaise, "in")} or ${formatToolPrice(pass.usdCents, "intl")}`).join(", ");
 
 const faqs = [
   {
@@ -33,7 +34,7 @@ const faqs = [
   },
   {
     question: "What is free, and what do I pay for?",
-    answer: `The first check needs no account. A free account gives you ${FREE_CHECKS_PER_MONTH} every month. EndpointRadar Managed has no limit and adds a workspace for several PCs: 7 days free, then ${prices} until you cancel. The downloadable settings check and the open-source scanner stay free.`,
+    answer: `The first check needs no account. A free account gives you ${FREE_CHECKS_PER_MONTH} every month. EndpointRadar Managed has no limit and adds a workspace for several PCs: 3 days free, then ${prices} until you cancel. Or pay once, with no renewal: ${passes}. The downloadable settings check and the open-source scanner stay free.`,
   },
   {
     question: "Does it keep watching my PC?",

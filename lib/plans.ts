@@ -490,7 +490,7 @@ export function reachLabel(severities: Severity[]): string {
 export function hiddenLabel(severities: Severity[]): string | null {
   const hidden = SEVERITIES.filter((s) => !severities.includes(s) && s !== "info");
   if (!hidden.length) return null;
-  return `${capitalise(joinWords(hidden.map((s) => LABEL[s])))} findings counted; the 7-day trial shows them in full`;
+  return `${capitalise(joinWords(hidden.map((s) => LABEL[s])))} findings counted; the 3-day trial shows them in full`;
 }
 
 function sizeLabel(plan: Plan): string {
@@ -531,14 +531,14 @@ export function cheapestShowing(plans: Plan[], severity: Severity): Plan | null 
 
 /**
  * MyPentest Monthly, as the engine sells it (scanner web/subscriptions.py):
- * a 7-day free trial with 2 scans that show every finding, then ₹999 (Razorpay)
+ * a 3-day free trial with 2 scans that show every finding, then ₹999 (Razorpay)
  * or US$9.99 (PayPal) a month for 10 scans, charged automatically until
  * cancelled. Starting the trial needs a UPI Autopay / card mandate or a PayPal
- * approval; that is what lets the provider charge on day 7. Separately, a free
+ * approval; that is what lets the provider charge on day 3. Separately, a free
  * account can still run 1 scan (medium and low findings) with no card.
  */
 export const SUBSCRIPTION = {
-  trialDays: 7,
+  trialDays: 3,
   trialScans: 2,
   scansPerMonth: 10,
   inr: 99_900,
@@ -594,15 +594,15 @@ export const SERVICE_PRICING = {
   ],
 };
 
-/* ── Per-tool pricing and 7-day free trials ─────────────────── */
+/* ── Per-tool pricing and 3-day free trials ─────────────────── */
 
 /*
  * What each BugSnaps tool costs, as the engine sells it. MyPentest Monthly is
  * subscriptions.py; PhishLens Team and EndpointRadar Managed are
  * tool_subscriptions.py in the MyPentest engine. Every paid tier starts with a
- * real 7-day free trial: the customer approves a UPI Autopay / card mandate
+ * real 3-day free trial: the customer approves a UPI Autopay / card mandate
  * (Razorpay, ₹) or a PayPal subscription (US$), and the provider charges on
- * day 7 unless they cancel. MyOSINT is a separate product with its own
+ * day 3 unless they cancel. MyOSINT is a separate product with its own
  * checkout at myosintapp.com; it is listed here, never bundled.
  */
 
@@ -613,7 +613,7 @@ export type ToolProductId = "mypentest" | "phishlens" | "endpointradar" | "myrec
 
 export type ToolBillingCadence = "free" | "monthly";
 
-export const TOOL_TRIAL_DAYS = 7;
+export const TOOL_TRIAL_DAYS = 3;
 
 export interface ToolPricingTier {
   id: string;
@@ -656,11 +656,13 @@ export interface ToolPricingPlan {
   trialHeadline: string;
   trialSummary: string;
   features: string[];
+  /** One-time passes to the paid tier: paid once, never renewed (tool_passes.py in the engine). */
+  passes?: { days: number; inrPaise: number; usdCents: number }[];
   tiers: ToolPricingTier[];
 }
 
 export const TOOL_TRIAL_NOTE =
-  "Nothing is charged for 7 days. You approve a UPI Autopay or card mandate (Razorpay, ₹) or a PayPal subscription (US$) when you start, and the price is charged on day 7 unless you cancel before then.";
+  "Nothing is charged for 3 days. You approve a UPI Autopay or card mandate (Razorpay, ₹) or a PayPal subscription (US$) when you start, and the price is charged on day 3 unless you cancel before then.";
 
 export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
   mypentest: {
@@ -680,8 +682,8 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     freeTierSummary:
       "1 free scan per account (up to 200 URLs and 500 discovered pages), with medium and low findings shown in full. No card.",
     trialDays: TOOL_TRIAL_DAYS,
-    trialHeadline: "7-day MyPentest free trial",
-    trialSummary: `${SUBSCRIPTION.trialScans} scans in 7 days with every finding shown, critical included. Then ${SUBSCRIPTION.scansPerMonth} scans a month until you cancel.`,
+    trialHeadline: "3-day MyPentest free trial",
+    trialSummary: `${SUBSCRIPTION.trialScans} scans in 3 days with every finding shown, critical included. Then ${SUBSCRIPTION.scansPerMonth} scans a month until you cancel.`,
     features: [
       `${SUBSCRIPTION.scansPerMonth} scans a month with every finding shown`,
       "Checks across web apps, APIs, auth and security configuration",
@@ -709,20 +711,20 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
       {
         id: "mypentest-monthly",
         name: "MyPentest Monthly",
-        badge: "7-day free trial",
+        badge: "3-day free trial",
         cadence: "monthly",
-        cadenceLabel: "per month · after a 7-day free trial",
+        cadenceLabel: "per month · after a 3-day free trial",
         inrPaise: SUBSCRIPTION.inr,
         usdCents: SUBSCRIPTION.usdCents,
         trialDays: TOOL_TRIAL_DAYS,
-        trialScope: `${SUBSCRIPTION.trialScans} scans in the 7-day trial with every finding shown, then ${SUBSCRIPTION.scansPerMonth} scans a month.`,
+        trialScope: `${SUBSCRIPTION.trialScans} scans in the 3-day trial with every finding shown, then ${SUBSCRIPTION.scansPerMonth} scans a month.`,
         highlight: true,
         features: [
           `${SUBSCRIPTION.trialDays}-day free trial with ${SUBSCRIPTION.trialScans} scans, every severity shown`,
           `${SUBSCRIPTION.scansPerMonth} scans a month after that, critical included`,
           "PDF, HTML, Markdown, JSON and SARIF downloads",
         ],
-        ctaLabel: "Start 7-day free trial",
+        ctaLabel: "Start 3-day free trial",
         ctaHref: "/mypentest/app/billing",
       },
     ],
@@ -744,7 +746,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     freeTierSummary:
       "The link checker is free with no account: inspect up to 100 links per batch in your browser and export a redacted report.",
     trialDays: TOOL_TRIAL_DAYS,
-    trialHeadline: "7-day PhishLens Team free trial",
+    trialHeadline: "3-day PhishLens Team free trial",
     trialSummary: "Create a shared team inbox, invite teammates, and let them report suspicious messages for review.",
     features: [
       "Free in-browser link checker, up to 100 links per batch",
@@ -773,20 +775,20 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
       {
         id: "phishlens-team",
         name: "PhishLens Team",
-        badge: "7-day free trial",
+        badge: "3-day free trial",
         cadence: "monthly",
-        cadenceLabel: "per month · after a 7-day free trial",
+        cadenceLabel: "per month · after a 3-day free trial",
         inrPaise: 9_900,
         usdCents: 99,
         trialDays: TOOL_TRIAL_DAYS,
-        trialScope: "7-day free trial of the shared team inbox.",
+        trialScope: "3-day free trial of the shared team inbox.",
         highlight: true,
         features: [
           "Shared inbox where teammates report suspicious messages",
           "Admins mark each report suspicious or legitimate, with notes",
           "Admin and member roles",
         ],
-        ctaLabel: "Start 7-day free trial",
+        ctaLabel: "Start 3-day free trial",
         ctaHref: "/phishing-detector/team",
       },
     ],
@@ -808,7 +810,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     freeTierSummary:
       "The browser PC check is free a few times a month. The open-source scanner and the workspace for its files are free too.",
     trialDays: TOOL_TRIAL_DAYS,
-    trialHeadline: "7-day EndpointRadar Managed free trial",
+    trialHeadline: "3-day EndpointRadar Managed free trial",
     trialSummary: "Unlimited PC checks in your browser, plus a shared workspace your enrolled devices upload scans to. Automatic scheduled scans are still in beta.",
     features: [
       "PC check in your browser: free every month, unlimited on the paid plan",
@@ -816,6 +818,10 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
       "Managed workspace (beta): enrolled devices upload scans to it",
       "Posture alerts, retest requests and review snapshots",
       "Invite teammates as admins or viewers",
+    ],
+    passes: [
+      { days: 7, inrPaise: 14_900, usdCents: 199 },
+      { days: 30, inrPaise: 39_900, usdCents: 399 },
     ],
     tiers: [
       {
@@ -840,7 +846,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
       {
         id: "endpointradar-managed",
         name: "EndpointRadar Managed",
-        badge: "7-day free trial",
+        badge: "3-day free trial",
         cadence: "monthly",
         cadenceLabel: "per month · or yearly",
         inrPaise: 39_900,
@@ -848,7 +854,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
         yearlyInrPaise: 299_900,
         yearlyUsdCents: 2_999,
         trialDays: TOOL_TRIAL_DAYS,
-        trialScope: "7-day free trial of unlimited PC checks and the managed workspace, monthly or yearly.",
+        trialScope: "3-day free trial of unlimited PC checks and the managed workspace, monthly or yearly.",
         highlight: true,
         features: [
           "Unlimited PC checks in your browser",
@@ -856,7 +862,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
           "Posture-change alerts and retest requests (scheduled scans are in beta)",
           "Invite teammates as admins or viewers",
         ],
-        ctaLabel: "Start 7-day free trial",
+        ctaLabel: "Start 3-day free trial",
         ctaHref: "/endpointradar/managed",
       },
     ],
@@ -934,6 +940,15 @@ export function formatToolPrice(
   return `US$${major.toFixed(2)}`;
 }
 
+/** "7 days for US$1.99 or 30 days for US$3.99", or null when a tool sells no passes. */
+export function formatToolPasses(productId: ToolProductId, region: Region): string | null {
+  const passes = TOOL_PRICING_PLANS[productId].passes;
+  if (!passes?.length) return null;
+  return passes
+    .map((pass) => `${pass.days} days for ${formatToolPrice(region === "in" ? pass.inrPaise : pass.usdCents, region)}`)
+    .join(" or ");
+}
+
 export function getProductPricing(productId: ToolProductId, region: Region) {
   const plan = TOOL_PRICING_PLANS[productId];
   const currency = region === "in" ? "INR" : "USD";
@@ -962,6 +977,7 @@ export function getProductPricing(productId: ToolProductId, region: Region) {
     formattedPerPeriod,
     freePrice: formatToolPrice(0, region),
     paidPrice: formattedPrice,
+    formattedPasses: formatToolPasses(productId, region),
     tiers,
   };
 }

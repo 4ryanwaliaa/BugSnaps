@@ -15,7 +15,7 @@ const LINKS = [
   { href: "/phishing-detector", label: "PhishLens" },
   { href: "/endpointradar", label: "EndpointRadar (EDR)" },
   { href: "/myrecon", label: "MyRecon" },
-  { href: "/pricing", label: "Pricing & 7-day trials" },
+  { href: "/pricing", label: "Pricing & 3-day trials" },
   { href: "/open-source", label: "Open source" },
   { href: "/community", label: "Community" },
   { href: "/services", label: "Services" },

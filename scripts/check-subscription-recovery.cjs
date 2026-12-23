@@ -39,11 +39,14 @@ const { isRunning, recheckUntilRunning } = mod.exports;
     ["components/mypentest/app/subscription-panel.tsx", "api.refreshSubscription(", "api.startSubscription("],
   ]) {
     const source = read(file);
-    const body = source.slice(source.indexOf("async function start("));
+    const body = source.slice(source.indexOf("async function prepare("));
     const asks = body.indexOf(refresh), starts = body.indexOf(start), guard = body.indexOf("isRunning(latest)");
     assert(asks > 0 && starts > 0, `${file}: refresh and start calls not found`);
     assert(asks < guard && guard < starts, `${file} must re-read the provider, and stop if a plan runs, before starting a checkout`);
     assert(/=== "pending"\) throw/.test(body.slice(0, starts)), `${file} must not start over a pending checkout it couldn't re-read`);
+    // The PayPal page, Razorpay and PayPal's card button all go through that one place.
+    assert.equal(source.split(start).length - 1, 1, `${file} starts checkouts in one place only`);
+    assert.equal(source.split("await prepare(").length - 1, 2, `${file}: the buttons and the card form both prepare first`);
   }
   console.log("PASS subscription recovery: running states, retries through errors, giving up, leaving the page, and provider re-read before every new checkout.");
 })().catch((error) => { console.error(error); process.exitCode = 1; });

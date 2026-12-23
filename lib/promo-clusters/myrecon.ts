@@ -1159,7 +1159,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       "Use MyOSINT on the web (myosintapp.com) for username lookups, email breach checks, WHOIS, DNS, and IP research with free and Pro plans.",
     eyebrow: "MyOSINT · Web Platform",
     h1: "Digital Footprint and Domain Research on the MyOSINT Web Platform",
-    lead: "Run username, breach-exposure, WHOIS, DNS, and IP lookups from one browser workspace at `myosintapp.com`—free tier or 7-day Pro trial.",
+    lead: "Run username, breach-exposure, WHOIS, DNS, and IP lookups from one browser workspace at `myosintapp.com`—free tier or 3-day Pro trial.",
     updated: "2026-12-01",
     overview: {
       heading: "Unified Browser OSINT Without Juggling Ten Broken Websites",
@@ -2068,7 +2068,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       summary:
         "Independent security researchers, university students, and bug-bounty learners often face steep enterprise paywalls blocking basic WHOIS, DNS, breach exposure, scope guardrails, and passive TLS inspection workflows during authorized learning.",
       context:
-        "MyOSINT offers a free web (`myosintapp.com`) and Android 11+ tier alongside the Apache-2.0 `myrecon-cli` Python package—plus an affordable ₹299/mo (US$3.99/mo) Pro plan with a 7-day trial when workflows scale. Independent analysts study real allowlist scoping, TLS SAN discovery, and header grading without expensive enterprise gates.",
+        "MyOSINT offers a free web (`myosintapp.com`) and Android 11+ tier alongside the Apache-2.0 `myrecon-cli` Python package—plus an affordable ₹299/mo (US$3.99/mo) Pro plan with a 3-day trial when workflows scale. Independent analysts study real allowlist scoping, TLS SAN discovery, and header grading without expensive enterprise gates.",
     },
     keyChecks: [
       {

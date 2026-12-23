@@ -30,11 +30,12 @@ const ER_TIER = ER.tiers.find((tier) => tier.id === "endpointradar-managed")!;
 const both = (inr: number, usd: number) => `${formatToolPrice(usd, "intl")} / ${formatToolPrice(inr, "in")}`;
 const phishlensPrice = both(PL.inrPaise, PL.usdCents);
 const endpointMonthly = both(ER.inrPaise, ER.usdCents);
+const endpointPasses = (ER.passes ?? []).map((pass) => `${pass.days} days for ${both(pass.inrPaise, pass.usdCents)}`).join(", or ");
 const endpointYearly = both(ER_TIER.yearlyInrPaise ?? 0, ER_TIER.yearlyUsdCents ?? 0);
 
 export const metadata: Metadata = pageMetadata({
   title: "Security Tools & MyPentest Pricing",
-  description: `7-day free trials on BugSnaps: MyPentest ${monthlyUsd}/mo, PhishLens Team ${formatToolPrice(PL.usdCents, "intl")}/mo, EndpointRadar Managed ${formatToolPrice(ER.usdCents, "intl")}/mo & VAPT.`,
+  description: `3-day free trials on BugSnaps: MyPentest ${monthlyUsd}/mo, PhishLens Team ${formatToolPrice(PL.usdCents, "intl")}/mo, EndpointRadar Managed ${formatToolPrice(ER.usdCents, "intl")}/mo & VAPT.`,
   path: "/pricing",
 });
 
@@ -42,8 +43,8 @@ function buildSteps(monthly: string) {
   return [
     {
       icon: ScanSearch,
-      title: "Start a 7-day free trial",
-      text: "Pick MyPentest, PhishLens Team or EndpointRadar Managed and approve the subscription with Razorpay (₹, India) or PayPal (US$). Nothing is charged for 7 days.",
+      title: "Start a 3-day free trial",
+      text: "Pick MyPentest, PhishLens Team or EndpointRadar Managed and approve the subscription with Razorpay (₹, India) or PayPal (US$). Nothing is charged for 3 days.",
     },
     {
       icon: Timer,
@@ -52,8 +53,8 @@ function buildSteps(monthly: string) {
     },
     {
       icon: LockOpen,
-      title: "Day 7: charged, or cancelled",
-      text: `On day 7 the plan's price is charged automatically (MyPentest ${monthly}/mo), then every period until you cancel. Cancel before day 7 and you're never charged.`,
+      title: "Day 3: charged, or cancelled",
+      text: `On day 3 the plan's price is charged automatically (MyPentest ${monthly}/mo), then every period until you cancel. Cancel before day 3 and you're never charged.`,
     },
   ];
 }
@@ -73,7 +74,7 @@ const PROMISES = [
   {
     icon: CreditCard,
     title: "Checkout you know",
-    text: "Razorpay in India (UPI Autopay, cards), PayPal elsewhere. We never see your card details.",
+    text: "Razorpay in India (UPI Autopay, cards), PayPal or a card through PayPal elsewhere. We never see your card details.",
   },
   {
     icon: Timer,
@@ -84,16 +85,28 @@ const PROMISES = [
 
 const FAQ = [
   {
-    q: "How do the 7-day free trials work?",
-    a: `Every paid BugSnaps plan starts with 7 free days. You approve the subscription with Razorpay (₹, UPI Autopay or card, India) or PayPal (US$) when you start. On day 7 the price is charged automatically, then every period until you cancel. Each tool has its own trial, once per account.`,
+    q: "How do the 3-day free trials work?",
+    a: `Every paid BugSnaps plan starts with 3 free days. You approve the subscription with Razorpay (₹, UPI Autopay or card, India) or PayPal (US$) when you start. On day 3 the price is charged automatically, then every period until you cancel. Each tool has its own trial, once per account.`,
   },
   {
     q: "What do the plans cost?",
-    a: `MyPentest Monthly: ${monthlyUsd} / ${monthlyInr} a month. PhishLens Team: ${phishlensPrice} a month. EndpointRadar Managed: ${endpointMonthly} a month, or ${endpointYearly} a year. Each one is sold on its own; there is no bundle.`,
+    a: `MyPentest Monthly: ${monthlyUsd} / ${monthlyInr} a month. PhishLens Team: ${phishlensPrice} a month. EndpointRadar Managed: ${endpointMonthly} a month, or ${endpointYearly} a year. EndpointRadar also has one-time passes: ${endpointPasses}. Each one is sold on its own; there is no bundle.`,
   },
   {
     q: "Will I be charged automatically after the trial?",
-    a: "Yes. The first charge happens on day 7 without asking again, and then every month (or year). The plan panel shows the exact date. Cancel before then and nothing is charged.",
+    a: "Yes. The first charge happens on day 3 without asking again, and then every month (or year). The plan panel shows the exact date. Cancel before then and nothing is charged.",
+  },
+  {
+    q: "Can I pay once, without a subscription?",
+    a: `Yes, for EndpointRadar Managed: ${endpointPasses}. A pass is charged once, ends by itself and never renews. MyPentest and PhishLens Team are monthly, and you can cancel them anytime.`,
+  },
+  {
+    q: "Do I need a PayPal account to pay by card?",
+    a: "Not always. In India, Razorpay takes UPI and cards. Elsewhere, PayPal can show a debit or credit card button at checkout, and a card form for one-time passes, with no PayPal account. PayPal decides when it offers them, by country and by card. If you don't see one, use your PayPal account.",
+  },
+  {
+    q: "What if a payment fails?",
+    a: "PayPal or Razorpay tries it again automatically over the following days. The plan stays closed until a payment goes through, and a missed period is never added to a later bill. Cancel on the plan panel and the retries stop.",
   },
   {
     q: "How do I cancel?",
@@ -154,7 +167,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         operatingSystem: "Web",
         url: `${SITE_URL}/mypentest`,
         description:
-          "Automated web application penetration testing: 1 free scan, or a 7-day free trial followed by a monthly subscription in USD or INR.",
+          "Automated web application penetration testing: 1 free scan, or a 3-day free trial followed by a monthly subscription in USD or INR.",
         publisher: { "@id": ORG_ID },
         offers: [
           ...offerPair("MyPentest Free", 0, 0, "1 scan per account with medium and low findings in full. No card."),
@@ -162,7 +175,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             "MyPentest Monthly",
             SUBSCRIPTION.inr,
             SUBSCRIPTION.usdCents,
-            "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.",
+            "Per month after a 3-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.",
           ),
         ],
       },
@@ -180,7 +193,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             "PhishLens Team",
             PL.inrPaise,
             PL.usdCents,
-            "Per month after a 7-day free trial: shared team inbox for reported messages.",
+            "Per month after a 3-day free trial: shared team inbox for reported messages.",
           ),
         ],
       },
@@ -203,13 +216,16 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             "EndpointRadar Managed (monthly)",
             ER.inrPaise,
             ER.usdCents,
-            "Per month after a 7-day free trial: unlimited PC checks and the managed workspace (beta).",
+            "Per month after a 3-day free trial: unlimited PC checks and the managed workspace (beta).",
           ),
           ...offerPair(
             "EndpointRadar Managed (yearly)",
             ER_TIER.yearlyInrPaise ?? 0,
             ER_TIER.yearlyUsdCents ?? 0,
-            "Per year after a 7-day free trial: unlimited PC checks and the managed workspace (beta).",
+            "Per year after a 3-day free trial: unlimited PC checks and the managed workspace (beta).",
+          ),
+          ...(ER.passes ?? []).flatMap((pass) =>
+            offerPair(`EndpointRadar Managed, ${pass.days}-day pass`, pass.inrPaise, pass.usdCents, `One payment for ${pass.days} days. It does not renew.`),
           ),
         ],
       },
@@ -220,15 +236,15 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
     productJsonLd({
       name: "MyPentest",
       description:
-        "Automated web and API penetration testing: 1 free scan, or a 7-day free trial followed by a monthly subscription in USD or INR.",
+        "Automated web and API penetration testing: 1 free scan, or a 3-day free trial followed by a monthly subscription in USD or INR.",
       path: "/mypentest",
       category: "Web & API Security Software",
       sku: "bugsnaps-mypentest",
       offers: [
         { name: "MyPentest Free (USD)", price: "0.00", priceCurrency: "USD", description: "1 scan per account with medium and low findings in full. No card.", url: "/mypentest/app/new" },
         { name: "MyPentest Free (INR)", price: "0", priceCurrency: "INR", description: "1 scan per account with medium and low findings in full. No card.", url: "/mypentest/app/new" },
-        { name: "MyPentest Monthly (USD)", price: (SUBSCRIPTION.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.", url: "/mypentest/app/billing" },
-        { name: "MyPentest Monthly (INR)", price: (SUBSCRIPTION.inr / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.", url: "/mypentest/app/billing" },
+        { name: "MyPentest Monthly (USD)", price: (SUBSCRIPTION.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 3-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.", url: "/mypentest/app/billing" },
+        { name: "MyPentest Monthly (INR)", price: (SUBSCRIPTION.inr / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 3-day free trial: 10 scans a month with every finding shown. Renews monthly until cancelled.", url: "/mypentest/app/billing" },
       ],
     }),
     productJsonLd({
@@ -240,8 +256,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       offers: [
         { name: "PhishLens link checker (USD)", price: "0.00", priceCurrency: "USD", description: "Free in-browser phishing link checker, up to 100 links per batch.", url: "/phishing-detector" },
         { name: "PhishLens link checker (INR)", price: "0", priceCurrency: "INR", description: "Free in-browser phishing link checker, up to 100 links per batch.", url: "/phishing-detector" },
-        { name: "PhishLens Team (USD)", price: (PL.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: shared team inbox for reported messages.", url: "/phishing-detector/team" },
-        { name: "PhishLens Team (INR)", price: (PL.inrPaise / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: shared team inbox for reported messages.", url: "/phishing-detector/team" },
+        { name: "PhishLens Team (USD)", price: (PL.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 3-day free trial: shared team inbox for reported messages.", url: "/phishing-detector/team" },
+        { name: "PhishLens Team (INR)", price: (PL.inrPaise / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 3-day free trial: shared team inbox for reported messages.", url: "/phishing-detector/team" },
       ],
     }),
     productJsonLd({
@@ -253,10 +269,10 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       offers: [
         { name: "EndpointRadar Community (USD)", price: "0.00", priceCurrency: "USD", description: "A few browser PC checks a month, the open-source Windows scanner and its local workspace.", url: "/endpointradar/app" },
         { name: "EndpointRadar Community (INR)", price: "0", priceCurrency: "INR", description: "A few browser PC checks a month, the open-source Windows scanner and its local workspace.", url: "/endpointradar/app" },
-        { name: "EndpointRadar Managed Monthly (USD)", price: (ER.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 7-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
-        { name: "EndpointRadar Managed Monthly (INR)", price: (ER.inrPaise / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 7-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
-        { name: "EndpointRadar Managed Yearly (USD)", price: ((ER_TIER.yearlyUsdCents ?? 0) / 100).toFixed(2), priceCurrency: "USD", description: "Per year after a 7-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
-        { name: "EndpointRadar Managed Yearly (INR)", price: ((ER_TIER.yearlyInrPaise ?? 0) / 100).toFixed(0), priceCurrency: "INR", description: "Per year after a 7-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Monthly (USD)", price: (ER.usdCents / 100).toFixed(2), priceCurrency: "USD", description: "Per month after a 3-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Monthly (INR)", price: (ER.inrPaise / 100).toFixed(0), priceCurrency: "INR", description: "Per month after a 3-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Yearly (USD)", price: ((ER_TIER.yearlyUsdCents ?? 0) / 100).toFixed(2), priceCurrency: "USD", description: "Per year after a 3-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
+        { name: "EndpointRadar Managed Yearly (INR)", price: ((ER_TIER.yearlyInrPaise ?? 0) / 100).toFixed(0), priceCurrency: "INR", description: "Per year after a 3-day free trial: unlimited PC checks and the managed workspace (beta).", url: "/endpointradar/managed" },
       ],
     }),
   ];
@@ -272,7 +288,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         eyebrow="Pricing"
         title="BugSnaps plans and pricing"
-        lead={`Start with one free MyPentest scan. No card needed. If you want more, MyPentest starts at ${monthly}/month after a 7-day trial.`}
+        lead={`Start with one free MyPentest scan. No card needed. If you want more, MyPentest starts at ${monthly}/month after a 3-day trial.`}
       >
         <div className="flex flex-wrap items-center gap-3 text-sm font-medium">
           <a href={routes.newAssessment} className="site-button site-button-primary min-h-11 px-5">Start free scan</a>
@@ -425,7 +441,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
             href={routes.billing + "?region=" + region}
             className="ml-2 inline-flex h-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-6 text-sm font-medium transition-colors hover:border-white/20"
           >
-            Start 7-day free trial
+            Start 3-day free trial
           </a>
         </p>
       </Section>

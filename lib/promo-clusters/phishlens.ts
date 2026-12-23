@@ -1138,9 +1138,9 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     },
     faqs: [
       {
-        question: "How much does PhishLens Team cost after the 7-day free trial?",
+        question: "How much does PhishLens Team cost after the 3-day free trial?",
         answer:
-          "PhishLens Team is ₹99/month (or US$0.99/month) after a 7-day free trial. It is sold on its own; there is no bundle.",
+          "PhishLens Team is ₹99/month (or US$0.99/month) after a 3-day free trial. It is sold on its own; there is no bundle.",
       },
       {
         question: "Is browser link inspection still free without PhishLens Team?",
@@ -1196,9 +1196,9 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
     ],
     workflowSteps: [
       {
-        title: "Start a 7-Day PhishLens Team Trial",
+        title: "Start a 3-Day PhishLens Team Trial",
         detail:
-          "Start a 7-day free trial of PhishLens Team for a shared inbox where teammates report suspicious messages.",
+          "Start a 3-day free trial of PhishLens Team for a shared inbox where teammates report suspicious messages.",
       },
       {
         title: "Route User-Reported Links Through One Check",
@@ -1227,7 +1227,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Is there a bundle of PhishLens, EndpointRadar and MyPentest?",
         answer:
-          "No. Each tool is sold on its own, and each paid plan has its own 7-day free trial.",
+          "No. Each tool is sold on its own, and each paid plan has its own 3-day free trial.",
       },
       {
         question: "Does PhishLens Team store submitted URLs publicly?",
@@ -1563,7 +1563,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can we try PhishLens exports before subscribing?",
         answer:
-          "Yes. Redacted exports are part of the free checker on `/phishing-detector`, and PhishLens Team has a 7-day free trial.",
+          "Yes. Redacted exports are part of the free checker on `/phishing-detector`, and PhishLens Team has a 3-day free trial.",
       },
     ],
     relatedSlugs: ["batch-soc-triage-phishlens", "helpdesk-escalation-phishlens", "soc-tier1-triage-phishlens"],
@@ -1768,7 +1768,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
         signal: "Educational signals instead of cryptic hex scores",
       },
       {
-        title: "7-Day Trial Team Upgrade Path",
+        title: "3-Day Trial Team Upgrade Path",
         detail:
           "Start PhishLens Team when several people need to report and review suspicious messages in one shared inbox.",
         signal: "Seamless growth from single checks to team triage",
@@ -1812,7 +1812,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can support teams test PhishLens Team before buying?",
         answer:
-          "Yes. PhishLens Team starts with a 7-day free trial on `/phishing-detector/team`; cancel before day 7 and nothing is charged.",
+          "Yes. PhishLens Team starts with a 3-day free trial on `/phishing-detector/team`; cancel before day 3 and nothing is charged.",
       },
     ],
     relatedSlugs: ["helpdesk-escalation-phishlens", "hr-recruiting-phishing-phishlens", "security-awareness-phishlens"],
@@ -2130,12 +2130,12 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Is there per-client seat pricing on PhishLens Team?",
         answer:
-          "No. PhishLens Team is ₹99/mo or US$0.99/mo per team, after a 7-day free trial.",
+          "No. PhishLens Team is ₹99/mo or US$0.99/mo per team, after a 3-day free trial.",
       },
       {
         question: "Can MSPs buy PhishLens, EndpointRadar and MyPentest together?",
         answer:
-          "No. Each BugSnaps tool is sold on its own, each with its own 7-day free trial.",
+          "No. Each BugSnaps tool is sold on its own, each with its own 3-day free trial.",
       },
       {
         question: "Does PhishLens work offline on client `.eml` files?",
@@ -2630,7 +2630,7 @@ export const PHISHLENS_PROMO_PAGES: PromoPage[] = [
       {
         question: "Are there per-analyst seat fees for PhishLens Team?",
         answer:
-          "No. PhishLens Team is ₹99/mo or US$0.99/mo per team, after a 7-day free trial.",
+          "No. PhishLens Team is ₹99/mo or US$0.99/mo per team, after a 3-day free trial.",
       },
       {
         question: "Can we inspect `.eml` files in bulk locally too?",

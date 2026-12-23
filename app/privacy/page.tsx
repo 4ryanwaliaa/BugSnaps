@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 22, 2026">
+    <LegalPage title="Privacy Policy" updated="December 23, 2026">
       <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>
@@ -170,7 +170,9 @@ export default function PrivacyPage() {
         </p>
         <p className="mt-3">
           We no longer store a billing-period preference. Firebase Authentication, Razorpay and PayPal may use their own
-          storage while you sign in or pay.
+          storage while you sign in or pay. Where a plan can be paid by card through PayPal, PayPal&apos;s script loads with the
+          plan panel after you sign in; your card details go to PayPal, never to us. If you buy a one-time pass, this browser
+          remembers the order number until the payment is confirmed.
         </p>
       </section>
       <section>

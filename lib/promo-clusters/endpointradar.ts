@@ -54,7 +54,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         title: "Move to EndpointRadar Managed for Fleet Rollouts",
         detail:
-          "Collect your devices' scans in a shared workspace with EndpointRadar Managed (beta, 7-day free trial).",
+          "Collect your devices' scans in a shared workspace with EndpointRadar Managed (beta, 3-day free trial).",
       },
     ],
     remediationAndLimits: {
@@ -76,9 +76,9 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
           "The free browser workspace compares up to 100 imported JSON or SARIF 2.1.0 scan records locally in your tab.",
       },
       {
-        question: "Does EndpointRadar Managed have a 7-day free trial?",
+        question: "Does EndpointRadar Managed have a 3-day free trial?",
         answer:
-          "Yes. EndpointRadar Managed is ₹399/mo or US$3.99/mo (or ₹2,999 / US$29.99 a year) after a 7-day free trial.",
+          "Yes. EndpointRadar Managed is ₹399/mo or US$3.99/mo (or ₹2,999 / US$29.99 a year) after a 3-day free trial.",
       },
     ],
     relatedSlugs: ["winrm-agentless-endpointradar-edr", "powershell-lolbin-endpointradar-edr", "defender-tamper-endpointradar-edr"],
@@ -242,7 +242,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "How is EndpointRadar (EDR) licensed?",
         answer:
-          "The local Python CLI (`open-source/endpointradar-edr/`) is Apache-2.0 open source, with a managed workspace plan that has a 7-day free trial.",
+          "The local Python CLI (`open-source/endpointradar-edr/`) is Apache-2.0 open source, with a managed workspace plan that has a 3-day free trial.",
       },
     ],
     relatedSlugs: ["registry-persistence-endpointradar-edr", "scheduled-tasks-endpointradar-edr", "windows-patch-lag-endpointradar-edr"],
@@ -1952,7 +1952,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         title: "Move to EndpointRadar Managed for Retention",
         detail:
-          "Move to EndpointRadar Managed (₹399/mo or US$3.99/mo, or yearly, after a 7-day free trial) when teams need a persistent shared workspace.",
+          "Move to EndpointRadar Managed (₹399/mo or US$3.99/mo, or yearly, after a 3-day free trial) when teams need a persistent shared workspace.",
       },
     ],
     remediationAndLimits: {
@@ -1971,7 +1971,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "What does EndpointRadar Managed add over the free tier?",
         answer:
-          "EndpointRadar Managed (₹399/mo or US$3.99/mo, or ₹2,999 / US$29.99 a year, after a 7-day free trial) adds a shared workspace (beta) where enrolled devices upload their scans, with alerts and teammates. Automatic scheduled scans are still in beta.",
+          "EndpointRadar Managed (₹399/mo or US$3.99/mo, or ₹2,999 / US$29.99 a year, after a 3-day free trial) adds a shared workspace (beta) where enrolled devices upload their scans, with alerts and teammates. Automatic scheduled scans are still in beta.",
       },
       {
         question: "Do I need an internet connection to run the underlying CLI scans?",
@@ -2225,7 +2225,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can we use EndpointRadar with MyPentest for pre-audit prep?",
         answer:
-          "Yes. They are sold separately: MyPentest covers web/API pentesting and EndpointRadar covers endpoint posture, each with its own 7-day free trial.",
+          "Yes. They are sold separately: MyPentest covers web/API pentesting and EndpointRadar covers endpoint posture, each with its own 3-day free trial.",
       },
     ],
     relatedSlugs: ["legal-endpoint-endpointradar-edr", "standard-vs-admin-endpointradar-edr", "secure-boot-bitlocker-endpointradar-edr"],
@@ -2365,7 +2365,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         title: "Pair With PhishLens & MyPentest",
         detail:
-          "Lean remote teams can add PhishLens and MyPentest; each is sold separately with its own 7-day free trial.",
+          "Lean remote teams can add PhishLens and MyPentest; each is sold separately with its own 3-day free trial.",
       },
     ],
     remediationAndLimits: {
@@ -2389,7 +2389,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "How much does EndpointRadar Managed cost?",
         answer:
-          "₹399/mo or ₹2,999/year in India, or US$3.99/mo or US$29.99/year elsewhere, after a 7-day free trial.",
+          "₹399/mo or ₹2,999/year in India, or US$3.99/mo or US$29.99/year elsewhere, after a 3-day free trial.",
       },
     ],
     relatedSlugs: ["hybrid-office-endpointradar-edr", "contractor-laptop-endpointradar-edr", "firewall-drift-endpointradar-edr"],
@@ -2548,7 +2548,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "Can hybrid teams upgrade to centralized managed features?",
         answer:
-          "Yes. EndpointRadar Managed (₹399/mo or US$3.99/mo, or yearly) starts with a 7-day free trial.",
+          "Yes. EndpointRadar Managed (₹399/mo or US$3.99/mo, or yearly) starts with a 3-day free trial.",
       },
       {
         question: "Does EndpointRadar (EDR) require cloud internet access on the scanned workstation?",
@@ -2799,7 +2799,7 @@ export const ENDPOINTRADAR_PROMO_PAGES: PromoPage[] = [
       {
         question: "Is there a bundle covering EndpointRadar and MyPentest together?",
         answer:
-          "No. Each tool is sold on its own, each paid plan with its own 7-day free trial.",
+          "No. Each tool is sold on its own, each paid plan with its own 3-day free trial.",
       },
     ],
     relatedSlugs: ["legacy-smb-service-endpointradar-edr", "fim-sha256-endpointradar-edr", "multi-host-diff-endpointradar-edr"],

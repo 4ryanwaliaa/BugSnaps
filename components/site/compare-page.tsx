@@ -21,7 +21,7 @@ const COMPARE_RELATED_RESOURCES: RelatedResourceItem[] = [
     description: "Run 56 non-destructive web and API security checks on a verified domain, starting free.",
   },
   {
-    title: "Plans & 7-Day Free Trials",
+    title: "Plans & 3-Day Free Trials",
     href: "/pricing",
     badge: "Pricing",
     description: "Compare free scans, MyPentest Monthly, PhishLens Team, and EndpointRadar Managed.",

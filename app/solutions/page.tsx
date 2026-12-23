@@ -281,7 +281,7 @@ export default function SolutionsHubPage() {
 
       <CtaBand
         title="Ready to test your web apps, links, endpoints, or public domains?"
-        lead="Verify domain ownership for a free MyPentest scan, inspect links locally in PhishLens, run EndpointRadar (EDR), or start a 7-day free trial."
+        lead="Verify domain ownership for a free MyPentest scan, inspect links locally in PhishLens, run EndpointRadar (EDR), or start a 3-day free trial."
         primary={{ label: "Start your free pentest", href: "/mypentest" }}
         secondary={{ label: "View pricing", href: "/pricing" }}
       />

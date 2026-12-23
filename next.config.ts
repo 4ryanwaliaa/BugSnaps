@@ -146,13 +146,14 @@ const mypentestHeaders = [
   { key: "Permissions-Policy", value: permissionsPolicy('(self "https://api.razorpay.com")') },
 ];
 
-// Sign-in and Razorpay checkout in the page (PayPal is a redirect).
+// Sign-in, Razorpay checkout and PayPal's card button in the page.
 const checkoutHeaders = [
   { key: "Content-Security-Policy", value: csp({
-    script: [...firebase.script, ...razorpay.script],
-    connect: [...firebase.connect, ...razorpay.connect],
-    frame: [...firebase.frame, ...razorpay.frame],
-    img: razorpay.img,
+    script: [...firebase.script, ...razorpay.script, ...paypalOrigins],
+    style: paypalOrigins,
+    connect: [...firebase.connect, ...razorpay.connect, ...paypalOrigins],
+    frame: [...firebase.frame, ...razorpay.frame, ...paypalOrigins],
+    img: [...razorpay.img, ...paypalOrigins],
     form: razorpay.form,
   }) },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
