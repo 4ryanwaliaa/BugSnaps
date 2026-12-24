@@ -104,7 +104,8 @@ const firebase = {
     "wss://*.firebasedatabase.app",
     ...(authEmulator ? [authEmulator.replace(/\/$/, "")] : []),
   ],
-  frame: ["https://mypentest-bugsnaps.firebaseapp.com", "https://*.firebaseio.com", "https://*.firebasedatabase.app"],
+  // 'self' is the helper frame at /__/auth/iframe (see `rewrites`).
+  frame: ["'self'", "https://mypentest-bugsnaps.firebaseapp.com", "https://*.firebaseio.com", "https://*.firebasedatabase.app"],
 };
 
 /*
@@ -165,6 +166,18 @@ const signInHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
 ];
 const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
+/*
+ * Firebase's own sign-in helper pages, served from this address (see
+ * `rewrites`). Our pages load one in a frame and open the other in a pop-up
+ * that must be able to report back, which the site-wide headers forbid. The
+ * pages and their scripts are Google's, so what they may load is left to them.
+ */
+const authHelperHeaders = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Cross-Origin-Opener-Policy", value: "unsafe-none" },
+  noindex,
+];
 // Signed-in tool pages are never indexed.
 const subscriptionHeaders = [...checkoutHeaders, noindex];
 
@@ -201,6 +214,7 @@ const nextConfig: NextConfig = {
       // The websites an account keeps. Links into it are full page loads, like the pages above.
       { source: "/my-sites", headers: [...signInHeaders, noindex] },
       { source: "/my-sites/api", headers: [{ key: "Cache-Control", value: "no-store" }, noindex] },
+      { source: "/__/auth/:path*", headers: authHelperHeaders },
       { source: "/mypentest/app", headers: mypentestHeaders },
       { source: "/mypentest/app/:path*", headers: mypentestHeaders },
       // The signed-in app and its proxy/console endpoints are never indexed, whatever a crawler finds linking to them.
@@ -210,6 +224,12 @@ const nextConfig: NextConfig = {
       { source: "/endpointradar/network", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/endpointradar-console/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];
+  },
+  // Google's window names the site that people return to. Serving Firebase's
+  // helper here makes that bugsnaps.in instead of a firebaseapp.com address.
+  // https://firebase.google.com/docs/auth/web/redirect-best-practices
+  async rewrites() {
+    return [{ source: "/__/auth/:path*", destination: "https://mypentest-bugsnaps.firebaseapp.com/__/auth/:path*" }];
   },
   async redirects() {
     return [
