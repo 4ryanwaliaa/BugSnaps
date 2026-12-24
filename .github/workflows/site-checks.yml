@@ -25,6 +25,7 @@ jobs:
       - run: node scripts/check-assessments.cjs
       - run: node scripts/check-dns-setup.cjs
       - run: node scripts/check-payments.cjs
+      - run: node scripts/check-analytics.cjs
       - run: npm run build
       - name: Audit rendered public pages and sitemap
         shell: bash

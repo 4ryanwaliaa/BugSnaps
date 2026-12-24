@@ -67,6 +67,28 @@ function publicReferrer(origin: string, pages?: Record<string, string>) {
   }
 }
 
+// Fixed labels on our own links from MyOSINT and MyRecon: which site, and which
+// link on it. This is the only part of any query string that may reach analytics.
+// The privacy page names them, so change both together.
+const ARRIVAL_LABELS: Record<string, readonly string[]> = {
+  utm_source: ["myosint", "myrecon"],
+  utm_medium: ["referral"],
+  utm_campaign: ["domain_lookup_result", "footer"],
+};
+
+/** All three labels, each exactly as listed and given once, or nothing at all. */
+function arrivalLabels(search: string) {
+  const query = new URLSearchParams(search);
+  const labels: string[] = [];
+  for (const [name, allowed] of Object.entries(ARRIVAL_LABELS)) {
+    const given = query.getAll(name);
+    const label = given.length === 1 ? allowed.find((value) => value === given[0]) : undefined;
+    if (!label) return "";
+    labels.push(`${name}=${label}`);
+  }
+  return `?${labels.join("&")}`;
+}
+
 /** Basic consent mode: do not even load Google's tag before explicit opt-in. */
 export function GoogleAnalytics({ measurementId, pages, origin }: {
   measurementId: string;
@@ -77,11 +99,15 @@ export function GoogleAnalytics({ measurementId, pages, origin }: {
   const configured = useRef(false);
   const enabled = useRef(false);
   const lastPage = useRef<string | null>(null);
+  // Held in memory until the landing page view is sent or the visitor moves on.
+  const arrival = useRef<{ path: string | null; labels: string } | null>(null);
   const synchronize = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const analytics = window as unknown as AnalyticsWindow;
     const disableKey = `ga-disable-${measurementId}` as const;
+    arrival.current ??= { path: pathname, labels: arrivalLabels(window.location.search) };
+    if (arrival.current.path !== pathname) arrival.current.labels = "";
 
     function sync() {
       const consent = readCookieConsent();
@@ -142,7 +168,11 @@ export function GoogleAnalytics({ measurementId, pages, origin }: {
       // queued before navigation or withdrawal. Strict Mode/repeated consent
       // events also cannot count the same consecutive view twice.
       if (document.getElementById(SCRIPT_ID)?.dataset.loaded !== "true") return;
-      analytics.gtag?.("event", "page_view", { ...page, send_to: measurementId });
+      // The labels go on this one event. In "set", "config" or lastPage they would
+      // follow the visitor onto later events and pages.
+      const labels = arrival.current?.labels ?? "";
+      analytics.gtag?.("event", "page_view", { ...page, page_location: `${location}${labels}`, send_to: measurementId });
+      if (arrival.current) arrival.current.labels = "";
       lastPage.current = location;
     }
 

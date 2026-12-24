@@ -82,6 +82,7 @@ npm run build               # Production build
 npm run check:guides        # Guide inventory check
 node scripts/check-assessments.cjs
 node scripts/check-payments.cjs
+node scripts/check-analytics.cjs
 node scripts/check-seo.cjs --base http://localhost:3000
 node scripts/e2e-seo/run-all.cjs --base http://localhost:3000
 ```
@@ -171,6 +172,12 @@ who previously accepted the old essential-only wording. It measures known
 public pages on initial load and client navigation. Private MyPentest routes,
 APIs and unknown paths are excluded. Page URLs and referrers omit query strings
 and fragments; account IDs, targets and form values are never sent by this code.
+The one exception is the landing page view after our own links from MyOSINT and
+MyRecon. It keeps `utm_source` (`myosint` or `myrecon`), `utm_medium=referral`
+and `utm_campaign` (`domain_lookup_result` or `footer`) when all three match
+exactly, and later pages and events never carry them. A new site or link needs
+its value added to `ARRIVAL_LABELS` in `components/site/google-analytics.tsx`,
+and the privacy page checked. `node scripts/check-analytics.cjs` tests this.
 Cookie settings → **Essential only** disables collection immediately and removes
 first-party `_ga` cookies. A blocked browser-storage choice applies for that page.
 
