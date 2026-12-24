@@ -267,6 +267,7 @@ async function audit(route) {
         target !== "/endpointradar/network" &&
         target !== "/phishing-detector/team" &&
         target !== "/email-breach-check/report" &&
+        target !== "/my-sites" &&
         !/^\/mypentest\/(app|api)(\/|$)/.test(target)
       ) fail(route, `Unlisted internal page link: ${target}`);
     }

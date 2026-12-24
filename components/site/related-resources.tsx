@@ -45,6 +45,7 @@ function isFullDocumentHref(href: string): boolean {
   return (
     /^https?:\/\//i.test(href) ||
     href.startsWith("/mypentest/app") ||
+    href.startsWith("/my-sites") ||
     href === "/endpointradar/app" ||
     href === "/endpointradar/managed" ||
     href === "/endpointradar/network" ||

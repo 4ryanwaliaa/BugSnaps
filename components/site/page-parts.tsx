@@ -100,7 +100,7 @@ export function PageHeader({
       <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-70" />
       <div aria-hidden="true" className="absolute -right-32 top-0 h-80 w-96 rounded-full bg-coral/[0.07] blur-[100px]" />
       <div aria-hidden="true" className="absolute -top-40 left-1/3 h-[380px] w-[620px] rounded-full bg-primary/[0.08] blur-[130px]" />
-      <div className="relative mx-auto w-full max-w-6xl px-6 pt-28 pb-14 sm:pt-36 sm:pb-20 lg:px-8">
+      <div className="relative mx-auto w-full max-w-6xl px-6 pt-28 pb-14 max-sm:pt-22 sm:pt-36 sm:pb-20 lg:px-8">
         <Breadcrumbs items={crumbs} />
         {eyebrow && (
           <p className="mt-8 font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-coral">{eyebrow}</p>
@@ -113,9 +113,9 @@ export function PageHeader({
         >
           <span>{title}</span>
         </h1>
-        <SketchUnderline className="mt-3 h-8 w-48" />
+        <SketchUnderline className="mt-3 h-8 w-48 max-sm:hidden" />
         {lead && (
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty">
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty max-sm:mt-4 max-sm:text-base">
             {lead}
           </p>
         )}

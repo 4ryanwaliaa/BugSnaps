@@ -44,7 +44,7 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
       <div className="relative isolate overflow-hidden border-b border-white/[.07]">
         <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
         <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-[10%] h-[480px] w-[680px] rounded-full bg-primary/[0.13] blur-[150px]" />
-        <div className="relative mx-auto max-w-4xl px-6 pt-24 pb-14 sm:pt-32 sm:pb-20 lg:px-8">
+        <div className="relative mx-auto max-w-4xl px-6 pt-24 pb-14 max-sm:pt-20 sm:pt-32 sm:pb-20 lg:px-8">
           <Breadcrumbs items={[{ name: "Free tools", path: "/free-tools" }, { name: page.h1, path: page.path }]} />
           <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
             <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
@@ -52,7 +52,7 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
           </p>
           <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">{page.h1}</h1>
           <SketchUnderline className="mt-3 hidden h-8 w-48 sm:block" />
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted text-pretty">{page.lead}</p>
+          <p className="mt-5 max-w-2xl text-lg max-sm:mt-4 max-sm:text-base leading-relaxed text-muted text-pretty">{page.lead}</p>
           <div id="checker" className="mt-9 scroll-mt-24">
             <InstantSecurityCheck focus={page.focus} sample={page.sample} />
           </div>

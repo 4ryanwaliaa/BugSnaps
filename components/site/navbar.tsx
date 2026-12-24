@@ -101,7 +101,7 @@ export function Navbar() {
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) closeNavigation();
         }}
-        className="mx-auto flex h-16 w-full max-w-[1248px] items-center justify-between gap-2 px-4 sm:px-6 lg:gap-4 lg:px-8"
+        className="mx-auto flex h-16 w-full max-w-[1248px] items-center justify-between gap-2 px-4 max-sm:gap-1 max-sm:px-3 sm:px-6 lg:gap-4 lg:px-8"
       >
         <Link href="/" aria-label="BugSnaps home" onClick={closeNavigation} className={cn("shrink-0 rounded-md", focusStyle)}>
           <Logo />
@@ -163,14 +163,15 @@ export function Navbar() {
               </Link>
             </li>
           ))}
-          <li className="lg:hidden">
+          {/* The smallest phones have no room for it in the bar. */}
+          <li className="min-[360px]:hidden">
             <a href={routes.app} className={cn(navItem, focusStyle)}>Sign in</a>
           </li>
         </ul>
 
         {/* Signed-in pages need their own document (different CSP), so these are plain links. */}
-        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-          <a href={routes.app} className={cn(navItem, focusStyle, "max-lg:hidden")}>Sign in</a>
+        <div className="flex shrink-0 items-center gap-1 max-sm:gap-0.5 sm:gap-2">
+          <a href={routes.app} className={cn(navItem, focusStyle, "max-lg:w-auto max-lg:px-2 max-lg:text-foreground max-[359px]:hidden")}>Sign in</a>
           <a
             href={newAssessmentUrl()}
             onClick={() => {
@@ -179,7 +180,8 @@ export function Navbar() {
             }}
             className={cn("site-button site-button-primary rounded-[10px] min-h-10 shrink-0 px-3 text-sm min-[480px]:px-4", focusStyle)}
           >
-            Start free scan
+            <span className="min-[480px]:hidden">Free scan</span>
+            <span className="max-[479px]:hidden">Start free scan</span>
             <ArrowRight className="hidden size-4 sm:block" aria-hidden="true" />
           </a>
           <button

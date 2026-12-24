@@ -61,7 +61,8 @@ export function CookieConsent() {
         <h2 id="cookie-consent-title">Cookie preferences</h2>
       </div>
       <p className={styles.description}>
-        Essential storage supports sign-in and checkout. Allow analytics and personalized ads, or choose essential only for non-personalized ads.
+        <span className={styles.wide}>Essential storage supports sign-in and checkout. </span>
+        Allow analytics and personalized ads, or choose essential only for non-personalized ads.
         {" "}<Link href="/privacy">Privacy details</Link>
       </p>
       <div className={styles.actions}>

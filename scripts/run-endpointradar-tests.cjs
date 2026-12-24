@@ -11,7 +11,7 @@ async function main() {
     await new Promise(resolve=>setTimeout(resolve,1000));
   }
   if(!ready) throw new Error('Local Next.js test server failed to start.\n'+log);
-  for (const [name, script] of [['Managed integration','scripts/check-endpointradar-managed.cjs'],['Browser check limit','scripts/check-endpointradar-checks.cjs']]) {
+  for (const [name, script] of [['Managed integration','scripts/check-endpointradar-managed.cjs'],['Browser check limit','scripts/check-endpointradar-checks.cjs'],['Saved websites and sign-in totals','scripts/check-my-sites.cjs']]) {
     const result = spawnSync(process.execPath,[script],{stdio:'inherit',timeout:180000});
     if(result.status !== 0) throw new Error(name+' tests failed.\n'+log);
   }

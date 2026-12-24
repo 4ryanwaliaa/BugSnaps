@@ -159,6 +159,11 @@ const checkoutHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "Permissions-Policy", value: permissionsPolicy('(self "https://api.razorpay.com")') },
 ];
+// Sign-in alone: nothing is sold on these pages.
+const signInHeaders = [
+  { key: "Content-Security-Policy", value: csp({ script: firebase.script, connect: firebase.connect, frame: firebase.frame }) },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
+];
 const noindex = { key: "X-Robots-Tag", value: "noindex, nofollow" };
 // Signed-in tool pages are never indexed.
 const subscriptionHeaders = [...checkoutHeaders, noindex];
@@ -193,6 +198,9 @@ const nextConfig: NextConfig = {
       // navigation, which keeps the previous page's policy.)
       { source: "/email-breach-check/report", headers: subscriptionHeaders },
       { source: "/email-breach-check/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // The websites an account keeps. Links into it are full page loads, like the pages above.
+      { source: "/my-sites", headers: [...signInHeaders, noindex] },
+      { source: "/my-sites/api", headers: [{ key: "Cache-Control", value: "no-store" }, noindex] },
       { source: "/mypentest/app", headers: mypentestHeaders },
       { source: "/mypentest/app/:path*", headers: mypentestHeaders },
       // The signed-in app and its proxy/console endpoints are never indexed, whatever a crawler finds linking to them.

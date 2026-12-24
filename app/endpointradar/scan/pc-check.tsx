@@ -409,7 +409,7 @@ function Gate({ code, message, held, busy, error, region, onAccess, onExample, o
       {busy && <p role="status" className="mt-4 flex items-center gap-2 text-sm text-slate-300"><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />Opening your result…</p>}
       {error && <Problem>{error} {held && <button type="button" onClick={onRetry} className="underline underline-offset-2">Try again</button>}</Problem>}
       {signIn
-        ? <BugSnapsSignIn product="the PC check" note="Your PC's result stays in this tab." initialMode="signup" className="mt-6" />
+        ? <BugSnapsSignIn place="pc_check" product="the PC check" note="Your PC's result stays in this tab." initialMode="signup" className="mt-6" />
         : <ToolSubscriptionPanel product="endpointradar" region={region} onAccess={onAccess} className="mt-6" />}
       <button type="button" onClick={onExample} className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-200 hover:underline"><Eye className="h-4 w-4" aria-hidden="true" />See an example result</button>
     </section>

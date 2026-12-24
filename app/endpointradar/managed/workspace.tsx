@@ -53,7 +53,7 @@ const wsPath = (id: string) => `/workspaces/${encodeURIComponent(id)}`;
 const devPath = (wid: string, did: string) => `${wsPath(wid)}/devices/${encodeURIComponent(did)}`;
 
 function SignIn() {
-  return <BugSnapsSignIn product="EndpointRadar Managed" note="Workspaces need a confirmed email. Google accounts already have one." initialMode="signup" className="mx-auto" />;
+  return <BugSnapsSignIn place="endpointradar" product="EndpointRadar Managed" note="Workspaces need a confirmed email. Google accounts already have one." initialMode="signup" className="mx-auto" />;
 }
 
 /** Runs the installed helper now, without waiting for its scheduled task. */

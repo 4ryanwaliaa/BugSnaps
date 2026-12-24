@@ -12,6 +12,7 @@ import {
   signInGoogle,
   signUpEmail,
 } from "@/lib/firebase-auth";
+import { countSignIn, countSignInFailure, type SignInPlace } from "@/lib/signin-steps";
 import { cn } from "@/lib/utils";
 
 type Mode = "signin" | "signup" | "reset";
@@ -23,13 +24,19 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * Google first. Signing in changes the auth state; the page observes it.
  */
 export function BugSnapsSignIn({
+  place,
   product,
+  title,
   note,
   initialMode = "signin",
   className,
 }: {
+  /** Which page this is, for the daily sign-in totals. */
+  place: SignInPlace;
   /** Shown as "Sign in to {product}". */
   product: string;
+  /** Replaces the "create an account" heading, e.g. with what the visitor came to do. */
+  title?: string;
   /** One line under the heading, e.g. why an account is needed here. */
   note?: string;
   /** "signup" where most visitors are new, such as the page a trial starts on. */
@@ -43,6 +50,8 @@ export function BugSnapsSignIn({
   const [providers, setProviders] = useState<"preparing" | "ready" | "failed">("preparing");
   const [attempt, setAttempt] = useState(0);
   const [message, setMessage] = useState<{ kind: "err" | "ok"; text: string; next?: "signin" | "signup" } | null>(null);
+
+  useEffect(() => countSignIn(place, "shown"), [place]);
 
   // Firebase's popup helper must be loaded before the click, or the first popup is blocked.
   useEffect(() => {
@@ -58,9 +67,12 @@ export function BugSnapsSignIn({
   async function via(which: "google" | "github") {
     setMessage(null);
     setBusy(which);
+    countSignIn(place, which);
     try {
       await (which === "google" ? signInGoogle() : signInGitHub());
+      countSignIn(place, "done");
     } catch (err) {
+      countSignInFailure(place, err);
       setMessage({ kind: "err", text: friendlyError(err) });
     } finally {
       setBusy(null);
@@ -86,12 +98,13 @@ export function BugSnapsSignIn({
           if (["auth/invalid-email", "auth/network-request-failed", "auth/too-many-requests"].includes(code)) throw err;
         }
         setMessage({ kind: "ok", text: "If an account exists for that email, a reset link is on its way." });
-      } else if (mode === "signup") {
-        await signUpEmail(email, password);
       } else {
-        await signInEmail(email, password);
+        countSignIn(place, "email");
+        await (mode === "signup" ? signUpEmail(email, password) : signInEmail(email, password));
+        countSignIn(place, "done");
       }
     } catch (err) {
+      if (mode !== "reset") countSignInFailure(place, err);
       setMessage({ kind: "err", text: friendlyError(err), next: otherWayIn(err) });
     } finally {
       setBusy(null);
@@ -107,7 +120,7 @@ export function BugSnapsSignIn({
     <section className={cn("w-full max-w-md rounded-2xl border border-white/10 bg-surface p-6 sm:p-7", className)}>
       <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-2">BugSnaps account</p>
       <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
-        {mode === "reset" ? "Reset your password" : mode === "signup" ? "Create your BugSnaps account" : `Sign in to ${product}`}
+        {mode === "reset" ? "Reset your password" : mode === "signup" ? title ?? "Create your BugSnaps account" : `Sign in to ${product}`}
       </h2>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
         One account for MyPentest, PhishLens and EndpointRadar.{note ? ` ${note}` : ""}

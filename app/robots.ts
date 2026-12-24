@@ -13,6 +13,7 @@ const blockedPaths = [
   "/phishing-detector/team",
   "/email-breach-check/report",
   "/email-breach-check/api",
+  "/my-sites",
   "/api/",
 ];
 

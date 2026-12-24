@@ -18,6 +18,7 @@ export type FunnelEvent =
   | "security_check_result"
   | "security_check_error"
   | "security_check_full_scan_click"
+  | "security_check_save_click"
   | "pc_check_copy"
   | "pc_check_example"
   | "pc_check_result"

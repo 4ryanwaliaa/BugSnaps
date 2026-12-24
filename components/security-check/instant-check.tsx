@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, Check, CheckCircle2, ChevronDown, Copy, Globe, Loader2, Mail, Network, RotateCcw, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookmarkPlus, Check, CheckCircle2, ChevronDown, Copy, Globe, Loader2, Mail, Network, RotateCcw, ShieldCheck } from "lucide-react";
 import { SeverityPill } from "@/components/mypentest/severity";
 import { cleanTarget, newAssessmentUrl, routes } from "@/lib/mypentest";
 import { trackEvent } from "@/lib/analytics";
+import { SAVE_SITE_KEY, mySitesUrl } from "@/lib/my-sites/types";
 import { cn } from "@/lib/utils";
 import type { Category, Grade, SecurityCheckReport } from "@/lib/domain-intel/report";
 import type { ToolSample } from "@/lib/security-check-pages";
@@ -227,7 +228,8 @@ export function InstantSecurityCheck({
             </button>
           </div>
 
-          <FullScanCta domain={report.domain} className="mt-6" />
+          <SaveReportCta domain={report.domain} className="mt-6" />
+          <FullScanCta domain={report.domain} className="mt-3" />
 
           <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Filter results">
             {(["all", "website", "email", "dns"] as Filter[]).map((key) => {
@@ -391,6 +393,31 @@ export function InstantSecurityCheck({
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/** The small first step: keep this result. It needs an account, but no proof that the site is yours. */
+function SaveReportCta({ domain, className }: { domain: string; className?: string }) {
+  return (
+    <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-5", className)}>
+      <div className="min-w-0 flex-1 basis-64">
+        <p className="text-[15px] font-semibold text-foreground">Keep this report</p>
+        <p className="mt-1 text-sm leading-relaxed text-muted">
+          Fix something, check again, and see what&apos;s better and what&apos;s new. Free with Google, GitHub or email. No card.
+        </p>
+      </div>
+      <a
+        href={mySitesUrl(domain)}
+        onClick={() => {
+          // The page that opens saves this domain once the visitor is signed in. A link alone can't.
+          try { sessionStorage.setItem(SAVE_SITE_KEY, domain); } catch { /* It is filled in there instead. */ }
+          trackEvent("security_check_save_click", {});
+        }}
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-zinc-900 hover:bg-zinc-100 max-sm:w-full"
+      >
+        <BookmarkPlus className="h-4 w-4" aria-hidden="true" /> Save my report free
+      </a>
     </div>
   );
 }

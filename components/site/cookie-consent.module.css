@@ -106,11 +106,6 @@
   to { opacity: 0; transform: translateY(10px); }
 }
 
-@media (max-width: 380px) {
-  .toast { padding: 18px; }
-  .actions { flex-direction: column; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .toast, .closing { animation: none; }
   .closing { opacity: 0; }
@@ -125,4 +120,13 @@
   .heading,.actions { flex:none; }
   .actions button { padding-inline:16px; white-space:nowrap; border-radius:9px; }
   .actions,.description { margin:0; }
+}
+/* On a phone the full box hid the page's main button. Same two choices, side by side and equal, in a low bar. */
+@media(max-width:639px) {
+  .toast { inset-inline:8px; bottom:max(8px,env(safe-area-inset-bottom)); width:auto; padding:10px 12px; }
+  .heading { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .wide { display:none; }
+  .description { margin:0; font-size:12px; line-height:1.4; }
+  .actions { margin-top:8px; gap:8px; }
+  .actions button { min-height:40px; }
 }

@@ -28,6 +28,8 @@ export default function PrivacyPage() {
           <li>Engagement-related information you share with us during scoping and testing.</li>
           <li>MyPentest account details: your email address, display name and sign-in provider.</li>
           <li>MyPentest assessment data: the domains you verify, how you configure assessments, and their results.</li>
+          <li>If you save a website in your account: its domain, security grade, the issues found and when it was checked.</li>
+          <li>Daily totals of how often our sign-in form is shown, which button is used and whether it works. These totals name nobody.</li>
           <li>PhishLens team account and review data that you choose to submit, including links, senders, message text, decisions and notes.</li>
           <li>Standard request logs kept by our hosting providers (such as IP address and pages requested) for security and reliability.</li>
           <li>With your permission, Google Analytics counts public-page visits, product link clicks and plays of our short films, and collects basic browser, device and approximate location information.</li>
@@ -108,6 +110,20 @@ export default function PrivacyPage() {
         </p>
       </section>
       <section>
+        <h2>Saved websites</h2>
+        <p className="mt-3">
+          The free website check needs no account. Its result stays in our server&apos;s memory for a short time and is not saved. If you sign in and choose to save a
+          website, we store its domain, latest grade, list of issues and what changed since the check before it, in Firebase
+          Realtime Database under a one-way code made from your account ID. Only our server can read or write this data. You
+          can keep up to five websites. Removing one on the My websites page deletes its saved result.
+        </p>
+        <p className="mt-3">
+          To see whether sign-in works, our server adds one to a daily total when a sign-in form is shown, a sign-in button
+          is used, or sign-in succeeds or fails. It keeps no account, email address, page address or cookie with these
+          totals, and holds your IP address briefly in memory to limit repeated requests.
+        </p>
+      </section>
+      <section>
         <h2>EndpointRadar</h2>
         <p className="mt-3">
           The browser PC check and the suspicious command checker read what you paste in the current browser tab. Neither
@@ -156,7 +172,7 @@ export default function PrivacyPage() {
         <h2>Browser storage and cookies</h2>
         <p className="mt-3">
           Essential browser storage supports MyPentest sign-in, payment verification after a page reload, a domain you
-          have started but not finished verifying (kept in your browser for up to 14 days), the count of EndpointRadar PC checks used without an account, and your cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
+          have started but not finished verifying (kept in your browser for up to 14 days), the count of EndpointRadar PC checks used without an account, a website you asked to save (kept in that tab until you sign in), and your cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
           you choose “Allow all” and uses first-party analytics cookies to help us understand visits to our public pages.
           When you click a priced subscription link, we count the product and displayed currency. This click does not indicate a purchase.
           We do not use Google Signals. Advertising cookies are described under Advertising below.
