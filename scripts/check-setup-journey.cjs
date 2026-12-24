@@ -23,7 +23,10 @@ async function main() {
     page.on("pageerror", (error) => errors.push(error.stack));
     // How the pretend engine answers "is the record there?"
     let dns = "missing";
+    // And how it answers "is the file there?"
+    let file = "file_missing";
     const calls = [];
+    let claimed = "app.example.com";
     const cors = { "access-control-allow-origin": base, "access-control-allow-headers": "*", "access-control-allow-methods": "*" };
     await context.route(/googleapis\.com/, (route) => {
       const url = route.request().url();
@@ -36,19 +39,25 @@ async function main() {
       const url = new URL(route.request().url()).pathname;
       const body = route.request().postDataJSON?.() ?? null;
       calls.push({ url, body });
-      const asset = "app.example.com";
-      const authorization = { id: "auth-1", asset, status: dns === "found" && url.endsWith("/verify") ? "valid" : "unverified", scope: { includes: [{ host: asset }] }, tier_ceiling: "passive", expires_at: new Date(Date.now() + 1e9).toISOString(), verified_at: null, attester: {} };
+      const asset = url.endsWith("/authorizations") ? body.asset : claimed;
+      claimed = asset;
+      const method = body?.method;
+      const authorization = { id: "auth-1", asset, status: url.endsWith("/verify") ? "valid" : "unverified", scope: { includes: [{ host: asset }] }, tier_ceiling: "passive", expires_at: new Date(Date.now() + 1e9).toISOString(), verified_at: null, attester: {} };
       if (url.endsWith("/state")) {
         return route.fulfill({ json: { dns_verification: true, authorizations: [], scans: [], checks: [], intelligence: {}, account: { uid: "fixture-user", email: null, email_verified: true, subscription: null, trial: null, usage: { scans_used: 0, window_days: 30, active_jobs: 0 }, plan: { name: "free", title: "Free", price: 0, max_scans: 1, lifetime_scans: true, scan_window_days: 30, severities: ["medium", "low", "info"], max_concurrent_scans: 1, max_targets_per_scan: 200, max_crawl_pages: 500, allow_active_safe: true, period_days: 30 } } } });
       }
+      if (url.endsWith("/verify") && method === "http-file") {
+        if (file === "found") return route.fulfill({ json: { authorization } });
+        return route.fulfill({ status: 400, json: { error: `Engine message for ${file}.`, code: file, redirect_host: file === "file_redirect" ? "www.example.com" : null } });
+      }
       if (url.endsWith("/verify")) {
         if (dns === "forgotten") { dns = "missing"; return route.fulfill({ status: 404, json: { error: "No such authorization." } }); }
-        if (dns === "missing") return route.fulfill({ status: 400, json: { error: "No TXT record at _bugsnaps-authorization.app.example.com matched the expected value. Found 0 record(s). " } });
-        if (dns === "wrong") return route.fulfill({ status: 400, json: { error: "No TXT record at _bugsnaps-authorization.app.example.com matched the expected value. Found 1 record(s). " } });
+        if (dns === "missing") return route.fulfill({ status: 400, json: { error: "No TXT record at _bugsnaps-authorization.app.example.com matched the expected value. Found 0 record(s). ", code: "dns_missing" } });
+        if (dns === "wrong") return route.fulfill({ status: 400, json: { error: "No TXT record at _bugsnaps-authorization.app.example.com matched the expected value. Found 1 record(s). ", code: "dns_mismatch" } });
         return route.fulfill({ json: { authorization } });
       }
       if (url.endsWith("/authorizations")) {
-        return route.fulfill({ json: { authorization, challenge: { record_name: `_bugsnaps-authorization.${asset}`, record_value: "bugsnaps-verification=fixture", instructions: "" } } });
+        return route.fulfill({ json: { authorization, challenge: { record_name: `_bugsnaps-authorization.${asset}`, record_value: "bugsnaps-verification=fixture", instructions: "", file: body.include_subdomains || body.ports ? null : { name: "bugsnaps-verification.txt", path: "/.well-known/bugsnaps-verification.txt", url: `https://${asset}/.well-known/bugsnaps-verification.txt`, content: "bugsnaps-verification=fixture" } } } });
       }
       // Plans aren't part of this walk; the pages must cope without them.
       return route.fulfill({ status: 503, json: { error: "Not part of this check." } });
@@ -63,9 +72,13 @@ async function main() {
     };
 
     // A hosting address is called out before anyone makes an account for it.
-    await page.goto(`${base}/mypentest/app/new?target=fixture.vercel.app`);
-    await page.getByText("You can't verify a vercel.app address").waitFor();
+    await page.goto(`${base}/mypentest/app/new?target=fixture.wixsite.com`);
+    await page.getByText("You can't verify a wixsite.com address").waitFor();
     await shot("shared-host");
+    // One that takes a file isn't turned away.
+    await page.goto(`${base}/mypentest/app/new?target=fixture.vercel.app`);
+    await page.getByRole("heading", { name: "Create your free account" }).waitFor();
+    assert.equal(await page.getByText("You can't verify").count(), 0);
 
     await page.goto(`${base}/mypentest/app/new?target=app.example.com`);
     await page.getByRole("heading", { name: "Create your free account" }).waitFor();
@@ -78,10 +91,31 @@ async function main() {
     assert.equal(await page.getByLabel("Website", { exact: true }).inputValue(), "app.example.com");
     await fits("Website step"); await shot("website");
     await page.getByRole("checkbox", { name: /I own this domain/ }).check();
-    await page.getByRole("button", { name: "Continue to verification" }).click();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
 
     await page.getByRole("heading", { name: "Prove app.example.com is yours" }).waitFor();
-    // example.com is the zone, so the box needs the ".app" part too.
+    // The file comes first: it works as soon as it is live.
+    assert.ok(await page.getByRole("radio", { name: /Upload a small file/ }).isChecked());
+    await page.getByText("https://app.example.com/.well-known/bugsnaps-verification.txt").waitFor();
+    const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download the file" }).click()]);
+    assert.equal(download.suggestedFilename(), "bugsnaps-verification.txt");
+    assert.equal(require("node:fs").readFileSync(await download.path(), "utf8").trim(), "bugsnaps-verification=fixture");
+    await page.getByRole("button", { name: "WordPress or cPanel hosting" }).click();
+    await page.getByText(/public_html/).first().waitFor();
+    await fits("File step"); await shot("file");
+    await page.getByRole("button", { name: "I've uploaded it. Check now" }).click();
+    await page.getByText("The file isn't there yet").waitFor();
+    await fits("File missing"); await shot("file-missing");
+    for (const [code, heading] of [["file_mismatch", "The file is there, but the code is different"], ["file_blocked", "Your site blocked our request"], ["file_unreachable", "We couldn't open your site"], ["file_redirect", "Your site sends visitors to another address"]]) {
+      file = code;
+      await page.getByRole("button", { name: "Check again" }).click();
+      await page.getByText(heading).waitFor();
+    }
+    await page.getByRole("button", { name: /www\.example\.com/ }).waitFor();
+    await fits("File redirect"); await shot("file-redirect");
+
+    // The other way. example.com is the zone, so the box needs the ".app" part too.
+    await page.getByText("Add a DNS record", { exact: true }).click();
     await page.getByText("_bugsnaps-authorization.app", { exact: true }).waitFor();
     await page.getByRole("button", { name: "Cloudflare" }).click();
     await page.getByText("Open DNS, then Records.").waitFor();
@@ -106,6 +140,8 @@ async function main() {
     await page.getByRole("link", { name: "Continue" }).click();
     await page.getByRole("heading", { name: "Prove app.example.com is yours" }).waitFor();
 
+    await page.getByText("Add a DNS record", { exact: true }).click();
+
     // The engine forgot the claim, then the record appears: found with no further click.
     dns = "forgotten";
     const claims = () => calls.filter((call) => call.url.endsWith("/authorizations")).length;
@@ -121,8 +157,34 @@ async function main() {
     await page.getByRole("heading", { name: "Run your first scan" }).waitFor();
     assert.equal(await page.getByText("Finish setting up").count(), 0, "a finished domain is not offered again");
     await fits("First visit"); await shot("dashboard-first");
+
+    // A site proved here before is looked up once, and goes straight to the scan.
+    await page.goto(`${base}/mypentest/app/new?target=app.example.com`);
+    await page.getByRole("checkbox", { name: /I own this domain/ }).check();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByRole("heading", { name: "Ready to scan app.example.com" }).waitFor();
+
+    // Another site, proved with the file.
+    file = "found";
+    await page.goto(`${base}/mypentest/app/new?target=shop.example.net`);
+    await page.getByRole("checkbox", { name: /I own this domain/ }).check();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByRole("button", { name: "I've uploaded it. Check now" }).click();
+    await page.getByRole("heading", { name: "Ready to scan shop.example.net" }).waitFor();
+
+    // Subdomains need the DNS record, and the page says how to use a file instead.
+    file = "file_missing"; dns = "missing";
+    await page.goto(`${base}/mypentest/app/new?target=example.org`);
+    await page.getByText("Advanced: subdomains and extra ports").click();
+    await page.getByRole("checkbox", { name: /Include subdomains/ }).check();
+    await page.getByRole("checkbox", { name: /I own this domain/ }).check();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await page.getByRole("heading", { name: "Prove example.org is yours" }).waitFor();
+    assert.equal(await page.getByRole("radio").count(), 0);
+    await page.getByRole("button", { name: "Test only example.org and upload a file instead" }).click();
+    await page.getByRole("radio", { name: /Upload a small file/ }).waitFor();
     assert.deepEqual(errors, [], "Unexpected browser errors");
-    console.log("PASS: sign-up, website, DNS steps, wrong value, automatic recheck, resume, forgotten claim and first dashboard, at 320-1280px.");
+    console.log("PASS: sign-up, website, file steps and problems, DNS steps, wrong value, automatic recheck, resume, forgotten claim, first dashboard, returning site and subdomains, at 320-1280px.");
   } finally {
     await browser.close();
   }

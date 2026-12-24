@@ -178,7 +178,7 @@ export function ProductPricingStrip({
       </div>
       {tool.formattedPasses && (
         <p className="mt-4 text-sm leading-relaxed text-muted">
-          <strong className="font-semibold text-foreground">Need it once?</strong> Pay once for {tool.formattedPasses}. It ends by itself and never renews.
+          <strong className="font-semibold text-foreground">Need it once?</strong> Pay once for {tool.formattedPasses}. {tool.passesNote}
         </p>
       )}
       {tool.soldHere && <p className="mt-4 text-[12.5px] leading-relaxed text-muted-2">{TOOL_TRIAL_NOTE}</p>}

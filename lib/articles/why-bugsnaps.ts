@@ -7,7 +7,7 @@ export const whyBugsnapsPosts: Post[] = [
     description:
       "How BugSnaps MyPentest approaches web and API security with differential probes, browser runs, DNS TXT verification, and one-time packs.",
     published: "2026-10-03",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     author: "BugSnaps Security Research",
     readingMinutes: 17,
     keywords: [
@@ -109,7 +109,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "If the free run comes back clean of critical or high issues, you pay zero. If serious findings appear, you can unlock that single report for a flat one-time fee (₹299 via Razorpay in India or US$2.99 via PayPal internationally) or grab Plus (2 full scans for ₹499 / US$4.99) or Operator (10 full scans for ₹1,499 / US$14.99). Unused scans never expire, nothing auto-renews, and you never get surprise renewal invoices.",
+        text: "If the free run comes back clean of critical or high issues, you pay zero. If serious findings appear, you can unlock that single report for a flat one-time fee (₹199 via Razorpay in India or US$1.99 via PayPal internationally) or grab Plus (2 full scans for ₹499 / US$4.99). Unused Plus scans never expire and one-time purchases never renew. Teams that scan often can take MyPentest Monthly instead: 10 scans a month for ₹999 / US$9.99 after a 3-day free trial, renewed automatically until they cancel.",
       },
       {
         type: "h3",
@@ -188,7 +188,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Once the scan finishes, read the coverage summary before celebrating a low finding count. A clean scan on an app where login failed or only twelve URLs were crawled doesn't prove your software is secure—it proves the crawler hit a boundary. When real issues appear, inspect the attached HTTP request and response evidence, patch the root cause in code, and manually rerun an assessment from a Plus or Operator scan pack to verify the fix behaves cleanly. And when customer contracts, complex multi-step payment logic, or formal audit deliverables demand deeper human creativity, pair your automated workflow with a separately scoped BugSnaps manual penetration test.",
+        text: "Once the scan finishes, read the coverage summary before celebrating a low finding count. A clean scan on an app where login failed or only twelve URLs were crawled doesn't prove your software is secure—it proves the crawler hit a boundary. When real issues appear, inspect the attached HTTP request and response evidence, patch the root cause in code, and manually rerun an assessment with a paid scan to verify the fix behaves cleanly. And when customer contracts, complex multi-step payment logic, or formal audit deliverables demand deeper human creativity, pair your automated workflow with a separately scoped BugSnaps manual penetration test.",
       },
       {
         type: "h2",
@@ -267,7 +267,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Switching to one-time scan packs changes the psychology completely. You run your free trial scan on staging to see how MyPentest handles your routes and auth flow. If it spots critical or high issues, unlocking that single report costs ₹299 (or US$2.99)—less than a team lunch—or grabbing Plus gives you two full non-expiring scans so you can fix the bugs and verify the patch cleanly. Teams shipping weekly releases pick Operator (ten full scans, no expiry) and burn credits only on meaningful release candidates rather than paying idle monthly fees during quiet refactoring sprints.",
+        text: "Switching to one-time scan packs changes the psychology completely. You run your free trial scan on staging to see how MyPentest handles your routes and auth flow. If it spots critical or high issues, unlocking that single report costs ₹199 (or US$1.99)—less than a team lunch—or grabbing Plus gives you two full non-expiring scans so you can fix the bugs and verify the patch cleanly. Teams shipping weekly releases can take the monthly plan (ten scans a month) while they need it, and cancel it before a quiet refactoring stretch.",
       },
       {
         type: "p",
@@ -795,7 +795,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Compare that against a hosted browser workflow running defined deterministic checks without personal LLM keys. You know up front what the run costs (one free trial scan, or a flat-rate Plus or Operator credit that never expires), you don't expose raw application HTTP transcripts to third-party personal LLM endpoints, and rerunning the assessment after patching a bug executes the identical check suite.",
+        text: "Compare that against a hosted browser workflow running defined deterministic checks without personal LLM keys. You know up front what the run costs (one free trial scan, or a flat-rate Plus scan that never expires), you don't expose raw application HTTP transcripts to third-party personal LLM endpoints, and rerunning the assessment after patching a bug executes the identical check suite.",
       },
       {
         type: "h2",
@@ -1097,7 +1097,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Deterministic DAST engines don't suffer from context amnesia. Every single URL inside your verified crawl cap (500 pages / 200 URLs on Free, or full engine capacity within the one-hour window on Plus and Operator) gets pushed onto an explicit queue and evaluated against the exact same 56 checks. Nothing gets skipped because a DOM tree was wordy.",
+        text: "Deterministic DAST engines don't suffer from context amnesia. Every single URL inside your verified crawl cap (500 pages / 200 URLs on Free, or full engine capacity within the one-hour window on scans you pay for) gets pushed onto an explicit queue and evaluated against the exact same 56 checks. Nothing gets skipped because a DOM tree was wordy.",
       },
       {
         type: "h2",
@@ -1345,7 +1345,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "A TXT record sitting quietly in DNS adds zero latency to web traffic and zero risk to visitors—unlike open staging ports or debug endpoints. Leave the verification TXT record intact if you plan to run follow-up scans on future releases using a Plus or Operator scan pack. That way, repeat assessments re-verify smoothly without another trip to your DNS console.",
+        text: "A TXT record sitting quietly in DNS adds zero latency to web traffic and zero risk to visitors—unlike open staging ports or debug endpoints. Leave the verification TXT record intact if you plan to run follow-up scans on future releases. That way, repeat assessments re-verify smoothly without another trip to your DNS console.",
       },
       {
         type: "h2",
@@ -1551,7 +1551,7 @@ export const whyBugsnapsPosts: Post[] = [
     description:
       "Compare one-time web pentest scan packs in INR and USD against annual enterprise DAST contracts, per-seat fees, and expiring scan allowances.",
     published: "2026-10-03",
-    updated: "2026-12-18",
+    updated: "2026-12-24",
     author: "BugSnaps Security Research",
     readingMinutes: 17,
     keywords: [
@@ -1606,9 +1606,9 @@ export const whyBugsnapsPosts: Post[] = [
         head: ["Plan / Option", "India (INR via Razorpay)", "International (USD via PayPal)", "What You Get"],
         rows: [
           ["Free Trial Assessment", "₹0", "US$0", "1 free scan per account (up to 200 URLs, 500 discovered pages, 1-hour limit); Medium & Low findings in full; Critical & High counted"],
-          ["Single Report Unlock", "₹299 one-time", "US$2.99 one-time", "Appears only when your free scan counted Critical or High issues; unlocks full details, HTTP evidence, and fixes for that report"],
+          ["Single Report Unlock", "₹199 one-time", "US$1.99 one-time", "Appears only when your free scan counted Critical or High issues; unlocks full details, HTTP evidence, and fixes for that report"],
           ["Plus Scan Pack", "₹499 one-time", "US$4.99 one-time", "2 full scans with no plan URL cap (1-hour run limit), all severities, all exports, never expires; unlocks the free report if bought from it"],
-          ["Operator Scan Pack", "₹1,499 one-time", "US$14.99 one-time", "10 full scans with no plan URL cap (1-hour run limit), all severities, all exports (PDF, HTML, MD, JSON, SARIF), never expires"],
+          ["MyPentest Monthly", "₹999 a month", "US$9.99 a month", "10 full scans a month after a 3-day free trial with 2 scans; all severities, all exports (PDF, HTML, MD, JSON, SARIF); renews automatically until cancelled, and unused monthly scans don't carry over"],
         ],
       },
       {
@@ -1617,7 +1617,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "If the free scan counts zero critical or high findings, you pay nothing—not a single rupee or cent. If it *does* uncover two High findings and one Critical finding, you immediately see those counts before deciding anything. Unlocking that specific report costs ₹299 (US$2.99). Or even smarter: buying Plus (₹499 / US$4.99) right from that report unlocks the findings *and* gives you two full non-expiring scans so you can fix the bugs in code and retest cleanly afterward.",
+        text: "If the free scan counts zero critical or high findings, you pay nothing—not a single rupee or cent. If it *does* uncover two High findings and one Critical finding, you immediately see those counts before deciding anything. Unlocking that specific report costs ₹199 (US$1.99). Or even smarter: buying Plus (₹499 / US$4.99) right from that report unlocks the findings *and* gives you two full non-expiring scans so you can fix the bugs in code and retest cleanly afterward.",
       },
       {
         type: "h2",
@@ -1625,7 +1625,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Think about what happens to a team's security habits when credits never expire and nothing auto-renews. Suppose a five-developer SaaS startup buys an Operator pack (10 full scans for ₹1,499 / US$14.99) in January. They use two scans in January around a new OAuth integration, two scans in March after migrating to a new API gateway, two scans in June before launching a billing portal, and still have four full scans sitting patiently on their account in October—with zero extra charges and zero expiry countdowns.",
+        text: "Think about what happens to a team's security habits when credits never expire and nothing auto-renews. Suppose a five-developer SaaS startup buys Plus (2 full scans for ₹499 / US$4.99) in January. They use one scan in January around a new OAuth integration, and the other is still sitting patiently on their account in June, ready for the billing portal launch—with zero extra charges and zero expiry countdowns.",
       },
       {
         type: "p",
@@ -1654,7 +1654,7 @@ export const whyBugsnapsPosts: Post[] = [
       {
         type: "ul",
         items: [
-          "One-hour maximum run cap: individual scans run for up to one hour. Free scans are additionally capped at 200 tested URLs and 500 discovered pages; Plus and Operator packs remove the plan URL cap up to the engine's technical limits within that one-hour window.",
+          "One-hour maximum run cap: individual scans run for up to one hour. Free scans are additionally capped at 200 tested URLs and 500 discovered pages; scans you pay for remove the plan URL cap up to the engine's technical limits within that one-hour window.",
           "Refund protection if a paid scan fails on our side: as documented at `/refund-policy`, if a paid scan cannot complete because of an issue on BugSnaps' end, you get the scan credit restored or your money back. And if a free report expires after 24 hours while you're unlocking it, the payment automatically converts into a full scan credit.",
           "No automatic recurring billing: nothing renews. Razorpay handles INR payments cleanly without storing card details on BugSnaps servers, and PayPal handles international USD checkouts.",
           "Separately scoped expert pentests: automated scan packs do not include human manual penetration testing. When your roadmap or enterprise buyer demands a formal manual penetration test (for business-logic abuse chains, deep architecture review, or audit deliverables), BugSnaps scopes manual engagements transparently based on target size and complexity.",
@@ -1682,15 +1682,15 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "callout",
-        text: "Start with a free scan, pay once only if you want to unlock critical/high details or add non-expiring Plus (2 scans) and Operator (10 scans) packs, and download PDF, HTML, Markdown, JSON, or SARIF reports directly.",
+        text: "Start with a free scan, pay once only if you want to unlock critical/high details or add a non-expiring Plus pack (2 scans), and download PDF, HTML, Markdown, JSON, or SARIF reports directly.",
       },
       {
         type: "h2",
-        text: "Smart ways teams stretch an Operator pack across a whole year",
+        text: "Smart ways teams stretch a few full scans across a whole year",
       },
       {
         type: "p",
-        text: "If you grab an Operator pack (10 full scans), treat credits like release checkpoints rather than spamming scans on every CSS tweak. Run one after shipping a new authentication flow or role model, one after exposing new REST or GraphQL APIs, one before an enterprise security review, and keep one in reserve to retest right after fixing whatever turned up. Combine those focused automated checkpoints with periodic dependency updates and occasional scoped manual reviews as revenue grows—you get durable web security discipline without enterprise procurement lock-in.",
+        text: "If you pay per pack instead of monthly, treat scans like release checkpoints rather than spamming scans on every CSS tweak. Run one after shipping a new authentication flow or role model, one after exposing new REST or GraphQL APIs, one before an enterprise security review, and keep one in reserve to retest right after fixing whatever turned up. Combine those focused automated checkpoints with periodic dependency updates and occasional scoped manual reviews as revenue grows—you get durable web security discipline without enterprise procurement lock-in.",
       },
       {
         type: "h2",
@@ -1714,7 +1714,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Now consider a twelve-person agency delivering custom web apps for five clients a year. Enterprise scanner per-target licensing punishes agencies brutally: adding five separate client domains to an enterprise tier explodes the annual seat bill even though each client portal only needs a pre-handoff baseline and one post-fix verification run. With an Operator pack (10 full scans for ₹1,499 / US$14.99), the agency helps each authorized client verify their staging domain via DNS TXT, runs a pre-launch check and a post-fix verification run across five projects, exports clean PDF and HTML deliverables to hand over at launch, and never pays idle monthly fees between client contracts.",
+        text: "Now consider a twelve-person agency delivering custom web apps for five clients a year. Enterprise scanner per-target licensing punishes agencies brutally: adding five separate client domains to an enterprise tier explodes the annual seat bill even though each client portal only needs a pre-handoff baseline and one post-fix verification run. With one Plus pack per project (2 full scans for ₹499 / US$4.99), the agency helps each authorized client verify their staging domain via DNS TXT, runs a pre-launch check and a post-fix verification run across five projects, exports clean PDF and HTML deliverables to hand over at launch, and never pays idle monthly fees between client contracts.",
       },
       {
         type: "h3",
@@ -1722,7 +1722,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Finally, picture a thirty-person fintech or healthtech team preparing for enterprise procurement and a formal annual penetration test. Hiring senior human pentesters for a manual engagement is expensive, and watching manual consultants spend their first two billable days reporting missing security headers, exposed source maps, and basic reflected warnings is painful. By spending ₹1,499 / US$14.99 on an Operator pack during pre-audit sprints, engineering clears all straightforward baseline exposures *before* the manual engagement kicks off. Human pentesters arrive on day one with the noisy hygiene already clean and devote 100% of their scoped hours to deep business-logic abuse, multi-step payment state bugs, and complex authorization matrices.",
+        text: "Finally, picture a thirty-person fintech or healthtech team preparing for enterprise procurement and a formal annual penetration test. Hiring senior human pentesters for a manual engagement is expensive, and watching manual consultants spend their first two billable days reporting missing security headers, exposed source maps, and basic reflected warnings is painful. By running a few paid scans during pre-audit sprints, engineering clears all straightforward baseline exposures *before* the manual engagement kicks off. Human pentesters arrive on day one with the noisy hygiene already clean and devote 100% of their scoped hours to deep business-logic abuse, multi-step payment state bugs, and complex authorization matrices.",
       },
       {
         type: "h2",
@@ -1748,7 +1748,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "One underrated headache for engineering teams outside the US is B2B billing friction. International SaaS tools routinely reject Indian corporate debit cards over cross-border RBI recurring e-mandate limits—turning a simple software purchase into a failed-payment loop with your bank! Offering native Razorpay checkout in INR (supporting UPI, cards, and netbanking) for Indian teams alongside PayPal in USD internationally—strictly as one-time payments with zero recurring mandates—removes the payment failure headache completely.",
+        text: "One underrated headache for engineering teams outside the US is B2B billing friction. International SaaS tools routinely reject Indian corporate debit cards over cross-border RBI recurring e-mandate limits—turning a simple software purchase into a failed-payment loop with your bank! Offering native Razorpay checkout in INR (supporting UPI, cards, and netbanking) for Indian teams alongside PayPal in USD internationally—with a one-time option that needs no recurring mandate—avoids that headache.",
       },
       {
         type: "p",
@@ -1772,7 +1772,7 @@ export const whyBugsnapsPosts: Post[] = [
           "First, prove domain ownership and run your free trial scan—no credit card entered, no trial timer auto-charging you days later.",
           "Second, inspect what discovery actually reached! Did the crawler map your staging pages, JavaScript bundles, and authenticated endpoints? Do the medium and low findings already show clear, reproducible HTTP evidence and stack-relevant remediation steps?",
           "Third, check the Critical and High counts. Zero Critical or High issues found on a well-covered run? Awesome—you owe nothing and walk away with all Medium and Low findings in full.",
-          "Fourth, if Critical or High issues *were* discovered, decide right then whether to spend ₹299 / US$2.99 to unlock that specific report, or ₹499 / US$4.99 for Plus so you unlock the existing report *and* keep two full non-expiring scans for fix verification.",
+          "Fourth, if Critical or High issues *were* discovered, decide right then whether to spend ₹199 / US$1.99 to unlock that specific report, or ₹499 / US$4.99 for Plus so you unlock the existing report *and* keep two full non-expiring scans for fix verification.",
         ],
       },
       {
@@ -1785,7 +1785,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Occasionally someone asks: 'Wait—if an Operator scan pack is ₹1,499 or US$14.99, why do manual penetration testing engagements cost thousands of dollars?' Fair question, and the answer comes straight down to human expertise versus automated execution.",
+        text: "Occasionally someone asks: 'Wait—if 2 full scans cost ₹499 or US$4.99, why do manual penetration testing engagements cost thousands of dollars?' Fair question, and the answer comes straight down to human expertise versus automated execution.",
       },
       {
         type: "p",
@@ -1808,7 +1808,7 @@ export const whyBugsnapsPosts: Post[] = [
         items: [
           "Zero recurring liability: one-time Razorpay (INR) and PayPal (USD) transactions never create surprise monthly line items or auto-renewal disputes on corporate cards.",
           "Instant download and zero vendor lock-in: PDF, HTML, Markdown, JSON, and OASIS SARIF exports let you store assessment history inside your own Git repo, Notion, or compliance drive—even though finished reports rotate off the engine after 24 hours.",
-          "Clear escalation path when you grow: start self-serve today with Free, Plus, or Operator packs, and whenever an enterprise prospect or compliance milestone asks for a human-led engagement, BugSnaps scopes manual testing separately without forcing you into an annual scanner platform contract.",
+          "Clear escalation path when you grow: start self-serve today with the free scan, the Plus pack or the monthly plan, and whenever an enterprise prospect or compliance milestone asks for a human-led engagement, BugSnaps scopes manual testing separately without forcing you into an annual scanner platform contract.",
         ],
       },
       {
@@ -1829,7 +1829,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Notice how MyPentest handles free trials differently so you can evaluate real technical depth without sales ambush. The free trial assessment runs the actual discovery crawler and all 56 engine checks—including authenticated testing if you configure test accounts—up to 200 tested URLs, 500 discovered pages, and a one-hour runtime cap. Medium and low findings appear right away in full detail, and all five export formats (PDF, HTML, Markdown, JSON, SARIF) work on completion. Only critical and high finding details sit behind the optional ₹299 / US$2.99 unlock (or Plus/Operator pack), and even then you see the exact critical and high counts first so there is zero blind buying.",
+        text: "Notice how MyPentest handles free trials differently so you can evaluate real technical depth without sales ambush. The free trial assessment runs the actual discovery crawler and all 56 engine checks—including authenticated testing if you configure test accounts—up to 200 tested URLs, 500 discovered pages, and a one-hour runtime cap. Medium and low findings appear right away in full detail, and all five export formats (PDF, HTML, Markdown, JSON, SARIF) work on completion. Only critical and high finding details sit behind the optional ₹199 / US$1.99 unlock (or the Plus pack), and even then you see the exact critical and high counts first so there is zero blind buying.",
       },
       {
         type: "h2",
@@ -1924,7 +1924,7 @@ export const whyBugsnapsPosts: Post[] = [
         head: ["Priority Bucket", "Signals Observed", "Developer Action", "Verification Step"],
         rows: [
           ["P0 — Fix immediately", "Confirmed leaked server secret, `.env`/`.git` exposure, cross-tenant BOLA, or CISA KEV-listed RCE", "Rotate exposed credentials immediately; patch authorization or dependency on hotfix branch", "Rerun targeted check or manual curl replay on staging before production deploy"],
-          ["P1 — Current sprint", "Confirmed or firm injection indicator, broken logout invalidation, permissive CORS with credentials, or session fixation", "Fix query parameterization, session revocation, or allowlist origin checks in code", "Run follow-up MyPentest assessment from Plus/Operator pack after staging merge"],
+          ["P1 — Current sprint", "Confirmed or firm injection indicator, broken logout invalidation, permissive CORS with credentials, or session fixation", "Fix query parameterization, session revocation, or allowlist origin checks in code", "Run follow-up MyPentest assessment after staging merge"],
           ["P2 — Scheduled hardening", "Missing `CSP` / `HSTS` / `nosniff`, missing cookie flags on non-critical cookies, verbose stack banners", "Update shared reverse proxy, CDN header rules, or framework middleware once globally", "Confirm headers across all grouped routes on next release scan"],
           ["P3 — Inspect & verify", "Tentative leads or version-matched CVEs on Linux-packaged servers", "Check OS package changelog (`apt-cache policy` / `rpm -q --changelog`) for backported fixes", "Document disposition or upgrade base image if unpatched"],
         ],
@@ -2012,7 +2012,7 @@ export const whyBugsnapsPosts: Post[] = [
           "Reproduce locally in thirty seconds using the exact HTTP method, URL, headers, and parameters captured in the finding evidence.",
           "Fix the underlying pattern across the shared middleware, ORM helper, or reverse proxy rather than patching one individual endpoint.",
           "Write a regression test in your unit or integration suite (for instance, asserting User B receives `403` when requesting User A's record) so nobody reintroduces the bug next quarter.",
-          "Deploy to staging and launch a follow-up scan from your Plus or Operator scan pack to verify the runtime finding clears cleanly and nothing else broke.",
+          "Deploy to staging and launch a follow-up scan to verify the runtime finding clears cleanly and nothing else broke.",
         ],
       },
       {
@@ -2081,7 +2081,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Keeping multiple export formats in one place solves both audiences cleanly. Developers work straight from the HTTP request evidence, Markdown notes, and OASIS SARIF file inside their coding workflow. Once fixes deploy and a follow-up verification scan from your Plus or Operator pack confirms the issues cleared, you download the clean PDF or HTML summary from that verified rerun to share internally or archive for vendor reviews—remembering honestly that automated scan reports document observed runtime checks rather than certifying formal SOC 2 or ISO 27001 compliance.",
+        text: "Keeping multiple export formats in one place solves both audiences cleanly. Developers work straight from the HTTP request evidence, Markdown notes, and OASIS SARIF file inside their coding workflow. Once fixes deploy and a follow-up verification scan confirms the issues cleared, you download the clean PDF or HTML summary from that verified rerun to share internally or archive for vendor reviews—remembering honestly that automated scan reports document observed runtime checks rather than certifying formal SOC 2 or ISO 27001 compliance.",
       },
       {
         type: "h2",
@@ -3285,7 +3285,7 @@ export const whyBugsnapsPosts: Post[] = [
         type: "ol",
         items: [
           "Continuous code-level hygiene: keep dependency updates, TypeScript/static linters, and cross-tenant integration tests running inside your normal pull-request CI.",
-          "On-demand automated baselines during active releases (MyPentest): before major launches, authentication rewrites, or API expansions, verify staging via DNS TXT, configure synthetic dual test accounts, run an automated MyPentest assessment from a Plus or Operator pack, fix verified findings, and manually rerun to confirm patches hold.",
+          "On-demand automated baselines during active releases (MyPentest): before major launches, authentication rewrites, or API expansions, verify staging via DNS TXT, configure synthetic dual test accounts, run an automated MyPentest assessment, fix verified findings, and manually rerun to confirm patches hold.",
           "Pre-audit automated cleanup: two weeks before a scheduled manual pentest kicks off, run a full authenticated MyPentest sweep across staging so missing headers, exposed source maps, weak cookies, and straightforward BOLA gaps are patched *before* consultants log in.",
           "Scoped expert manual engagement (BugSnaps Services): once or twice a year—or when launching high-stakes payment, healthcare, or multi-tenant enterprise features, or preparing audit evidence for your SOC 2 or ISO 27001 readiness—book a scoped manual pentest with written rules of engagement, human business-logic testing, an executive and technical report, and retesting of remediated findings.",
         ],
@@ -3300,7 +3300,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Twelve months later, the team spent ₹1,499 (US$14.99) on a MyPentest Operator pack three weeks ahead of their annual manual test. Engineering cleared every baseline header, bundle secret, logout invalidation gap, and straightforward paired-account access check across two sprints. When the manual pentest started, the human team spent 100% of day one through day five dissecting multi-currency ledger rounding, webhook signature replay windows, and admin impersonation audit trails—uncovering two deep architectural flaws that paid for the entire engagement ten times over.",
+        text: "Twelve months later, the team spent ₹999 (US$9.99) on a month of MyPentest three weeks ahead of their annual manual test. Engineering cleared every baseline header, bundle secret, logout invalidation gap, and straightforward paired-account access check across two sprints. When the manual pentest started, the human team spent 100% of day one through day five dissecting multi-currency ledger rounding, webhook signature replay windows, and admin impersonation audit trails—uncovering two deep architectural flaws that paid for the entire engagement ten times over.",
       },
       {
         type: "h2",
@@ -3340,7 +3340,7 @@ export const whyBugsnapsPosts: Post[] = [
         head: ["Product Stage", "Automated Baseline (MyPentest)", "Manual Depth & Code Hygiene"],
         rows: [
           ["Pre-launch / Seed MVP", "Free trial scan + Plus pack (2 full scans) before onboarding first users", "Peer code review on auth/billing routes; dependency audit in CI"],
-          ["Growing B2B SaaS", "Operator pack (10 full scans) on staging ahead of major auth, API, or multi-tenant releases", "Quarterly cross-tenant integration test review + manual checks on payment/invite flows"],
+          ["Growing B2B SaaS", "MyPentest Monthly (10 scans a month) on staging ahead of major auth, API, or multi-tenant releases", "Quarterly cross-tenant integration test review + manual checks on payment/invite flows"],
           ["Enterprise Sales / Regulated", "Pre-audit MyPentest cleanup sweeps before external testing begins", "Annual or semi-annual scoped BugSnaps manual penetration test + formal remediation retest"],
           ["Post-Incident / Major Rewrite", "Immediate post-patch verification run on verified staging target", "Targeted expert review of root-cause architecture and adjacent business workflows"],
         ],
@@ -3438,7 +3438,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "The worst moment in security happens six weeks *after* an impressive manual pentest wraps up. Everyone celebrated passing the retest, shipped three shiny new Q3 features, and quietly slipped back into zero runtime testing until next year's contract renewal. Avoid that post-audit hangover by keeping a lightweight Operator scan pack sitting in your engineering toolkit. Whenever a sprint ships a new public API endpoint, touches session handling, or changes CORS/proxy rules, spend fifteen minutes running a verified MyPentest check against staging. No sales calls, no expiring subscription clocks, and no surprise gaps waiting for next year's audit.",
+        text: "The worst moment in security happens six weeks *after* an impressive manual pentest wraps up. Everyone celebrated passing the retest, shipped three shiny new Q3 features, and quietly slipped back into zero runtime testing until next year's contract renewal. Avoid that post-audit hangover by keeping a couple of unused full scans on your account. Whenever a sprint ships a new public API endpoint, touches session handling, or changes CORS/proxy rules, spend fifteen minutes running a verified MyPentest check against staging. No sales calls, no expiring subscription clocks, and no surprise gaps waiting for next year's audit.",
       },
       {
         type: "p",

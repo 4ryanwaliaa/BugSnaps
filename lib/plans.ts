@@ -19,7 +19,7 @@ import { MYOSINT_PRICING_URL, MYOSINT_URL } from "@/lib/site";
  * its own; they all render from here.
  */
 import { firebaseConfig } from "@/lib/firebase-auth";
-import type { PlanLimits as EnginePlan, Severity } from "@/lib/mypentest/types";
+import type { BillingState, PlanLimits as EnginePlan, Severity } from "@/lib/mypentest/types";
 import { SEVERITIES } from "@/lib/mypentest/types";
 
 export type ExportFormat = "json" | "md" | "html" | "sarif" | "pdf";
@@ -31,7 +31,7 @@ export type Cycle = "monthly" | "yearly";
  * India. The engine owns the amount actually charged (its PayPal price
  * table); in the app, its prices replace these.
  */
-export const INTERNATIONAL_USD_CENTS: Record<string, number> = { plus: 499, operator: 1499, unlock: 299, monthly: 999 };
+export const INTERNATIONAL_USD_CENTS: Record<string, number> = { plus: 499, operator: 1499, unlock: 199, monthly: 999 };
 
 /**
  * Email Breach Check full report: its own 30-day pass, separate from the
@@ -44,8 +44,11 @@ export const EMAIL_EXPOSURE_PRICE_INR = 9_900;
 export const EMAIL_EXPOSURE_PERIOD_DAYS = 30;
 export const INTERNATIONAL_PLUS_USD_CENTS = INTERNATIONAL_USD_CENTS.plus;
 
-/** Unlocking one free report's hidden findings: ₹299 (paise). The engine owns the charge. */
-export const UNLOCK_PRICE_INR = 29_900;
+/** Unlocking one free report's hidden findings: ₹199 (paise). The engine owns the charge. */
+export const UNLOCK_PRICE_INR = 19_900;
+
+/** The one-time pack the site sells: 2 full scans, paid once. */
+export const PACK_ID = "plus";
 
 /**
  * Which checkout a visitor is shown: "in" is Razorpay in INR, "intl" is
@@ -351,13 +354,37 @@ export async function getPlans(): Promise<Plan[]> {
             planFrom(id, value as Record<string, unknown>, FALLBACK_PLANS.find((p) => p.id === id)),
           );
         const free = plans.find((p) => p.id === "free");
-        if (free) return [free, MONTHLY_PLAN];
+        const pack = plans.find((p) => p.id === PACK_ID && p.scanPack);
+        // A pack taken off sale in the database disappears here too.
+        if (free) return pack && pack.public === false ? [free, MONTHLY_PLAN] : [free, pack ?? fallbackPack(), MONTHLY_PLAN];
       }
     }
   } catch {
     // The fallback below is the answer; a pricing page never renders empty.
   }
-  return [FALLBACK_PLANS[0], MONTHLY_PLAN];
+  return [FALLBACK_PLANS[0], fallbackPack(), MONTHLY_PLAN];
+}
+
+function fallbackPack(): Plan {
+  return FALLBACK_PLANS.find((p) => p.id === PACK_ID)!;
+}
+
+/**
+ * What the one-time pack costs this account right now, from the engine: US$
+ * through PayPal outside India, ₹ through Razorpay in India. Null when packs
+ * aren't on sale.
+ */
+export function packPrice(billing: BillingState, region: Region): { scans: number; amount: number; currency: string } | null {
+  if (!billing.enabled || billing.packs_sold !== true) return null;
+  const pack = billing.plans.find((p) => p.name === PACK_ID && p.scan_pack);
+  if (!pack?.max_scans) return null;
+  const percent = billing.offer?.percent ?? 0;
+  const paypal = billing.providers?.paypal;
+  const usd = paypal?.enabled ? paypal.prices[PACK_ID] : undefined;
+  const razorpay = billing.providers?.razorpay.enabled ?? billing.enabled;
+  if (usd && (region === "intl" || !razorpay)) return { scans: pack.max_scans, amount: discountedPrice(usd, percent, "USD"), currency: "USD" };
+  if (!razorpay) return null;
+  return { scans: pack.max_scans, amount: discountedPrice(pack.price, percent, pack.currency), currency: pack.currency };
 }
 
 /**
@@ -469,7 +496,7 @@ export function windowLabel(days: number): string {
 }
 
 export function scansLabel(plan: { scans: number | null; scanWindowDays: number; price?: number; periodDays?: number; lifetimeScans?: boolean; scanPack?: boolean; subscription?: boolean }): string {
-  if (plan.scanPack) return `${plan.scans} detailed scans per pack, no expiry`;
+  if (plan.scanPack) return `${plan.scans} full scans, use them whenever you like`;
   if (plan.subscription) return `${plan.scans} scans a month, after a ${SUBSCRIPTION.trialDays}-day free trial with ${SUBSCRIPTION.trialScans}`;
   if (plan.lifetimeScans) return "1 free scan per account, once only";
   if (plan.scans === null) return "Unlimited scans";
@@ -490,7 +517,7 @@ export function reachLabel(severities: Severity[]): string {
 export function hiddenLabel(severities: Severity[]): string | null {
   const hidden = SEVERITIES.filter((s) => !severities.includes(s) && s !== "info");
   if (!hidden.length) return null;
-  return `${capitalise(joinWords(hidden.map((s) => LABEL[s])))} findings counted; the 3-day trial shows them in full`;
+  return `${capitalise(joinWords(hidden.map((s) => LABEL[s])))} findings counted; paid scans show them in full`;
 }
 
 function sizeLabel(plan: Plan): string {
@@ -520,15 +547,6 @@ export function planFeatures(plan: Plan): string[] {
   ]));
 }
 
-/** The cheapest paid plan that shows `severity` in full, or null. */
-export function cheapestShowing(plans: Plan[], severity: Severity): Plan | null {
-  return (
-    plans
-      .filter((p) => p.price > 0 && p.severities.includes(severity))
-      .sort((a, b) => a.price - b.price || a.order - b.order)[0] ?? null
-  );
-}
-
 /**
  * MyPentest Monthly, as the engine sells it (scanner web/subscriptions.py):
  * a 3-day free trial with 2 scans that show every finding, then ₹999 (Razorpay)
@@ -547,13 +565,13 @@ export const SUBSCRIPTION = {
 
 export const LAUNCH_OFFER = {
   headline: `${SUBSCRIPTION.trialDays}-day free trial`,
-  detail: `Start a ${SUBSCRIPTION.trialDays}-day free trial: ${SUBSCRIPTION.trialScans} scans with every finding shown, critical included. Then ₹999 / US$9.99 a month for ${SUBSCRIPTION.scansPerMonth} scans, charged automatically until you cancel. Or run 1 free scan with no card.`,
+  detail: `Your first scan is free, with no card. Need more? Pay once for 2 full scans (US$4.99 / ₹499), or start a ${SUBSCRIPTION.trialDays}-day free trial of the monthly plan: ${SUBSCRIPTION.scansPerMonth} scans a month for US$9.99 / ₹999, charged automatically until you cancel.`,
 };
 
 /** The subscription as a pricing card. */
 export const MONTHLY_PLAN: Plan = {
   id: "monthly",
-  order: 1,
+  order: 3,
   title: "MyPentest Monthly",
   description: `Start with a ${SUBSCRIPTION.trialDays}-day free trial (${SUBSCRIPTION.trialScans} scans). Then ${SUBSCRIPTION.scansPerMonth} full scans every month with every finding shown, charged automatically until you cancel.`,
   price: SUBSCRIPTION.inr,
@@ -574,7 +592,7 @@ export const MONTHLY_PLAN: Plan = {
     `${SUBSCRIPTION.trialDays}-day free trial with ${SUBSCRIPTION.trialScans} scans`,
     "Cancel anytime - cancel during the trial and you're never charged",
   ],
-  highlight: true,
+  highlight: false,
   public: true,
   lifetimeScans: false,
   scanPack: false,
@@ -658,6 +676,8 @@ export interface ToolPricingPlan {
   features: string[];
   /** One-time passes to the paid tier: paid once, never renewed (tool_passes.py in the engine). */
   passes?: { days: number; inrPaise: number; usdCents: number }[];
+  /** A one-time purchase that isn't a number of days, e.g. "2 full scans". */
+  payOnce?: { what: string; inrPaise: number; usdCents: number };
   tiers: ToolPricingTier[];
 }
 
@@ -684,6 +704,7 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
     trialDays: TOOL_TRIAL_DAYS,
     trialHeadline: "3-day MyPentest free trial",
     trialSummary: `${SUBSCRIPTION.trialScans} scans in 3 days with every finding shown, critical included. Then ${SUBSCRIPTION.scansPerMonth} scans a month until you cancel.`,
+    payOnce: { what: "2 full scans", inrPaise: 49_900, usdCents: INTERNATIONAL_USD_CENTS.plus },
     features: [
       `${SUBSCRIPTION.scansPerMonth} scans a month with every finding shown`,
       "Checks across web apps, APIs, auth and security configuration",
@@ -940,9 +961,10 @@ export function formatToolPrice(
   return `US$${major.toFixed(2)}`;
 }
 
-/** "7 days for US$1.99 or 30 days for US$3.99", or null when a tool sells no passes. */
+/** "7 days for US$1.99 or 30 days for US$3.99", or null when a tool sells nothing one-time. */
 export function formatToolPasses(productId: ToolProductId, region: Region): string | null {
-  const passes = TOOL_PRICING_PLANS[productId].passes;
+  const { passes, payOnce } = TOOL_PRICING_PLANS[productId];
+  if (payOnce) return `${payOnce.what} for ${formatToolPrice(region === "in" ? payOnce.inrPaise : payOnce.usdCents, region)}`;
   if (!passes?.length) return null;
   return passes
     .map((pass) => `${pass.days} days for ${formatToolPrice(region === "in" ? pass.inrPaise : pass.usdCents, region)}`)
@@ -978,6 +1000,8 @@ export function getProductPricing(productId: ToolProductId, region: Region) {
     freePrice: formatToolPrice(0, region),
     paidPrice: formattedPrice,
     formattedPasses: formatToolPasses(productId, region),
+    /** What happens after a one-time purchase: a pass runs out, scans wait to be used. */
+    passesNote: plan.payOnce ? "Nothing renews, and unused scans don't expire." : "It ends by itself and never renews.",
     tiers,
   };
 }

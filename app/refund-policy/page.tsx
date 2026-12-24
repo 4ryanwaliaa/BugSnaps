@@ -6,25 +6,34 @@ import { CONTACT_EMAIL, pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Refund and Cancellation Policy",
   description:
-    "MyPentest Monthly renews monthly after a 3-day free trial until you cancel. Cancel anytime; if a paid scan fails on our side, get a rescan or refund.",
+    "One-time purchases never renew. Subscriptions renew after a 3-day free trial until you cancel. If a paid scan fails on our side, get a rescan or refund.",
   path: "/refund-policy",
 });
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Refund and Cancellation Policy" updated="December 23, 2026">
+    <LegalPage title="Refund and Cancellation Policy" updated="December 24, 2026">
       <Breadcrumbs items={[{ name: "Refund Policy", path: "/refund-policy" }]} />
       <section>
         <h2>The short version</h2>
         <p className="mt-3">
-          MyPentest Monthly is a subscription. After a 3-day free trial it is charged automatically every month until
-          you cancel, and you can cancel at any time in one click. Cancel during the trial and you are never charged. If
+          Scan packs, report unlocks and passes are charged once and never renew. MyPentest Monthly is a subscription: after
+          a 3-day free trial it is charged automatically every month until you cancel, and you can cancel at any time in one click. Cancel during the trial and you are never charged. If
           what you paid for doesn&apos;t work because of us, you get it again or you get your money back.
         </p>
       </section>
       <section>
         <h2>What you can buy</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            <strong>MyPentest Plus</strong>: 2 full scans with every finding shown, for ₹499 through Razorpay (India) or
+            US$4.99 through PayPal. You are charged once. The scans stay on your account until you use them, and nothing
+            renews.
+          </li>
+          <li>
+            <strong>Report unlock</strong>: ₹199 or US$1.99, charged once, to show the critical and high findings in one
+            free report. Reports are deleted 24 hours after the scan finishes, so save a copy.
+          </li>
           <li>
             <strong>MyPentest Monthly</strong>: ₹999 a month through Razorpay (India) or US$9.99 a month through PayPal
             (anywhere, India included), for 10 scans a month with every finding shown. It starts with a 3-day free trial (2 scans,
@@ -47,8 +56,8 @@ export default function RefundPolicyPage() {
             <strong>Trials that began with 7 free days</strong>, under our earlier offer, keep all 7.
           </li>
           <li>
-            <strong>Earlier purchases</strong>: scan packs (Plus, Operator) and report unlocks are no longer sold. Scans
-            left from a pack you bought stay on your account until you use them.
+            <strong>Earlier purchases</strong>: the 10-scan Operator pack is no longer sold. Scans left from a pack you bought
+            stay on your account until you use them.
           </li>
         </ul>
       </section>
@@ -108,8 +117,8 @@ export default function RefundPolicyPage() {
         <p className="mt-3">
           A scan that completed is not refunded because of what it found or didn&apos;t find: no automated tool finds
           every vulnerability, and results depend on what your site exposes to the scan. Scans that couldn&apos;t
-          reach your site because of its own settings (it blocked our requests, went offline, or the DNS record was
-          removed) are not a fault on our side, but write to us anyway and we&apos;ll look at what happened.
+          reach your site because of its own settings (it blocked our requests, went offline, or the file or DNS record that
+          proves it is yours was removed) are not a fault on our side, but write to us anyway and we&apos;ll look at what happened.
         </p>
       </section>
       <section>

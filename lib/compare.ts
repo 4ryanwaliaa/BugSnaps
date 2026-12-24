@@ -87,7 +87,7 @@ export const ROWS: Row[] = [
     dimension: "Repeat testing",
     values: {
       scanner: "Easy to re-run.",
-      mypentest: "Re-run any time; keep the DNS record and re-verification is instant.",
+      mypentest: "Re-run any time; keep the file or DNS record in place and re-verification takes seconds.",
       manual: "Point in time; retests are often extra.",
       bugsnaps: "Retesting of fixes included; MyPentest covers the time between engagements.",
     },
@@ -105,7 +105,7 @@ export const ROWS: Row[] = [
     dimension: "Cost model",
     values: {
       scanner: "Subscription or per-asset licence.",
-      mypentest: "1 free scan (200 targets); 3-day free trial with 2 scans, then ₹999 / US$9.99 a month for 10 scans, cancel anytime.",
+      mypentest: "1 free scan (200 targets); 2 full scans for ₹499 / US$4.99, paid once; or ₹999 / US$9.99 a month for 10 scans after a 3-day free trial.",
       manual: "Per engagement.",
       bugsnaps: "Fixed quote per scope, in writing before work starts.",
     },
@@ -194,7 +194,7 @@ export const comparePages: ComparePage[] = [
       {
         question: "What does it cost to test MyPentest against a vulnerability scanner?",
         answer:
-          "Every account includes 1 free scan up to 200 targets with medium and low findings shown in full, no credit card required. Paid MyPentest Monthly starts with a 3-day free trial (2 full scans, all severities), then ₹999 / US$9.99 a month for 10 scans.",
+          "Every account includes 1 free scan up to 200 targets with medium and low findings shown in full, no credit card required. You can then pay once for 2 full scans with all severities (₹499 / US$4.99), or take MyPentest Monthly: a 3-day free trial, then ₹999 / US$9.99 a month for 10 scans.",
       },
     ],
   },
@@ -212,7 +212,7 @@ export const comparePages: ComparePage[] = [
       {
         heading: "The gap between tests",
         paragraphs: [
-          "Most organisations test once or twice a year, and ship many times in between. Every release in that gap is untested. Start with 1 free MyPentest scan per account, then MyPentest Monthly (3-day free trial, then ₹999 / US$9.99 a month for 10 scans) to catch regressions between engagements so manual testing focuses on what only a person finds.",
+          "Most organisations test once or twice a year, and ship many times in between. Every release in that gap is untested. Start with 1 free MyPentest scan per account, then 2 full scans for ₹499 / US$4.99 or MyPentest Monthly (3-day free trial, then ₹999 / US$9.99 a month for 10 scans) to catch regressions between engagements so manual testing focuses on what only a person finds.",
         ],
       },
       {

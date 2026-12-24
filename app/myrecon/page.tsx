@@ -270,7 +270,7 @@ export default async function MyReconPage({
               </li>
               <li className="flex gap-3 text-sm text-muted">
                 <Check className="mt-0.5 h-4 w-4 flex-none text-accent" aria-hidden="true" />
-                <span><strong>Verify:</strong> Prove domain control through MyPentest DNS TXT verification and confirm you are authorized to test.</span>
+                <span><strong>Verify:</strong> Prove control of the site in MyPentest with a small file or a DNS record, and confirm you are authorized to test.</span>
               </li>
               <li className="flex gap-3 text-sm text-muted">
                 <Check className="mt-0.5 h-4 w-4 flex-none text-accent" aria-hidden="true" />

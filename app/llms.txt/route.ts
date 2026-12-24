@@ -23,7 +23,7 @@ export function GET() {
     `- [Open-source security & EDR tooling](${absoluteUrl("/open-source")}): Apache-2.0 EndpointRadar EDR Python package and community CLI editions.`,
     `- [Security community editions](${absoluteUrl("/community")}): Local community editions and contribution tracks across all four BugSnaps tools.`,
     `- [Security solutions hub](${absoluteUrl("/solutions")}): Industry, role, compliance, and threat playbooks across MyPentest, PhishLens, EndpointRadar (EDR), and MyOSINT.`,
-    `- [Pricing and 3-day free trials](${absoluteUrl("/pricing")}): INR and USD pricing for MyPentest, PhishLens Team and EndpointRadar Managed, each with a 3-day free trial. MyOSINT is billed separately on myosintapp.com.`,
+    `- [Pricing and 3-day free trials](${absoluteUrl("/pricing")}): INR and USD pricing. MyPentest: 1 free scan, 2 full scans paid once, or a monthly plan. PhishLens Team and EndpointRadar Managed are subscriptions. Every subscription starts with a 3-day free trial. MyOSINT is billed separately on myosintapp.com.`,
     "",
     "",
     "## Benchmarks and practical guides",

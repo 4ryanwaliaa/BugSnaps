@@ -1758,8 +1758,8 @@ export const searchIntentPosts: Post[] = [
             "Pre-launch hygiene: clearing exposed files, weak cookies, headers, and CORS bugs before paying consultants.",
           ],
           [
-            "On-demand automated scan packs (MyPentest Plus / Operator)",
-            "One-time scan packs in INR or USD; no annual subscription lock-in.",
+            "On-demand automated scans (MyPentest Plus or Monthly)",
+            "A one-time pack of 2 full scans, or a monthly plan, in INR or USD; no annual lock-in.",
             "Low setup; supports supplied test accounts for authenticated web and API checks.",
             "Release-candidate checks, CVSS-scored evidence, and manual remediation re-checks between annual audits.",
           ],
@@ -1955,7 +1955,7 @@ export const searchIntentPosts: Post[] = [
           ],
           [
             "Seed / First Enterprise Deals",
-            "Pay-as-you-go MyPentest Plus / Operator scans on major release candidates (with paired test accounts).",
+            "Pay-as-you-go MyPentest scans on major release candidates (with paired test accounts).",
             "Focused check on new billing, webhook, or multi-tenant API launches.",
             "One scoped manual web + API penetration test ahead of first enterprise security review.",
           ],

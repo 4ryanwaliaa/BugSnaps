@@ -48,7 +48,7 @@ async function run() {
       const usd = choice === "intl";
       const grid = page.locator('section[aria-labelledby="per-tool-title"]');
       const prices = (await grid.innerText()).split(/\s+/);
-      assert.match(await page.locator("body").innerText(), usd ? /MyPentest starts at US\$9\.99/ : /MyPentest starts at ₹999/);
+      assert.match(await page.locator("body").innerText(), usd ? /pay US\$4\.99 once for 2 full scans, or US\$9\.99 a month/ : /pay ₹499 once for 2 full scans, or ₹999 a month/);
       for (const price of usd ? ["US$9.99", "US$0.99", "US$3.99"] : ["₹999", "₹99", "₹399"]) {
         assert.ok(prices.includes(price), "Missing regional offer " + price);
       }

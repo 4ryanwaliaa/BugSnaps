@@ -5,13 +5,13 @@ import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service",
-  description: "Terms governing the BugSnaps website, MyPentest authorized DNS-verified scans, the monthly subscription, and separately scoped security engagements.",
+  description: "Terms governing the BugSnaps website, authorized MyPentest scans, one-time purchases and subscriptions, and separately scoped security engagements.",
   path: "/terms",
 });
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="December 23, 2026">
+    <LegalPage title="Terms of Service" updated="December 24, 2026">
       <Breadcrumbs items={[{ name: "Terms of Service", path: "/terms" }]} />
       <section>
         <h2>Agreement</h2>
@@ -25,7 +25,7 @@ export default function TermsPage() {
         <h2>MyPentest: authorised targets only</h2>
         <p className="mt-3">
           You may use MyPentest only against systems you own or have written permission to test. Before any
-          assessment, MyPentest requires you to prove control of the domain with a DNS record and to confirm your
+          assessment, MyPentest requires you to prove control of the site, with a small file or a DNS record, and to confirm your
           authorisation. You are responsible for that authorisation. Testing systems without permission is illegal
           in most countries; we will suspend accounts used that way and may report abuse.
         </p>
@@ -34,7 +34,8 @@ export default function TermsPage() {
         <h2>MyPentest: the service</h2>
         <p className="mt-3">
           MyPentest has a free plan and paid plans, with the prices, usage limits and inclusions shown on the pricing
-          page. MyPentest Monthly is a subscription billed through Razorpay (in ₹, India) or PayPal (in US$): after a
+          page. MyPentest Plus (2 full scans) and report unlocks are one-time purchases: you are charged once, nothing renews,
+          and the scans stay on your account until you use them. MyPentest Monthly is a subscription billed through Razorpay (in ₹, India) or PayPal (in US$): after a
           3-day free trial it renews automatically every month at the price shown when you subscribed until you cancel,
           which you can do at any time from the Plans page. If a payment fails, the payment provider tries it again
           automatically. Cancellations and refunds follow our{" "}

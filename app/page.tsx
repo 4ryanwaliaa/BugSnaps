@@ -16,10 +16,10 @@ import { absoluteUrl, MYOSINT_ANDROID_PAGE, pageMetadata } from "@/lib/site";
 import { recentAdvisoryPosts } from "@/lib/articles/recent-advisories";
 
 export const metadata: Metadata = pageMetadata({
-  title: "BugSnaps | Cybersecurity Tools for Web, Wi-Fi, EDR & OSINT",
+  title: "Website Security Testing & Free Pentest Scan | BugSnaps",
   absoluteTitle: true,
   description:
-    "Explore free cybersecurity tools for website and API testing, Windows EDR, Wi-Fi device checks, phishing detection and OSINT. Try open-source editions.",
+    "Check your website's security free, then run a pentest scan that shows the evidence and the fix. Also: PC, Wi-Fi, phishing link and email breach checks.",
   path: "/",
 });
 
@@ -55,8 +55,8 @@ export default function Home() {
         <div className="suite-width suite-intro">
           <div>
             <p className="suite-kicker">BugSnaps security suite</p>
-            <h1>Security tools for<br/><span>every layer.</span></h1>
-            <p className="suite-sub">Start with your website. Type its address to get a security grade and a list of what to fix. Free, and no account needed.</p>
+            <h1>Find security holes<br/><span>in your website.</span></h1>
+            <p className="suite-sub">Type its address to get a security grade and a list of what to fix. Free, and no account needed.</p>
             <ScanForm mode="instant" className="suite-scan" />
             <div className="suite-paths">
               <p id="other-checks">Or check something else</p>
@@ -84,9 +84,9 @@ export default function Home() {
       <Section labelledBy="suite-bundle-title" className="border-t border-white/5 bg-surface/30">
         <SectionTitle
           id="suite-bundle-title"
-          eyebrow="Pricing, trials & open source"
+          eyebrow="Pricing"
           title="Start free. Upgrade one product at a time."
-          lead="MyPentest, PhishLens Team and EndpointRadar Managed offer 3-day trials. US customers can select USD and PayPal. MyOSINT has separate plans."
+          lead="Your first MyPentest scan is free. After that, pay once for 2 full scans or go monthly. Monthly plans start with a 3-day free trial, in US$ or ₹. MyOSINT has separate plans."
           className="mb-10"
         />
         <ToolPriceList region="intl" />
@@ -149,7 +149,7 @@ export default function Home() {
             { path: "/ssl-certificate-checker", title: "SSL certificate checker", text: "Check certificate expiration, hostname and the chain of trust." },
             { path: "/spf-dmarc-checker", title: "SPF and DMARC checker", text: "Look for gaps in the records that protect your email domain." },
             { path: "/mypentest/example-report", title: "Example pentest report", text: "See how a finding connects to evidence and a specific fix." },
-            { path: "/mypentest/how-to-use", title: "MyPentest video tutorial", text: "Walk through domain verification and your first website security test." },
+            { path: "/mypentest/how-to-use", title: "MyPentest video tutorial", text: "Walk through proving a site is yours and your first website security test." },
           ].map(item=><LinkCard key={item.path} {...item}/>)}
         </div>
         <Link href="/free-tools" className="mt-6 inline-flex items-center gap-2 text-blue-300">All free tools <ArrowRight size={16}/></Link>

@@ -142,7 +142,7 @@ export const products: Product[] = [
     cta: "Start free pentest",
     capabilities: [
       "Free plan with no credit card required",
-      "Account-bound DNS TXT domain verification",
+      "Ownership check with a small file or a DNS record",
       "56 checks: 32 passive and 24 safe-active",
       "Evidence, severity, confidence and remediation",
       "Direct report downloads after scan completion",

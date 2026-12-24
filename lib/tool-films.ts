@@ -232,7 +232,7 @@ export const FILM_GROUPS: Record<FilmGroupId, FilmGroup> = {
     name: "MyPentest",
     tagline: "For your website or API",
     headline: "Finds security holes in a website you own.",
-    what: "Add one DNS record to prove the site is yours. MyPentest then runs 56 automated checks and gives you each finding with evidence, a severity and a fix.",
+    what: "Prove the site is yours with a small file or a DNS record. MyPentest then runs 56 automated checks and gives you each finding with evidence, a severity and a fix.",
     points: [
       "Looks for exposed files, such as a settings file with passwords in it",
       "Signs in with two of your test accounts to see if one can read the other's data",

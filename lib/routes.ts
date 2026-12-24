@@ -34,7 +34,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/wifi-device-checker", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/endpointradar/scan", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-22" },
   { path: "/suspicious-command-checker", changeFrequency: "monthly", priority: 0.9, lastModified: "2026-12-24" },
-  { path: "/free-tools", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-22" },
+  { path: "/free-tools", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/free-website-security-check", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/security-headers-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-13" },
   { path: "/spf-dmarc-checker", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-13" },
@@ -43,14 +43,14 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/endpointradar", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-24" },
   { path: "/email-breach-check", changeFrequency: "monthly", priority: 0.8, lastModified: "2026-12-24" },
   { path: "/myrecon", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-24" },
-  { path: "/free-ai-pentesting", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-11-01" },
+  { path: "/free-ai-pentesting", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/website-pentesting-ai", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-23" },
   { path: "/ai-penetration-testing", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-23" },
   { path: "/mypentest/example-report", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-11-21" },
-  { path: "/mypentest/how-to-use", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-11-21" },
+  { path: "/mypentest/how-to-use", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-12-24" },
   { path: "/mypentest/php2shell", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-10-28" },
   { path: "/products", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-12-16" },
-  { path: "/pricing", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-22" },
+  { path: "/pricing", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-24" },
   { path: "/open-source", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-01" },
   { path: "/community", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-01" },
 
@@ -98,7 +98,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/security-playbooks", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-10-28" },
   { path: "/resources", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-08" },
   { path: "/website-security-checklist", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-26" },
-  { path: "/security-readiness", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-10-08" },
+  { path: "/security-readiness", changeFrequency: "weekly", priority: 0.9, lastModified: "2026-12-24" },
   { path: "/guides", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-11-01" },
   ...SECURITY_GUIDES.map((g) => ({ path: guidePath(g.slug), changeFrequency: "monthly" as const,
     priority: 0.6, lastModified: g.updated })),
@@ -111,7 +111,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
   { path: "/site-map", changeFrequency: "monthly", priority: 0.3, lastModified: "2026-11-25" },
 
   // Company
-  { path: "/security", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-10-16" },
+  { path: "/security", changeFrequency: "monthly", priority: 0.7, lastModified: "2026-12-24" },
   { path: "/about", changeFrequency: "monthly", priority: 0.6, lastModified: "2026-10-08" },
   { path: "/contact", changeFrequency: "yearly", priority: 0.5, lastModified: "2026-10-08" },
   { path: "/careers", changeFrequency: "monthly", priority: 0.4, lastModified: "2026-11-21" },
@@ -119,7 +119,7 @@ export const INDEXABLE_ROUTES: IndexableRoute[] = [
 
   // Legal
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-12-24" },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-11-21" },
-  { path: "/refund-policy", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-11-16" },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-12-24" },
+  { path: "/refund-policy", changeFrequency: "yearly", priority: 0.3, lastModified: "2026-12-24" },
   { path: "/responsible-disclosure", changeFrequency: "yearly", priority: 0.2, lastModified: "2026-11-21" },
 ];

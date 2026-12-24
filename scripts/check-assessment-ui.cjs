@@ -324,7 +324,6 @@ function makeAssessmentHarness({ initialScanId = "scan_a1b2c3d4e5f6", scanRespon
     "@/components/mypentest/app/ui": { Notice: marker("Notice") },
     "@/components/mypentest/app/progress": { AssessmentProgress: marker("AssessmentProgress") },
     "@/components/mypentest/app/result-view": { ResultView: marker("ResultView") },
-    "@/components/mypentest/app/upgrade": { markShown: () => {}, useUpgrade: () => ({ open: () => {} }) },
     "@/lib/mypentest/api": {
       ApiError,
       api: {

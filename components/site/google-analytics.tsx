@@ -154,7 +154,7 @@ export function GoogleAnalytics({ measurementId, pages, origin }: {
       const link = event.target.closest("a");
       const href = link?.getAttribute("href");
       if (!link || !href) return;
-      const offer = /^\/(mypentest\/app\/billing|phishing-detector\/team|endpointradar\/managed)(?:\?region=(intl|in))?$/.exec(href);
+      const offer = /^\/(mypentest\/app\/billing|phishing-detector\/team|endpointradar\/managed)(?:\?(?:plan=plus&)?region=(intl|in))?$/.exec(href);
       // A plain link to one of these pages isn't an offer: a priced one says which currency it showed.
       const shown = offer?.[2] ?? link.dataset.displayRegion;
       if (!offer || (shown !== "intl" && shown !== "in")) return;

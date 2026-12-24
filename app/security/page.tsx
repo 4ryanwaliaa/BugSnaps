@@ -186,7 +186,7 @@ export default function SecurityPage() {
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">Authorized testing</p>
             <h3 className="mt-4 text-2xl font-semibold tracking-tight">Scope comes before a scan.</h3>
             <p className="mt-4 text-[15px] leading-relaxed text-muted">
-              MyPentest requires account-bound DNS TXT domain verification. Test only systems you own or have
+              MyPentest makes you prove control of a site first, with an account-bound file or DNS record. Test only systems you own or have
               written permission to assess, and use dedicated test accounts for authenticated testing.
             </p>
             <Link href="/security-readiness" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">

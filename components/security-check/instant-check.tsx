@@ -402,8 +402,8 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
       <p className="text-[15px] font-semibold text-foreground">This only checked the outside of {domain}.</p>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
         Many breaches start inside the app - broken logins, leaky APIs, injection, other users&apos; data. A MyPentest scan tests those
-        safely after you prove you own the domain. Run 1 free scan with no card, or start a 3-day free trial for 2 scans with every finding
-        shown, critical included.
+        safely after you prove the site is yours with a small file or a DNS record. The first scan is free, with no card: medium and low
+        findings are shown in full, critical and high ones are counted.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a

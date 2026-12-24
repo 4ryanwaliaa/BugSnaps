@@ -16,7 +16,7 @@ const faqs = [
   {
     question: "What authorization do I need before testing?",
     answer:
-      "You must own the target or have written permission to assess it. MyPentest requires an account-bound DNS TXT ownership check and a defined target scope. DNS control does not replace permission from the application owner or any other required parties.",
+      "You must own the target or have written permission to assess it. MyPentest requires an account-bound ownership check (a small file on the site or a DNS TXT record) and a defined target scope. Passing it does not replace permission from the application owner or any other required parties.",
   },
   {
     question: "Can BugSnaps testing accidentally crash our live production database or corrupt user data?",
@@ -245,7 +245,7 @@ export default function SecurityReadinessPage() {
             <ul className="mt-5 space-y-3">
               <li className="flex gap-3 text-sm text-muted">
                 <Check className="mt-0.5 h-4 w-4 flex-none text-accent" aria-hidden="true" />
-                <span><strong>Domain verification:</strong> Publish the account-bound DNS TXT record and document permission to test.</span>
+                <span><strong>Domain verification:</strong> Upload the account-bound file or publish the DNS TXT record, and document permission to test.</span>
               </li>
               <li className="flex gap-3 text-sm text-muted">
                 <Check className="mt-0.5 h-4 w-4 flex-none text-accent" aria-hidden="true" />

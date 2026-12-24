@@ -63,7 +63,7 @@ function loader(modules = {}) {
 }
 function runner(component) {
   return { hooks: [], cursor: 0, effects: [], tree: null,
-    render() { active = this; this.cursor = 0; this.tree = component(); active = null; for (const f of this.effects.splice(0)) f(); return this.tree; },
+    render() { active = this; this.cursor = 0; this.tree = component({}); active = null; for (const f of this.effects.splice(0)) f(); return this.tree; },
   };
 }
 function wizard() {
@@ -77,7 +77,9 @@ function wizard() {
     "lucide-react": { ArrowRight: marker("ArrowRight"), Check: marker("Check"), Copy: marker("Copy"), Loader2: marker("Loader2"), Play: marker("Play"), ShieldCheck: marker("ShieldCheck") },
     "@/lib/utils": { cn: (...values) => values.flat().filter(Boolean).join(" ") },
     "@/components/mypentest/app/auth": { useAuth: () => ({ status: "signed-in", user: { email: "fixture@example.test", emailVerified: true } }) },
-    "@/components/mypentest/app/upgrade": { useUpgrade: () => ({ open: async () => false }) },
+    "@/components/mypentest/app/buy-scans": { BuyScans: marker("BuyScans") },
+    "@/components/mypentest/app/prove-ownership": { ProveOwnership: marker("ProveOwnership"), RECHECK_LIMIT: 45 },
+    "@/lib/plans": { PACK_ID: "plus" },
     "@/components/mypentest/app/ui": { Notice: marker("Notice"), Panel: marker("Panel"), inputClass: "input", buttonClass: { primary: "primary", secondary: "secondary", small: "small" } },
     "@/components/mypentest/app/shared-host-notice": { SharedHostNotice: marker("SharedHostNotice") },
     "@/components/mypentest/app/test-accounts": { TestAccounts: marker("TestAccounts") },
@@ -93,7 +95,7 @@ function wizard() {
     checkbox: (label) => nodes(view.tree).find((n) => n.props.label === label),
     accounts: () => nodes(view.tree).find((n) => n.type?.displayName === "TestAccounts"),
     claim: async () => { await nodes(view.tree).find((n) => n.type === "form").props.onSubmit({ preventDefault() {} }); view.render(); },
-    start: async () => { await nodes(view.tree).find((n) => n.type === "button" && /^(Start assessment|Starting…)$/.test(text(n).trim())).props.onClick(); view.render(); },
+    start: async () => { await nodes(view.tree).find((n) => n.type === "button" && /^(Start the scan|Starting…)$/.test(text(n).trim())).props.onClick(); view.render(); },
   };
 }
 const load = loader();

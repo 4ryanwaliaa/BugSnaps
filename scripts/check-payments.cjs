@@ -69,7 +69,7 @@ function runner(component, props) {
   };
 }
 
-function fixture({ uid = "alice", providers = true, paypalEnabled = true, payment = null, storage = new Map(), region = "intl", scan = null, scanUnlockable = true } = {}) {
+function fixture({ uid = "alice", providers = true, paypalEnabled = true, payment = null, storage = new Map(), region = "intl", scan = null, scanUnlockable = true, plan = null, membership = null } = {}) {
   const visitor = { region };
   const calls = [];
   let captureStatus = 200;
@@ -80,23 +80,27 @@ function fixture({ uid = "alice", providers = true, paypalEnabled = true, paymen
   const modules = {
     react,
     "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
-    "next/navigation": { useSearchParams: () => new URLSearchParams({ ...(payment ? { payment } : {}), ...(scan ? { scan } : {}) }) },
-    "lucide-react": { CreditCard: marker("icon"), Loader2: marker("loader"), LockOpen: marker("icon"), ShieldCheck: marker("icon") },
+    "next/navigation": { useSearchParams: () => new URLSearchParams({ ...(payment ? { payment } : {}), ...(scan ? { scan } : {}), ...(plan ? { plan } : {}) }) },
+    "lucide-react": { CalendarClock: marker("icon"), Check: marker("icon"), CreditCard: marker("icon"), Loader2: marker("loader"), LockOpen: marker("icon"), ShieldCheck: marker("icon") },
     "@/lib/firebase-auth": { firebaseConfig: { databaseURL: "https://fixture.invalid" }, idToken: async () => `test-${owner}` },
     "@/lib/mypentest": { routes: { api: "/mypentest/api", consultation: "/contact", newAssessment: "/mypentest/app/new",
       assessment: (id) => `/mypentest/app/assessment?id=${id}`, unlock: (id) => `/mypentest/app/billing?scan=${id}` } },
     "@/lib/mypentest/checkout": { openCheckout: async () => ({ kind: "dismissed", lastError: null }) },
-    "@/components/mypentest/plan-cards": { PlanCard: marker("PlanCard"), EnterpriseCard: marker("EnterpriseCard") },
+    "@/components/mypentest/plan-cards": { EnterpriseCard: marker("EnterpriseCard") },
     "@/components/mypentest/app/ui": { Notice: marker("Notice"), Panel: marker("Panel"), Spinner: marker("Spinner"), buttonClass: { primary: "primary", secondary: "secondary" } },
-    "@/components/mypentest/app/upgrade": { OfferTimer: marker("OfferTimer") },
+    "@/components/mypentest/app/offer-timer": { OfferTimer: marker("OfferTimer") },
     "@/components/mypentest/app/paypal-checkout": { PayPalCheckout: marker("PayPalCheckout") },
-    "@/components/mypentest/app/subscription-panel": { SubscriptionPanel: marker("SubscriptionPanel") },
+    "@/components/mypentest/app/subscription-panel": { SubscriptionPanel: marker("SubscriptionPanel"), monthlyPrice: (m, currency) => (currency === "INR" ? "₹999" : "US$9.99") },
     "@/components/mypentest/app/auth": { useAuth: () => ({ status: "signed-in", user: { uid: owner } }) },
     "@/lib/utils": { cn: (...values) => values.filter(Boolean).join(" ") },
   };
   const state = {
     enabled: true, packs_sold: true, test_mode: false, current: { name: "free", title: "Free", price: 0 },
-    subscription: null, plans: [], offer: { percent: 25, expires_at: "2030-01-01", seconds_left: 100 },
+    subscription: null, ...(membership ? { membership } : {}),
+    plans: [{ name: "plus", title: "Plus", price: 49900, yearly_price: 0, currency: "INR", period_days: 30, max_scans: 2, lifetime_scans: true, scan_pack: true,
+      max_targets_per_scan: 10000, max_crawl_pages: 50000, scan_deadline_seconds: 3600, scan_window_days: 30, max_concurrent_scans: 2,
+      severities: ["critical", "high", "medium", "low", "info"], exports: ["json", "md", "html", "sarif", "pdf"] }],
+    offer: { percent: 25, expires_at: "2030-01-01", seconds_left: 100 },
     ...(providers ? { providers: {
       razorpay: { enabled: true, test_mode: false },
       paypal: { enabled: paypalEnabled, test_mode: true, client_id: "public-fixture-client", currency: "USD", prices: { plus: 499 } },
@@ -151,7 +155,7 @@ function fixture({ uid = "alice", providers = true, paypalEnabled = true, paymen
     /** Visitor region (India: Razorpay in ₹; elsewhere: PayPal in US$), then re-render. */
     region(value) {
       if (visitor.region === value) return;
-      const toggle = this.button(value === "in" ? "In India?" : "Prefer PayPal?");
+      const toggle = this.button(value === "in" ? "In India?" : "Paying from outside India?");
       assert.ok(toggle, "the page offers a switch to the other checkout");
       toggle.props.onClick(); visitor.region = value; view.render();
     },
@@ -160,7 +164,7 @@ function fixture({ uid = "alice", providers = true, paypalEnabled = true, paymen
     async startInternational() {
       view.render(); await flush(); view.render();
       assert.ok(this.find("PayPalCheckout"), "PayPal checkout is primary outside India");
-      assert.equal(this.button("Get 2 scans"), undefined, "one provider is offered at a time");
+      assert.equal(this.button("Get 2 full scans"), undefined, "one provider is offered at a time");
       assert.ok(this.button("In India?"), "visitors can switch to India checkout");
       return this.find("PayPalCheckout").props;
     },
@@ -171,12 +175,12 @@ async function main() {
   const legacy = fixture({ providers: false });
   legacy.view.render(); await flush(); legacy.view.render();
   assert.equal(legacy.button("International"), undefined, "old engine keeps domestic checkout available");
-  assert.equal(legacy.button("Get 2 scans").props.disabled, false);
+  assert.equal(legacy.button("Get 2 full scans").props.disabled, false);
   const indian = fixture({ region: "in" });
   indian.view.render(); await flush(); indian.view.render();
   assert.equal(indian.find("PayPalCheckout"), undefined, "visitors in India see Razorpay, not PayPal");
-  assert.ok(copy(indian.button("Get 2 scans")).includes("₹"), "India checkout is priced in rupees");
-  assert.ok(indian.button("Prefer PayPal?"), "visitors can switch to US$ checkout");
+  assert.ok(copy(indian.button("Get 2 full scans")).includes("₹"), "India checkout is priced in rupees");
+  assert.ok(indian.button("Paying from outside India?"), "visitors can switch to US$ checkout");
   const unavailable = fixture({ paypalEnabled: false });
   unavailable.view.render(); await flush(); unavailable.view.render();
   assert.equal(unavailable.find("PayPalCheckout"), undefined, "disabled PayPal must be hidden");
@@ -189,19 +193,18 @@ async function main() {
 
   const success = fixture();
   const checkout = await success.startInternational();
-  const usdCard = nodes(success.view.tree).find((node) => node.type.displayName === "PlanCard" && node.props.plan.id === "plus");
-  assert.equal(usdCard.props.plan.currency, "USD"); assert.equal(usdCard.props.plan.price, 499);
+  assert.match(copy(success.view.tree), /2 +full scans for +US\$3\.74/, "the pack shows the US$ price PayPal will charge");
   success.region("in");
-  assert.ok(copy(success.button("Get 2 scans")).includes("374"), "India checkout shows the server-matched 25 percent discount");
+  assert.ok(copy(success.button("Get 2 full scans")).includes("374"), "India checkout shows the server-matched 25 percent discount");
   const standard = fixture(); standard.state.offer = null;
   await standard.startInternational();
   standard.region("in");
-  assert.ok(copy(standard.button("Get 2 scans")).includes("499"), "India list price remains INR 499");
-  assert.equal(success.button("Get 2 scans").props.disabled, false);
+  assert.ok(copy(standard.button("Get 2 full scans")).includes("499"), "India list price remains INR 499");
+  assert.equal(success.button("Get 2 full scans").props.disabled, false);
   success.region("intl");
   const orderId = await checkout.createOrder();
   success.region("in");
-  assert.equal(success.button("Get 2 scans").props.disabled, true, "PayPal checkout blocks a simultaneous Razorpay payment");
+  assert.equal(success.button("Get 2 full scans").props.disabled, true, "PayPal checkout blocks a simultaneous Razorpay payment");
   success.region("intl");
   assert.deepEqual(success.calls.find((call) => call.url.endsWith("create-order")).body, { plan: "plus", cycle: "monthly" }, "browser cannot submit a price");
   await checkout.onApprove(orderId); success.view.render();
@@ -209,7 +212,7 @@ async function main() {
   assert.deepEqual(success.calls.find((call) => call.url.endsWith("capture-order")).body, { order_id: orderId });
   assert.equal(success.storage.size, 0, "confirmed order clears recovery storage");
   success.region("in");
-  assert.equal(success.button("Get 2 scans").props.disabled, false, "confirmed checkout restores the India payment option");
+  assert.equal(success.button("Get 2 full scans").props.disabled, false, "confirmed checkout restores the India payment option");
 
   const cancelled = fixture();
   const cancelCheckout = await cancelled.startInternational();
@@ -225,7 +228,7 @@ async function main() {
   assert.equal(failure.find("PayPalCheckout").props.disabled, true, "unconfirmed order blocks a second purchase");
   assert.ok(failure.storage.has("mypentest:pending-paypal-payment:alice"), "recovery is scoped to the owner");
   failure.region("in");
-  assert.equal(failure.button("Get 2 scans").props.disabled, true);
+  assert.equal(failure.button("Get 2 full scans").props.disabled, true);
   failure.region("intl");
   failure.setCaptureStatus(200); failure.button("Retry PayPal confirmation").props.onClick(); await flush(); failure.view.render();
   assert.equal(failure.find("Notice").props.tone, "ok");
@@ -260,23 +263,23 @@ async function main() {
   const unlockIndia = fixture({ region: "in", scan: SCAN });
   unlockIndia.view.render(); await flush(); unlockIndia.view.render(); await flush(); unlockIndia.view.render();
   assert.ok(unlockIndia.button("Unlock this report"), "an unlockable report gets the unlock offer");
-  assert.ok(copy(unlockIndia.button("Unlock this report")).includes("₹299"), "the unlock is priced in rupees in India");
+  assert.ok(copy(unlockIndia.button("Unlock this report")).includes("₹199"), "the unlock is priced in rupees in India");
   await unlockIndia.button("Unlock this report").props.onClick(); await flush();
   assert.deepEqual(unlockIndia.calls.find((call) => call.url.endsWith("create-order")).body,
     { plan: "unlock", cycle: "monthly", scan_id: SCAN }, "the unlock names its report and never a price");
-  await unlockIndia.button("Get 2 scans").props.onClick(); await flush();
+  await unlockIndia.button("Get 2 full scans").props.onClick(); await flush();
   assert.deepEqual(unlockIndia.calls.filter((call) => call.url.endsWith("create-order"))[1].body,
     { plan: "plus", cycle: "monthly", scan_id: SCAN }, "a pack bought from the report unlocks it too");
 
   const stale = fixture({ region: "in", scan: SCAN, scanUnlockable: false });
   stale.view.render(); await flush(); stale.view.render(); await flush(); stale.view.render();
   assert.equal(stale.button("Unlock this report"), undefined, "a report that can't be unlocked isn't sold");
-  await stale.button("Get 2 scans").props.onClick(); await flush();
+  await stale.button("Get 2 full scans").props.onClick(); await flush();
   assert.deepEqual(stale.calls.find((call) => call.url.endsWith("create-order")).body,
     { plan: "plus", cycle: "monthly" }, "a stale report link never rides along on a pack order");
 
   const unlockAbroad = fixture({ scan: SCAN });
-  unlockAbroad.state.providers.paypal.prices.unlock = 299;
+  unlockAbroad.state.providers.paypal.prices.unlock = 199;
   unlockAbroad.view.render(); await flush(); unlockAbroad.view.render(); await flush(); unlockAbroad.view.render();
   const unlockButton = unlockAbroad.find("PayPalCheckout").props;
   const unlockOrder = await unlockButton.createOrder();
@@ -288,7 +291,7 @@ async function main() {
   assert.equal(unlockAbroad.find("Notice").props.children[1].props.href, `/mypentest/app/assessment?id=${SCAN}`);
 
   const refused = fixture({ scan: SCAN });
-  refused.state.providers.paypal.prices.unlock = 299;
+  refused.state.providers.paypal.prices.unlock = 199;
   refused.view.render(); await flush(); refused.view.render(); await flush(); refused.view.render();
   const refusedButton = refused.find("PayPalCheckout").props;
   const refusedOrder = await refusedButton.createOrder();
@@ -297,6 +300,24 @@ async function main() {
   assert.equal(refused.find("Notice").props.title, "Not charged");
   assert.equal(refused.storage.size, 0, "an order the engine will never capture is not kept for recovery");
   assert.equal(refused.button("Retry PayPal confirmation"), undefined, "nothing is left blocking the next purchase");
+
+  // Paying once or every month: both prices are shown, and one checkout at a time.
+  const member = (status) => ({ status, trial_eligible: true, trial_days: 3, trial_scans: 2, scans_per_month: 10, prices: { INR: 99900, USD: 999 }, available: { razorpay: true, paypal: true } });
+  const choices = (f) => nodes(f.view.tree).filter((node) => node.type.name === "PayChoice").map((node) => node.props);
+  const open = async (options) => { const f = fixture(options); f.state.offer = null; f.view.render(); await flush(); f.view.render(); await flush(); f.view.render(); return f; };
+  const trial = await open({ region: "in", membership: member("none") });
+  assert.deepEqual(choices(trial).map((c) => [c.title, c.price, c.checked]), [["Pay once", "₹499", false], ["Every month", "₹999 / month", true]], "a trial link opens on the monthly plan");
+  assert.ok(trial.find("SubscriptionPanel")); assert.equal(trial.button("Get 2 full scans"), undefined);
+  choices(trial)[0].onSelect(); trial.view.render();
+  assert.ok(trial.button("Get 2 full scans")); assert.equal(trial.find("SubscriptionPanel"), undefined);
+  const packLink = await open({ region: "in", membership: member("none"), plan: "plus" });
+  assert.ok(packLink.button("Get 2 full scans"), "a pack link opens on the pack");
+  const running = await open({ region: "in", membership: member("active"), plan: "plus" });
+  assert.equal(choices(running).length, 0); assert.ok(running.find("SubscriptionPanel"), "a running subscription is managed, not sold a pack");
+  const offSale = fixture({ region: "in", membership: member("none"), plan: "plus" }); offSale.state.packs_sold = false;
+  offSale.view.render(); await flush(); offSale.view.render();
+  assert.equal(choices(offSale).length, 0); assert.equal(offSale.button("Get 2 full scans"), undefined, "no pack while the engine isn't selling them");
+  assert.ok(offSale.find("SubscriptionPanel"));
 
   assert.equal(success.plans.discountedPrice(499, 50, "USD"), 250, "USD rounds half cents up");
   assert.equal(success.plans.discountedPrice(499, 25, "USD"), 374);
@@ -335,6 +356,34 @@ async function main() {
   sdkView.dispose(); await options.onApprove({ orderID: "SDKORDER" }); assert.equal(approved, 1, "disposed checkout cannot act for a different user");
   assert.equal(closed, 1);
 
+  // PayPal's card button is extra: drawn when offered, and PayPal still works when it isn't or fails.
+  for (const kind of ["offered", "refused", "broken"]) {
+    const cards = fixture();
+    const drawn = [];
+    cards.context.document = {
+      createElement: () => ({ dataset: {}, remove() {} }),
+      body: { appendChild(value) {
+        cards.context.window.MyPentestPayPal = {
+          FUNDING: { PAYPAL: "paypal", CARD: "card" },
+          Buttons: (opts) => ({
+            isEligible: () => opts.fundingSource === "paypal" || kind !== "refused",
+            render: async () => { if (opts.fundingSource === "card" && kind === "broken") throw new Error("no card form"); drawn.push(opts.fundingSource); },
+            close: async () => {},
+          }),
+        };
+        value.onload();
+      } },
+    };
+    const CardCheckout = cards.load("components/mypentest/app/paypal-checkout.tsx").PayPalCheckout;
+    const cardView = runner(CardCheckout, { clientId: "public-fixture-client", disabled: false, canStart: () => true, createOrder: async () => "ORDER", onApprove: async () => {}, onCancel() {}, onError() { throw new Error("a card problem reached the customer"); } });
+    cardView.render(); await flush(); cardView.render();
+    assert.deepEqual(drawn, kind === "offered" ? ["paypal", "card"] : ["paypal"], kind);
+    const box = nodes(cardView.tree).find((node) => "inert" in (node.props ?? {}));
+    assert.equal(box.props.inert, kind !== "offered", `card box when ${kind}`);
+    assert.equal(nodes(cardView.tree).some((node) => node.props?.role === "alert"), false, `no error shown when the card is ${kind}`);
+    cardView.dispose();
+  }
+
   const broken = fixture();
   let sdkAttempts = 0;
   broken.context.document = {
@@ -360,7 +409,7 @@ async function main() {
   assert.equal(sdkAttempts, 2, "SDK load failure clears the failed loading promise");
   assert.equal(nodes(brokenView.tree).some((node) => node.props?.role === "alert"), false);
   brokenView.dispose();
-  console.log("PASS: provider gating, region checkout, report unlocks, server-priced USD checkout, cancellation, same-order recovery, reload recovery, account isolation, currency rounding, and SDK lifecycle.");
+  console.log("PASS: provider gating, pay-once or monthly choice, optional card button, region checkout, report unlocks, server-priced USD checkout, cancellation, same-order recovery, reload recovery, account isolation, currency rounding, and SDK lifecycle.");
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });

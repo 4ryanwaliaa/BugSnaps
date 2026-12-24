@@ -376,7 +376,7 @@ export function ToolSubscriptionPanel({
           {!live && !onPass && current.status !== "past_due" && alternative && (
             <button type="button" onClick={() => void start(alternative)} disabled={locked || blocked} className={cn(buttonClass.secondary, "w-full")}>
               {alternative === "paypal"
-                ? `Pay with PayPal instead · ${priceOf(shownCycle, "USD")}`
+                ? `Use PayPal · ${priceOf(shownCycle, "USD")}`
                 : `In India? UPI or card · ${priceOf(shownCycle, "INR")}`}
             </button>
           )}
