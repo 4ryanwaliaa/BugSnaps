@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 23, 2026">
+    <LegalPage title="Privacy Policy" updated="December 24, 2026">
       <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>
@@ -163,7 +163,8 @@ export default function PrivacyPage() {
         </p>
         <p className="mt-3">
           Analytics excludes private checkout pages, the private MyPentest app, device lists, assessment targets, account details, form contents, URL query
-          strings and fragments. Google processes analytics data as our service provider. See{" "}
+          strings and fragments, with one exception: if you arrive through one of our own links on MyOSINT or MyRecon, we count
+          which of the two sites and which link it was. Google processes analytics data as our service provider. See{" "}
           <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google’s privacy policy</a>.
           You can withdraw permission at any time through Cookie settings in the footer by choosing “Essential only.”
           This stops analytics, removes its cookies from this site and switches ads to non-personalized; it does not remove data already collected by Google.
