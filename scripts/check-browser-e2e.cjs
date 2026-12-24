@@ -483,6 +483,7 @@ async function main() {
         { urlPattern: "https://identitytoolkit.googleapis.com/*" },
         { urlPattern: "https://securetoken.googleapis.com/*" },
         { urlPattern: "https://*.firebaseapp.com/*" },
+        { urlPattern: "https://bugsnaps.in/__/auth/*" },
         { urlPattern: "https://*.firebasedatabase.app/*" },
         { urlPattern: "https://*.firebaseio.com/*" },
       ],
@@ -566,7 +567,7 @@ async function main() {
           });
           return;
         }
-        if (url.includes(".firebaseapp.com/__/auth/")) {
+        if (url.includes(".firebaseapp.com/__/auth/") || url.startsWith("https://bugsnaps.in/__/auth/")) {
           await cdp.send("Fetch.fulfillRequest", {
             requestId: params.requestId,
             responseCode: 200,

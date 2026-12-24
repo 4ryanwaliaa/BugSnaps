@@ -19,9 +19,15 @@
 import type { FirebaseApp } from "firebase/app";
 import type { Auth, User } from "firebase/auth";
 
+/** Where Firebase itself serves its sign-in helper. GitHub accepts only this return address. */
+const FIREBASE_AUTH_DOMAIN = "mypentest-bugsnaps.firebaseapp.com";
+
 export const firebaseConfig = {
   apiKey: "AIzaSyAozJSDdUVByXcz5BbPSdcEIDodY75Iccg",
-  authDomain: "mypentest-bugsnaps.firebaseapp.com",
+  // On the live site the helper is served from our own address (next.config.ts),
+  // so Google's window says bugsnaps.in. Google must list its /__/auth/handler
+  // as a return address. Previews and local copies aren't listed there.
+  authDomain: typeof window !== "undefined" && window.location.hostname === "bugsnaps.in" ? "bugsnaps.in" : FIREBASE_AUTH_DOMAIN,
   databaseURL: "https://mypentest-bugsnaps-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "mypentest-bugsnaps",
   appId: "1:603343618585:web:afe9403bb4002c5b34e088",
@@ -29,12 +35,13 @@ export const firebaseConfig = {
 
 let appPromise: Promise<FirebaseApp> | null = null;
 let authPromise: Promise<Auth> | null = null;
+let githubAuthPromise: Promise<Auth> | null = null;
 let providerPreparation: Promise<void> | null = null;
 
 export function loadApp(): Promise<FirebaseApp> {
   appPromise ??= (async () => {
     const { initializeApp, getApps } = await import("firebase/app");
-    return getApps()[0] ?? initializeApp(firebaseConfig);
+    return getApps().find((app) => app.name === "[DEFAULT]") ?? initializeApp(firebaseConfig);
   })();
   return appPromise;
 }
@@ -55,6 +62,28 @@ function loadAuth(): Promise<Auth> {
     return auth;
   })();
   return authPromise;
+}
+
+/**
+ * A GitHub app takes one return address, and ours is Firebase's. So GitHub signs
+ * in through a second copy of the app that keeps that address, and the account
+ * is then handed to the real one. It is held in memory only.
+ */
+function loadGitHubAuth(): Promise<Auth> {
+  githubAuthPromise ??= (async () => {
+    const [auth, { initializeApp }, { initializeAuth, inMemoryPersistence, browserPopupRedirectResolver }] = await Promise.all([
+      loadAuth(),
+      import("firebase/app"),
+      import("firebase/auth"),
+    ]);
+    if (auth.config.authDomain === FIREBASE_AUTH_DOMAIN) return auth;
+    const app = initializeApp({ ...firebaseConfig, authDomain: FIREBASE_AUTH_DOMAIN }, "github-sign-in");
+    return initializeAuth(app, { persistence: inMemoryPersistence, popupRedirectResolver: browserPopupRedirectResolver });
+  })().catch((error: unknown) => {
+    githubAuthPromise = null;
+    throw error;
+  });
+  return githubAuthPromise;
 }
 
 /** Resolves once Firebase has restored (or failed to restore) the session. */
@@ -110,22 +139,29 @@ export async function signUpEmail(email: string, password: string): Promise<User
  * third-party-storage requirement on Vercel.
  */
 export function prepareProviderSignIn(): Promise<void> {
-  providerPreparation ??= (async () => {
-    const auth = await loadAuth();
-    // getAuth stores an instance here; the public resolver export is its
-    // constructor, which cannot itself be initialized.
-    const resolver = (auth as Auth & {
-      _popupRedirectResolver?: { _initialize?: (auth: Auth) => Promise<unknown> };
-    })._popupRedirectResolver;
-    if (typeof resolver?._initialize !== "function") {
-      throw new Error("Firebase's popup sign-in helper is unavailable.");
-    }
-    await resolver._initialize(auth);
-  })().catch((error: unknown) => {
-    providerPreparation = null;
-    throw error;
-  });
+  providerPreparation ??= Promise.all([
+    loadAuth().then(prepareHelper),
+    // GitHub's helper is on another address. If that is blocked, Google still works.
+    loadGitHubAuth().then(prepareHelper).catch(() => undefined),
+  ])
+    .then(() => undefined)
+    .catch((error: unknown) => {
+      providerPreparation = null;
+      throw error;
+    });
   return providerPreparation;
+}
+
+async function prepareHelper(auth: Auth): Promise<void> {
+  // getAuth stores an instance here; the public resolver export is its
+  // constructor, which cannot itself be initialized.
+  const resolver = (auth as Auth & {
+    _popupRedirectResolver?: { _initialize?: (auth: Auth) => Promise<unknown> };
+  })._popupRedirectResolver;
+  if (typeof resolver?._initialize !== "function") {
+    throw new Error("Firebase's popup sign-in helper is unavailable.");
+  }
+  await resolver._initialize(auth);
 }
 
 export async function signInGoogle(): Promise<User> {
@@ -138,9 +174,13 @@ export async function signInGoogle(): Promise<User> {
 
 /* No extra scopes: signing in needs only the public profile. */
 export async function signInGitHub(): Promise<User> {
-  const auth = await loadAuth();
-  const { GithubAuthProvider, signInWithPopup } = await import("firebase/auth");
-  return (await signInWithPopup(auth, new GithubAuthProvider())).user;
+  const [auth, helper] = await Promise.all([loadAuth(), loadGitHubAuth()]);
+  const { GithubAuthProvider, signInWithPopup, signOut, updateCurrentUser } = await import("firebase/auth");
+  const { user } = await signInWithPopup(helper, new GithubAuthProvider());
+  if (helper === auth) return user;
+  await updateCurrentUser(auth, user);
+  await signOut(helper);
+  return auth.currentUser ?? user;
 }
 
 /**
@@ -217,6 +257,7 @@ export function friendlyError(error: unknown): string {
     "auth/network-request-failed": "Couldn't reach the sign-in service. Check your connection.",
     "auth/popup-closed-by-user": "The sign-in window was closed before signing in.",
     "auth/cancelled-popup-request": "The sign-in window was closed before signing in.",
+    "auth/user-cancelled": "Sign-in was cancelled. You can try again.",
     "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups for this site.",
     "auth/account-exists-with-different-credential":
       "This email already signs in another way. Use Google or your email and password instead.",
