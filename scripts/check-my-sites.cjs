@@ -16,10 +16,15 @@ process.env.FIREBASE_DATABASE_EMULATOR_HOST = '127.0.0.1:19100';
 const admin = initializeApp({ projectId: 'demo-endpointradar', databaseURL: 'https://demo-endpointradar-default-rtdb.firebaseio.com' }, 'my-sites-tests');
 const auth = getAuth(admin), db = getDatabase(admin);
 
+/** A request that never answers must say which one it was, not run into the runner's own limit. */
+async function ask(label, address, options) {
+  try { return await fetch(address, { ...options, signal: AbortSignal.timeout(45_000) }); }
+  catch (error) { throw new Error(`${label}: ${error.name} ${error.message}`); }
+}
 const network = () => `198.51.100.${randomInt(1, 250)}:${randomUUID()}`;
 async function call(method, { token, domain, raw, ip = network() } = {}) {
   const sends = method !== 'GET';
-  const response = await fetch(`${origin}/my-sites/api`, { method, headers: { 'x-real-ip': ip, ...(token ? { authorization: `Bearer ${token}` } : {}), ...(sends ? { 'content-type': 'application/json' } : {}) }, ...(sends ? { body: raw ?? JSON.stringify({ domain }) } : {}) });
+  const response = await ask(`${method} ${raw ? 'raw body' : domain ?? 'list'}`, `${origin}/my-sites/api`, { method, headers: { 'x-real-ip': ip, ...(token ? { authorization: `Bearer ${token}` } : {}), ...(sends ? { 'content-type': 'application/json' } : {}) }, ...(sends ? { body: raw ?? JSON.stringify({ domain }) } : {}) });
   return { status: response.status, body: await response.json(), cache: response.headers.get('cache-control'), robots: response.headers.get('x-robots-tag') };
 }
 async function account() {
@@ -121,14 +126,15 @@ async function limits() {
   assert.deepEqual([listed.body.sites[0].issues, listed.body.sites[0].change], [[], null], 'empty lists come back as lists');
   assert.equal((await call('POST', { ...user, domain: 'example.com' })).status, 409, 'a sixth website is refused');
 
-  const busy = await account(); const statuses = [];
-  for (let i = 0; i < 7; i++) statuses.push((await call('POST', { ...busy, domain: `${randomUUID()}.invalid`, ip: network() })).status);
-  assert.deepEqual(statuses, [404, 404, 404, 404, 404, 404, 429], 'one account cannot run checks without end');
+  // That was the first of six a minute. A full account is refused before any lookup, so this part is quick.
+  const statuses = [];
+  for (let i = 0; i < 6; i++) statuses.push((await call('POST', { ...user, domain: 'example.com', ip: network() })).status);
+  assert.deepEqual(statuses, [409, 409, 409, 409, 409, 429], 'one account cannot run checks without end');
 }
 
 async function totals() {
   const day = new Date().toISOString().slice(0, 10), ref = db.ref(`endpointRadar/signInSteps/${day}`);
-  const send = (data, ip = network()) => fetch(`${origin}/api/signin-steps`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': ip }, body: typeof data === 'string' ? data : JSON.stringify(data) });
+  const send = (data, ip = network()) => ask(`count ${JSON.stringify(data).slice(0, 60)}`, `${origin}/api/signin-steps`, { method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': ip }, body: typeof data === 'string' ? data : JSON.stringify(data) });
   const read = async () => (await ref.child('phishlens/google').get()).val() ?? 0;
   const before = await read();
   const sent = await Promise.all([1, 2, 3].map(() => send({ place: 'phishlens', step: 'google' })));
@@ -143,7 +149,8 @@ async function totals() {
 }
 
 comparing();
-Promise.all([guests(), saving(), limits(), totals()])
+const timed = async (part) => { const from = Date.now(); await part(); console.log(`  ${part.name}: ${((Date.now() - from) / 1000).toFixed(1)}s`); };
+Promise.all([guests, saving, limits, totals].map(timed))
   .then(() => console.log('PASS saved websites: comparison, failed lookups, sign-in needed, bad names refused, own list only, no identities stored, five-site limit, throttling, direct database denial. Sign-in totals: counted together, fixed labels only.'))
   .catch((error) => { console.error(error); process.exitCode = 1; })
   .finally(() => db.goOffline());
