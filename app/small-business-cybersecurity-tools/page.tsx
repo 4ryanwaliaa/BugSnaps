@@ -59,7 +59,7 @@ export default function SmallBusiness() {
             <br />
             <span>cybersecurity tools</span>
           </h1>
-          <p className="suite-sub max-w-2xl">
+          <p data-ai-summary="lead" className="suite-sub max-w-2xl">
             Start with six free checks. Select the extra features your team needs to estimate your monthly software
             budget in US dollars.
           </p>

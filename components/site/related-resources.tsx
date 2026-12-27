@@ -1,5 +1,6 @@
 import Link from "@/components/site/content-link";
 import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { needsFullPageLoad } from "@/lib/document-routes";
 import { newAssessmentUrl } from "@/lib/mypentest";
 import { cn } from "@/lib/utils";
 
@@ -42,16 +43,7 @@ export interface EditorialAttributionProps {
 }
 
 function isFullDocumentHref(href: string): boolean {
-  return (
-    /^https?:\/\//i.test(href) ||
-    href.startsWith("/mypentest/app") ||
-    href.startsWith("/my-sites") ||
-    href === "/endpointradar/app" ||
-    href === "/endpointradar/managed" ||
-    href === "/endpointradar/network" ||
-    href.startsWith("/phishing-detector/team") ||
-    href.startsWith("/email-breach-check/report")
-  );
+  return /^https?:\/\//i.test(href) || href === "/endpointradar/network" || needsFullPageLoad(href);
 }
 
 const TOOL_CATALOG: Record<
@@ -63,6 +55,9 @@ const TOOL_CATALOG: Record<
   | "breach"
   | "mypentest"
   | "endpointradar"
+  | "pcCheck"
+  | "command"
+  | "wifi"
   | "myrecon",
   RelatedResourceItem
 > = {
@@ -100,7 +95,7 @@ const TOOL_CATALOG: Record<
     title: "Email Breach Check",
     href: "/email-breach-check",
     badge: "Free tool",
-    description: "Review email and password exposure posture with practical containment steps.",
+    description: "See which known breaches an email address appears in and what to change first.",
   },
   mypentest: {
     title: "MyPentest Automated Pentest",
@@ -113,6 +108,24 @@ const TOOL_CATALOG: Record<
     href: "/endpointradar",
     badge: "Open source",
     description: "Inspect Windows processes, persistence, socket listeners, and defender posture.",
+  },
+  pcCheck: {
+    title: "Windows PC Check",
+    href: "/endpointradar/scan",
+    badge: "Free tool",
+    description: "See what is running on your PC, what starts with Windows and which ports are open. No install.",
+  },
+  command: {
+    title: "Is This Command Safe?",
+    href: "/suspicious-command-checker",
+    badge: "Free tool",
+    description: "Paste a PowerShell, Run box or Terminal command and read what it would do before you run it.",
+  },
+  wifi: {
+    title: "Who Is on My Wi-Fi?",
+    href: "/wifi-device-checker",
+    badge: "Free tool",
+    description: "Count the devices on your router's list and spot one that was not there last time.",
   },
   myrecon: {
     title: "MyOSINT",
@@ -136,41 +149,64 @@ export function getContextualToolResources(
     }
   };
 
+  // Word starts, so "phish" also finds "phishing" and "breach" finds "breaches".
+  const mentions = (starts: string) => new RegExp(`\\b(?:${starts})`).test(lower);
+  // Whole words, for short ones that begin other words ("cert" is not "certain").
+  const says = (words: string) => new RegExp(`\\b(?:${words})\\b`).test(lower);
+
+  if (mentions("wi-?fi|bluetooth|mikrotik")) {
+    push("wifi");
+    push("pcCheck");
+  }
   if (productId === "phishlens") push("phishing");
   if (productId === "endpointradar") push("endpointradar");
   if (productId === "myrecon") push("myrecon");
 
-  if (/\b(?:phish|suspicious[- ]link|lookalike|qr|spoof|fraud|scam|bec)\b/.test(lower)) {
+  if (mentions("powershell|command[- ]line|clickfix|lolbin|script[- ]block")) {
+    push("command");
+    push("pcCheck");
+  }
+  if (mentions("phish|suspicious[- ](?:link|url|qr|attachment)|lookalike|spoof|fraud|scam") || says("qr|bec")) {
     push("phishing");
+    push("command");
+    push("breach");
     push("spf");
+    push("pcCheck");
+  }
+  // "Windows" the system, not a maintenance window or a Next.js server bug.
+  const aboutWindows =
+    (mentions("windows|endpoint security|endpointradar|endpoint[- ]posture|defender|bitlocker|intune|malware") || says("edr")) &&
+    !mentions("next\\.?js|maintenance");
+  if (productId === "endpointradar" || aboutWindows) {
+    push("pcCheck");
+    push("endpointradar");
+    push("command");
+    push("phishing");
     push("breach");
   }
-  if (/\b(?:breach|leak|password|credential|exposure|hack|compromis)\b/.test(lower)) {
+  // Leaked accounts. Exposed source code or API fields are a different subject.
+  // Nor is building a password reset, which the developer categories cover.
+  if (mentions("breach|password|hack") && !mentions("api security|web security|identity and access")) {
     push("breach");
     push("phishing");
     push("spf");
   }
-  if (/\b(?:spf|dmarc|dkim|email|mx|mail)\b/.test(lower)) {
+  if (mentions("dmarc|dkim|email|mail") || says("spf|mx")) {
     push("spf");
     push("breach");
     push("freeCheck");
   }
-  if (/\b(?:ssl|tls|https|certificate|cert|caa|chain)\b/.test(lower)) {
+  if (mentions("https|certificate") || says("ssl|tls|cert|caa")) {
     push("ssl");
     push("headers");
     push("freeCheck");
   }
-  if (/\b(?:header|csp|hsts|cookie|cors|clickjack|xss|referrer)\b/.test(lower)) {
+  if (mentions("header|cookie|clickjack|referrer") || says("csp|hsts|cors|xss")) {
     push("headers");
     push("freeCheck");
     push("mypentest");
   }
-  if (/\b(?:endpoint|windows|edr|lolbin|winrm|persistence|socket|extension|software inventor)\b/.test(lower)) {
-    push("endpointradar");
-    push("phishing");
-    push("freeCheck");
-  }
-  if (/\b(?:osint|recon|username|whois|footprint)\b/.test(lower)) {
+  if (mentions("osint|reconnaissance|username|whois|footprint") || says("recon|myrecon")) {
     push("myrecon");
     push("breach");
     push("freeCheck");
@@ -187,6 +223,20 @@ export function getContextualToolResources(
     result[result.length - 1] = TOOL_CATALOG.mypentest;
   }
   return result;
+}
+
+/** One line near the top of an article, pointing at the free tool for its subject. */
+export function FreeToolLine({ items, className }: { items: RelatedResourceItem[]; className?: string }) {
+  const tool = items.find((item) => item.badge === "Free tool");
+  if (!tool) return null;
+  return (
+    <p className={cn("max-w-3xl text-[15px] leading-relaxed text-muted", className)}>
+      Free tool:{" "}
+      <Link href={tool.href} className="font-medium text-accent hover:underline">{tool.title}</Link>
+      {tool.title.endsWith("?") ? " " : ". "}
+      {tool.description}
+    </p>
+  );
 }
 
 export function EditorialAttribution({

@@ -105,7 +105,7 @@ export default function ProductsPage() {
             <div>
               <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-coral"><Sparkles className="h-4 w-4" aria-hidden="true" /> The BugSnaps toolkit</p>
               <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">Cybersecurity products<span className="text-blue-400"> by BugSnaps.</span></h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Explore MyPentest for web and API testing, PhishLens for suspicious links, EndpointRadar for Windows and Wi-Fi, and MyOSINT and MyRecon for public footprint research.</p>
+              <p data-ai-summary="lead" className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Explore MyPentest for web and API testing, PhishLens for suspicious links, EndpointRadar for Windows and Wi-Fi, and MyOSINT and MyRecon for public footprint research.</p>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-6 sm:p-7">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">What&apos;s on your mind?</p>

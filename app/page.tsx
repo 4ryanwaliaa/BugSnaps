@@ -56,7 +56,7 @@ export default function Home() {
           <div>
             <p className="suite-kicker">BugSnaps security suite</p>
             <h1>Find security holes<br/><span>in your website.</span></h1>
-            <p className="suite-sub">Type its address to get a security grade and a list of what to fix. Free, and no account needed.</p>
+            <p data-ai-summary="lead" className="suite-sub">Type its address to get a security grade and a list of what to fix. Free, and no account needed.</p>
             <ScanForm mode="instant" className="suite-scan" />
             <div className="suite-paths">
               <p id="other-checks">Or check something else</p>

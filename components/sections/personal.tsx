@@ -49,7 +49,7 @@ export function PersonalHero() {
             Erase the accounts you forgot you had.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
+          <p data-ai-summary="lead" className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
             Old profiles, dead forums, data-broker listings, breach leaks - your
             past is scattered across the internet. We find every account tied to
             your name, then help you delete it before someone else uses it.

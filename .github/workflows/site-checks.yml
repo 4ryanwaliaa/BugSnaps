@@ -39,6 +39,7 @@ jobs:
             fi
             sleep 1
           done
+          node scripts/check-page-summaries.cjs --base http://localhost:3100
           node scripts/check-seo.cjs --base http://localhost:3100 --report /tmp/seo-audit.json
       - uses: actions/upload-artifact@v4
         if: always()

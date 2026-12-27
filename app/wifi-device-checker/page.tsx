@@ -1,5 +1,6 @@
 import Link from "@/components/site/content-link";
 import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { PageSummary } from "@/components/site/page-summary";
 import { FilmFeature } from "@/components/site/tool-films";
 import { absoluteUrl, faqJsonLd, ORG_ID, pageMetadata } from "@/lib/site";
 import { Checker } from "./checker";
@@ -12,10 +13,20 @@ const description =
   "See which devices appear on your Wi-Fi router. Compare client lists or review a Windows PC network snapshot in your browser for free, without an account.";
 export const metadata = pageMetadata({
   path,
-  title: "Who’s on My Wi-Fi? Free Wi-Fi Device Checker for PC",
+  title: "Who Is on My Wi-Fi? Free Online Device Checker",
   description,
 });
 const faqs = [
+  {
+    question: "How do I check how many devices are connected to my Wi-Fi?",
+    answer:
+      "Open your router’s app or settings page and count the devices marked active or online. Check the guest network as well. Then match each one to something you own. The same phone can be listed twice, because phones can use a private address and old entries can stay for a while.",
+  },
+  {
+    question: "Can I see who is on my Wi-Fi from my phone?",
+    answer:
+      "Yes, through your router’s app, or by opening the router’s address in the phone’s browser. A phone does not list other devices in its own settings. If your router can export or copy its list, you can paste it here on a phone too.",
+  },
   {
     question: "How do I see who is connected to my Wi-Fi right now?",
     answer:
@@ -78,8 +89,21 @@ export default function WifiPage() {
         <FilmFeature film="er3" placement="wifi_checker" title="See how comparing two lists works" className="mt-16">
           <p>Save your router&apos;s device list today and again next week. This 26-second film shows how the checker points at what is new. A new device is not always a stranger: it might be your new speaker.</p>
         </FilmFeature>
+        <PageSummary className="mt-16">
+          Your router has the full list of devices on your Wi-Fi. Paste that list here, or a list from your Windows PC, and this page counts the devices and shows what is new since last time. It is free, needs no account and sends nothing to us. It cannot look inside your router by itself or tell you who is holding a device.
+        </PageSummary>
         <section className="wifi-faq">
-          <h2>Reading your Wi-Fi device list</h2>
+          <h2>How to check who is on your Wi-Fi</h2>
+          <ol className="mt-4 list-decimal space-y-2 pl-5">
+            <li>Open your router’s app and find the page called Devices, Connected devices or Clients.</li>
+            <li>Export or copy the list and paste it above. No export? Choose Windows PC and run the one line shown.</li>
+            <li>Match each entry to something you own. Save the list, and compare it with a new one next week.</li>
+          </ol>
+          <p>
+            Found one you don’t know? The <Link href="/blog/who-is-connected-to-my-wifi">guide to checking who is connected to your Wi-Fi</Link> covers
+            the router, PC and phone steps, and how to remove a device.
+          </p>
+          <h2 className="mt-12">Reading your Wi-Fi device list</h2>
           {faqs.map((f) => (
             <div key={f.question}>
               <h3>{f.question}</h3>
@@ -87,7 +111,7 @@ export default function WifiPage() {
             </div>
           ))}
           <p>
-            Read the <Link href="/blog/who-is-connected-to-my-wifi">three-device Wi-Fi example</Link> and see{" "}
+            See{" "}
             <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-netneighbor">
               Microsoft’s Get-NetNeighbor reference
             </a>{" "}

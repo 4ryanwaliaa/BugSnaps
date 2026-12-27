@@ -323,14 +323,20 @@ async function audit(route) {
       assert(rules.some(r => r.key === "disallow" && r.value === privatePath), `${bot} private-path exclusion missing`);
     }
   }
-  for (const privatePath of ["/endpointradar/managed", "/mypentest/app/billing"]) {
+  // Google has to fetch these to see their noindex. "?" covers the ?region= links.
+  const shells = {
+    "/endpointradar/managed": ["/endpointradar/managed$", "/endpointradar/managed?"],
+    "/phishing-detector/team": ["/phishing-detector/team$", "/phishing-detector/team?"],
+    "/mypentest/app/billing": ["/mypentest/app/billing$"],
+  };
+  for (const privatePath of Object.keys(shells)) {
     const signedOut = await get(privatePath);
     assert.equal(signedOut.status, 200, `Signed-out shell is unavailable: ${privatePath}`);
     assert(/noindex/i.test(signedOut.robots || ""), `Signed-out shell is missing HTTP noindex: ${privatePath}`);
     for (const { agents, rules } of groups) {
       const expectedAllow = agents.includes("googlebot") || agents.includes("google-inspectiontool");
       const allowances = rules.filter(r => r.key === "allow" && r.value.startsWith(privatePath));
-      assert.deepEqual(allowances.map(r => r.value), expectedAllow ? [privatePath + "$"] : [], `Unexpected crawler access for ${privatePath}`);
+      assert.deepEqual(allowances.map(r => r.value), expectedAllow ? shells[privatePath] : [], `Unexpected crawler access for ${privatePath}`);
     }
   }
   const llms = await get("/llms.txt");

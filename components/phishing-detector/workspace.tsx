@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "@/components/site/content-link";
 import { lazy, Suspense, useState, type FormEvent, type KeyboardEvent } from "react";
 import {
   AlertCircle, ArrowRight, ArrowUpRight, ChevronRight,
@@ -80,7 +81,14 @@ function Summary({ result }: { result: Extract<AnalysisResult, { ok: true }> }) 
         <DnsCheck hostname={result.hostname} onResult={value => setEvidence(previous => ({ ...previous, dns: value ? { result: value, observedAt: new Date().toISOString() } : undefined }))} />
         <ReportActions result={result} evidence={evidence} reviewedAt={reviewedAt} />
       </Suspense>
-      <div className="rounded-xl border border-white/[.07] bg-white/[.02] p-5"><p className="text-sm font-medium text-zinc-200">Before you interact</p><ul className="mt-3 grid gap-2 text-xs leading-relaxed text-zinc-400 sm:grid-cols-3"><li className="flex gap-2"><ChevronRight className="h-4 w-4 shrink-0 text-cyan-400" /> Compare the hostname with an address you already trust.</li><li className="flex gap-2"><ChevronRight className="h-4 w-4 shrink-0 text-cyan-400" /> Verify unexpected requests through a separate, known channel.</li><li className="flex gap-2"><ChevronRight className="h-4 w-4 shrink-0 text-cyan-400" /> Avoid entering credentials until you verify the destination.</li></ul></div>
+      <div className="rounded-xl border border-white/[.07] bg-white/[.02] p-5"><p className="text-sm font-medium text-zinc-200">Before you interact</p><ul className="mt-3 grid gap-2 text-xs leading-relaxed text-zinc-400 sm:grid-cols-3"><li className="flex gap-2"><ChevronRight className="h-4 w-4 shrink-0 text-cyan-400" /> Compare the hostname with an address you already trust.</li><li className="flex gap-2"><ChevronRight className="h-4 w-4 shrink-0 text-cyan-400" /> Verify unexpected requests through a separate, known channel.</li><li className="flex gap-2"><ChevronRight className="h-4 w-4 shrink-0 text-cyan-400" /> Avoid entering credentials until you verify the destination.</li></ul>
+        <p className="mt-4 border-t border-white/[.07] pt-4 text-sm leading-relaxed text-zinc-300">
+          Already opened it?{" "}
+          <a href="/endpointradar/scan" className="font-medium text-cyan-200 hover:underline">Check your PC</a>, see if{" "}
+          <a href="/email-breach-check" className="font-medium text-cyan-200 hover:underline">your email is in a known breach</a>, and follow the{" "}
+          <Link href="/guides/phishing-click-incident-triage" className="font-medium text-cyan-200 hover:underline">steps after a phishing click</Link>.
+        </p>
+      </div>
     </div>
   );
 }

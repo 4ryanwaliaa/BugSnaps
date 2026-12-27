@@ -43,6 +43,8 @@ export type ToolPage = {
   eyebrow: string;
   h1: string;
   lead: string;
+  /** What the check does, what it costs and what it cannot see. */
+  summary: string;
   focus?: Category;
   totalTime: string;
   checks: { name: string; why: string }[];
@@ -71,6 +73,8 @@ export const TOOL_PAGES: ToolPage[] = [
     h1: "Free website security check",
     lead:
       "Type your domain and get a graded report in about ten seconds. We read only what any visitor can see - your DNS, email records, certificate and response headers - and explain each problem in plain words with the fix.",
+    summary:
+      "Type a domain to get a grade and a list of fixes in about ten seconds. The check reads what any visitor can see: the certificate, the HTTPS redirect, security headers, cookies and email DNS records. It is free, needs no sign-up and sends no attack traffic. It cannot see login or access problems, so a good grade does not prove that a site is secure.",
     totalTime: "PT1M",
     checks: [
       { name: "TLS certificate", why: "Is it trusted, and when does it expire?" },
@@ -229,6 +233,8 @@ example.com.  IN  CAA  0 issue "letsencrypt.org"`,
     lead:
       "See which HTTP security headers your site sends, which are missing, and the exact header line to add. The check also reads your TLS certificate, HTTPS redirect and cookie flags.",
     focus: "website",
+    summary:
+      "See which security headers your website sends, such as CSP, HSTS and X-Frame-Options, and copy a fix for each one that is missing. These headers tell browsers to block common attacks. They add a layer of protection but do not repair a bug in the site itself. The check is free and needs no sign-up.",
     totalTime: "PT1M",
     checks: [
       { name: "Strict-Transport-Security (HSTS)", why: "Forces HTTPS so traffic can't be downgraded; we flag a max-age under six months." },
@@ -382,6 +388,8 @@ example.com.  IN  CAA  0 issue "letsencrypt.org"`,
     lead:
       "Find out whether someone could send email pretending to be your company. We read your SPF, DMARC, DKIM, MTA-STS and TLS-RPT records and tell you exactly what to publish.",
     focus: "email",
+    summary:
+      "Check whether a domain has SPF and DMARC records, which make it harder for other people to send email in its name. SPF lists who may send. DMARC says what to do with mail that fails: nothing, the spam folder or reject. The check reads public DNS only, is free and needs no sign-up.",
     totalTime: "PT1M",
     checks: [
       { name: "SPF record", why: "Missing, duplicated, +all, ?all, ~all, or over the 10-lookup limit." },
@@ -537,6 +545,8 @@ _smtp._tls.example.com.  IN  TXT  "v=TLSRPTv1; rua=mailto:tls-reports@example.co
     lead:
       "Check that your certificate is trusted, see how many days it has left, and confirm visitors are always sent to HTTPS. We also check CAA records and list the hostnames your certificates reveal.",
     focus: "website",
+    summary:
+      "Check when a website’s SSL certificate expires, whether browsers trust it, and whether visitors on HTTP are sent to HTTPS. If it has expired, renew it with whoever issued it, or turn on automatic renewal with your host. The check is free and needs no sign-up.",
     totalTime: "PT1M",
     checks: [
       { name: "Trust", why: "Does the certificate chain to a public root and match the hostname?" },

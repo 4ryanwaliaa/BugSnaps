@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import {
   CtaBand,
   EditorialAttribution,
+  FreeToolLine,
   JsonLd,
   PageHeader,
   Prose,
@@ -14,8 +15,12 @@ import {
 import { post, posts, vulnerabilityPosts, type Block } from "@/lib/blog";
 import { OG_IMAGE, ORG_ID, absoluteUrl, pageMetadata } from "@/lib/site";
 import { product } from "@/lib/products";
+import { nextSiblings, postGroup } from "@/lib/sibling-links";
 import { PreferredSource } from "@/components/site/preferred-source";
 import { BinanceExplainerPage } from "@/components/site/binance-explainer-page";
+import { TrialPrompt } from "@/components/site/trial-prompt";
+import { PageSummary } from "@/components/site/page-summary";
+import { BLOG_SUMMARIES } from "@/lib/blog-summaries";
 import { BreachSummaryCard } from "@/components/site/breach-summary-card";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -122,15 +127,25 @@ function render(block: Block, index: number) {
   }
 }
 
+const isVulnerability = (slug: string) => vulnerabilityPosts.some((article) => article.slug === slug);
+
 export default async function BlogPost({ params }: Params) {
   const found = post((await params).slug);
   if (!found) notFound();
   const path = `/blog/${found.slug}`;
   const featuredProduct = found.productId ? product(found.productId) : undefined;
-  const inVulnerabilityCollection = vulnerabilityPosts.some((article) => article.slug === found.slug);
+  const inVulnerabilityCollection = isVulnerability(found.slug);
   const sources = found.related.filter((link) => link.href.startsWith("https://"));
   const related = found.related.filter((link) => !link.href.startsWith("https://"));
-  const contextualTools = getContextualToolResources(`${found.slug} ${found.title}`, found.productId, 4);
+  const contextualTools = getContextualToolResources(`${found.slug} ${found.title}`, found.productId, 6);
+  const group = postGroup(found, isVulnerability);
+  const siblings = nextSiblings(
+    posts.filter((item) => postGroup(item, isVulnerability) === group),
+    found.slug,
+    new Set(related.filter((link) => link.href.startsWith("/blog/")).map((link) => link.href.slice("/blog/".length))),
+  );
+
+  const summary = found.breachSummary ? undefined : BLOG_SUMMARIES[found.slug];
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -153,7 +168,7 @@ export default async function BlogPost({ params }: Params) {
           abstract: `What happened: ${found.breachSummary.whatHappened} Why it happened: ${found.breachSummary.whyItHappened}`,
           about: [{ "@type": "Thing", name: found.breachSummary.incident }],
         }
-      : {}),
+      : summary ? { abstract: summary } : {}),
   };
 
   if (found.slug === "binance-crypto-hack-october-2026-explained") {
@@ -183,6 +198,8 @@ export default async function BlogPost({ params }: Params) {
 
       <article className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 lg:px-8">
         {found.breachSummary && <BreachSummaryCard summary={found.breachSummary} />}
+        {summary && <PageSummary className="mb-8">{summary}</PageSummary>}
+        <FreeToolLine items={contextualTools} className="mb-8" />
         {inVulnerabilityCollection && <p className="mb-6 text-sm"><Link href="/vulnerability-guides" className="text-accent hover:underline">Explore all React2Shell and framework vulnerability guides →</Link></p>}
         <nav aria-label="On this page" className="mb-10 max-w-3xl rounded-2xl border border-white/10 bg-surface p-6">
           <p className="text-sm font-semibold">On this page</p>
@@ -214,6 +231,20 @@ export default async function BlogPost({ params }: Params) {
               </li>
             ))}
           </ul>
+          {siblings.length > 0 && (
+            <>
+              <h2 className="mt-8 text-sm font-semibold">Read next</h2>
+              <ul className="mt-3 space-y-2">
+                {siblings.map((item) => (
+                  <li key={item.slug}>
+                    <Link href={`/blog/${item.slug}`} className="text-sm text-accent hover:underline">
+                      {item.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </aside>
         <RelatedResources
           variant="embedded"
@@ -222,6 +253,9 @@ export default async function BlogPost({ params }: Params) {
           items={contextualTools}
           includeMyPentestCta={false}
         />
+        {(found.productId === "phishlens" || found.productId === "endpointradar") && (
+          <TrialPrompt product={found.productId} className="mt-10 max-w-3xl" />
+        )}
       </article>
 
       <CtaBand

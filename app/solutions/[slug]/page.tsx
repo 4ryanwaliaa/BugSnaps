@@ -19,6 +19,7 @@ import {
   promoPath,
   type PromoProductId,
 } from "@/lib/promo-pages";
+import { nextSiblings } from "@/lib/sibling-links";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -149,6 +150,14 @@ export default async function PromoSolutionPage({
   const relatedPages = page.relatedSlugs
     .map((relSlug) => getPromoPage(relSlug))
     .filter((entry): entry is NonNullable<typeof entry> => Boolean(entry));
+  const siblings =
+    page.productId === "phishlens" || page.productId === "endpointradar"
+      ? nextSiblings(
+          PROMO_PAGES.filter((item) => item.productId === page.productId),
+          page.slug,
+          new Set(page.relatedSlugs),
+        )
+      : [];
 
   return (
     <SiteShell>
@@ -327,7 +336,7 @@ export default async function PromoSolutionPage({
               Related Solution Workflows
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
-              {relatedPages.map((rel) => (
+              {[...relatedPages, ...siblings].map((rel) => (
                 <li key={rel.slug}>
                   <Link
                     href={promoPath(rel.slug)}

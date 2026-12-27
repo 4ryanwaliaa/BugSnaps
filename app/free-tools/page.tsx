@@ -14,6 +14,7 @@ import {
   Wifi,
   UserRoundSearch,
 } from "lucide-react";
+import { TrialPrompt } from "@/components/site/trial-prompt";
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { FREE_CHECKS_PER_MONTH } from "@/lib/endpointradar/pc-check-limits";
 import { newAssessmentUrl, routes } from "@/lib/mypentest";
@@ -22,7 +23,7 @@ import { collectionPageJsonLd, faqJsonLd, pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Free Cybersecurity Tools Online - Instant Checks",
   description:
-    "Run free cybersecurity tools online: check your Windows PC, a suspicious command, Wi-Fi devices, website security, SSL, SPF & DMARC, phishing links and breaches.",
+    "Free cybersecurity tools online: check a Windows PC, a suspicious link or command, Wi-Fi devices, website security, SSL, DMARC and email breaches.",
   path: "/free-tools",
 });
 
@@ -178,7 +179,7 @@ export default function FreeToolsHubPage() {
         data={collectionPageJsonLd({
           name: "Free Cybersecurity Tools Online",
           description:
-            "Run free cybersecurity tools online: check your Windows PC, a suspicious command, Wi-Fi devices, website security, SSL, SPF & DMARC, phishing links and breaches.",
+            "Free cybersecurity tools online: check a Windows PC, a suspicious link or command, Wi-Fi devices, website security, SSL, DMARC and email breaches.",
           path: "/free-tools",
           items: collectionItems,
         })}
@@ -287,6 +288,19 @@ export default function FreeToolsHubPage() {
               </article>
             );
           })}
+        </div>
+      </Section>
+
+      <Section labelledBy="free-trials-title" className="border-t border-white/[0.06]">
+        <SectionTitle
+          id="free-trials-title"
+          eyebrow="Free trials"
+          title="Need more than the free checks?"
+          lead="EndpointRadar and PhishLens each have a paid plan. You can try either one free for 3 days."
+        />
+        <div className="mt-8 grid gap-4">
+          <TrialPrompt product="endpointradar" />
+          <TrialPrompt product="phishlens" />
         </div>
       </Section>
 

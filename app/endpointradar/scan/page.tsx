@@ -1,4 +1,5 @@
 import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { PageSummary } from "@/components/site/page-summary";
 import { FREE_CHECKS_PER_MONTH } from "@/lib/endpointradar/pc-check-limits";
 import { formatToolPrice, TOOL_PRICING_PLANS } from "@/lib/plans";
 import { visitorRegion } from "@/lib/region";
@@ -69,7 +70,10 @@ export default async function PcCheckPage({ searchParams }: { searchParams: Prom
         <div className="mt-8">
           <PcCheck region={region} />
         </div>
-        <section aria-labelledby="pc-check-faq" className="mt-16">
+        <PageSummary className="mt-16">
+          Run one line on your Windows PC and paste the result here. The page lists hidden commands, programs that pretend to be part of Windows, open ports and unusual startup items, and says what to do about each. Nothing about your PC is uploaded. The first check needs no account, and a free account gives you {FREE_CHECKS_PER_MONTH} a month.
+        </PageSummary>
+        <section aria-labelledby="pc-check-faq" className="mt-12">
           <h2 id="pc-check-faq" className="text-2xl font-semibold tracking-tight">Before you run it</h2>
           <div className="mt-5 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02]">
             {faqs.map((faq) => (

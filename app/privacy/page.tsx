@@ -11,7 +11,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 24, 2026">
+    <LegalPage title="Privacy Policy" updated="December 24, 2026"
+      summary="How BugSnaps collects, uses and protects your data across its website, tools and security work, how long we keep it, and how to ask us to delete it."
+    >
       <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>

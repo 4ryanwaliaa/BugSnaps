@@ -3,6 +3,7 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import { Breadcrumbs, CtaBand, JsonLd, RelatedResources, Section, SiteShell } from "@/components/site/page-parts";
 import { SketchUnderline } from "@/components/ui/sketch-underline";
 import { AdSlot } from "@/components/site/ad-slot";
+import { PageSummary } from "@/components/site/page-summary";
 import { FilmFeature } from "@/components/site/tool-films";
 import { InstantSecurityCheck } from "@/components/security-check/instant-check";
 import { ORG_ID, SITE_URL, faqJsonLd, howToJsonLd } from "@/lib/site";
@@ -62,6 +63,7 @@ export function SecurityToolPage({ page }: { page: ToolPage }) {
       <AdSlot placement="afterTool" className="pt-10" />
 
       <Section labelledBy="what-we-check">
+        <PageSummary className="mb-12">{page.summary}</PageSummary>
         <h2 id="what-we-check" className="text-3xl font-semibold tracking-tight">What this check looks at</h2>
         <p className="mt-3 max-w-2xl text-muted">
           Passive checks only: public DNS, public certificate logs and one ordinary homepage visit. Nothing is sent that a normal browser wouldn&apos;t send.
