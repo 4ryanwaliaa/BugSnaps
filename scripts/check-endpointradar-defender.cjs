@@ -9,10 +9,21 @@ function compile(file, requireFn) {
   return mod.exports;
 }
 const status = compile("lib/endpointradar/defender-tamper.ts", require).defenderTamperStatus;
+const servicing = compile("lib/endpointradar/secure-boot-servicing.ts", require).secureBootServicing;
+const safeServicing = value => JSON.parse(JSON.stringify(servicing(value)));
+assert.deepEqual(safeServicing({state:"updated", error_code: 0}), {status:"Updated", error:"0x00000000"});
+assert.deepEqual(safeServicing({state:"in_progress", error_code: 2147483648}), {status:"In progress", error:"0x80000000"});
+assert.deepEqual(safeServicing({state:"not_started", error_code: 4294967295}), {status:"Not started", error:"0xFFFFFFFF"});
+for (const invalid of [undefined, null, [], "x", {state:"__proto__", error_code:"0"}, {state:"UPDATED", error_code:-1}, {state:"bad",error_code: 4294967296}]) assert.deepEqual(safeServicing(invalid), {status:"Unknown", error:"Unknown"});
 assert.equal(status(true), "Enabled");
 assert.equal(status(false), "Disabled");
 for (const value of [undefined, null, "true", "false", 0, {}, []]) assert.equal(status(value), "Unknown");
-const normalize = compile("app/endpointradar/app/workspace.tsx", name => name === "@/lib/endpointradar/defender-tamper" ? { defenderTamperStatus: status } : name.startsWith(".") || name.startsWith("@/components/") ? {} : require(name)).normalize;
+const normalize = compile("app/endpointradar/app/workspace.tsx", name => name === "@/lib/endpointradar/defender-tamper" ? { defenderTamperStatus: status } : name === "@/lib/endpointradar/secure-boot-servicing" ? {secureBootServicing: servicing} : name.startsWith(".") || name.startsWith("@/components/") ? {} : require(name)).normalize;
+const imported = normalize({vulnerabilities: [], secure_boot_servicing: {state:"in_progress", error_code: 2147483648}});
+assert.equal(imported.servicingStatus, "In progress");
+assert.equal(imported.servicingError, "0x80000000");
+assert.equal(normalize({vulnerabilities: []}).servicingStatus, "Unknown");
+assert.equal(normalize({vulnerabilities: []}).servicingError, "Unknown");
 for (const [raw, expected] of [[true, "Enabled"], [false, "Disabled"], [null, "Unknown"], [undefined, "Unknown"], ["true", "Unknown"]]) {
   assert.equal(normalize({vulnerabilities: [], antivirus: {defender_tamper_protection: raw}}).defenderTamper, expected);
 }

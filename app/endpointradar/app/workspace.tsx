@@ -6,13 +6,14 @@ import { KevContext } from "./kev-context";
 import ClientReport from "./client-report";
 import { PcCheckSteps } from "@/components/endpointradar/pc-check-steps";
 import { defenderTamperStatus } from "@/lib/endpointradar/defender-tamper";
+import { secureBootServicing } from "@/lib/endpointradar/secure-boot-servicing";
 import { Activity, ArrowLeft, ArrowUpRight, ChevronDown, CircleHelp, FileJson, Filter, Laptop, LockKeyhole, Radar, Search, Shield, ShieldAlert, Trash2, Upload } from "lucide-react";
 
 export type Finding = { title: string; severity: string; description: string; fix: string };
 export type Check = { id: string; status: "pass" | "fail" | "unknown"; evidence: string };
 export type Scan = {
   hostname: string; ip: string; level: string; score: number | null; date: string; connection: string;
-  findings: Finding[]; warnings: string[]; antivirus: string; defenderTamper: string; firewall: string; patches: string; secureBoot: string; driveEncryption: string;
+  findings: Finding[]; warnings: string[]; antivirus: string; defenderTamper: string; firewall: string; patches: string; secureBoot: string; driveEncryption: string; servicingStatus: string; servicingError: string;
   /** Named checks with a plain answer each, when the scan recorded them. */
   checks?: Check[];
 };
@@ -22,7 +23,7 @@ const MAX_FINDINGS = 1000;
 // What the PC check produces, for a made-up computer.
 const demo: Scan = {
   hostname: "EXAMPLE-PC", ip: "This PC", level: "HIGH", score: null,
-  date: "2026-12-14T10:15:00Z", connection: "Example", antivirus: "Enabled", defenderTamper: "Enabled", firewall: "All profiles on", patches: "61 days since last patch", secureBoot: "Enabled", driveEncryption: "Disabled",
+  date: "2026-12-14T10:15:00Z", connection: "Example", antivirus: "Enabled", defenderTamper: "Enabled", firewall: "All profiles on", patches: "61 days since last patch", secureBoot: "Enabled", driveEncryption: "Disabled", servicingStatus: "Unknown", servicingError: "Unknown",
   warnings: [],
   checks: [
     { id: "Antivirus", status: "pass", evidence: "Microsoft Defender is on." },
@@ -55,6 +56,7 @@ export function normalize(raw: unknown): Scan {
   const firewallStatus = states.some(s => s === "OFF") ? "Profile off" : states.every(s => s === "ON") ? "All profiles on" : "Unknown";
   const days = patches.days_since_last_patch;
   const protection = obj(raw.device_protection);
+  const servicing = secureBootServicing(raw.secure_boot_servicing);
   // Older scan files do not contain these optional checks.
   const protectionState = (entry: unknown) => {
     const state = value(obj(entry).state, "unknown").toLowerCase();
@@ -77,7 +79,7 @@ export function normalize(raw: unknown): Scan {
     defenderTamper: defenderTamperStatus(av.defender_tamper_protection),
     firewall: firewallStatus,
     patches: typeof days === "number" && Number.isFinite(days) && days >= 0 ? `${days} days since last patch` : "Unknown",
-    secureBoot: protectionState(protection.secure_boot), driveEncryption: protectionState(protection.system_drive_encryption),
+    secureBoot: protectionState(protection.secure_boot), driveEncryption: protectionState(protection.system_drive_encryption), servicingStatus: servicing.status, servicingError: servicing.error,
     warnings: Array.isArray(raw.warnings) ? raw.warnings.filter((item: unknown): item is string => typeof item === "string" && Boolean(item.trim())).slice(0, 20).map((item: string) => item.trim().slice(0, 1000)) : [],
     findings: findings.map((item: unknown) => { const f = obj(item); return { title: value(f.title, "Untitled finding"), severity: value(f.severity, "INFO").toUpperCase(), description: value(f.description, "No description provided."), fix: value(f.fix, "No remediation provided.") }; }),
   };
@@ -209,6 +211,7 @@ export default function Workspace() {
         {scan.checks && <CheckList checks={scan.checks} />}
       </>}
       {scans.length > 0 && <div className="mt-5"><ClientReport scans={scans} isDemo={isDemo} /></div>}
+      {scan && <section className={`${panel} mt-5 p-5`} aria-label="Secure Boot certificate servicing"><h2 className="text-sm font-semibold">Secure Boot certificate servicing</h2><p className="mt-2 text-sm text-zinc-300">Windows-reported status: {scan.servicingStatus} · Error code: {scan.servicingError}</p><p className="mt-2 text-xs leading-5 text-zinc-400">This is the Windows registry status for 2023 certificate servicing, separate from whether Secure Boot is on. Unknown means the scan did not provide a usable value. A nonzero error merits investigation; this status alone does not establish full protection.</p></section>}
       {scan && <div className="mt-5"><KevContext /></div>}
       <div className="mt-8 flex flex-wrap justify-between gap-3 text-xs text-zinc-500"><Link href="/endpointradar" className="inline-flex items-center gap-1 hover:text-zinc-300"><ArrowLeft size={14}/> Back to EndpointRadar</Link><span>Built by BugSnaps · Point-in-time posture, not continuous monitoring</span></div>
     </main></div>;

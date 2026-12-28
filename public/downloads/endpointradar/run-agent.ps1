@@ -61,6 +61,15 @@ try {
             if ($file.Length -gt 4MB -or $file.Length -eq 0) { throw 'Invalid scanner output size.' }
             $scan = Get-Content -LiteralPath $output -Raw | ConvertFrom-Json
             if (-not $scan.hostname -or $null -eq $scan.vulnerabilities) { throw 'Invalid scanner output.' }
+            # Only forward the two documented fields; reject unrecognized states and types.
+            $servicingState = 'unknown'
+            $servicingError = $null
+            if ($scan.secure_boot_servicing) {
+                $candidateState = $scan.secure_boot_servicing.state
+                if ($candidateState -is [string] -and $candidateState -cin @('updated', 'not_started', 'in_progress')) { $servicingState = $candidateState }
+                $candidateError = $scan.secure_boot_servicing.error_code
+                if (($candidateError -is [int] -or $candidateError -is [long]) -and $candidateError -ge 0 -and $candidateError -le 4294967295) { $servicingError = $candidateError }
+            }
             # Upload the posture evidence used by the dashboard, not the complete
             # installed-software inventory, which can be very large and sensitive.
             $scan = [ordered]@{
@@ -68,6 +77,7 @@ try {
                 risk_score = $scan.risk_score; risk_level = $scan.risk_level; connection_status = $scan.connection_status
                 last_scan_at = $scan.last_scan_at; warnings = $scan.warnings; vulnerabilities = $scan.vulnerabilities
                 antivirus = $scan.antivirus; firewall = $scan.firewall; patches = $scan.patches; device_protection = $scan.device_protection
+                secure_boot_servicing = @{ state = $servicingState; error_code = $servicingError }
                 posture_checks = $scan.posture_checks
             }
             $pending = @{ scanId = [guid]::NewGuid().ToString(); scan = $scan; scanStartedAt = $scanStartedAt; requestTime = if ($requestDue) { $requestTime.ToUniversalTime().ToString('o') } else { '' } }
