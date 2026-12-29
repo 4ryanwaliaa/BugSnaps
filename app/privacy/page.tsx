@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 24, 2026">
+    <LegalPage title="Privacy Policy" updated="December 27, 2026">
       <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>
@@ -48,18 +48,34 @@ export default function PrivacyPage() {
             in memory by the testing engine, and not included in reports.
           </li>
           <li>
-            Running assessments remain available while they are processed, and live progress uses Firebase
-            Realtime Database while a scan is active. Finished assessments are kept temporarily in the engine for
-            the configured retention period (24 hours by default) so you can view and download your report from the
-            website; cleanup runs on subsequent assessment activity, so this is not a guaranteed deletion deadline.
-            New finished assessment reports are not saved in Firebase Realtime Database. Any legacy saved reports
-            from earlier plans can still be viewed or deleted from your dashboard. Database rules restrict customer
-            access to the matching authenticated account; privileged administrative and provider access is separate.
+            While a scan runs, its progress comes from our testing engine. The finished result stays in the engine’s
+            memory for 24 hours after the scan, so that you can read and download it, and is then deleted. A restart
+            of the engine deletes it earlier. Progress and results are not stored in Firebase. For your account we
+            store your plan, your payment records and when your scans started, because these decide how many scans
+            you have left. Earlier versions of MyPentest could save reports in Firebase Realtime Database. The
+            website no longer reads them. Write to us if you want yours removed.
+          </li>
+          <li>
+            You can choose to keep your results on your own device. They are then stored only in that browser, for as
+            long as you set, or until you delete them or clear the browser’s data. We do not receive a copy. Anyone
+            who can use that browser profile may be able to read them.
+          </li>
+          <li>
+            If you open a report or a software list from another tool, your browser reads the file and we do not
+            receive it. If you then ask us to check it against public advisories, the names and versions of the
+            packages you select go to our server. It asks OSV, a public database run by Google, about them, and asks
+            FIRST’s EPSS service about the numbers of the published flaws. Your name, account and file are not sent on.
+          </li>
+          <li>
+            Summaries and answers in MyPentest are written by fixed rules. An AI model writes a summary only if one is
+            set up and you tick that box when you start a scan. It then receives the kinds of issues found, how
+            serious and how many they are, and which software was recognised. It does not receive your site’s address,
+            its pages, the evidence or your test accounts.
           </li>
           <li>
             We do not sell assessment results or publish them. Our service providers process data to deliver the
             service. If you request an emailed report, Brevo processes your recipient address and the report PDF
-            attachment. Downloaded or emailed copies are not removed when you delete a dashboard report.
+            attachment. Copies that you downloaded or received by email are not removed when we delete a result.
           </li>
         </ul>
       </section>
@@ -161,7 +177,7 @@ export default function PrivacyPage() {
         <h2>Infrastructure and data protection</h2>
         <p className="mt-3">
           Vercel hosts the website and API proxy, Render runs the hosted assessment engine, and Google Firebase
-          provides authentication and real-time assessment progress. Connections to these services use HTTPS/TLS;
+          provides authentication and stores account, plan and usage records. Connections to these services use HTTPS/TLS;
           Firebase Authentication and Realtime Database provide provider-managed encryption at rest. MyPentest
           processes assessment data and does not provide end-to-end encryption. Provider logs and backups follow
           their own retention policies. Read our <a href="/security" className="text-accent hover:underline">security page</a>{" "}
@@ -172,7 +188,7 @@ export default function PrivacyPage() {
         <h2>Browser storage and cookies</h2>
         <p className="mt-3">
           Essential browser storage supports MyPentest sign-in, payment verification after a page reload, a domain you
-          have started but not finished verifying (kept in your browser for up to 14 days), the count of EndpointRadar PC checks used without an account, a website you asked to save (kept in that tab until you sign in), and your cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
+          have started but not finished verifying (kept in your browser for up to 14 days), the count of EndpointRadar PC checks used without an account, a website you asked to save (kept in that tab until you sign in), MyPentest results that you chose to keep on your device, and your cookie choice. It remains available when you choose “Essential only.” Google Analytics loads only after
           you choose “Allow all” and uses first-party analytics cookies to help us understand visits to our public pages.
           When you click a priced subscription link, we count the product and displayed currency. This click does not indicate a purchase.
           We do not use Google Signals. Advertising cookies are described under Advertising below.

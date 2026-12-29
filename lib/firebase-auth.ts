@@ -1,16 +1,15 @@
 /*
  * Sign-in for MyPentest, on bugsnaps.in.
  *
- * Firebase project `mypentest-bugsnaps`: Authentication for identity, and the
- * Realtime Database for each user's private scan history (lib/mypentest/
- * history.ts). The SDK is imported on first use, so pages stay light until
- * someone actually signs in.
+ * Firebase project `mypentest-bugsnaps`: Authentication for identity. Scans and
+ * their results never go to its database. The SDK is imported on first use, so
+ * pages stay light until someone actually signs in.
  *
  * The apiKey is a Firebase *Web* API key: a public project identifier that is
- * meant to ship to browsers and grants no access by itself. What protects the
- * history is database.rules.json in the scanner repository (each user reads
- * and writes only their own subtree), and what protects scanning is the engine
- * verifying the ID token this module hands it.
+ * meant to ship to browsers and grants no access by itself. What a signed-in
+ * browser may read is decided by database.rules.json in the scanner repository,
+ * and what protects scanning is the engine verifying the ID token this module
+ * hands it.
  *
  * Needs, in the Firebase console: bugsnaps.in and www.bugsnaps.in under
  * Authentication → Settings → Authorized domains. The CSP that lets these

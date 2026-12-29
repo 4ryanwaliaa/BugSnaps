@@ -1,0 +1,141 @@
+{
+  "about": "Synthetic cases with expected answers, written before the code they test, except the public-file cases, which were added when a browser check showed that gap. No customer data, no real site. Package names are real public packages only where the version rules matter.",
+  "classification": [
+    { "id": "scan-confirmed-medium", "format": "mypentest", "finding": { "rule": "http.csp.missing", "title": "No Content-Security-Policy", "severity": "medium", "confidence": "confirmed", "score": 5.3 }, "expect": { "severity": "medium", "standing": "confirmed", "window": "Within 90 days" } },
+    { "id": "scan-likely-high", "format": "mypentest", "finding": { "rule": "xss.dom", "title": "Possible DOM XSS flow: location.hash into innerHTML", "severity": "high", "confidence": "likely", "score": 7.1 }, "expect": { "severity": "high", "standing": "potential", "window": "Within 30 days" } },
+    { "id": "scan-observation", "format": "mypentest", "finding": { "rule": "http.version-disclosure", "title": "Server header discloses a software version", "severity": "info", "confidence": "informational", "score": 0 }, "expect": { "severity": "info", "standing": "observation", "window": "No deadline" } },
+    { "id": "scan-informational-but-not-harmless", "format": "mypentest", "finding": { "rule": "upload.surface", "title": "File upload endpoint (verify server-side validation)", "severity": "low", "confidence": "informational", "score": 5.3 }, "expect": { "severity": "low", "standing": "potential", "window": "Next planned release" } },
+    { "id": "scan-exploited-medium-is-urgent-not-critical", "format": "mypentest", "finding": { "rule": "cve.cve-2099-0001", "title": "[Act now] CVE-2099-0001: Example flaw", "severity": "medium", "confidence": "confirmed", "score": 6.1, "window": "Act now", "exploited": true }, "expect": { "severity": "medium", "standing": "confirmed", "window": "Act now" } },
+    { "id": "scan-critical", "format": "mypentest", "finding": { "rule": "secret.aws-secret-access-key", "title": "AWS secret access key exposed", "severity": "critical", "confidence": "confirmed", "score": 9.8 }, "expect": { "severity": "critical", "standing": "confirmed", "window": "Act now" } },
+    { "id": "sarif-documented-score", "format": "sarif", "result": { "ruleId": "js/sql-injection", "level": "error", "security-severity": "8.8", "text": "Query built from user input" }, "expect": { "severity": "high", "standing": "potential", "window": "Within 30 days" } },
+    { "id": "sarif-score-beats-level", "format": "sarif", "result": { "ruleId": "js/unused-local-variable", "level": "error", "security-severity": "2.1", "text": "Unused variable" }, "expect": { "severity": "low", "standing": "potential", "window": "Next planned release" } },
+    { "id": "sarif-critical-needs-a-documented-score", "format": "sarif", "result": { "ruleId": "tool/danger", "level": "error", "text": "CRITICAL!!! Remote code execution, act immediately" }, "expect": { "severity": "high", "standing": "potential", "window": "Within 30 days" } },
+    { "id": "sarif-scary-words-in-a-note", "format": "sarif", "result": { "ruleId": "tool/hint", "level": "note", "text": "CRITICAL vulnerability terminology appears in a comment" }, "expect": { "severity": "low", "standing": "potential", "window": "Next planned release" } },
+    { "id": "sarif-warning", "format": "sarif", "result": { "ruleId": "py/weak-hash", "level": "warning", "text": "MD5 used" }, "expect": { "severity": "medium", "standing": "potential", "window": "Within 90 days" } },
+    { "id": "sarif-default-level-is-warning", "format": "sarif", "result": { "ruleId": "py/no-level", "text": "A result with no level" }, "expect": { "severity": "medium", "standing": "potential", "window": "Within 90 days" } },
+    { "id": "sarif-nonsense-score-is-ignored", "format": "sarif", "result": { "ruleId": "tool/bad-score", "level": "warning", "security-severity": "99", "text": "Score out of range" }, "expect": { "severity": "medium", "standing": "potential", "window": "Within 90 days" } },
+    { "id": "sarif-zero-score-is-an-observation", "format": "sarif", "result": { "ruleId": "tool/zero", "level": "note", "security-severity": "0.0", "text": "For information" }, "expect": { "severity": "info", "standing": "observation", "window": "No deadline" } },
+    { "id": "sarif-pass-is-not-a-finding", "format": "sarif", "result": { "ruleId": "tool/pass", "level": "none", "kind": "pass", "text": "Check passed" }, "expect": null },
+    { "id": "sarif-suppressed-is-not-open", "format": "sarif", "result": { "ruleId": "tool/suppressed", "level": "error", "suppressed": true, "text": "Accepted by the team" }, "expect": null },
+    { "id": "sarif-absent-is-already-gone", "format": "sarif", "result": { "ruleId": "tool/absent", "level": "error", "baselineState": "absent", "text": "Fixed since the baseline" }, "expect": null }
+  ],
+  "duplicates": [
+    {
+      "id": "same-header-on-many-pages",
+      "why": "One missing header is one thing to fix, wherever it was seen.",
+      "items": [
+        { "ref": "a", "from": "mypentest", "rule": "http.nosniff.missing", "title": "No X-Content-Type-Options: nosniff", "at": "https://shop.example/" },
+        { "ref": "b", "from": "mypentest", "rule": "http.nosniff.missing", "title": "No X-Content-Type-Options: nosniff", "at": "https://shop.example/cart" },
+        { "ref": "c", "from": "mypentest", "rule": "http.nosniff.missing", "title": "No X-Content-Type-Options: nosniff", "at": "https://shop.example/about" }
+      ],
+      "groups": [["a", "b", "c"]]
+    },
+    {
+      "id": "same-advisory-from-two-tools",
+      "why": "Two scanners reported one CVE in one package and version.",
+      "items": [
+        { "ref": "a", "from": "sarif:Trivy", "rule": "CVE-2021-23337", "cve": "CVE-2021-23337", "package": "npm/lodash", "version": "4.17.15", "at": "package-lock.json" },
+        { "ref": "b", "from": "osv", "rule": "GHSA-35jh-r3h4-6jhm", "cve": "CVE-2021-23337", "package": "npm/lodash", "version": "4.17.15", "at": "package-lock.json" }
+      ],
+      "groups": [["a", "b"]]
+    },
+    {
+      "id": "same-advisory-two-packages",
+      "why": "Two installed packages need two updates, even for one CVE.",
+      "items": [
+        { "ref": "a", "from": "osv", "rule": "GHSA-35jh-r3h4-6jhm", "cve": "CVE-2021-23337", "package": "npm/lodash", "version": "4.17.15", "at": "package-lock.json" },
+        { "ref": "b", "from": "osv", "rule": "GHSA-35jh-r3h4-6jhm", "cve": "CVE-2021-23337", "package": "npm/lodash-es", "version": "4.17.15", "at": "package-lock.json" }
+      ],
+      "groups": [["a"], ["b"]]
+    },
+    {
+      "id": "same-name-other-ecosystem",
+      "why": "npm redis and PyPI redis are different software.",
+      "items": [
+        { "ref": "a", "from": "osv", "rule": "GHSA-aaaa-aaaa-aaaa", "cve": "CVE-2099-1000", "package": "npm/redis", "version": "2.0.0", "at": "package-lock.json" },
+        { "ref": "b", "from": "osv", "rule": "GHSA-aaaa-aaaa-aaaa", "cve": "CVE-2099-1000", "package": "PyPI/redis", "version": "2.0.0", "at": "requirements.txt" }
+      ],
+      "groups": [["a"], ["b"]]
+    },
+    {
+      "id": "same-weakness-type-different-rule",
+      "why": "Two rules may share a CWE number and still be two problems.",
+      "items": [
+        { "ref": "a", "from": "sarif:Semgrep", "rule": "js.express.sqli", "cwe": 89, "title": "SQL built from request", "at": "src/orders.js:10" },
+        { "ref": "b", "from": "sarif:CodeQL", "rule": "js/second-order-sql", "cwe": 89, "title": "Stored value used in SQL", "at": "src/reports.js:55" }
+      ],
+      "groups": [["a"], ["b"]]
+    },
+    {
+      "id": "same-rule-id-from-two-tools",
+      "why": "A short rule id like R1 means different things in different tools.",
+      "items": [
+        { "ref": "a", "from": "sarif:ToolA", "rule": "R1", "title": "Weak hash", "at": "src/a.js:3" },
+        { "ref": "b", "from": "sarif:ToolB", "rule": "R1", "title": "Open redirect", "at": "src/a.js:3" }
+      ],
+      "groups": [["a"], ["b"]]
+    },
+    {
+      "id": "same-result-listed-twice",
+      "why": "Merged SARIF files often repeat a result word for word.",
+      "items": [
+        { "ref": "a", "from": "sarif:Semgrep", "rule": "py.md5", "title": "MD5 used", "at": "app/auth.py:12" },
+        { "ref": "b", "from": "sarif:Semgrep", "rule": "py.md5", "title": "MD5 used", "at": "app/auth.py:12" }
+      ],
+      "groups": [["a", "b"]]
+    }
+  ],
+  "advisories": [
+    { "id": "npm-inside-range", "package": ["npm", "jquery", "1.12.4"], "affected": [["npm", "jquery", { "semver": [["1.12.0", "3.5.0"]] }]], "expect": "applicable", "fixedIn": "3.5.0" },
+    { "id": "npm-fixed-version-is-safe", "package": ["npm", "jquery", "3.5.0"], "affected": [["npm", "jquery", { "semver": [["1.12.0", "3.5.0"]] }]], "expect": "not-affected" },
+    { "id": "npm-first-affected-version", "package": ["npm", "jquery", "1.12.0"], "affected": [["npm", "jquery", { "semver": [["1.12.0", "3.5.0"]] }]], "expect": "applicable", "fixedIn": "3.5.0" },
+    { "id": "npm-just-before-the-range", "package": ["npm", "jquery", "1.11.3"], "affected": [["npm", "jquery", { "semver": [["1.12.0", "3.5.0"]] }]], "expect": "not-affected" },
+    { "id": "npm-between-two-ranges", "package": ["npm", "minimatch", "4.0.0"], "affected": [["npm", "minimatch", { "semver": [["3.0.0", "3.1.0"], ["5.0.0", "5.1.0"]] }]], "expect": "not-affected" },
+    { "id": "npm-second-range", "package": ["npm", "minimatch", "5.0.4"], "affected": [["npm", "minimatch", { "semver": [["3.0.0", "3.1.0"], ["5.0.0", "5.1.0"]] }]], "expect": "applicable", "fixedIn": "5.1.0" },
+    { "id": "npm-numbers-not-text", "package": ["npm", "example-lib", "1.10.0"], "affected": [["npm", "example-lib", { "semver": [["0", "1.9.0"]] }]], "expect": "not-affected" },
+    { "id": "npm-prerelease-of-the-fix-is-still-affected", "package": ["npm", "example-lib", "2.0.0-rc.1"], "affected": [["npm", "example-lib", { "semver": [["0", "2.0.0"]] }]], "expect": "applicable", "fixedIn": "2.0.0" },
+    { "id": "npm-last-affected-is-included", "package": ["npm", "example-lib", "2.4.1"], "affected": [["npm", "example-lib", { "lastAffected": [["0", "2.4.1"]] }]], "expect": "applicable", "fixedIn": null },
+    { "id": "npm-after-last-affected", "package": ["npm", "example-lib", "2.4.2"], "affected": [["npm", "example-lib", { "lastAffected": [["0", "2.4.1"]] }]], "expect": "not-affected" },
+    { "id": "other-ecosystem-same-name", "package": ["npm", "jinja2", "2.10.0"], "affected": [["PyPI", "jinja2", { "ecosystem": [["0", "2.10.1"]], "versions": ["2.9", "2.10", "2.10.0"] }]], "expect": "not-affected" },
+    { "id": "similar-name-is-not-the-package", "package": ["npm", "lodash.merge", "4.6.1"], "affected": [["npm", "lodash", { "semver": [["0", "4.17.21"]] }]], "expect": "not-affected" },
+    { "id": "pypi-listed-version", "package": ["PyPI", "Jinja2", "2.10"], "affected": [["PyPI", "jinja2", { "ecosystem": [["0", "2.10.1"]], "versions": ["2.9", "2.9.1", "2.10"] }]], "expect": "applicable", "fixedIn": "2.10.1" },
+    { "id": "pypi-name-spelled-differently", "package": ["PyPI", "Zope_Interface", "4.0.0"], "affected": [["PyPI", "zope-interface", { "ecosystem": [["0", "4.1.0"]], "versions": ["4.0.0"] }]], "expect": "applicable", "fixedIn": "4.1.0" },
+    { "id": "pypi-range-that-cannot-be-compared", "package": ["PyPI", "example", "1.0.post2"], "affected": [["PyPI", "example", { "ecosystem": [["0", "1.1"]] }]], "expect": "unconfirmed" },
+    { "id": "a-range-is-not-a-version", "package": ["npm", "jquery", "^1.12.0"], "affected": [["npm", "jquery", { "semver": [["1.12.0", "3.5.0"]] }]], "expect": "unconfirmed" },
+    { "id": "no-version-at-all", "package": ["npm", "jquery", null], "affected": [["npm", "jquery", { "semver": [["1.12.0", "3.5.0"]] }]], "expect": "unconfirmed" },
+    { "id": "withdrawn-advisory", "package": ["npm", "jquery", "1.12.4"], "withdrawn": true, "affected": [["npm", "jquery", { "semver": [["1.12.0", "3.5.0"]] }]], "expect": "not-affected" },
+    { "id": "only-commit-ranges", "package": ["npm", "example-lib", "1.0.0"], "affected": [["npm", "example-lib", { "git": true }]], "expect": "unconfirmed" },
+    { "id": "malicious-version", "package": ["npm", "example-evil", "1.0.1"], "record": "MAL-2099-1", "affected": [["npm", "example-evil", { "versions": ["1.0.1"] }]], "expect": "applicable", "fixedIn": null }
+  ],
+  "comparison": [
+    { "id": "fixed", "before": { "issues": ["http.nosniff.missing"] }, "after": { "issues": [] }, "expect": { "http.nosniff.missing": "resolved" } },
+    { "id": "still-there", "before": { "issues": ["http.nosniff.missing"] }, "after": { "issues": ["http.nosniff.missing"] }, "expect": { "http.nosniff.missing": "remaining" } },
+    { "id": "new", "before": { "issues": [] }, "after": { "issues": ["http.nosniff.missing"] }, "expect": { "http.nosniff.missing": "new" } },
+    { "id": "check-did-not-run-again", "before": { "issues": ["http.nosniff.missing"] }, "after": { "issues": [], "without": ["http.headers"] }, "expect": { "http.nosniff.missing": "unsure" } },
+    { "id": "second-scan-stopped-early", "before": { "issues": ["http.nosniff.missing"] }, "after": { "issues": [], "stoppedEarly": "its request budget" }, "expect": { "http.nosniff.missing": "unsure" } },
+    { "id": "check-could-not-finish", "before": { "issues": ["crypto.tls.legacy-protocol"] }, "after": { "issues": [], "unchecked": ["crypto.tls.scan"] }, "expect": { "crypto.tls.legacy-protocol": "unsure" } },
+    { "id": "page-was-not-visited-again", "before": { "issues": ["page.mixed-content.active"], "pages": ["/", "/old"], "at": { "page.mixed-content.active": ["/old"] } }, "after": { "issues": [], "pages": ["/"] }, "expect": { "page.mixed-content.active": "unsure" } },
+    { "id": "hidden-by-the-plan-now", "before": { "issues": ["injection.sql.error-based:high"] }, "after": { "issues": [], "hidden": { "high": 2 } }, "expect": { "injection.sql.error-based": "unsure" } },
+    { "id": "was-hidden-before-the-unlock", "before": { "issues": [], "hidden": { "high": 1 } }, "after": { "issues": ["authz.admin-api:high"] }, "expect": { "authz.admin-api": "newly-visible" } },
+    { "id": "check-is-new-this-time", "before": { "issues": [], "without": ["injection.sql"] }, "after": { "issues": ["injection.sql.error-based:high"] }, "expect": { "injection.sql.error-based": "newly-checked" } },
+    { "id": "came-back", "earlier": [{ "issues": ["http.nosniff.missing"] }], "before": { "issues": [] }, "after": { "issues": ["http.nosniff.missing"] }, "expect": { "http.nosniff.missing": "returned" } },
+    { "id": "library-upgraded", "before": { "issues": ["components.eol.jquery", "cve.cve-2099-0002"] }, "after": { "issues": [] }, "expect": { "components.eol.jquery": "resolved", "cve.cve-2099-0002": "resolved" } },
+    { "id": "one-of-two-library-checks-missing", "before": { "issues": ["cve.cve-2099-0002"] }, "after": { "issues": [], "without": ["components.javascript"] }, "expect": { "cve.cve-2099-0002": "unsure" } },
+    { "id": "public-file-was-removed", "before": { "issues": ["exposure.env:critical"], "at": { "exposure.env": ["/.env"] }, "asked": { "exposure.files": ["/.env"] } }, "after": { "issues": [], "asked": { "exposure.files": ["/.git/HEAD", "/.env"] } }, "expect": { "exposure.env": "resolved" } },
+    { "id": "public-file-was-not-asked-for-again", "before": { "issues": ["exposure.env:critical"], "at": { "exposure.env": ["/.env"] }, "asked": { "exposure.files": ["/.env"] } }, "after": { "issues": [], "asked": { "exposure.files": ["/.git/HEAD"], "exposure.debug-endpoints": ["/.env"] } }, "expect": { "exposure.env": "unsure" } },
+    { "id": "public-file-is-new", "before": { "issues": [], "asked": { "exposure.files": ["/.env"] } }, "after": { "issues": ["exposure.env:critical"], "at": { "exposure.env": ["/.env"] }, "asked": { "exposure.files": ["/.env"] } }, "expect": { "exposure.env": "new" } },
+    { "id": "library-upgraded-under-a-new-name", "before": { "listed": true, "issues": ["cve.cve-2099-0002"], "at": { "cve.cve-2099-0002": ["/js/jquery-1.12.4.js"] }, "loadedBy": { "cve.cve-2099-0002": "/" }, "asked": { "components.javascript": ["/js/jquery-1.12.4.js"] } }, "after": { "listed": true, "issues": [], "asked": { "components.javascript": ["/js/jquery-3.7.1.js"] } }, "expect": { "cve.cve-2099-0002": "resolved" } },
+    { "id": "library-from-another-server-was-removed", "before": { "listed": true, "issues": ["components.eol.bootstrap"], "at": { "components.eol.bootstrap": ["https://cdn.example/bootstrap/3.3.7/bootstrap.js"] }, "loadedBy": { "components.eol.bootstrap": "/" } }, "after": { "listed": true, "issues": [] }, "expect": { "components.eol.bootstrap": "resolved" } },
+    { "id": "library-may-be-in-the-file-that-could-not-be-read", "before": { "listed": true, "issues": ["cve.cve-2099-0002"], "at": { "cve.cve-2099-0002": ["/js/vendor.1111.js"] }, "loadedBy": { "cve.cve-2099-0002": "/" } }, "after": { "listed": true, "issues": [], "unchecked": [{ "rule": "components.javascript", "at": "/js/vendor.2222.js" }] }, "expect": { "cve.cve-2099-0002": "unsure" } },
+    { "id": "page-that-loads-the-library-was-not-visited", "before": { "listed": true, "pages": ["/", "/shop"], "issues": ["components.eol.jquery"], "at": { "components.eol.jquery": ["/js/shop.js"] }, "loadedBy": { "components.eol.jquery": "/shop" } }, "after": { "listed": true, "issues": [] }, "expect": { "components.eol.jquery": "unsure" } },
+    { "id": "key-in-a-script-that-was-renamed", "before": { "listed": true, "issues": ["secret.stripe-secret-key:critical"], "at": { "secret.stripe-secret-key": ["/app.1111.js"] }, "loadedBy": { "secret.stripe-secret-key": "/" }, "asked": { "secret.frontend": ["/app.1111.js"] } }, "after": { "listed": true, "issues": [], "asked": { "secret.frontend": ["/app.2222.js"] } }, "expect": { "secret.stripe-secret-key": "unsure" } },
+    { "id": "key-is-gone-from-the-same-script", "before": { "listed": true, "issues": ["secret.stripe-secret-key:critical"], "at": { "secret.stripe-secret-key": ["/app.js"] }, "loadedBy": { "secret.stripe-secret-key": "/" }, "asked": { "secret.frontend": ["/app.js"] } }, "after": { "listed": true, "issues": [], "asked": { "secret.frontend": ["/app.js"] } }, "expect": { "secret.stripe-secret-key": "resolved" } },
+    { "id": "key-in-a-script-that-was-visited-but-not-searched", "before": { "listed": true, "issues": ["secret.stripe-secret-key:critical"], "at": { "secret.stripe-secret-key": ["/app.js"] }, "loadedBy": { "secret.stripe-secret-key": "/" }, "asked": { "*": ["/app.js"], "secret.frontend": ["/app.js"] } }, "after": { "listed": true, "issues": [], "asked": { "*": ["/app.js"] } }, "expect": { "secret.stripe-secret-key": "unsure" } },
+    { "id": "setting-on-a-data-address", "before": { "listed": true, "issues": ["http.cors.reflection:high"], "at": { "http.cors.reflection": ["/api/orders"] }, "asked": { "*": ["/api/orders"] } }, "after": { "listed": true, "issues": [], "asked": { "*": ["/api/orders"] } }, "expect": { "http.cors.reflection": "resolved" } },
+    { "id": "on-two-pages-and-only-one-was-visited-again", "before": { "listed": true, "pages": ["/", "/old"], "issues": ["page.mixed-content.active"], "at": { "page.mixed-content.active": ["/", "/old"] } }, "after": { "listed": true, "issues": [] }, "expect": { "page.mixed-content.active": "unsure" } },
+    { "id": "setting-of-the-whole-site-and-one-page-is-missing-now", "before": { "listed": true, "pages": ["/", "/old"], "issues": ["http.nosniff.missing"], "at": { "http.nosniff.missing": ["/", "/old"] } }, "after": { "listed": true, "issues": [], "unchecked": [{ "rule": "http.headers", "at": "/old", "needs": "no-page" }] }, "expect": { "http.nosniff.missing": "resolved" } },
+    { "id": "open-question-about-another-program", "before": { "listed": true, "issues": ["cve.cve-2099-0002"], "components": { "cve.cve-2099-0002": ["jQuery", "1.12.4"] } }, "after": { "listed": true, "issues": [], "unchecked": [{ "rule": "cve.match", "title": "nginx version could not be determined", "needs": "server" }, { "rule": "cve.cve-2099-0009", "title": "Verify: CVE-2099-0009 may apply to nginx 1.18.0 (Example)", "needs": "server" }] }, "expect": { "cve.cve-2099-0002": "resolved" } },
+    { "id": "server-hides-its-version-now", "before": { "listed": true, "issues": ["cve.cve-2099-0003"], "components": { "cve.cve-2099-0003": ["nginx", "1.18.0"] } }, "after": { "listed": true, "issues": [], "unchecked": [{ "rule": "cve.match", "title": "nginx version could not be determined", "needs": "server" }] }, "expect": { "cve.cve-2099-0003": "unsure" } },
+    { "id": "new-flaw-in-a-script-that-was-renamed", "before": { "listed": true, "issues": [], "asked": { "xss.dom": ["/app.1111.js"] } }, "after": { "listed": true, "issues": ["xss.dom"], "at": { "xss.dom": ["/app.2222.js"] }, "loadedBy": { "xss.dom": "/" } }, "expect": { "xss.dom": "new" } }
+  ]
+}

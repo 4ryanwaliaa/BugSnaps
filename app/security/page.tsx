@@ -22,13 +22,13 @@ const protections = [
     icon: Database,
     title: "Encryption at rest",
     description:
-      "Firebase provides encryption at rest for Firebase Authentication and Realtime Database, where account details and live assessment progress are stored.",
+      "Firebase provides encryption at rest for Firebase Authentication and Realtime Database, where account, plan and usage records are stored. Scan results are not stored there.",
   },
   {
     icon: KeyRound,
     title: "Account isolation",
     description:
-      "Live scan progress and account paths are organized by user account. Firebase database rules restrict customer access to the matching signed-in user, and the API verifies Firebase identity tokens.",
+      "Each scan belongs to the account that started it. The API verifies the Firebase identity token of every request and gives scans and results only to their owner.",
   },
 ];
 
@@ -168,14 +168,13 @@ export default function SecurityPage() {
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-muted">
               <p>
                 Firebase Authentication handles sign-in. The hosted API verifies identity tokens and checks the
-                assessment owner. Live scan progress uses account-scoped database paths protected by Firebase access rules,
-                and completed reports are downloaded directly from the website rather than stored in Firebase.
+                assessment owner. Scan progress and results come from the testing engine, which deletes each result
+                24 hours after the scan. They are not stored in Firebase. If you want to compare scans over time, you
+                can keep your results in your own browser.
               </p>
               <p>
-                You can remove any legacy saved records from your dashboard. For account deletion or a wider
-                data request, contact <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:underline">{CONTACT_EMAIL}</a>.
-                Provider logs and backups have their own retention; deleting a dashboard report does not promise
-                immediate removal from every provider system.
+                For account deletion or another data request, contact <a href={`mailto:${CONTACT_EMAIL}`} className="text-accent hover:underline">{CONTACT_EMAIL}</a>.
+                Provider logs and backups have their own retention.
               </p>
               <Link href="/privacy" className="inline-flex items-center gap-2 font-medium text-accent hover:underline">
                 Read our privacy policy <ArrowRight className="h-4 w-4" aria-hidden="true" />

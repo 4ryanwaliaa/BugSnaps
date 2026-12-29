@@ -23,6 +23,12 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run check:guides
       - run: node scripts/check-assessments.cjs
+      - run: node scripts/check-assurance.cjs
+      - run: node scripts/check-assurance-reports.cjs
+      - run: node scripts/assurance-benchmark.cjs
+      - run: node scripts/check-assessment-ui.cjs
+      - run: node scripts/check-firebase-storage.cjs
+      - run: node scripts/check-mypentest-pdf.cjs
       - run: node scripts/check-dns-setup.cjs
       - run: node scripts/check-payments.cjs
       - run: node scripts/check-analytics.cjs

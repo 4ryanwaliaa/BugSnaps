@@ -1,4 +1,4 @@
-/* Regression checks at the wizard/API and report-presentation boundaries.
+/* Regression checks for the set-up form, what it sends, and one corrected conclusion of older engines.
  * Run: node scripts/check-assessments.cjs. Uses no real accounts or requests.
  */
 const assert = require("node:assert/strict");
@@ -66,7 +66,7 @@ function runner(component) {
     render() { active = this; this.cursor = 0; this.tree = component({}); active = null; for (const f of this.effects.splice(0)) f(); return this.tree; },
   };
 }
-function wizard() {
+function wizard(engine = {}) {
   const calls = [], redirects = [];
   class ApiError extends Error { constructor(message, status, kind) { super(message); this.status = status; this.kind = kind; } }
   const modules = {
@@ -84,7 +84,7 @@ function wizard() {
     "@/components/mypentest/app/shared-host-notice": { SharedHostNotice: marker("SharedHostNotice") },
     "@/components/mypentest/app/test-accounts": { TestAccounts: marker("TestAccounts") },
     "@/lib/mypentest/api": { ApiError, scanQuota: () => null, api: {
-      state: async () => ({ dns_verification: true }),
+      state: async () => ({ dns_verification: true, ...engine }),
       claimDomain: async (body) => { calls.push({ kind: "claim", body }); return { authorization: { id: "verified-fixture", asset: body.asset, status: "valid", tier_ceiling: body.tier }, challenge: {} }; },
       startScan: async (body) => { calls.push({ kind: "start", body }); return { scan_id: "fixture-scan" }; },
     } },
@@ -120,53 +120,34 @@ function accountChecks() {
   login.b.username = "unfinished"; assert.ok(buildTestAccounts(login).error);
   const json = form(); json.mode = "json"; json.raw = '{"identities": []}'; assert.ok(buildTestAccounts(json).error);
 }
-const { reportPresentation } = load("lib/mypentest/report-presentation.ts");
+const { soundChains } = load("lib/mypentest/report-presentation.ts");
+const { assessmentFromReport } = load("lib/mypentest/assurance/model.ts");
 function reportChecks() {
   const pub = { fingerprint: "public", rule_id: "secret.google-api-key", confidence: "informational", severity: "info", evidence: [{ kind: "public-credential", summary: "Firebase client config" }] };
   const secret = { fingerprint: "private", rule_id: "secret.stripe-secret-key", confidence: "confirmed", severity: "high", evidence: [{ kind: "secret", summary: "Secret credential" }] };
   const chain = { id: "chain.live-credential", links: ["public"], title: "Provider account abuse", narrative: "Public key permits billable misuse.", first_step: "Rotate the key" };
-  const fixture = { asset: "myrecon.xyz", clusters: [], findings: [pub], attack_chains: [chain], counts: { critical: 0, high: 0, medium: 1, low: 0, info: 1 }, engine_build: { version: "0.2.0", commit: "fixture-original" },
-    brief: { executive_summary: "myrecon.xyz has no critical or high-severity issues; the findings are hardening work, and 1 of the findings connect into attack path worth treating together.", attack_narrative: chain.narrative, action_plan: [{ about: chain.title, action: chain.first_step }, { about: "HSTS", action: "Enable HSTS" }], prioritized_actions: [chain.first_step, "Enable HSTS"] } };
-  const original = JSON.stringify(fixture), projected = reportPresentation(fixture);
-  assert.equal(projected.removedPublicCredentialPaths, 1);
-  assert.equal(projected.report.attack_chains.length, 0);
-  assert.equal(projected.report.brief.attack_narrative, undefined);
-  assert.equal(projected.report.brief.action_plan.length, 1);
-  assert.deepEqual(plain(projected.report.brief.prioritized_actions), ["Enable HSTS"]);
-  assert.ok(!projected.report.brief.executive_summary.includes("attack path"));
-  assert.ok(projected.report.brief.executive_summary.includes("observed in completed checks"));
-  assert.equal(JSON.stringify(fixture), original, "projection never mutates assessment source");
-  assert.equal(projected.report.engine_build, fixture.engine_build);
-  assert.equal(projected.report.counts, fixture.counts);
-  const mixed = { ...fixture, findings: [pub, secret], attack_chains: [{ ...chain, links: ["public", "private"] }] };
-  assert.equal(reportPresentation(mixed).removedPublicCredentialPaths, 0, "real secret in chain must preserve it");
-  const unknown = { ...fixture, attack_chains: [{ ...chain, links: ["missing"] }] };
-  assert.equal(reportPresentation(unknown).removedPublicCredentialPaths, 0, "unresolved links cannot prove public-only");
+  const fixture = { scan_id: "fixture", asset: "myrecon.xyz", started_at: "2026-10-09T00:00:00Z", clusters: [], findings: [pub], attack_chains: [chain], plugins_run: [], unchecked: [], limitations: [], notes: ["A remark of the engine."] };
+  const removed = (report) => soundChains(report).removed;
+  const original = JSON.stringify(fixture);
+  assert.equal(removed(fixture), 1);
+  const shown = assessmentFromReport(fixture);
+  assert.equal(JSON.stringify(fixture), original, "reading a report never changes it");
+  assert.equal(shown.chains.length, 0);
+  assert.ok(shown.notes.some((line) => /linked a key that is meant to be public.*left out/.test(line)), "the correction is said, not made in silence");
+  assert.ok(shown.notes.includes("A remark of the engine."));
+  assert.ok(!JSON.stringify(shown).includes(chain.narrative));
+  assert.equal(removed({ ...fixture, findings: [pub, secret], attack_chains: [{ ...chain, links: ["public", "private"] }] }), 0, "real secret in chain must preserve it");
+  assert.equal(removed({ ...fixture, attack_chains: [{ ...chain, links: ["missing"] }] }), 0, "unresolved links cannot prove public-only");
+  assert.equal(removed({ ...fixture, attack_chains: [{ ...chain, links: [] }] }), 0, "no links cannot prove it either");
   const privateOnly = { ...fixture, findings: [secret], attack_chains: [{ ...chain, links: ["private"] }] };
-  assert.equal(reportPresentation(privateOnly).removedPublicCredentialPaths, 0);
+  assert.equal(removed(privateOnly), 0);
+  assert.ok(!assessmentFromReport(privateOnly).notes.some((line) => /left out/.test(line)));
   const legacyServiceRole = { ...secret, rule_id: "secret.supabase-service-role", severity: "critical", evidence: [{ kind: "public-credential", summary: "Legacy evidence kind" }] };
-  assert.equal(reportPresentation({ ...privateOnly, findings: [legacyServiceRole] }).removedPublicCredentialPaths, 0, "legacy service-role secret keeps its chain despite misleading evidence kind");
-  assert.equal(reportPresentation({ ...privateOnly, findings: [{ ...legacyServiceRole, confidence: "informational" }] }).removedPublicCredentialPaths, 0, "service-role key is never public client configuration");
+  assert.equal(removed({ ...privateOnly, findings: [legacyServiceRole] }), 0, "legacy service-role secret keeps its chain despite misleading evidence kind");
+  assert.equal(removed({ ...privateOnly, findings: [{ ...legacyServiceRole, confidence: "informational" }] }), 0, "service-role key is never public client configuration");
   const other = { id: "chain.other", title: "Other path", narrative: "Other supported inference", links: ["other"], first_step: "Fix other" };
-  const two = { ...fixture, attack_chains: [chain, other], brief: { ...fixture.brief, executive_summary: fixture.brief.executive_summary.replace("1 of", "2 of").replace("attack path worth", "attack paths worth") } };
-  const remaining = reportPresentation(two).report;
-  assert.equal(remaining.attack_chains.length, 1);
-  assert.ok(remaining.brief.executive_summary.includes("1 of the findings connect into attack path"));
-  assert.equal(remaining.brief.attack_narrative, other.narrative);
-  const custom = { ...fixture, brief: { ...fixture.brief, attack_narrative: "Custom analysis of a different finding" } };
-  assert.equal(reportPresentation(custom).report.brief.attack_narrative, custom.brief.attack_narrative);
-  const ReportView = loader({
-    "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
-    "lucide-react": { AlertTriangle: marker("AlertTriangle"), CheckCircle2: marker("CheckCircle2") },
-    "@/components/mypentest/severity": { SeverityBar: marker("SeverityBar"), SeverityCounts: marker("SeverityCounts"), SeverityPill: marker("SeverityPill") },
-  })("components/mypentest/report/report-view.tsx").ReportView;
-  const rendered = { ...fixture, scan_id: "fixture", started_at: "2026-10-09T00:00:00Z", duration_seconds: 0, requests_sent: 0, plugins_run: [], unchecked: [], limitations: [] };
-  const copy = text(ReportView({ report: rendered }));
-  assert.ok(copy.includes("Presentation corrected"));
-  assert.ok(!copy.includes(chain.narrative));
-  assert.ok(copy.includes("observed in completed checks"));
-  const withheld = text(ReportView({ report: { ...rendered, withheld: { high: 1 } } }));
-  assert.ok(withheld.includes("Higher-severity findings are counted but not detailed by this plan"));
+  assert.deepEqual(plain(soundChains({ ...fixture, attack_chains: [chain, other] })), { chains: [other], removed: 1 }, "only the wrong one goes");
+  assert.deepEqual(plain(soundChains({ asset: "x" })), { chains: [], removed: 0 }, "a report without these lists");
 }
 async function wizardChecks() {
   const passive = wizard(); await passive.claim(); await passive.start();
@@ -189,27 +170,37 @@ async function wizardChecks() {
   auth.checkbox("Add authenticated testing (optional)").props.onChange(true); auth.view.render(); await auth.start();
   assert.equal(auth.calls.filter((c) => c.kind === "start").length, 2, "turning it back on cannot submit stale credentials");
 }
+/** A model gets facts about a site only when the engine names one and the owner ticks the box. */
+async function summaryChecks() {
+  const started = async (engine, answer) => {
+    const setup = wizard(engine);
+    await new Promise(setImmediate); setup.view.render(); await setup.claim();
+    const box = nodes(setup.view.tree).find((n) => /\bAI\b/.test(n.props.label ?? ""));
+    if (box) { assert.equal(Boolean(box.props.checked), false, "the box starts unticked"); if (answer) { box.props.onChange(true); setup.view.render(); } }
+    await setup.start();
+    return { box, body: setup.calls.find((c) => c.kind === "start").body };
+  };
+  const none = await started({}, true);
+  assert.equal(none.box, undefined, "no model, no question");
+  assert.ok(!("ai_summary" in none.body));
+  const silent = await started({ ai_model: "fixture-model" }, false);
+  assert.ok(silent.box && silent.box.props.hint.includes("fixture-model"), "the form names the model");
+  assert.ok(!("ai_summary" in silent.body), "not ticked, not sent");
+  assert.equal((await started({ ai_model: "fixture-model" }, true)).body.ai_summary, true);
+}
 async function main() {
-  accountChecks(); reportChecks(); await wizardChecks();
-  console.log("PASS: anonymous active-safe setup, optional auth gating, Firebase/cookie session payloads, partial-account validation, public-only legacy correction, mixed-secret controls, and immutable original reports.");
+  accountChecks(); reportChecks(); await wizardChecks(); await summaryChecks();
+  console.log("PASS: anonymous active-safe setup, optional auth gating, Firebase/cookie session payloads, partial-account validation, consent before an AI model is used, public-only legacy correction, mixed-secret controls, and immutable original reports.");
   const index = process.argv.indexOf("--report");
   if (index >= 0) {
     const source = JSON.parse(fs.readFileSync(process.argv[index + 1], "utf8"));
-    const before = JSON.stringify(source), projected = reportPresentation(source);
+    const before = JSON.stringify(source), shown = assessmentFromReport(source);
     assert.equal(JSON.stringify(source), before);
-    assert.deepEqual(projected.report.counts, source.counts);
-    assert.deepEqual(projected.report.findings, source.findings);
-    assert.deepEqual(projected.report.engine_build, source.engine_build);
     console.log(JSON.stringify({ historical_report: {
-      finding_groups: source.clusters.length,
-      paths_before: source.attack_chains.length,
-      paths_after: projected.report.attack_chains.length,
-      public_credential_paths_removed: projected.removedPublicCredentialPaths,
-      narrative_changed: source.brief?.attack_narrative !== projected.report.brief?.attack_narrative,
-      unsupported_summary_chain_claim_removed: !projected.report.brief?.executive_summary?.includes("attack path"),
-      actions_before: source.brief?.action_plan?.length ?? 0,
-      actions_after: projected.report.brief?.action_plan?.length ?? 0,
-      original_data_and_build_preserved: true,
+      issues: shown.issues.length,
+      combined_risks_before: source.attack_chains?.length ?? 0,
+      combined_risks_shown: shown.chains.length,
+      public_credential_links_removed: soundChains(source).removed,
     } }));
   }
 }

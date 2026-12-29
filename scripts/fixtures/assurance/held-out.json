@@ -1,0 +1,94 @@
+{
+  "about": "Held-out synthetic cases. The labels were written together with development.json, before any of the code, and were kept aside while the rules were written. Results on this file are the ones to quote.",
+  "classification": [
+    { "id": "h-scan-low", "format": "mypentest", "finding": { "rule": "http.referrer-policy.missing", "title": "No Referrer-Policy", "severity": "low", "confidence": "confirmed", "score": 3.1 }, "expect": { "severity": "low", "standing": "confirmed", "window": "Next planned release" } },
+    { "id": "h-scan-high-confirmed", "format": "mypentest", "finding": { "rule": "baas.public-data", "title": "Supabase collection exposes private data without a user session", "severity": "high", "confidence": "confirmed", "score": 7.5 }, "expect": { "severity": "high", "standing": "confirmed", "window": "Within 30 days" } },
+    { "id": "h-scan-info-confirmed-is-still-an-observation", "format": "mypentest", "finding": { "rule": "crypto.tls.expiring-soon", "title": "TLS certificate expires in 12 days", "severity": "info", "confidence": "confirmed", "score": 0 }, "expect": { "severity": "info", "standing": "observation", "window": "No deadline" } },
+    { "id": "h-scan-predicted-exploitation", "format": "mypentest", "finding": { "rule": "cve.cve-2099-0100", "title": "[Act now] CVE-2099-0100: Example flaw", "severity": "high", "confidence": "likely", "score": 8.1, "window": "Act now", "epss": "93.10%" }, "expect": { "severity": "high", "standing": "potential", "window": "Act now" } },
+    { "id": "h-scan-unknown-window-falls-back", "format": "mypentest", "finding": { "rule": "http.hsts.missing", "title": "No HSTS header", "severity": "medium", "confidence": "confirmed", "score": 4.8, "window": "someday" }, "expect": { "severity": "medium", "standing": "confirmed", "window": "Within 90 days" } },
+    { "id": "h-sarif-critical-with-score", "format": "sarif", "result": { "ruleId": "CVE-2099-0101", "level": "error", "security-severity": "9.8", "text": "Package example 1.0.0 is affected" }, "expect": { "severity": "critical", "standing": "potential", "window": "Act now" } },
+    { "id": "h-sarif-boundary-seven", "format": "sarif", "result": { "ruleId": "tool/seven", "level": "warning", "security-severity": "7.0", "text": "Exactly seven" }, "expect": { "severity": "high", "standing": "potential", "window": "Within 30 days" } },
+    { "id": "h-sarif-boundary-below-nine", "format": "sarif", "result": { "ruleId": "tool/below-nine", "level": "error", "security-severity": "8.9", "text": "Just under nine" }, "expect": { "severity": "high", "standing": "potential", "window": "Within 30 days" } },
+    { "id": "h-sarif-score-is-text", "format": "sarif", "result": { "ruleId": "tool/text-score", "level": "error", "security-severity": "very high", "text": "Not a number" }, "expect": { "severity": "high", "standing": "potential", "window": "Within 30 days" } },
+    { "id": "h-sarif-informational-kind", "format": "sarif", "result": { "ruleId": "tool/info", "level": "none", "kind": "informational", "text": "Just so you know" }, "expect": { "severity": "info", "standing": "observation", "window": "No deadline" } },
+    { "id": "h-sarif-not-applicable", "format": "sarif", "result": { "ruleId": "tool/na", "level": "none", "kind": "notApplicable", "text": "Does not apply" }, "expect": null },
+    { "id": "h-sarif-rejected-suppression-stays-open", "format": "sarif", "result": { "ruleId": "tool/rejected", "level": "warning", "suppressed": "rejected", "text": "Suppression was rejected" }, "expect": { "severity": "medium", "standing": "potential", "window": "Within 90 days" } }
+  ],
+  "duplicates": [
+    {
+      "id": "h-one-cookie-rule-three-cookies",
+      "why": "The scan reports one rule for all cookies; the setting is changed once.",
+      "items": [
+        { "ref": "a", "from": "mypentest", "rule": "http.cookie.insecure", "title": "Cookie 'sid' is not marked Secure", "at": "https://shop.example/" },
+        { "ref": "b", "from": "mypentest", "rule": "http.cookie.insecure", "title": "Cookie 'lang' is not marked Secure", "at": "https://shop.example/" },
+        { "ref": "c", "from": "mypentest", "rule": "http.cookie.no-httponly", "title": "Cookie 'sid' is readable by JavaScript", "at": "https://shop.example/" }
+      ],
+      "groups": [["a", "b"], ["c"]]
+    },
+    {
+      "id": "h-two-installed-versions",
+      "why": "Two copies of one package at two versions are two updates.",
+      "items": [
+        { "ref": "a", "from": "osv", "rule": "GHSA-bbbb-bbbb-bbbb", "cve": "CVE-2099-1001", "package": "npm/ansi-regex", "version": "3.0.0", "at": "package-lock.json" },
+        { "ref": "b", "from": "osv", "rule": "GHSA-bbbb-bbbb-bbbb", "cve": "CVE-2099-1001", "package": "npm/ansi-regex", "version": "4.1.0", "at": "package-lock.json" }
+      ],
+      "groups": [["a"], ["b"]]
+    },
+    {
+      "id": "h-three-tools-one-advisory",
+      "why": "Trivy, Grype and OSV describe one CVE in one package.",
+      "items": [
+        { "ref": "a", "from": "sarif:Trivy", "rule": "CVE-2099-1002", "cve": "CVE-2099-1002", "package": "PyPI/requests", "version": "2.19.0", "at": "requirements.txt" },
+        { "ref": "b", "from": "sarif:Grype", "rule": "CVE-2099-1002-requests", "cve": "CVE-2099-1002", "package": "PyPI/requests", "version": "2.19.0", "at": "requirements.txt" },
+        { "ref": "c", "from": "osv", "rule": "PYSEC-2099-7", "cve": "CVE-2099-1002", "package": "PyPI/Requests", "version": "2.19.0", "at": "requirements.txt" }
+      ],
+      "groups": [["a", "b", "c"]]
+    },
+    {
+      "id": "h-two-advisories-one-package",
+      "why": "One package can have two separate flaws.",
+      "items": [
+        { "ref": "a", "from": "osv", "rule": "GHSA-cccc-cccc-cccc", "cve": "CVE-2099-1003", "package": "npm/axios", "version": "0.21.0", "at": "package-lock.json" },
+        { "ref": "b", "from": "osv", "rule": "GHSA-dddd-dddd-dddd", "cve": "CVE-2099-1004", "package": "npm/axios", "version": "0.21.0", "at": "package-lock.json" }
+      ],
+      "groups": [["a"], ["b"]]
+    },
+    {
+      "id": "h-same-code-rule-many-files",
+      "why": "One code rule in three files is one kind of issue in three places.",
+      "items": [
+        { "ref": "a", "from": "sarif:Semgrep", "rule": "js.eval", "title": "eval used", "at": "src/a.js:1" },
+        { "ref": "b", "from": "sarif:Semgrep", "rule": "js.eval", "title": "eval used", "at": "src/b.js:9" },
+        { "ref": "c", "from": "sarif:Semgrep", "rule": "js.eval-with-expression", "title": "eval of an expression", "at": "src/b.js:9" }
+      ],
+      "groups": [["a", "b"], ["c"]]
+    }
+  ],
+  "advisories": [
+    { "id": "h-npm-zero-introduced", "package": ["npm", "left-pad", "0.0.1"], "affected": [["npm", "left-pad", { "semver": [["0", "1.0.0"]] }]], "expect": "applicable", "fixedIn": "1.0.0" },
+    { "id": "h-npm-scoped-name", "package": ["npm", "@example/core", "7.1.0"], "affected": [["npm", "@example/core", { "semver": [["7.0.0", "7.1.1"]] }]], "expect": "applicable", "fixedIn": "7.1.1" },
+    { "id": "h-npm-scope-matters", "package": ["npm", "core", "7.1.0"], "affected": [["npm", "@example/core", { "semver": [["7.0.0", "7.1.1"]] }]], "expect": "not-affected" },
+    { "id": "h-npm-build-metadata-is-ignored", "package": ["npm", "example-lib", "3.5.0+build.7"], "affected": [["npm", "example-lib", { "semver": [["1.0.0", "3.5.0"]] }]], "expect": "not-affected" },
+    { "id": "h-go-leading-v", "package": ["Go", "golang.org/x/net", "v0.16.0"], "affected": [["Go", "golang.org/x/net", { "semver": [["0", "0.17.0"]] }]], "expect": "applicable", "fixedIn": "0.17.0" },
+    { "id": "h-go-fixed", "package": ["Go", "golang.org/x/net", "v0.17.0"], "affected": [["Go", "golang.org/x/net", { "semver": [["0", "0.17.0"]] }]], "expect": "not-affected" },
+    { "id": "h-prerelease-before-introduced", "package": ["npm", "example-lib", "2.0.0-alpha.1"], "affected": [["npm", "example-lib", { "semver": [["2.0.0", "2.3.0"]] }]], "expect": "not-affected" },
+    { "id": "h-prerelease-order-is-numeric", "package": ["npm", "example-lib", "1.0.0-beta.11"], "affected": [["npm", "example-lib", { "semver": [["0", "1.0.0-beta.2"]] }]], "expect": "not-affected" },
+    { "id": "h-packagist-listed", "package": ["Packagist", "guzzlehttp/guzzle", "6.5.0"], "affected": [["Packagist", "guzzlehttp/guzzle", { "ecosystem": [["0", "6.5.8"]], "versions": ["6.4.0", "6.5.0", "6.5.1"] }]], "expect": "applicable", "fixedIn": "6.5.8" },
+    { "id": "h-maven-not-listed-not-comparable", "package": ["Maven", "org.example:core", "2.14.1.RELEASE"], "affected": [["Maven", "org.example:core", { "ecosystem": [["0", "2.15.0"]], "versions": ["2.13.0", "2.14.0", "2.14.1"] }]], "expect": "unconfirmed" },
+    { "id": "h-wildcard-is-not-a-version", "package": ["npm", "example-lib", "1.x"], "affected": [["npm", "example-lib", { "semver": [["0", "2.0.0"]] }]], "expect": "unconfirmed" },
+    { "id": "h-latest-is-not-a-version", "package": ["PyPI", "django", "latest"], "affected": [["PyPI", "django", { "ecosystem": [["0", "4.2.0"]], "versions": ["4.1"] }]], "expect": "unconfirmed" },
+    { "id": "h-two-affected-entries", "package": ["npm", "example-lib", "4.2.0"], "affected": [["npm", "example-lib", { "semver": [["1.0.0", "1.9.9"]] }], ["npm", "example-lib", { "semver": [["4.0.0", "4.2.1"]] }]], "expect": "applicable", "fixedIn": "4.2.1" },
+    { "id": "h-nuget-ignores-letter-case", "package": ["NuGet", "newtonsoft.json", "12.0.3"], "affected": [["NuGet", "Newtonsoft.Json", { "ecosystem": [["0", "13.0.1"]], "versions": ["12.0.2", "12.0.3"] }]], "expect": "applicable", "fixedIn": "13.0.1" }
+  ],
+  "comparison": [
+    { "id": "h-mixed", "before": { "issues": ["http.nosniff.missing", "http.csp.missing", "page.sri.missing"] }, "after": { "issues": ["http.csp.missing", "http.clickjacking"] }, "expect": { "http.nosniff.missing": "resolved", "page.sri.missing": "resolved", "http.csp.missing": "remaining", "http.clickjacking": "new" } },
+    { "id": "h-unrelated-check-failed", "before": { "issues": ["http.nosniff.missing"] }, "after": { "issues": [], "unchecked": ["components.javascript"] }, "expect": { "http.nosniff.missing": "resolved" } },
+    { "id": "h-other-severity-hidden", "before": { "issues": ["http.referrer-policy.missing:low"] }, "after": { "issues": [], "hidden": { "critical": 1 } }, "expect": { "http.referrer-policy.missing": "resolved" } },
+    { "id": "h-first-scan-stopped-early", "before": { "issues": [], "stoppedEarly": "its request budget" }, "after": { "issues": ["page.sri.missing"] }, "expect": { "page.sri.missing": "newly-checked" } },
+    { "id": "h-page-only-visited-now", "before": { "issues": [], "pages": ["/"] }, "after": { "issues": ["page.sri.missing"], "pages": ["/", "/new"], "at": { "page.sri.missing": ["/new"] } }, "expect": { "page.sri.missing": "newly-checked" } },
+    { "id": "h-secret-needs-both-checks", "before": { "issues": ["secret.github-token:critical"] }, "after": { "issues": [], "without": ["secret.frontend"] }, "expect": { "secret.github-token": "unsure" } },
+    { "id": "h-returned-after-two-clean-scans", "earlier": [{ "issues": ["http.clickjacking"] }, { "issues": [] }], "before": { "issues": [] }, "after": { "issues": ["http.clickjacking"] }, "expect": { "http.clickjacking": "returned" } },
+    { "id": "h-second-scan-ran-nothing", "before": { "issues": ["http.nosniff.missing"] }, "after": { "issues": [], "checks": [] }, "expect": { "http.nosniff.missing": "unsure" } },
+    { "id": "h-unknown-rule-cannot-be-called-fixed", "before": { "issues": ["future.rule.unknown"] }, "after": { "issues": [] }, "expect": { "future.rule.unknown": "unsure" } }
+  ]
+}

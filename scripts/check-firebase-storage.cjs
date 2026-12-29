@@ -50,113 +50,66 @@ function createTsLoader(mocks) {
   };
 }
 
-function testClientExports(exportMod) {
-  const exampleReport = JSON.parse(
-    fs.readFileSync(path.join(ROOT, "lib/mypentest/example-report.json"), "utf8"),
-  );
-
-  for (const fmt of ["json", "md", "html", "sarif"]) {
-    const res = exportMod.clientExportContent(exampleReport, fmt);
-    assert.equal(res.extension, fmt);
-    assert.ok(typeof res.content === "string" && res.content.length > 50, `${fmt} output too short`);
-    if (fmt === "json") {
-      const parsed = JSON.parse(res.content);
-      assert.equal(parsed.asset, exampleReport.asset);
-      assert.equal(parsed.scan_id, exampleReport.scan_id);
-    } else if (fmt === "md") {
-      assert.ok(res.content.includes(exampleReport.asset), "Markdown should contain asset");
-      assert.ok(res.content.includes(`# Security assessment - ${exampleReport.asset}`), "Markdown heading missing");
-    } else if (fmt === "html") {
-      assert.ok(res.content.startsWith("<!doctype html>"), "HTML doctype missing");
-      assert.ok(res.content.includes("</html>"), "HTML closing tag missing");
-      assert.ok(res.content.includes(exampleReport.asset), "HTML should contain asset");
-    } else if (fmt === "sarif") {
-      const sarif = JSON.parse(res.content);
-      assert.equal(sarif.version, "2.1.0");
-      assert.ok(Array.isArray(sarif.runs) && sarif.runs.length === 1);
-      const expectedCount = Array.isArray(exampleReport.findings)
-        ? exampleReport.findings.length
-        : (exampleReport.clusters ?? []).reduce(
-            (sum, group) =>
-              group.confidence === "hypothesis"
-                ? sum
-                : sum + (group.locations?.length ? group.locations.length : 1),
-            0,
-          );
-      assert.equal(sarif.runs[0].results.length, expectedCount);
+async function testLocalFiles(filesMod, modelMod, documentMod) {
+  const { FILES, resultFile } = filesMod;
+  const written = async (report) => {
+    const state = documentMod.resultState(modelMod.assessmentFromReport(report), { now: "2026-11-13T12:00:00Z" });
+    const files = {};
+    // The PDF has a check of its own (check-mypentest-pdf.cjs).
+    for (const { kind } of FILES) if (kind !== "pdf") files[kind] = (await resultFile(kind, state, report)).content;
+    for (const [kind, content] of Object.entries(files)) {
+      assert.equal(typeof content, "string");
+      assert.ok(content.length > 20, `${kind} output too short`);
+      assert.ok(!/\bundefined\b|\bNaN\b|\[object Object\]/.test(content), `${kind} shows a missing value`);
     }
-  }
+    return files;
+  };
 
-  // XSS escaping + empty/withheld findings edge case
-  const maliciousReport = {
-    scan_id: "scan-xss-1",
-    authorization_id: "auth-1",
-    asset: 'evil.test"><script>alert(1)</script>',
-    started_at: "2026-11-13T00:00:00Z",
-    finished_at: "2026-11-13T00:01:00Z",
-    duration_seconds: 60,
-    endpoints_probed: 1,
-    requests_sent: 5,
-    counts: { critical: 2, high: 0, medium: 1, low: 0, info: 0 },
-    withheld: { critical: 2 },
-    clusters: [],
-    findings: [
-      {
-        rule_id: "xss.test",
-        title: 'Reflected <img src=x onerror="alert(2)">',
-        severity: "medium",
-        confidence: "confirmed",
-        asset: "evil.test",
-        location: 'https://evil.test/?q="><script>alert(3)</script>',
-        cvss: { base_score: 6.1, vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N" },
-        cwe: 79,
-        owasp: "A03:2021",
-        summary: "Test <script>alert(4)</script>",
-        description: "Desc <b>raw</b>",
-        impact: "Impact",
-        remediation: "Escape output",
-        references: ["https://owasp.org"],
-        evidence: [
-          { kind: "body", summary: "Payload", detail: "<script>alert(5)</script>", redacted: false },
-        ],
-        tags: [],
-      },
-    ],
+  const example = JSON.parse(fs.readFileSync(path.join(ROOT, "lib/mypentest/example-report.json"), "utf8"));
+  const files = await written(example);
+  assert.equal(JSON.parse(files.json).scan_id, example.scan_id);
+  assert.deepEqual(JSON.parse(files.json), example, "the scan's data is saved unchanged");
+  for (const kind of ["md", "html", "checklist", "tickets"]) assert.ok(files[kind].includes(example.asset), `${kind} names the site`);
+  assert.ok(files.html.startsWith("<!doctype html>") && files.html.trimEnd().endsWith("</html>"));
+  const sarif = JSON.parse(files.sarif);
+  assert.equal(sarif.version, "2.1.0");
+  assert.equal(sarif.runs.length, 1);
+  const places = example.findings?.length ?? example.clusters.reduce((sum, group) => sum + (group.confidence === "hypothesis" ? 0 : group.locations?.length || 1), 0);
+  assert.equal(sarif.runs[0].results.length, places);
+
+  // What a site puts in its answers must stay text in every file, and hidden findings must still be counted.
+  const hostile = await written({
+    scan_id: "scan-xss-1", authorization_id: "auth-1", asset: 'evil.test"><script>alert(1)</script>',
+    started_at: "2026-11-13T00:00:00Z", finished_at: "2026-11-13T00:01:00Z", duration_seconds: 60, requests_sent: 5,
+    counts: { critical: 2, high: 0, medium: 1, low: 0, info: 0 }, withheld: { critical: 2 }, clusters: [],
+    findings: [{
+      rule_id: "xss.test", title: 'Reflected <img src=x onerror="alert(2)">', severity: "medium", confidence: "confirmed", asset: "evil.test",
+      location: 'https://evil.test/?q="><script>alert(3)</script>', cvss: { base_score: 6.1, vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N" },
+      cwe: 79, owasp: "A03:2021", summary: "Test <script>alert(4)</script>", description: "Desc <b>raw</b>", impact: "Impact", remediation: "Escape output",
+      references: ["https://owasp.org", "javascript:alert(7)"], evidence: [{ kind: "body", summary: "Payload", detail: "<script>alert(5)</script>", redacted: false }], tags: [],
+    }],
     notes: ["Note <script>alert(6)</script>"],
-  };
+  });
+  assert.ok(!/<script|<img src=x|<b>raw/.test(hostile.html), "HTML export must escape markup from the site");
+  assert.ok(!/href="javascript:/i.test(hostile.html), "only web links may be opened from a report");
+  assert.ok(hostile.html.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
+  assert.match(hostile.html, /2 critical/, "hidden critical findings stay counted");
+  assert.match(hostile.md, /2 critical/);
 
-  const htmlRes = exportMod.clientExportContent(maliciousReport, "html");
-  assert.ok(!htmlRes.content.includes("<script>"), "HTML export must escape raw <script> tags");
-  assert.ok(htmlRes.content.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
-  assert.ok(htmlRes.content.includes("&lt;img src=x onerror=&quot;alert(2)&quot;&gt;"));
-  assert.ok(htmlRes.content.includes("2 critical"), "Withheld critical count must be preserved");
-  assert.ok(!htmlRes.content.includes("undefined"), "HTML export should not leak undefined");
-
-  const emptyReport = {
-    scan_id: "scan-empty",
-    authorization_id: "auth-empty",
-    asset: "clean.example.com",
-    started_at: "2026-11-13T00:00:00Z",
-    finished_at: "2026-11-13T00:00:10Z",
-    duration_seconds: 10,
-    endpoints_probed: 0,
-    requests_sent: 0,
-    counts: { critical: 0, high: 0, medium: 0, low: 0, info: 0 },
-    withheld: null,
-    clusters: [],
-    findings: [],
-    notes: [],
-  };
-  for (const fmt of ["json", "md", "html", "sarif"]) {
-    const res = exportMod.clientExportContent(emptyReport, fmt);
-    assert.ok(!res.content.includes("NaN"), `${fmt} leaked NaN on empty report`);
-    if (fmt === "sarif") {
-      const sarif = JSON.parse(res.content);
-      assert.equal(sarif.runs[0].results.length, 0);
-    }
+  // A result without findings says what was not found, and never that the site is safe.
+  const empty = await written({
+    scan_id: "scan-empty", authorization_id: "auth-empty", asset: "clean.example.com", started_at: "2026-11-13T00:00:00Z", finished_at: "2026-11-13T00:00:10Z",
+    duration_seconds: 10, requests_sent: 0, counts: { critical: 0, high: 0, medium: 0, low: 0, info: 0 }, withheld: null, clusters: [], findings: [], notes: [],
+  });
+  assert.equal(JSON.parse(empty.sarif).runs[0].results.length, 0);
+  for (const kind of ["md", "html"]) {
+    assert.match(empty[kind], /No check finished, so this result says nothing about the site\./);
+    const claims = empty[kind].replace(/<[^>]+>/g, " ").split(/(?<=[.!?])\s+|\n+/).filter((line) => /\b(secure|safe|no (problems|issues|vulnerabilities))\b/i.test(line) && !/\bcan('|&#39;|’)t (show|prove)\b/i.test(line));
+    assert.deepEqual(claims, [], `${kind} promises too much`);
   }
 
-  assert.throws(() => exportMod.clientExportContent(emptyReport, "pdf"), /Unsupported client export format/);
+  const state = documentMod.resultState(modelMod.assessmentFromReport(example), { now: "2026-11-13T12:00:00Z" });
+  await assert.rejects(resultFile("json", state, null), /isn't kept with a saved result/, "a saved result has no scan data to hand out");
 }
 
 async function testPlansModule(plansMod) {
@@ -245,25 +198,15 @@ function testUiComponentWiring() {
   assert.ok(assessmentSrc.includes("await api.scan(id)"), "progress must poll the memory API");
   assert.ok(!assessmentSrc.includes("@/lib/mypentest/history"));
 
-  const dashboardSrc = fs.readFileSync(
-    path.join(ROOT, "components/mypentest/app/dashboard.tsx"),
-    "utf8",
-  );
-  assert.ok(!dashboardSrc.includes("saveToHistory"), "dashboard.tsx must not reference saveToHistory");
-  const mountEffectMatch = dashboardSrc.match(/useEffect\(\(\) => \{[\s\S]*?\n\s*\}, \[\]\);/);
-  assert.ok(mountEffectMatch, "dashboard.tsx mount useEffect missing");
-  assert.ok(
-    !/refreshHistory|listHistory/.test(mountEffectMatch[0]),
-    "dashboard.tsx must not auto-read Firebase history on mount",
-  );
-  assert.ok(!/deleteFromHistory|listHistory|loadFromHistory/.test(dashboardSrc), "no legacy reads or deletes");
-
-  const resultViewSrc = fs.readFileSync(
-    path.join(ROOT, "components/mypentest/app/result-view.tsx"),
-    "utf8",
-  );
-  assert.ok(resultViewSrc.includes("clientExportContent"), "result-view.tsx must use clientExportContent for direct downloads");
-  assert.ok(resultViewSrc.includes("Download your report"), "result-view.tsx must display the post-scan download banner");
+  const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
+  // Every screen of the scanner works from the engine's answer and from what the owner keeps on the device.
+  for (const folder of ["components/mypentest/app", "components/mypentest/result", "components/mypentest/report", "lib/mypentest", "lib/mypentest/assurance"]) {
+    for (const name of fs.readdirSync(path.join(ROOT, folder)).filter((item) => /\.tsx?$/.test(item))) {
+      assert.ok(!/firebase\/database|saveToHistory|loadFromHistory|deleteFromHistory/.test(read(`${folder}/${name}`)), `${folder}/${name} must not store or read scans in Firebase`);
+    }
+  }
+  assert.ok(read("lib/mypentest/assurance/history.ts").includes("indexedDB"), "kept results stay in the browser");
+  assert.ok(read("components/mypentest/result/downloads.tsx").includes("resultFile("), "files are made on the device");
 
   const progressSrc = fs.readFileSync(
     path.join(ROOT, "components/mypentest/app/progress.tsx"),
@@ -280,13 +223,15 @@ async function main() {
   });
 
   try {
-    const exportMod = require(path.join(ROOT, "lib/mypentest/export-client.ts"));
+    const filesMod = require(path.join(ROOT, "lib/mypentest/result-files.ts"));
+    const modelMod = require(path.join(ROOT, "lib/mypentest/assurance/model.ts"));
+    const documentMod = require(path.join(ROOT, "lib/mypentest/assurance/document.ts"));
     const plansMod = require(path.join(ROOT, "lib/plans.ts"));
 
-    testClientExports(exportMod);
+    await testLocalFiles(filesMod, modelMod, documentMod);
     await testPlansModule(plansMod);
     testUiComponentWiring();
-    console.log("check-firebase-storage: PASS (local exports, non-storage plans, no history access verified)");
+    console.log("check-firebase-storage: PASS (files made on the device, plans without stored history, no scan data in Firebase)");
   } finally {
     restore();
   }
