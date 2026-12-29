@@ -52,6 +52,10 @@ body {
   outline-offset: 2px;
   border-radius: 4px;
 }
+/* A heading that a new step moves the focus to, so that it is read out. It is not a control. */
+:is(h1, h2, h3)[tabindex="-1"]:focus-visible {
+  outline: none;
+}
 
 /* Native form controls must render dark - otherwise the browser draws
    select dropdowns with a light background under our light text. */
@@ -409,7 +413,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-/* PDF keeps the report's website palette, severity bars and green fix panels. */
+/* A page prints as it looks. The written report is the exception: ink on white paper. */
 @media print {
   @page { size: A4; margin: 12mm; }
   html,
@@ -432,12 +436,21 @@ summary::-webkit-details-marker {
     transition: none !important;
   }
   .pentest-workspace { min-height: 0; }
-  .pentest-report { font-size: 10pt; }
-  .pentest-report :is(h3, h4) { break-after: avoid; }
-  .pentest-report :is(code, li) { overflow-wrap: anywhere; }
-  .pentest-report code { white-space: pre-wrap; }
-  .pentest-report section[aria-labelledby="pdf-actnow"] li,
-  .pentest-report details > div > .rounded-lg { break-inside: avoid; }
+  html:has(.report-document) {
+    --color-background: #ffffff;
+    --color-surface: #ffffff;
+    --color-foreground: #16181d;
+    --color-muted: #4b5563;
+    --color-muted-2: #5b6470;
+    --color-accent: #1d4ed8;
+    --color-critical: #dc2626;
+    --color-high: #ea580c;
+    --color-medium: #ca8a04;
+    --color-low: #2563eb;
+  }
+  .report-document { font-size: 10pt; }
+  .report-document :is(h2, h3, h4) { break-after: avoid; }
+  .report-document pre { break-inside: avoid; }
   main details,
   main section,
   main header {
@@ -445,6 +458,15 @@ summary::-webkit-details-marker {
   }
   main summary {
     break-after: avoid;
+  }
+}
+
+/* Paper can't be clicked, so closed findings print open. On its own, because a
+   browser that doesn't know the name skips the whole rule. */
+@media print {
+  .report-document details::details-content {
+    content-visibility: visible;
+    block-size: auto;
   }
 }
 

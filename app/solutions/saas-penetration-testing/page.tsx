@@ -124,7 +124,7 @@ export default function SaasPenetrationTestingPage() {
               Compare security testing workflows <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
-          <p>After a fix, start another assessment and compare the relevant evidence. Scheduled retests and automatic assessment diffing are planned rather than currently available.</p>
+          <p>After a fix, start another assessment. If you keep your results on your device, MyPentest compares the two and lists what was fixed, what is still open and what is new. Scheduled retests are planned rather than currently available.</p>
           <Link href="/improvements" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">Use the remediation and retest checklist <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></Link>
           <div className="pt-4">
             <h3 className="text-sm font-semibold text-foreground">Related SaaS testing guides and use cases</h3>

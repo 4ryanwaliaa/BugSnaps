@@ -1,704 +1,368 @@
-/* Behavioral verification for Assessment lifecycle, post-scan exports, Dashboard, and api.download.
- * Run: node scripts/check-assessment-ui.cjs
+/* Checks the scan page from start to end with a pretend engine: how it waits,
+ * what it says when a scan fails, disappears or can't be reached, and what a
+ * plan hides. Also the browser's side of the engine's API.
+ *
+ *   node scripts/check-assessment-ui.cjs
+ *
+ * No network, no account and no real scan.
  */
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
-const path = require("node:path");
-const vm = require("node:vm");
-const ts = require("typescript");
+const { loadTs } = require("./load-ts.cjs");
 
-const root = path.resolve(__dirname, "..");
+/* ── A small stand-in for React: hooks, effects and plain elements ── */
 
-function sameDeps(a, b) {
-  return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
-}
-
-let activeView = null;
+let active = null;
+const same = (a, b) => Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((item, i) => Object.is(item, b[i]));
+const slot = (make) => { const view = active; const index = view.cursor++; view.hooks[index] ??= make(); return view.hooks[index]; };
 const react = {
   useState(initial) {
-    const view = activeView;
-    const idx = view.cursor++;
-    if (!(idx in view.hooks)) {
-      view.hooks[idx] = { value: typeof initial === "function" ? initial() : initial };
-    }
-    const set = (next) => {
-      const prev = view.hooks[idx].value;
-      view.hooks[idx].value = typeof next === "function" ? next(prev) : next;
-    };
-    return [view.hooks[idx].value, set];
+    const hook = slot(() => ({ value: typeof initial === "function" ? initial() : initial }));
+    return [hook.value, (next) => { hook.value = typeof next === "function" ? next(hook.value) : next; }];
   },
-  useMemo(fn, deps) {
-    const view = activeView;
-    const idx = view.cursor++;
-    if (!view.hooks[idx] || !sameDeps(view.hooks[idx].deps, deps)) {
-      view.hooks[idx] = { value: fn(), deps };
-    }
-    return view.hooks[idx].value;
+  useRef: (initial) => slot(() => ({ current: initial })),
+  useMemo(run, deps) {
+    const hook = slot(() => ({}));
+    if (!same(hook.deps, deps)) Object.assign(hook, { value: run(), deps });
+    return hook.value;
   },
-  useCallback(fn, deps) {
-    const view = activeView;
-    const idx = view.cursor++;
-    if (!view.hooks[idx] || !sameDeps(view.hooks[idx].deps, deps)) {
-      view.hooks[idx] = { fn, deps };
-    }
-    return view.hooks[idx].fn;
-  },
-  useEffect(fn, deps) {
-    const view = activeView;
-    const idx = view.cursor++;
-    if (!view.hooks[idx] || !sameDeps(view.hooks[idx].deps, deps)) {
-      view.hooks[idx]?.cleanup?.();
-      view.hooks[idx] = { deps };
-      view.effects.push(() => {
-        view.hooks[idx].cleanup = fn();
-      });
-    }
+  useEffect(run, deps) {
+    const view = active;
+    const hook = slot(() => ({}));
+    if (hook.deps && same(hook.deps, deps)) return;
+    hook.deps = deps;
+    view.effects.push(() => { hook.cleanup?.(); hook.cleanup = run(); });
   },
 };
-
 const jsx = (type, props, key) => ({ type, props: props ?? {}, key });
-const marker = (name) => Object.assign((props) => jsx(name, props), { displayName: name });
+const runtime = { jsx, jsxs: jsx, Fragment: "fragment" };
+/** A part of the page that is not under test. It is only looked for, never drawn. */
+const part = (name) => Object.assign(() => null, { displayName: name });
+const parts = (...names) => Object.fromEntries(names.map((name) => [name, part(name)]));
+
 const expand = (tree) => {
-  if (!tree || typeof tree !== "object") return tree;
   if (Array.isArray(tree)) return tree.map(expand);
-  if (typeof tree.type === "function" && !tree.type.displayName) {
-    return expand(tree.type(tree.props));
-  }
-  return tree;
+  if (!tree || typeof tree !== "object") return tree;
+  return typeof tree.type === "function" && !tree.type.displayName ? expand(tree.type(tree.props)) : tree;
 };
 const nodes = (tree) => {
-  const resolved = expand(tree);
-  if (!resolved || typeof resolved !== "object") return [];
-  if (Array.isArray(resolved)) return resolved.flatMap(nodes);
-  return [resolved, ...nodes(resolved.props?.children)];
+  const drawn = expand(tree);
+  if (Array.isArray(drawn)) return drawn.flatMap(nodes);
+  return drawn && typeof drawn === "object" ? [drawn, ...nodes(drawn.props.children)] : [];
 };
-const copy = (tree) => {
-  const resolved = expand(tree);
-  if (Array.isArray(resolved)) return resolved.map(copy).join(" ");
-  if (resolved && typeof resolved === "object") {
-    return [resolved.props?.title ?? "", copy(resolved.props?.children)].filter(Boolean).join(" ");
-  }
-  return resolved == null || resolved === false ? "" : String(resolved);
+const text = (tree) => {
+  const drawn = expand(tree);
+  if (Array.isArray(drawn)) return drawn.map(text).join("");
+  if (drawn && typeof drawn === "object") return `${drawn.props.title ? `${drawn.props.title} ` : ""}${text(drawn.props.children)} `;
+  return drawn == null || typeof drawn === "boolean" ? "" : String(drawn);
 };
+const words = (tree) => text(tree).replace(/\s+/g, " ").trim();
+const settle = async () => { for (let i = 0; i < 12; i++) await new Promise(setImmediate); };
 
-function mount(Component, props = {}) {
+function mount(component, props = {}) {
   const view = {
-    hooks: [],
-    effects: [],
-    cursor: 0,
-    tree: null,
-    render(nextProps = props) {
-      activeView = this;
-      this.cursor = 0;
-      this.tree = Component(nextProps);
-      activeView = null;
-      for (const eff of this.effects.splice(0)) eff();
-      return this.tree;
+    hooks: [], effects: [],
+    render() {
+      active = view; view.cursor = 0;
+      view.tree = component(props);
+      active = null;
+      for (const effect of view.effects.splice(0)) effect();
+      return view;
     },
-    dispose() {
-      for (const h of this.hooks) h?.cleanup?.();
-    },
+    async settled() { await settle(); return view.render(); },
+    find: (name) => nodes(view.tree).find((node) => node.type?.displayName === name),
+    links: () => nodes(view.tree).filter((node) => node.type?.displayName === "Link" || node.type === "a").map((node) => [words(node.props.children), node.props.href]),
+    get words() { return words(view.tree); },
+    leave() { for (const hook of view.hooks) hook?.cleanup?.(); },
   };
-  view.render(props);
-  return view;
+  return view.render();
 }
 
-const flush = async (ticks = 10) => {
-  for (let i = 0; i < ticks; i++) await new Promise(setImmediate);
-};
-
-function createLoader(modules = {}, extraGlobals = {}) {
-  const cache = new Map();
-  function load(relative) {
-    const resolved = fs.existsSync(path.join(root, relative)) ? relative : `${relative}.ts`;
-    if (cache.has(resolved)) return cache.get(resolved).exports;
-    const mod = { exports: {} };
-    cache.set(resolved, mod);
-    const code = ts.transpileModule(fs.readFileSync(path.join(root, resolved), "utf8"), {
-      fileName: resolved,
-      compilerOptions: {
-        module: ts.ModuleKind.CommonJS,
-        target: ts.ScriptTarget.ES2022,
-        jsx: ts.JsxEmit.ReactJSX,
-      },
-    }).outputText;
-    const sandbox = {
-      module: mod,
-      exports: mod.exports,
-      URL,
-      URLSearchParams,
-      Blob,
-      console,
-      Promise,
-      Error,
-      Date,
-      JSON,
-      setTimeout,
-      clearTimeout,
-      setInterval,
-      clearInterval,
-      ...extraGlobals,
-      require(id) {
-        if (id in modules) return modules[id];
-        if (id.startsWith("@/")) {
-          const base = id.slice(2);
-          for (const candidate of [base, `${base}.ts`, `${base}.tsx`]) {
-            if (fs.existsSync(path.join(root, candidate))) return load(candidate);
-          }
-        }
-        throw new Error(`Unmocked module: ${id}`);
-      },
-    };
-    vm.runInNewContext(code, sandbox, { filename: resolved });
-    return mod.exports;
-  }
-  return load;
-}
-
-function testClientExports() {
-  const load = createLoader();
-  const exp = load("lib/mypentest/export-client.ts");
-  const exampleReport = JSON.parse(
-    fs.readFileSync(path.join(root, "lib/mypentest/example-report.json"), "utf8"),
-  );
-
-  // 1. Real example report exports cleanly in all 4 client formats.
-  const jsonOut = exp.reportToJson(exampleReport);
-  assert.equal(JSON.parse(jsonOut).asset, exampleReport.asset);
-
-  const mdOut = exp.reportToMarkdown(exampleReport);
-  assert.ok(mdOut.startsWith("# Security assessment"));
-  assert.ok(mdOut.includes(exampleReport.asset));
-  assert.ok(!mdOut.includes("undefined"));
-
-  const htmlOut = exp.reportToHtml(exampleReport);
-  assert.ok(htmlOut.startsWith("<!doctype html>"));
-  assert.ok(htmlOut.includes(exampleReport.asset));
-  assert.ok(!htmlOut.includes("undefined"));
-
-  const sarifObj = JSON.parse(exp.reportToSarif(exampleReport));
-  assert.equal(sarifObj.version, "2.1.0");
-  assert.ok(sarifObj.runs[0].results.length > 0);
-  assert.ok(sarifObj.runs[0].results.every((r) => r.locations?.[0]?.physicalLocation?.artifactLocation?.uri));
-
-  // 2. Edge cases: empty locations/findings, optional attack.url and chain.peak_severity omitted, XSS payload.
-  const edgeReport = {
-    scan_id: "scan_edge12345678",
-    asset: "victim.test/<script>alert(1)</script>",
-    started_at: "2026-10-01T00:00:00Z",
-    duration_seconds: 12,
-    requests_sent: 25,
-    plugins_run: ["headers"],
-    counts: { critical: 0, high: 1, medium: 0, low: 0, info: 0 },
-    findings: [],
-    clusters: [
-      {
-        rule_id: "xss.reflected",
-        title: "Reflected XSS <img src=x onerror=alert(2)>",
-        severity: "high",
-        count: 1,
-        locations: [],
-        representative: {
-          fingerprint: "fp1",
-          rule_id: "xss.reflected",
-          title: "Reflected XSS <img src=x onerror=alert(2)>",
-          severity: "high",
-          confidence: "confirmed",
-          cwe: 79,
-          owasp: "A03",
-          cvss: { base_score: 7.5, vector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N" },
-          description: "Desc <b>bold</b>",
-          impact: "Impact",
-          remediation: "Fix <script>bad()</script>",
-          evidence: [{ kind: "probe", summary: "Reflected", detail: "<script>alert(3)</script>" }],
-          attack: [{ id: "T1190", name: "Exploit Public-Facing Application", tactic: "Initial Access" }],
-        },
-      },
-    ],
-    attack_chains: [
-      {
-        id: "chain.test",
-        title: "Chain <script>xss</script>",
-        confidence: "likely",
-        narrative: "Attacker pivots",
-        first_step: "Sanitize output",
-      },
-    ],
-    passes: [{ title: "HSTS header", location: "", detail: "" }],
-    unchecked: [],
-    limitations: [],
-  };
-
-  const edgeMd = exp.reportToMarkdown(edgeReport);
-  assert.ok(!edgeMd.includes("undefined"), "Markdown must never render 'undefined' for optional fields");
-  assert.ok(edgeMd.includes("T1190 Exploit Public-Facing Application (Initial Access)"));
-  assert.ok(!edgeMd.includes("(undefined)"));
-
-  const edgeHtml = exp.reportToHtml(edgeReport);
-  assert.ok(!edgeHtml.includes("undefined"), "HTML must never render 'undefined' for optional fields");
-  assert.ok(!edgeHtml.includes("<script>alert("), "HTML must escape script tags");
-  assert.ok(!edgeHtml.includes("<img src=x"), "HTML must escape img tags");
-  assert.ok(edgeHtml.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
-
-  const edgeSarif = JSON.parse(exp.reportToSarif(edgeReport));
-  assert.equal(edgeSarif.runs[0].results.length, 1, "Empty cluster locations must still emit a SARIF result using asset URI");
-  assert.equal(edgeSarif.runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri, edgeReport.asset);
-  assert.ok(edgeSarif.runs[0].tool.driver.rules[0].properties.tags.includes("CWE-79"));
-}
-
-async function testApiDownload401Retry() {
-  const fetchCalls = [];
-  const tokenCalls = [];
-  const downloads = [];
-  const anchor = {
-    href: "",
-    download: "",
-    click() {
-      downloads.push({ href: this.href, download: this.download });
-    },
-    remove() {},
-  };
-  const load = createLoader(
-    {
-      "@/lib/firebase-auth": {
-        idToken: async (force = false) => {
-          tokenCalls.push(force);
-          return force ? "fresh-token" : "stale-token";
-        },
-      },
-      "@/lib/mypentest": { routes: { api: "/mypentest/api" } },
-    },
-    {
-      URL: { createObjectURL: () => "blob:test-url", revokeObjectURL: () => {} },
-      document: { createElement: () => anchor, body: { appendChild: () => {} } },
-      fetch: async (url, init) => {
-        fetchCalls.push({ url, auth: init.headers.Authorization });
-        if (init.headers.Authorization === "Bearer stale-token") {
-          return { ok: false, status: 401, json: async () => ({ error: "Expired token" }) };
-        }
-        return {
-          ok: true,
-          status: 200,
-          blob: async () => new Blob(["# Report"], { type: "text/markdown" }),
-        };
-      },
-    },
-  );
-  const { api } = load("lib/mypentest/api.ts");
-  await api.download("scan_a1b2c3d4e5f6", "md");
-  assert.deepEqual(tokenCalls, [false, true], "api.download retries with forced token refresh after 401");
-  assert.equal(fetchCalls.length, 2);
-  assert.equal(downloads[0].download, "scan_a1b2c3d4e5f6.md");
-}
-
-function makeAssessmentHarness({ initialScanId = "scan_a1b2c3d4e5f6", scanResponder, historyResponder } = {}) {
-  let onLiveError = null;
-  const intervals = [];
-  let fakeNow = 1_000_000;
-  class FakeDate extends Date {
-    static now() {
-      return fakeNow;
-    }
-  }
-  let liveCb = null;
-  let unsubscribed = 0;
-  const interruptedCalls = [];
-  const scanCalls = [];
-  const historyCalls = [];
-
-  class ApiError extends Error {
-    constructor(message, status, kind = "http") {
-      super(message);
-      this.status = status;
-      this.kind = kind;
-    }
-  }
-
-  const modules = {
-    react,
-    "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
-    "next/navigation": { useSearchParams: () => new URLSearchParams({ id: initialScanId }) },
-    "next/link": { default: marker("Link") },
-    "lucide-react": { ArrowLeft: marker("ArrowLeft"), Loader2: marker("Loader2") },
-    "@/lib/mypentest": { routes: { app: "/mypentest/app" } },
-    "@/components/mypentest/app/ui": { Notice: marker("Notice") },
-    "@/components/mypentest/app/progress": { AssessmentProgress: marker("AssessmentProgress") },
-    "@/components/mypentest/app/result-view": { ResultView: marker("ResultView") },
-    "@/lib/mypentest/api": {
-      ApiError,
-      api: {
-        billing: async () => ({ current: { exports: ["json", "md", "html", "sarif", "pdf"] } }),
-        scan: async (id) => {
-          scanCalls.push(id);
-          return scanResponder(id, scanCalls.length, ApiError);
-        },
-        stopScan: async () => {},
-      },
-    },
-    "@/lib/mypentest/history": {
-      INTERRUPTED: "This assessment stopped before finishing because the testing engine restarted. Your quota for it wasn't used.",
-      liveToJob: (id, rec) => ({
-        id,
-        asset: rec.asset ?? "example.com",
-        targets: [],
-        target_count: rec.target_count ?? 1,
-        state: rec.state,
-        phase: rec.phase ?? rec.state,
-        progress: rec.progress ?? "",
-        checks_done: rec.checks_done ?? 0,
-        checks_total: rec.checks_total ?? 10,
-        error: rec.error ?? null,
-        saved: Boolean(rec.saved),
-        history: false,
-        email_status: rec.email_status,
-        email_error: rec.email_error ?? null,
-        email_to: rec.email_to ?? null,
-      }),
-      watchLive: async (_id, cb, onErr) => {
-        liveCb = cb;
-        onLiveError = onErr;
-        return () => {
-          unsubscribed += 1;
-        };
-      },
-      markInterrupted: async (id, reason) => {
-        interruptedCalls.push({ id, reason });
-      },
-      loadFromHistory: async (id) => {
-        historyCalls.push(id);
-        return historyResponder ? historyResponder(id) : null;
-      },
-    },
-  };
-
-  const load = createLoader(modules, {
-    Date: FakeDate,
-    setInterval: (fn, ms) => {
-      intervals.push({ fn, ms });
-      return intervals.length;
-    },
-    clearInterval: () => {},
-  });
-  const { Assessment } = load("components/mypentest/app/assessment.tsx");
-  const view = mount(Assessment);
+/** Time that only passes when a check says so. */
+function clock() {
+  let next = 1;
+  const waiting = new Map();
   return {
-    view,
-    pushLive: async (rec) => {
-      await flush();
-      liveCb(rec);
-      await flush();
-      view.render();
+    setTimeout: (run, ms) => { waiting.set(next, { run, ms }); return next++; },
+    clearTimeout: (id) => { waiting.delete(id); },
+    get waits() { return [...waiting.values()].map((item) => item.ms); },
+    async pass() {
+      const due = [...waiting.values()];
+      waiting.clear();
+      for (const { run } of due) run();
+      await settle();
     },
-    advanceSilence: async (ms) => {
-      fakeNow += ms;
-      for (const entry of intervals) entry.fn();
-      await flush();
-      view.render();
-    },
-    triggerLiveError: async () => {
-      onLiveError?.();
-      await flush();
-      view.render();
-    },
-    get unsubscribed() {
-      return unsubscribed;
-    },
-    interruptedCalls,
-    scanCalls,
-    historyCalls,
   };
 }
 
-async function testAssessmentLifecycle() {
-  const exampleReport = JSON.parse(
-    fs.readFileSync(path.join(root, "lib/mypentest/example-report.json"), "utf8"),
-  );
+const icons = new Proxy({}, { get: (_, name) => part(String(name)), has: () => true });
+/** What every component gets instead of the real packages. */
+const shared = {
+  react, "react/jsx-runtime": runtime, "lucide-react": icons, "next/link": { __esModule: true, default: part("Link") },
+  "@/lib/utils": { cn: (...names) => names.flat().filter(Boolean).join(" ") },
+};
+const checks = [];
+const check = (name, run) => checks.push([name, run]);
 
-  // Scenario 1: Completed scan whose 24h engine memory expired (404) MUST NOT markInterrupted!
-  const expired = makeAssessmentHarness({
-    scanResponder: async (_id, _n, ApiError) => {
-      throw new ApiError("Not found", 404);
+/* ── The scan page ── */
+
+const SCAN = "scan_a1b2c3d4e5f6";
+const job = (state, more = {}) => ({ id: SCAN, asset: "shop.example", targets: [], state, phase: state, progress: "", checks_done: 1, checks_total: 10, error: null, ...more });
+const REPORT = { scan_id: SCAN, asset: "shop.example", clusters: [], findings: [] };
+
+/** Opens the page. The engine gives each answer once, and repeats the last one. */
+async function open(answers, { id = SCAN, saved = [] } = {}) {
+  const time = clock();
+  const asked = [];
+  const queue = [...answers];
+  const load = loadTs({
+    ...shared,
+    "next/navigation": { useSearchParams: () => new URLSearchParams(id ? { id } : {}) },
+    "@/lib/firebase-auth": { idToken: async () => "test-token" },
+    "@/components/mypentest/app/ui": { ...parts("Notice"), buttonClass: {} },
+    "@/components/mypentest/result/history": { useHistory: () => ({ entries: saved }) },
+    "@/components/mypentest/app/progress": parts("AssessmentProgress"),
+    "@/components/mypentest/app/result-view": parts("ResultView"),
+  }, {
+    setTimeout: time.setTimeout, clearTimeout: time.clearTimeout,
+    fetch: async (url) => {
+      asked.push(url);
+      const answer = queue.length > 1 ? queue.shift() : queue[0];
+      if (answer instanceof Error) throw answer;
+      const [status, body] = Array.isArray(answer) ? answer : [200, answer];
+      return { ok: status < 400, status, json: async () => body };
     },
   });
-  try {
-    await expired.pushLive({ state: "done", asset: "done.example", saved: false, history: false, updatedAt: 100 });
-    assert.equal(expired.interruptedCalls.length, 0, "Completed expired scan must never call markInterrupted");
-    const expiredText = copy(expired.view.tree);
-    assert.ok(!expiredText.includes("This assessment was interrupted"), "Must not show interrupted banner on finished scan");
-    const notice = nodes(expired.view.tree).find((n) => n.type.displayName === "Notice");
-    assert.ok(notice, "Must show explanatory expired error Notice");
-    assert.ok(copy(notice).includes("Firebase"), "Explains expiry and non-storage");
-  } finally {
-    expired.view.dispose();
-  }
-
-  // Scenario 2: Active running scan interrupted (silence watchdog -> 404) MUST call markInterrupted.
-  const interrupted = makeAssessmentHarness({
-    scanResponder: async (_id, _n, ApiError) => {
-      throw new ApiError("Not found", 404);
-    },
-  });
-  try {
-    await interrupted.pushLive({ state: "running", asset: "run.example", phase: "testing", updatedAt: 100 });
-    await interrupted.advanceSilence(95_000);
-    assert.equal(interrupted.interruptedCalls.length, 1, "Mid-scan 404 must still markInterrupted");
-    assert.ok(copy(interrupted.view.tree).includes("This assessment was interrupted"));
-  } finally {
-    interrupted.view.dispose();
-  }
-
-  // Scenario 3: Live `done` with pending email stays subscribed and updates email status after report loads.
-  const emailFlow = makeAssessmentHarness({
-    scanResponder: async (id) => ({
-      id,
-      asset: "mail.example",
-      targets: ["https://mail.example/"],
-      state: "done",
-      phase: "finished",
-      progress: "Finished",
-      checks_done: 10,
-      checks_total: 10,
-      saved: false,
-      history: false,
-      email_status: "pending",
-      email_to: "owner@mail.example",
-      report: exampleReport,
-    }),
-  });
-  try {
-    await emailFlow.pushLive({
-      state: "done",
-      asset: "mail.example",
-      saved: false,
-      history: false,
-      email_status: "pending",
-      email_to: "owner@mail.example",
-      updatedAt: 100,
-    });
-    assert.equal(emailFlow.unsubscribed, 0, "Must keep watchLive open while email_status is pending");
-    assert.ok(nodes(emailFlow.view.tree).some((n) => n.type.displayName === "ResultView"), "Report rendered immediately");
-    assert.ok(copy(emailFlow.view.tree).includes("Emailing the report to your address"));
-
-    await emailFlow.pushLive({
-      state: "done",
-      asset: "mail.example",
-      saved: false,
-      history: false,
-      email_status: "sent",
-      email_to: "owner@mail.example",
-      updatedAt: 200,
-    });
-    assert.equal(emailFlow.unsubscribed, 1, "Stops watching once terminal email_status arrives");
-    assert.ok(copy(emailFlow.view.tree).includes("The report was emailed"));
-  } finally {
-    emailFlow.view.dispose();
-  }
-
-  // Scenario 4: Race where live says `done` slightly before api.scan returns `done` with report.
-  let raceAttempt = 0;
-  const race = makeAssessmentHarness({
-    scanResponder: async (id) => {
-      raceAttempt += 1;
-      if (raceAttempt === 1) {
-        return {
-          id,
-          asset: "race.example",
-          targets: [],
-          state: "running",
-          phase: "reporting",
-          progress: "Building the report",
-          checks_done: 10,
-          checks_total: 10,
-        };
-      }
-      return {
-        id,
-        asset: "race.example",
-        targets: ["https://race.example/"],
-        state: "done",
-        phase: "finished",
-        progress: "Finished",
-        checks_done: 10,
-        checks_total: 10,
-        saved: false,
-        report: exampleReport,
-      };
-    },
-  });
-  try {
-    await race.pushLive({ state: "done", asset: "race.example", saved: false, history: false, updatedAt: 100 });
-    assert.equal(race.scanCalls.length, 1);
-    assert.equal(
-      nodes(race.view.tree).find((n) => n.type.displayName === "AssessmentProgress"),
-      undefined,
-      "Must not flash back to running progress during brief store update race",
-    );
-    await new Promise((r) => setTimeout(r, 500));
-    race.view.render();
-    assert.ok(race.scanCalls.length >= 2, "Retries api.scan briefly until report lands");
-    assert.ok(nodes(race.view.tree).some((n) => n.type.displayName === "ResultView"));
-  } finally {
-    race.view.dispose();
-  }
-
-  // Scenario 5: Missing/expired scan with no live record and no ?source=history must NOT auto-read Firebase reports!
-  const missing = makeAssessmentHarness({
-    scanResponder: async (_id, _n, ApiError) => {
-      throw new ApiError("Not found", 404);
-    },
-  });
-  try {
-    await missing.triggerLiveError();
-    assert.equal(missing.historyCalls.length, 0, "Must never hit Firebase history on non-history 404");
-    const notice = nodes(missing.view.tree).find((n) => n.type.displayName === "Notice");
-    assert.ok(notice, "Must render clear expiry/not-found Notice");
-    assert.ok(copy(notice).includes("24-hour"), "Explains 24h engine window and non-storage");
-  } finally {
-    missing.view.dispose();
-  }
+  const view = await mount(load("components/mypentest/app/assessment.tsx").Assessment).settled();
+  return { view, time, asked, async later() { await time.pass(); return view.render(); } };
 }
 
-async function testResultViewAndDashboard() {
-  const exampleReport = JSON.parse(
-    fs.readFileSync(path.join(root, "lib/mypentest/example-report.json"), "utf8"),
-  );
-  const downloadedApi = [];
-  const savedBlobs = [];
-  let printed = 0;
+const GONE = [404, { error: "No such scan." }];
 
-  class ApiError extends Error {
-    constructor(message, status) {
-      super(message);
-      this.status = status;
-    }
-  }
-
-  const rvLoad = createLoader(
-    {
-      react,
-      "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
-      "next/link": { default: marker("Link") },
-      "lucide-react": { Download: marker("Download"), Printer: marker("Printer"), RotateCcw: marker("RotateCcw") },
-      "@/lib/mypentest/api": {
-        ApiError,
-        api: {
-          download: async (id, fmt) => {
-            downloadedApi.push({ id, fmt });
-            if (fmt === "md") throw new ApiError("Expired", 404);
-          },
-        },
-        saveBlob: (blob, filename) => {
-          savedBlobs.push({ size: blob.size, type: blob.type, filename });
-        },
-      },
-      "@/lib/mypentest/history": { loadExport: async () => null },
-      "@/lib/mypentest": { newAssessmentUrl: (a) => `/new?t=${a}`, routes: { billing: "/billing" } },
-      "@/components/mypentest/report/report-view": {
-        FindingCard: marker("FindingCard"),
-        ReportView: (props) => jsx("ReportView", props),
-        referenceFor: (_r, c) => c.rule_id,
-      },
-      "@/components/mypentest/severity": { SEVERITY_LABEL: { critical: "Critical", high: "High", medium: "Medium", low: "Low", info: "Info" } },
-      "@/components/mypentest/app/ui": { Notice: marker("Notice"), buttonClass: { primary: "p", secondary: "s", small: "sm" }, inputClass: "in" },
-      "@/lib/utils": { cn: (...xs) => xs.filter(Boolean).join(" ") },
-    },
-    { window: { print: () => { printed += 1; }, addEventListener: () => {}, removeEventListener: () => {} } },
-  );
-  const { ResultView } = rvLoad("components/mypentest/app/result-view.tsx");
-  const rv = mount(ResultView, {
-    scanId: "scan_998877665544",
-    report: exampleReport,
-    stored: false,
-    exports: null,
-  });
-  const rvText = copy(rv.tree);
-  assert.ok(rvText.includes("Download your report"), "Post-scan download banner must show for non-stored results");
-  const rvReport = nodes(rv.tree).find((n) => n.type === "ReportView");
-  const actionButtons = nodes(rvReport.props.actions).filter((n) => n.type === "button");
-  await actionButtons.find((b) => copy(b).includes("JSON")).props.onClick();
-  await actionButtons.find((b) => copy(b).includes("Markdown")).props.onClick();
-  await actionButtons.find((b) => copy(b).includes("HTML")).props.onClick();
-  actionButtons.find((b) => copy(b).includes("Print")).props.onClick();
-  assert.deepEqual(
-    downloadedApi,
-    [
-      { id: "scan_998877665544", fmt: "md" },
-      { id: "scan_998877665544", fmt: "html" },
-    ],
-    "Even when exports === null (billing pending), non-JSON formats try api.download",
-  );
-  assert.equal(savedBlobs.filter((b) => b.filename.endsWith(".json")).length, 1);
-  assert.equal(savedBlobs.filter((b) => b.filename.endsWith(".md")).length, 1, "MD falls back cleanly to client generator on 404");
-  assert.equal(printed, 1);
-
-  // Dashboard: zero listHistory calls on mount; manual button triggers listHistory.
-  let listCalls = 0;
-  const deleted = [];
-  const dashLoad = createLoader(
-    {
-      react,
-      "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
-      "next/link": { default: marker("Link") },
-      "lucide-react": { ArrowRight: marker("ArrowRight"), Globe: marker("Globe"), Plus: marker("Plus"), Trash2: marker("Trash2") },
-      "@/lib/mypentest/api": {
-        ApiError,
-        api: {
-          state: async () => ({
-            plan: { name: "free", title: "Free", severities: ["medium", "low"], history: false, exports: ["json", "md", "html", "sarif", "pdf"] },
-            usage: { scans_used: 0, scans_limit: 1, scans_remaining: 1 },
-            authorizations: [],
-            scans: [
-              { id: "scan_recent123456", asset: "app.example", targets: ["https://app.example/"], state: "done", phase: "finished", checks_done: 10, checks_total: 10, started_at: "2026-10-01T00:00:00Z", finished_at: "2026-10-01T00:05:00Z", counts: { critical: 0, high: 0, medium: 1, low: 0, info: 0 } },
-            ],
-          }),
-        },
-      },
-      "@/lib/mypentest/history": {
-        listHistory: async () => {
-          listCalls += 1;
-          return [{ id: "scan_legacy123456", asset: "old.example", finishedAt: "2026-09-01T00:00:00Z", counts: { critical: 1, high: 0, medium: 0, low: 0, info: 0 } }];
-        },
-        deleteFromHistory: async (id) => {
-          deleted.push(id);
-        },
-      },
-      "@/lib/mypentest": { newAssessmentUrl: (a) => `/new?t=${a}`, routes: { assessment: (id) => `/assessment?id=${id}`, newAssessment: "/new", billing: "/billing" } },
-      "@/components/mypentest/severity": { SeverityBar: marker("SeverityBar"), SeverityPill: marker("SeverityPill") },
-      "@/components/mypentest/app/ui": { Notice: marker("Notice"), Panel: marker("Panel"), Spinner: marker("Spinner"), buttonClass: { primary: "p", secondary: "s", small: "sm" }, formatDate: (v) => String(v ?? "-") },
-      "@/lib/plans": { reachLabel: () => "Medium & low", scansLabel: () => "1 scan", windowLabel: () => "1 scan" },
-    },
-    { window: { confirm: () => true } },
-  );
-  const { Dashboard } = dashLoad("components/mypentest/app/dashboard.tsx");
-  const dash = mount(Dashboard);
-  await flush();
-  dash.render();
-  assert.equal(listCalls, 0, "Dashboard mount must NEVER auto-fetch Firebase legacy history");
-  const dashText = copy(dash.tree);
-  assert.ok(dashText.includes("app.example"));
-  assert.ok(dashText.includes("Open & download"));
-  const checkBtn = nodes(dash.tree).find((n) => n.type === "button" && copy(n).includes("Check legacy saved history"));
-  assert.ok(checkBtn);
-  await checkBtn.props.onClick();
-  await flush();
-  dash.render();
-  assert.equal(listCalls, 1, "Manual button loads legacy history on demand");
-  assert.ok(copy(dash.tree).includes("old.example"));
-  const delBtn = nodes(dash.tree).find((n) => n.type === "button" && (n.props["aria-label"] ?? "").includes("Delete"));
-  await delBtn.props.onClick();
-  await flush();
-  assert.deepEqual(deleted, ["scan_legacy123456"]);
-}
-
-async function main() {
-  testClientExports();
-  await testApiDownload401Retry();
-  await testAssessmentLifecycle();
-  await testResultViewAndDashboard();
-  console.log("PASS: assessment lifecycle, 404 expiry vs interruption, live email updates, 401 download retry, client exports, ResultView, and Dashboard verified.");
-}
-
-main().catch((err) => {
-  console.error(err);
-  process.exitCode = 1;
+check("a scan is watched until its result is there, and then left alone", async () => {
+  const { view, time, asked, later } = await open([job("queued"), job("running", { checks_done: 4 }), job("done", { report: REPORT })]);
+  assert.equal(asked[0], `/mypentest/api/scans/${SCAN}`);
+  assert.equal(view.find("AssessmentProgress").props.job.state, "queued");
+  await later();
+  assert.equal(view.find("AssessmentProgress").props.job.checks_done, 4);
+  await later();
+  assert.equal(view.find("ResultView").props.report, REPORT);
+  assert.equal(view.find("AssessmentProgress"), undefined);
+  assert.deepEqual(time.waits, [], "a finished scan isn't asked for again");
+  assert.equal(asked.length, 3);
 });
+
+check("a result that is gone is not called a lost scan", async () => {
+  const { view, time } = await open([GONE]);
+  assert.match(view.words, /This result is no longer here/);
+  assert.match(view.words, /deletes every result 24 hours after the scan/);
+  assert.ok(!/lost|failed|secure/i.test(view.words));
+  assert.deepEqual(time.waits, []);
+});
+
+check("a scan that disappears while it runs says so, and says nothing about the site", async () => {
+  const { view, later } = await open([job("running"), GONE]);
+  await later();
+  assert.match(view.words, /This scan was lost.*restarted while your scan was running.*says nothing about your site/);
+  assert.equal(view.find("AssessmentProgress"), undefined, "no progress bar for a scan that is gone");
+  assert.ok(view.links().some(([label, href]) => label === "Scan shop.example again" && href.includes("shop.example")));
+});
+
+check("a copy that was kept on the device is offered when the scan is gone", async () => {
+  const { view } = await open([GONE], { saved: [{ id: SCAN, asset: "shop.example" }] });
+  const [, href] = view.links().find(([label]) => label === "Open the saved result");
+  assert.ok(href.includes(SCAN));
+  assert.ok(!(await open([GONE], { saved: [{ id: "scan_other", asset: "x" }] })).view.words.includes("You kept a copy"));
+});
+
+check("a failed scan shows its reason and number, and is not a clean result", async () => {
+  const { view, time } = await open([job("failed", { error: "The site stopped answering.", error_reference: "e-1234" })]);
+  assert.match(view.words, /The scan did not finish The site stopped answering\. There is no result, so this says nothing about your site\./);
+  assert.match(view.words, /e-1234/);
+  assert.equal(view.find("ResultView"), undefined);
+  assert.deepEqual(time.waits, []);
+  assert.match((await open([job("failed")])).view.words, /because of an error on our side/);
+});
+
+check("a scan that was stopped early has no report", async () => {
+  const { view, time } = await open([job("stopped")]);
+  assert.match(view.words, /Stopped before testing began.*there is no report/);
+  assert.deepEqual(time.waits, []);
+});
+
+check("a scan that says done without a result isn't shown as an empty result", async () => {
+  const { view } = await open([job("done")]);
+  assert.match(view.words, /This result is no longer here/);
+  assert.equal(view.find("ResultView"), undefined);
+});
+
+check("a broken connection keeps the last state and keeps trying", async () => {
+  const { view, time, later } = await open([job("running", { checks_done: 7 }), new TypeError("Failed to fetch"), [503, { error: "The engine is starting." }], job("done", { report: REPORT })]);
+  await later();
+  assert.match(view.words, /No connection to the scan server.*We keep trying/);
+  assert.equal(view.find("AssessmentProgress").props.job.checks_done, 7);
+  assert.deepEqual(time.waits, [3000], "slower while nothing answers");
+  await later();
+  assert.match(view.words, /The engine is starting/);
+  await later();
+  assert.ok(view.find("ResultView"));
+  assert.ok(!view.words.includes("No connection"));
+});
+
+check("a refusal is shown once and not repeated", async () => {
+  const { view, time, asked } = await open([[403, { error: "Verify your email address first." }]]);
+  assert.match(view.words, /Couldn't load this assessment Verify your email address first\./);
+  assert.ok(!view.words.includes("We keep trying"));
+  assert.deepEqual(time.waits, []);
+  assert.equal(asked.length, 1);
+});
+
+check("the result shows at once, and the page follows the report email", async () => {
+  const done = (email_status) => job("done", { report: REPORT, email_status });
+  const { view, time, later } = await open([done("pending"), done("sent")]);
+  assert.ok(view.find("ResultView"));
+  assert.match(view.words, /Emailing the report/);
+  await later();
+  assert.match(view.words, /The report was emailed to your account/);
+  assert.deepEqual(time.waits, []);
+
+  const refused = await open([done("not sent: the mail server refused it")]);
+  assert.match(refused.view.words, /The report email wasn't sent the mail server refused it/);
+
+  const slow = await open([done("pending")]);
+  for (let i = 0; i < 30 && slow.time.waits.length; i++) await slow.later();
+  assert.ok(slow.asked.length <= 10, "it doesn't ask for ever");
+});
+
+check("nothing is asked after the page is left, or without a scan", async () => {
+  const { view, time, asked } = await open([job("running")]);
+  view.leave();
+  await time.pass();
+  assert.equal(asked.length, 1);
+  const none = await open([GONE], { id: "" });
+  assert.match(none.view.words, /No assessment specified/);
+  assert.equal(none.asked.length, 0);
+});
+
+/* ── What the plan hides ── */
+
+function result(report, props = {}) {
+  const load = loadTs({
+    ...shared,
+    "@/components/mypentest/app/ui": { ...parts("Notice"), buttonClass: {} },
+    "@/components/mypentest/app/buy-scans": parts("BuyScans"),
+    "@/components/mypentest/app/use-earlier-scans": { useEarlierScans: () => ({ results: [], failed: 0 }) },
+    "@/components/mypentest/result/result": parts("Result"),
+  });
+  return mount(load("components/mypentest/app/result-view.tsx").ResultView, { report, scanId: SCAN, ...props });
+}
+
+const base = { scan_id: SCAN, asset: "shop.example", started_at: "2026-12-27T10:00:00Z", finished_at: "2026-12-27T10:04:00Z", clusters: [], findings: [], attack_chains: [], passes: [], unchecked: [], plugins_run: ["http.headers"], limitations: [], counts: { critical: 0, high: 0, medium: 0, low: 0, info: 0 } };
+
+check("hidden findings are counted, never described, and only offered when paying shows them", () => {
+  const view = result({ ...base, withheld_issues: { critical: 2, high: 1 } }, { unlockable: true });
+  assert.match(view.words, /3 hidden issues This scan found 2 critical and 1 high issues on your site/);
+  assert.ok(view.links().some(([label, href]) => /^Unlock this report · ₹199/.test(label) && href.includes(SCAN)));
+  assert.match(result({ ...base, withheld_issues: { critical: 1 } }, { unlockable: true, region: "intl" }).words, /Unlock this report · US\$1\.99/);
+  const later = result({ ...base, withheld_issues: { high: 1 } });
+  assert.match(later.words, /This scan found 1 high issue on your site/);
+  assert.ok(!later.words.includes("Unlock this report"), "nothing is sold that can't be delivered");
+  assert.ok(later.links().some(([label]) => label === "See plans"));
+});
+
+check("nothing is called hidden when nothing is", () => {
+  const view = result(base);
+  assert.ok(!/hidden|Unlock/.test(view.words));
+  assert.ok(view.find("BuyScans"));
+  assert.match(result(base, { unlocked: true }).words, /Unlocked: every finding is shown in full/);
+});
+
+/* ── The dashboard ── */
+
+async function dashboard(state, { sites = [], ready = true } = {}) {
+  class ApiError extends Error { constructor(message, status, kind) { super(message); Object.assign(this, { status, kind }); } }
+  const load = loadTs({
+    ...shared,
+    "@/lib/mypentest/api": { ApiError, api: { state: async () => { if (typeof state === "string") throw new ApiError(state, 503, "unavailable"); return state; } } },
+    "@/components/mypentest/app/ui": { ...parts("Notice", "Panel", "Spinner"), buttonClass: {}, formatDate: String },
+    "@/components/mypentest/app/auth": { useAuth: () => ({ status: "signed-in", user: { uid: "fixture" } }) },
+    "@/components/mypentest/app/site-overview": parts("SiteOverview", "SiteRow"),
+    "@/components/mypentest/app/use-sites": { useSites: () => ({ sites, reading: false, failed: 0 }) },
+    "@/components/mypentest/result/history": { useHistory: () => ({ ready, entries: [] }) },
+    "@/lib/mypentest/pending-domain": { clearPendingDomain() {}, readPendingDomain: () => null },
+  });
+  const view = await mount(load("components/mypentest/app/dashboard.tsx").Dashboard).settled();
+  return view.render();
+}
+
+check("the dashboard leads a new owner to a first scan, and shows no empty numbers", async () => {
+  const view = await dashboard({ account: { plan: null, usage: { scans_used: 0 } }, authorizations: [], scans: [] });
+  assert.match(view.words, /Run your first scan/);
+  assert.equal(view.find("SiteOverview"), undefined);
+});
+
+check("the dashboard shows what runs, and still opens kept results when the engine is down", async () => {
+  const busy = await dashboard({ account: { usage: { scans_used: 1 } }, authorizations: [], scans: [job("running", { progress: "Reading pages" })] });
+  assert.match(busy.words, /Running now shop\.example Reading pages/);
+  assert.ok(!busy.words.includes("Run your first scan"));
+  const down = await dashboard("The engine is not reachable.", { sites: [{ key: "shop.example", asset: "shop.example", latest: { id: SCAN }, results: [] }] });
+  assert.match(down.words, /The testing engine isn't reachable right now.*Results that you kept on this device still open below/);
+  assert.ok(down.find("SiteOverview"));
+  assert.ok(!down.words.includes("Run your first scan"), "an unreachable engine isn't an empty account");
+});
+
+/* ── The browser's side of the API ── */
+
+function client(answers, token = "stale") {
+  const calls = [];
+  const queue = [...answers];
+  const load = loadTs({ "@/lib/firebase-auth": { idToken: async (fresh) => token && (fresh ? "fresh" : token) } }, {
+    fetch: async (url, init) => {
+      calls.push([url, init.headers.Authorization, init.headers["X-Scanner-UI"], init.cache]);
+      const answer = queue.shift();
+      if (answer instanceof Error) throw answer;
+      return { ok: answer[0] < 400, status: answer[0], json: async () => { if (answer[1] === undefined) throw new SyntaxError("not JSON"); return answer[1]; } };
+    },
+  });
+  return { calls, ...load("lib/mypentest/api.ts") };
+}
+const refused = async (run) => { try { await run; } catch (error) { return error; } return assert.fail("it should have been refused"); };
+
+check("an expired sign-in is renewed once, and then said", async () => {
+  const good = client([[401, { error: "Expired" }], [200, { id: SCAN }]]);
+  assert.deepEqual(await good.api.scan(SCAN), { id: SCAN });
+  assert.deepEqual(good.calls, [
+    [`/mypentest/api/scans/${SCAN}`, "Bearer stale", "1", "no-store"],
+    [`/mypentest/api/scans/${SCAN}`, "Bearer fresh", "1", "no-store"],
+  ]);
+  const bad = client([[401, { error: "Expired" }], [401, { error: "Sign in again." }]]);
+  const error = await refused(bad.api.scan(SCAN));
+  assert.deepEqual([error.kind, error.status, error.message, bad.calls.length], ["auth", 401, "Sign in again.", 2]);
+  const out = client([], null);
+  assert.equal((await refused(out.api.scan(SCAN))).kind, "auth");
+  assert.equal(out.calls.length, 0, "nothing is sent without a sign-in");
+});
+
+check("each kind of failure can be told apart, also without an answer to read", async () => {
+  const kind = async (...answer) => { const error = await refused(client([answer.length === 1 ? answer[0] : answer]).api.scan(SCAN)); return [error.kind, error.message]; };
+  assert.deepEqual(await kind(new TypeError("Failed to fetch")), ["unavailable", "Couldn't reach MyPentest. Check your connection and try again."]);
+  assert.deepEqual(await kind(503, undefined), ["unavailable", "MyPentest answered 503."]);
+  assert.deepEqual(await kind(404, { error: "No such scan." }), ["request", "No such scan."]);
+  const full = client([[429, { error: "No scans left.", code: "scan_quota" }], [429, { error: "Too many requests." }]]);
+  assert.equal(full.scanQuota(await refused(full.api.scan(SCAN))).code, "scan_quota");
+  assert.equal(full.scanQuota(await refused(full.api.scan(SCAN))), null);
+});
+
+check("a scan number can't lead to another address", async () => {
+  const { api, calls } = client([[404, {}]]);
+  await refused(api.scan("../billing?x=1#"));
+  assert.equal(calls[0][0], "/mypentest/api/scans/..%2Fbilling%3Fx%3D1%23");
+});
+
+(async () => {
+  let failed = 0;
+  for (const [name, run] of checks) {
+    try { await run(); console.log(`ok    ${name}`); } catch (error) { failed += 1; console.log(`FAIL  ${name}\n      ${String(error.stack ?? error).split("\n").slice(0, 6).join("\n      ")}`); }
+  }
+  console.log(`\n${checks.length - failed} of ${checks.length} checks passed.`);
+  if (failed) process.exitCode = 1;
+})();

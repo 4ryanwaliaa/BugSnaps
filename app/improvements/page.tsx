@@ -94,7 +94,7 @@ const faqs = [
   {
     question: "Are scheduled retests and automatic assessment comparisons available?",
     answer:
-      "Scheduled retests and automatic diffing between assessments are on the MyPentest roadmap. Today, download your report after an assessment finishes, start another assessment yourself after fixing issues, and compare the findings and evidence. Plan limits and available scan credits apply.",
+      "Comparisons are. If you choose to keep your results on your device, each new scan of the same site shows what was fixed, what is still open and what is new, and says so when it can't tell. Scheduled retests are still on the MyPentest roadmap, so you start each assessment yourself. Plan limits and available scan credits apply.",
   },
   {
     question: "Will AI penetration testing fix my application automatically?",

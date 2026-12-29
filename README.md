@@ -81,10 +81,18 @@ npm run lint                # ESLint check
 npm run build               # Production build
 npm run check:guides        # Guide inventory check
 node scripts/check-assessments.cjs
+node scripts/check-assurance.cjs          # MyPentest: how findings are read, rated, explained and compared
+node scripts/check-assurance-reports.cjs  # MyPentest: the written report and every file made from it
+node scripts/assurance-benchmark.cjs      # MyPentest: accuracy on labelled, made-up cases
+node scripts/check-assessment-ui.cjs
+node scripts/check-firebase-storage.cjs
+node scripts/check-mypentest-pdf.cjs
 node scripts/check-payments.cjs
 node scripts/check-analytics.cjs
 node scripts/check-seo.cjs --base http://localhost:3000
 node scripts/e2e-seo/run-all.cjs --base http://localhost:3000
+node scripts/check-results-journey.cjs http://localhost:3000   # MyPentest results in a browser; needs playwright-core and Chrome
+node scripts/check-assurance-links.cjs    # Opens every reference link of the MyPentest explanations; needs the internet
 ```
 
 ## Where things live

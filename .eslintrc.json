@@ -41,14 +41,6 @@
       "rules": {
         "react/no-unescaped-entities": "off"
       }
-    },
-    {
-      "files": [
-        "lib/mypentest/report-presentation.ts"
-      ],
-      "rules": {
-        "prefer-const": "off"
-      }
     }
   ]
 }
