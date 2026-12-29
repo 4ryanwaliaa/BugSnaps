@@ -17,7 +17,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       <JsonLd data={serviceJsonLd({ name: page.name, description: page.metaDescription, path: page.path })} />
       <JsonLd data={faqJsonLd(page.faq)} />
 
-      <PageHeader crumbs={crumbs} eyebrow="Expert-led service" title={page.h1} lead={page.lead}>
+      <PageHeader crumbs={crumbs} title={page.h1} lead={page.lead}>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
             href="/contact"
@@ -36,7 +36,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       </PageHeader>
 
       <Section labelledBy="tests-title">
-        <SectionTitle id="tests-title" eyebrow="What we test" title="Scope, agreed in writing." />
+        <SectionTitle id="tests-title" title="Scope, agreed in writing." />
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
           Engagements are led by CEH-certified testers from BugSnaps (Gurugram, India) and delivered remotely for teams in India, the United States, and globally, aligned with OWASP Top 10, OWASP API Security Top 10, OWASP WSTG, and PTES methodology.
         </p>
@@ -50,10 +50,10 @@ export function ServicePageView({ page }: { page: ServicePage }) {
         </ul>
       </Section>
 
-      <Section labelledBy="approach-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="approach-title" className="border-t border-white/[0.05]">
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <SectionTitle id="approach-title" eyebrow="How we work" title="Methodical, and never destructive without agreement." />
+            <SectionTitle id="approach-title" title="Methodical, and never destructive without agreement." />
             <ol className="mt-8 space-y-4">
               {page.approach.map((step, index) => (
                 <li key={step} className="flex gap-4 text-[15px] leading-relaxed text-muted">
@@ -86,7 +86,7 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       </Section>
 
       <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Questions, answered straight." />
+        <SectionTitle id="faq-title" title="Questions, answered straight." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {page.faq.map((item) => (
             <details key={item.question} className="group px-6 py-5">
@@ -101,7 +101,6 @@ export function ServicePageView({ page }: { page: ServicePage }) {
       </Section>
 
       <RelatedResources
-        eyebrow="Free checks & assessment resources"
         title="Verify baseline security controls before scoping"
         includeMyPentestCta={false}
         items={[

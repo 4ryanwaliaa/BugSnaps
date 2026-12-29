@@ -114,12 +114,11 @@ export function BugSnapsSignIn({
   const switchTo = (next: Mode) => { setMode(next); setMessage(null); setPassword(""); };
   const disabled = busy !== null;
   const field =
-    "h-11 w-full rounded-xl border border-white/10 bg-background px-3.5 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-2 focus:border-accent/60 focus:ring-4 focus:ring-accent/10";
+    "h-11 w-full rounded-xl border-2 border-[#8d9abd] bg-background px-3.5 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-2 focus:border-accent focus:ring-4 focus:ring-accent/20";
 
   return (
-    <section className={cn("w-full max-w-md rounded-2xl border border-white/10 bg-surface p-6 sm:p-7", className)}>
-      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-2">BugSnaps account</p>
-      <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-foreground">
+    <section className={cn("signin-card tone-light w-full max-w-md rounded-3xl border-[3px] border-[#0b1020] p-6 sm:p-7", className)}>
+      <h2 className="text-2xl font-bold tracking-tight text-foreground">
         {mode === "reset" ? "Reset your password" : mode === "signup" ? title ?? "Create your BugSnaps account" : `Sign in to ${product}`}
       </h2>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
@@ -163,7 +162,7 @@ export function BugSnapsSignIn({
               <button type="button" onClick={() => setAttempt((n) => n + 1)} className="underline">retry</button>.
             </p>
           )}
-          <div className="my-1 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-2">
+          <div className="my-1 flex items-center gap-3 text-sm text-muted-2">
             <span className="h-px flex-1 bg-white/10" />or<span className="h-px flex-1 bg-white/10" />
           </div>
         </div>
@@ -187,7 +186,7 @@ export function BugSnapsSignIn({
         )}
         <button
           disabled={disabled}
-          className="mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary text-sm font-medium text-white transition-colors hover:bg-primary/90 disabled:opacity-60"
+          className="mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-white transition-colors hover:bg-primary/90 disabled:opacity-60"
         >
           {busy === "form" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
           {mode === "reset" ? "Send reset link" : mode === "signup" ? "Create account" : "Sign in with email"}
@@ -213,10 +212,10 @@ function ProviderButton({ children, onClick, disabled, busy, primary }: {
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        "inline-flex h-11 items-center justify-center gap-2.5 rounded-full border text-sm font-medium transition-colors disabled:opacity-60",
+        "inline-flex h-11 items-center justify-center gap-2.5 rounded-xl border text-sm font-medium transition-colors disabled:opacity-60",
         primary
-          ? "border-white/20 bg-white text-zinc-900 hover:bg-zinc-100"
-          : "border-white/10 bg-white/[0.04] text-foreground hover:border-white/20 hover:bg-white/[0.07]",
+          ? "border-2 border-[#0b1020] bg-[#ffd02e] font-bold text-[#0b1020] hover:bg-[#ffe07a]"
+          : "border-2 border-[#0b1020] bg-[#fff] text-[#0b1020] hover:bg-surface-2",
       )}
     >
       {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}

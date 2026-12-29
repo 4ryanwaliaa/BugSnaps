@@ -188,7 +188,6 @@ export default function FreeToolsHubPage() {
 
       <PageHeader
         crumbs={[{ name: "Products", path: "/products" }, { name: "Free tools", path: "/free-tools" }]}
-        eyebrow="Free security tools online"
         title="Free cybersecurity tools online"
         lead="Compare Wi-Fi devices, inspect suspicious links, and check website headers, certificates, email authentication and breach exposure without signing up."
       >
@@ -212,7 +211,6 @@ export default function FreeToolsHubPage() {
       <Section labelledBy="instant-tools-title">
         <SectionTitle
           id="instant-tools-title"
-          eyebrow="9 free tools · no card"
           title="Diagnostic and defensive tools you can run right now."
           lead="Each tool focuses on one practical security task using passive lookups or browser-local inspection, then shows you exactly what to fix."
         />
@@ -253,10 +251,9 @@ export default function FreeToolsHubPage() {
         </div>
       </Section>
 
-      <Section labelledBy="companion-tools-title" className="border-t border-white/[0.06] bg-surface/40">
+      <Section labelledBy="companion-tools-title" className="border-t border-white/[0.06]">
         <SectionTitle
           id="companion-tools-title"
-          eyebrow="Endpoint, OSINT & Checklists"
           title="Free local tooling, footprint checks, and checklists."
           lead="Beyond browser lookups, inspect Windows endpoint posture, investigate OSINT exposure leads, or audit pre-launch readiness."
         />
@@ -294,11 +291,11 @@ export default function FreeToolsHubPage() {
       <Section labelledBy="free-trials-title" className="border-t border-white/[0.06]">
         <SectionTitle
           id="free-trials-title"
-          eyebrow="Free trials"
           title="Need more than the free checks?"
-          lead="EndpointRadar and PhishLens each have a paid plan. You can try either one free for 3 days."
+          lead="MyPentest, EndpointRadar and PhishLens each have a paid plan. You can try any of them free for 3 days."
         />
         <div className="mt-8 grid gap-4">
+          <TrialPrompt product="mypentest" />
           <TrialPrompt product="endpointradar" />
           <TrialPrompt product="phishlens" />
         </div>
@@ -360,7 +357,7 @@ export default function FreeToolsHubPage() {
         </div>
       </Section>
 
-      <Section labelledBy="free-tools-faq" className="border-t border-white/[0.06] bg-surface/40">
+      <Section labelledBy="free-tools-faq" className="border-t border-white/[0.06]">
         <h2 id="free-tools-faq" className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Frequently asked questions
         </h2>

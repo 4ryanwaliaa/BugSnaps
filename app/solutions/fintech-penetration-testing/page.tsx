@@ -48,7 +48,6 @@ export default function FintechPenetrationTestingPage() {
           { name: "Solutions", path: "/solutions" },
           { name: "Fintech Penetration Testing", path: "/solutions/fintech-penetration-testing" },
         ]}
-        eyebrow="Fintech Security"
         title="Fintech Penetration Testing: Payment Gateway & Banking API Security"
         lead="Discuss an expert-led review of payment flows, banking APIs and financial ledgers. Agree on the transaction rules, sandbox scope and evidence needed for price, currency, webhook and concurrency tests."
       />
@@ -91,7 +90,7 @@ export default function FintechPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="comparison-link-title" className="border-t border-white/[0.05] bg-surface/30">
+      <Section labelledBy="comparison-link-title" className="border-t border-white/[0.05]">
         <h2 id="comparison-link-title" className="text-2xl font-semibold tracking-tight">
           Compare Coverage for Financial Workflows
         </h2>
@@ -122,7 +121,6 @@ export default function FintechPenetrationTestingPage() {
       <Section labelledBy="demo-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="demo-title"
-          eyebrow="MyPentest Walkthrough"
           title="See DNS-verified automated penetration testing in action."
           lead="Watch how MyPentest verifies domain ownership, executes 62 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
         />
@@ -131,10 +129,9 @@ export default function FintechPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="pricing-title" className="border-t border-white/[0.05] bg-surface/35">
+      <Section labelledBy="pricing-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="pricing-title"
-          eyebrow="MyPentest Plans"
           title="Start free, then try MyPentest Monthly free for 3 days."
           lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 3-day free trial, then 10 scans a month with every finding shown."
         />
@@ -163,7 +160,6 @@ export default function FintechPenetrationTestingPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Tools & next steps"
         title="Verify transport, email DNS, and automated baseline controls"
         includeMyPentestCta={false}
         items={[

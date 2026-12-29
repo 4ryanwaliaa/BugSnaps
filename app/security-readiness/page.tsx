@@ -119,7 +119,6 @@ export default function SecurityReadinessPage() {
           { name: "Resources", path: "/resources" },
           { name: "Security Readiness & Trust", path: "/security-readiness" },
         ]}
-        eyebrow="Security readiness and trust"
         title="Security Readiness: Evidence, Scope and Remediation"
         lead="Prepare for your next security review with a defined assessment, supporting evidence and a remediation plan. MyPentest helps surface issues in your authorized application; expert testing and reviewer requirements are scoped separately."
       >
@@ -158,7 +157,6 @@ export default function SecurityReadinessPage() {
       <Section labelledBy="trust-pillars-title">
         <SectionTitle
           id="trust-pillars-title"
-          eyebrow="Practical safeguards"
           title="Build a security review around scope and evidence."
           lead="Use observable findings to plan fixes and follow-up testing. Neither automated results nor a report can guarantee security or an audit outcome."
         />
@@ -176,10 +174,9 @@ export default function SecurityReadinessPage() {
         </div>
       </Section>
 
-      <Section labelledBy="levels-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="levels-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="levels-title"
-          eyebrow="Understanding findings"
           title="Read severity alongside confidence."
           lead="These are illustrative impact categories. Actual severity is assigned per finding; informational observations may also appear. The engine's defined checks and discovered surface determine coverage."
         />
@@ -211,7 +208,6 @@ export default function SecurityReadinessPage() {
           <div>
             <SectionTitle
               id="world-ready-attestation-title"
-              eyebrow="Enterprise Readiness"
               title="Prepare for customer and audit security reviews."
               lead="Ask what evidence the reviewer requires, then agree on the assessment scope, testing method and deliverables."
             />
@@ -265,7 +261,7 @@ export default function SecurityReadinessPage() {
       </Section>
 
       <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Frequently asked questions about security readiness." />
+        <SectionTitle id="faq-title" title="Frequently asked questions about security readiness." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">
@@ -280,7 +276,6 @@ export default function SecurityReadinessPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Practical checks & trust links"
         title="Inspect sample reports, checklists, and BugSnaps governance"
         includeMyPentestCta={false}
         items={[

@@ -29,7 +29,6 @@ export default function SecurityGuidesIndex() {
       <JsonLd data={collectionSchema} />
       <PageHeader
         crumbs={[{ name: "Security guides", path: "/guides" }]}
-        eyebrow="Security guides"
         title="Security testing guides and practical checklists."
         lead="Practical guides to application and endpoint security checks, what a result establishes, and which limits belong in the report. Choose a topic that matches the decision you need to make."
       >
@@ -41,7 +40,7 @@ export default function SecurityGuidesIndex() {
           ))}
         </nav>
       </PageHeader>
-      <Section labelledBy="guide-start-title" className="!pb-0">
+      <Section labelledBy="guide-start-title">
         <div className="max-w-3xl">
           <h2 id="guide-start-title" className="text-2xl font-semibold tracking-tight">Choose the assessment you need.</h2>
           <p className="mt-4 leading-relaxed text-muted">

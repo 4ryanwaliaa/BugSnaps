@@ -1,4 +1,3 @@
-import { SketchUnderline } from "@/components/ui/sketch-underline";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
 import type { ReactNode } from "react";
@@ -20,12 +19,10 @@ export function Section({
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   align = "center",
 }: {
-  eyebrow: string;
   title: string;
   description?: string;
   align?: "center" | "left";
@@ -33,13 +30,9 @@ export function SectionHeading({
   const centered = align === "center";
   return (
     <Reveal className={cn("max-w-2xl", centered && "mx-auto text-center")}>
-      <p className="font-mono text-[13px] font-medium uppercase tracking-[0.2em] text-coral">
-        {eyebrow}
-      </p>
-      <h2 className="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-[2.75rem] sm:leading-[1.1]">
+      <h2 className="text-4xl font-semibold tracking-tight text-balance sm:text-[2.75rem] sm:leading-[1.1]">
         {title}
       </h2>
-      <SketchUnderline className={cn("mt-2 h-7 w-40", centered && "mx-auto")} />
       {description && (
         <p className="mt-5 text-lg leading-relaxed text-muted text-pretty">{description}</p>
       )}

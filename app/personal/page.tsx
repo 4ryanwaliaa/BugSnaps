@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Breadcrumbs, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { PersonalLanding } from "@/components/sections/personal";
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/site";
 
@@ -40,12 +40,9 @@ export default function PersonalPage() {
         })}
       />
       <JsonLd data={faqJsonLd(faqs)} />
-      <div className="mx-auto w-full max-w-6xl px-6 pt-28 lg:px-8">
-        <Breadcrumbs items={[{ name: "BugSnaps Personal", path: "/personal" }]} />
-      </div>
       <PersonalLanding />
       <Section labelledBy="personal-faq-title" className="border-t border-white/[0.05]">
-        <SectionTitle id="personal-faq-title" eyebrow="FAQ" title="Questions about BugSnaps Personal." />
+        <SectionTitle id="personal-faq-title" title="Questions about BugSnaps Personal." />
         <div className="mt-8 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">

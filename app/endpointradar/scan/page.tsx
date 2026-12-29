@@ -1,4 +1,4 @@
-import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { JsonLd, SiteShell, PageHeader, ToolStage } from "@/components/site/page-parts";
 import { PageSummary } from "@/components/site/page-summary";
 import { FREE_CHECKS_PER_MONTH } from "@/lib/endpointradar/pc-check-limits";
 import { formatToolPrice, TOOL_PRICING_PLANS } from "@/lib/plans";
@@ -46,7 +46,7 @@ const faqs = [
 export default async function PcCheckPage({ searchParams }: { searchParams: Promise<{ region?: string | string[] }> }) {
   const region = await visitorRegion((await searchParams).region);
   return (
-    <SiteShell className="er-page bg-[#060912]">
+    <SiteShell className="er-page">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -61,16 +61,17 @@ export default async function PcCheckPage({ searchParams }: { searchParams: Prom
         }}
       />
       <JsonLd data={faqJsonLd(faqs)} />
-      <div className="mx-auto w-[min(90%,860px)] pb-20 pt-28 sm:pt-32">
-        <a href="/endpointradar" className="suite-kicker">EndpointRadar · PC check</a>
-        <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-6xl">Is something hiding on my PC?</h1>
-        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-slate-300">
-          Run one line, paste the result, and see what&apos;s running, what starts with Windows and what&apos;s open to your network. No install. Works on Windows 10 and 11.
-        </p>
-        <div className="mt-8">
-          <PcCheck region={region} />
-        </div>
-        <PageSummary className="mt-16">
+      <PageHeader
+        tone="mint"
+        crumbs={[{ name: "EndpointRadar", path: "/endpointradar" }, { name: "PC check", path }]}
+        title="Is something hiding on my PC?"
+        lead="Run one line, paste the result, and see what's running, what starts with Windows and what's open to your network. No install. Works on Windows 10 and 11."
+      />
+      <ToolStage tone="mint">
+        <div className="tool-panel"><PcCheck region={region} /></div>
+      </ToolStage>
+      <div className="paper"><div className="mx-auto w-[min(90%,860px)] py-16 sm:py-24">
+        <PageSummary>
           Run one line on your Windows PC and paste the result here. The page lists hidden commands, programs that pretend to be part of Windows, open ports and unusual startup items, and says what to do about each. Nothing about your PC is uploaded. The first check needs no account, and a free account gives you {FREE_CHECKS_PER_MONTH} a month.
         </PageSummary>
         <section aria-labelledby="pc-check-faq" className="mt-12">
@@ -90,7 +91,7 @@ export default async function PcCheckPage({ searchParams }: { searchParams: Prom
             Someone told you to paste a command? <a href="/suspicious-command-checker" className="text-teal-200 hover:underline">Check the command first</a>. Want to check settings such as updates and drive encryption? Use the <a href="/endpointradar#check-my-pc" className="text-teal-200 hover:underline">downloadable settings check</a>. Only check PCs you own or look after.
           </p>
         </section>
-      </div>
+      </div></div>
     </SiteShell>
   );
 }

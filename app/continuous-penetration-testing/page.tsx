@@ -100,7 +100,6 @@ export default function ContinuousPenetrationTestingPage() {
           { name: "Services", path: "/services" },
           { name: "Continuous Pentesting", path: "/continuous-penetration-testing" },
         ]}
-        eyebrow="A recurring security practice"
         title="Continuous penetration testing starts with a repeatable release workflow."
         lead="Test after meaningful changes, review the evidence and verify the fixes. Use MyPentest for assessments your team starts and BugSnaps expert testing for separately scoped work that needs human review."
       >
@@ -130,7 +129,6 @@ export default function ContinuousPenetrationTestingPage() {
       <Section labelledBy="features-title">
         <SectionTitle
           id="features-title"
-          eyebrow="Available workflow"
           title="Security that keeps pace with your release cycle."
           lead="Make recurring assessments part of your engineering checklist. MyPentest automates discovery and testing after you start a run; your team schedules the work and decides what the findings require."
         />
@@ -148,10 +146,9 @@ export default function ContinuousPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="lifecycle-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="lifecycle-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="lifecycle-title"
-          eyebrow="Continuous Lifecycle"
           title="From a release change to a reviewed retest."
           lead="Use comparable scope and access for every run. Keeping that context makes the results more useful when a new route appears or a patch changes existing behavior."
         />
@@ -171,7 +168,6 @@ export default function ContinuousPenetrationTestingPage() {
           <div>
             <SectionTitle
               id="comparison-section-title"
-              eyebrow="Modern Approach"
               title="Combine recurring assessments with expert testing."
               lead="An automated assessment and an expert-led engagement answer different questions. Choose their cadence and scope around your application and obligations."
             />
@@ -216,8 +212,8 @@ export default function ContinuousPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="roadmap-title" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle id="roadmap-title" eyebrow="Product status" title="Scheduled retests are planned." lead="Assessments are manually initiated today. These MyPentest features are on the roadmap and are not currently available." />
+      <Section labelledBy="roadmap-title" className="border-t border-white/[0.05]">
+        <SectionTitle id="roadmap-title" title="Scheduled retests are planned." lead="Assessments are manually initiated today. These MyPentest features are on the roadmap and are not currently available." />
         <ul className="mt-8 grid gap-3 sm:grid-cols-2">
           {ROADMAP.map((item) => (
             <li key={item} className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.07] bg-surface p-5 text-sm text-muted">
@@ -229,7 +225,7 @@ export default function ContinuousPenetrationTestingPage() {
       </Section>
 
       <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Frequently asked questions about continuous penetration testing." />
+        <SectionTitle id="faq-title" title="Frequently asked questions about continuous penetration testing." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">

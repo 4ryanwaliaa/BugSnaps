@@ -288,7 +288,7 @@ export function ToolSubscriptionPanel({
   }
 
   return (
-    <section aria-label={`${names.plan} plan`} className={cn("rounded-2xl border border-accent/30 bg-gradient-to-br from-primary/[0.12] to-transparent p-5 sm:p-6", className)}>
+    <section aria-label={`${names.plan} plan`} className={cn("rounded-2xl border border-accent/30 bg-primary/[0.12] p-5 sm:p-6", className)}>
       <div className="flex flex-wrap items-start justify-between gap-5">
         <div className="max-w-xl">
           <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-accent">

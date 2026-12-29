@@ -108,7 +108,6 @@ export function HomeHowItRuns() {
     <Section labelledBy="how-title" className="relative">
       <SectionTitle
         id="how-title"
-        eyebrow="How a scan runs"
         title="From a domain to a fix list, in four phases."
         lead="Nothing is sent to your site until ownership is proved, and nothing on it is changed."
       />
@@ -128,7 +127,7 @@ export function HomeStats() {
     { value: EXPORT_FORMATS.length, label: "export formats, SARIF included" },
   ];
   return (
-    <section aria-label="MyPentest in numbers" className="border-y border-white/[0.05] bg-surface/40">
+    <section aria-label="MyPentest in numbers" className="border-y border-white/[0.05]">
       <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 lg:grid-cols-4 lg:px-8">
         {stats.map((stat, i) => (
           <div
@@ -154,7 +153,6 @@ export function HomeReport() {
         <Reveal className="min-w-0">
           <SectionTitle
             id="report-title"
-            eyebrow="The report"
             title="Findings you can hand straight to engineering."
             lead="Grouped findings with severity, CVSS 3.1, how certain each one is, the evidence, and the exact fix - plus attack paths and a remediation plan ranked by fix window."
           />

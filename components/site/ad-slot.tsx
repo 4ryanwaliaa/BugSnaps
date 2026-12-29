@@ -24,6 +24,7 @@ function loadScript() {
   script.async = true;
   script.crossOrigin = "anonymous";
   script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+  script.onerror = () => { document.documentElement.dataset.adsBlocked = ""; };
   document.head.appendChild(script);
 }
 
@@ -66,7 +67,7 @@ export function AdSlot({ placement, className = "" }: { placement: AdSlotPlaceme
       try {
         ads.push({});
       } catch {
-        // An ad blocker or a failed request just leaves the reserved space empty.
+        // A blocked script collapses the space (see loadScript).
       }
     };
 

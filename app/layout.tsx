@@ -7,6 +7,7 @@ import { SpotlightTracker } from "@/components/site/spotlight-tracker";
 import { SITE_URL, organizationJsonLd } from "@/lib/site";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import "./globals.css";
+import "./theme.css";
 
 const inter = Inter({
   subsets: ["latin"],

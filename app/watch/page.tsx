@@ -75,7 +75,7 @@ export default function WatchPage() {
         </Section>
       ))}
 
-      <Section labelledBy="about-films-title" className="border-t border-white/[0.06] pb-0 sm:pb-0">
+      <Section labelledBy="about-films-title" className="border-t border-white/[0.06]">
         <h2 id="about-films-title" className="text-xl font-semibold tracking-tight">About these films</h2>
         <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-muted">
           The people, shops, links and results are made up. Scenes marked “Real screen” show the live product with sample data. The voices are computer made.

@@ -99,7 +99,6 @@ export function ExposureDashboard({ email, summary, breaches }: { email: string;
       initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
       className={`relative overflow-hidden rounded-3xl border ${style.border} bg-[#0a1015]`}
     >
-      <div aria-hidden="true" className={`pointer-events-none absolute -top-24 left-1/2 h-64 w-[80%] -translate-x-1/2 rounded-full bg-gradient-to-b ${style.glow} to-transparent blur-3xl`} />
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-50" />
 
       {/* Envelope strip: the address as the "recipient", with a postage-style stamp. */}
@@ -194,7 +193,7 @@ export function LeakTimeline({ breaches }: { breaches: Breach[] }) {
               <motion.div
                 initial={reduce ? false : { height: 0 }} animate={inView || reduce ? { height: `${height}%` } : { height: 0 }} transition={{ duration: 0.9, ease: EASE, delay: reduce ? 0 : i * 0.035 }}
                 style={reduce ? { height: `${height}%` } : undefined}
-                className={`w-full rounded-t-[3px] ${count === 0 ? "bg-white/[.06]" : hot ? "bg-gradient-to-t from-rose-500/70 to-rose-300 shadow-[0_0_18px_rgb(251_113_133/.45)]" : "bg-gradient-to-t from-cyan-500/40 to-cyan-300/90 group-hover:to-white"}`}
+                className={`w-full rounded-t-[3px] ${count === 0 ? "bg-white/[.06]" : hot ? "bg-rose-500/70 " : "bg-cyan-500/40 group-hover:to-white"}`}
               />
             </div>
           );
@@ -215,8 +214,8 @@ const TYPE_ICON: Record<string, ComponentType<{ className?: string }>> = {
 };
 
 const RISK_TILE = {
-  high: { tile: "border-rose-400/30 bg-gradient-to-br from-rose-500/[.14] to-rose-500/[.02]", icon: "border-rose-400/30 bg-rose-400/15 text-rose-200", tag: "text-rose-300", word: "Act now" },
-  medium: { tile: "border-amber-400/25 bg-gradient-to-br from-amber-400/[.10] to-transparent", icon: "border-amber-400/25 bg-amber-400/10 text-amber-200", tag: "text-amber-300", word: "Be careful" },
+  high: { tile: "border-rose-400/30 bg-rose-500/[.14]", icon: "border-rose-400/30 bg-rose-400/15 text-rose-200", tag: "text-rose-300", word: "Act now" },
+  medium: { tile: "border-amber-400/25 bg-amber-400/[.10]", icon: "border-amber-400/25 bg-amber-400/10 text-amber-200", tag: "text-amber-300", word: "Be careful" },
   low: { tile: "border-white/[.08] bg-white/[.025]", icon: "border-white/10 bg-white/[.05] text-zinc-300", tag: "text-zinc-500", word: "Low risk" },
 } as const;
 
@@ -307,7 +306,7 @@ export function BreachInbox({ breaches }: { breaches: Breach[] }) {
               initial={reduce || i >= PAGE ? false : { opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35, ease: EASE, delay: i < PAGE ? i * 0.04 : 0 }}
               className="group flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/[.03] sm:gap-4 sm:px-6"
             >
-              <span className={`h-2 w-2 shrink-0 rounded-full ${fresh ? "bg-cyan-300 shadow-[0_0_8px_rgb(103_232_249)]" : "bg-transparent"}`} aria-hidden="true" />
+              <span className={`h-2 w-2 shrink-0 rounded-full ${fresh ? "bg-cyan-300 " : "bg-transparent"}`} aria-hidden="true" />
               <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${avatarTone(b.name)} text-sm font-bold text-white shadow-lg`}>{b.title.replace(/^[^a-z0-9]+/i, "").slice(0, 1).toUpperCase() || "?"}</span>
               <div className="min-w-0 flex-1">
                 <p className="flex min-w-0 items-baseline gap-2">

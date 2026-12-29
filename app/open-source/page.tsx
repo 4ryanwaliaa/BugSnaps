@@ -83,7 +83,6 @@ export default function OpenSourcePage() {
 
       <PageHeader
         crumbs={[{ name: "Open source", path: "/open-source" }]}
-        eyebrow="Open source · Apache-2.0"
         title="Open-source security and EDR tooling built for inspection."
         lead="BugSnaps maintains local Apache-2.0 security tooling alongside our platform: EndpointRadar EDR for cross-platform endpoint telemetry and posture checks, plus community editions for PhishLens, MyRecon, and MyPentest."
       >
@@ -100,7 +99,6 @@ export default function OpenSourcePage() {
       <Section labelledBy="edr-title" id="edr-package">
         <SectionTitle
           id="edr-title"
-          eyebrow="EndpointRadar EDR"
           title="Zero-dependency Python EDR telemetry and host posture."
           lead="Built to run directly from the local repository on Python 3.9+ and 3.13+ without mandatory third-party packages. Every probe reports exact visibility limits rather than guessing."
         />
@@ -150,10 +148,9 @@ python -m unittest discover -s open-source/endpointradar-edr/tests -v`}
         </div>
       </Section>
 
-      <Section labelledBy="projects-title" id="projects" className="border-y border-white/[0.05] bg-surface/40">
+      <Section labelledBy="projects-title" id="projects" className="border-y border-white/[0.05]">
         <SectionTitle
           id="projects-title"
-          eyebrow="All open-source packages"
           title="Four local Apache-2.0 packages across the BugSnaps stack."
           lead="Each package ships with offline unit tests, explicit scope limits, and zero external registry dependencies."
         />
@@ -212,7 +209,6 @@ python -m unittest discover -s open-source/endpointradar-edr/tests -v`}
       <Section labelledBy="licensing-title" id="licensing">
         <SectionTitle
           id="licensing-title"
-          eyebrow="Licensing & local governance"
           title="Clear Apache-2.0 terms and local-only boundaries."
           lead="Source files carry explicit licensing, copyright attribution, and transparent technical limits."
         />
@@ -249,8 +245,8 @@ python -m unittest discover -s open-source/endpointradar-edr/tests -v`}
         </div>
       </Section>
 
-      <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Open-source and EDR questions answered." />
+      <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05]">
+        <SectionTitle id="faq-title" title="Open-source and EDR questions answered." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-surface">
           {OPEN_SOURCE_FAQS.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">

@@ -123,7 +123,7 @@ export function ToolFilms({
   const titleId = `${group}-films-title`;
   return (
     <Section labelledBy={titleId} className={className}>
-      <SectionTitle id={titleId} eyebrow="Short films" title={title} lead={lead} className="mb-10" />
+      <SectionTitle id={titleId} title={title} lead={lead} className="mb-10" />
       <FilmGrid group={group} placement={placement} />
       <GoodToKnow group={group} className="mt-8 max-w-3xl border-t border-white/[0.08] pt-6" />
       <Link href={FILMS_PATH} className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-accent hover:underline">

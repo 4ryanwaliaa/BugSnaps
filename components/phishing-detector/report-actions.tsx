@@ -16,7 +16,7 @@ export function ReportActions({ result, evidence, reviewedAt }: { result: LocalR
     const report = createReport(result, evidence, reviewedAt);
     downloadFile(format === "json" ? JSON.stringify(report, null, 2) : reportMarkdown(report), `phishlens-investigation.${format}`, format === "json" ? "application/json" : "text/markdown;charset=utf-8");
   }
-  return <section aria-labelledby="report-title" className="rounded-2xl border border-cyan-300/15 bg-gradient-to-br from-cyan-300/[.055] to-[#0c141b] p-5 sm:p-6">
+  return <section aria-labelledby="report-title" className="rounded-2xl border border-cyan-300/15 bg-cyan-300/[.055] p-5 sm:p-6">
     <div className="flex items-start gap-4"><span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-300/15 bg-cyan-300/[.07] text-cyan-300"><FileText aria-hidden="true" className="h-5 w-5" /></span>
       <div className="min-w-0 flex-1"><p className="font-mono text-[10px] uppercase tracking-[.16em] text-cyan-300">Investigation report</p><h3 id="report-title" className="mt-2 text-lg font-semibold text-zinc-100">Take the evidence with you</h3><p className="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">Export completed checks, source health, observation times and missing coverage.</p></div>
     </div>

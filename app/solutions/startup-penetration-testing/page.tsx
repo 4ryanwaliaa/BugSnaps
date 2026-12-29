@@ -48,7 +48,6 @@ export default function StartupPenetrationTestingPage() {
           { name: "Solutions", path: "/solutions" },
           { name: "Startup Penetration Testing", path: "/solutions/startup-penetration-testing" },
         ]}
-        eyebrow="Startup Security"
         title="Penetration testing for startups in India"
         lead="Start with a free automated web assessment or discuss a remote, expert-led penetration test for your startup. Choose the scope and report around your product and your customer’s requirements."
       />
@@ -105,7 +104,7 @@ export default function StartupPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="comparison-link-title" className="border-t border-white/[0.05] bg-surface/30">
+      <Section labelledBy="comparison-link-title" className="border-t border-white/[0.05]">
         <h2 id="comparison-link-title" className="text-2xl font-semibold tracking-tight">
           Choose Automated or Expert-Led Testing
         </h2>
@@ -124,7 +123,6 @@ export default function StartupPenetrationTestingPage() {
       <Section labelledBy="demo-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="demo-title"
-          eyebrow="MyPentest Walkthrough"
           title="See DNS-verified automated penetration testing in action."
           lead="Watch how MyPentest verifies domain ownership, executes 62 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
         />
@@ -133,10 +131,9 @@ export default function StartupPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="pricing-title" className="border-t border-white/[0.05] bg-surface/35">
+      <Section labelledBy="pricing-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="pricing-title"
-          eyebrow="MyPentest Plans"
           title="Start free, then try MyPentest Monthly free for 3 days."
           lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 3-day free trial, then 10 scans a month with every finding shown."
         />
@@ -165,7 +162,6 @@ export default function StartupPenetrationTestingPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Tools & next steps"
         title="Start with free checks before scoping a startup pentest"
         includeMyPentestCta={false}
         items={[

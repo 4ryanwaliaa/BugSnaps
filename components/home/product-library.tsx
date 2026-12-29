@@ -74,7 +74,7 @@ const filters = ["All products", "Web & API", "Devices", "Links & email", "Ident
 export function ProductLibrary() {
   const [filter, setFilter] = useState(filters[0]);
   return (
-    <section id="products" aria-labelledby="suite-heading" className="suite-library">
+    <section id="products" aria-labelledby="suite-heading" className="own-look suite-library">
       <div className="suite-width">
         <div className="suite-row">
           <h2 id="suite-heading">Our products</h2>

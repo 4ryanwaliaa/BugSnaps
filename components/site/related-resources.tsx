@@ -13,7 +13,6 @@ export interface RelatedResourceItem {
 
 export interface RelatedResourcesProps {
   title?: string;
-  eyebrow?: string;
   lead?: string;
   items: RelatedResourceItem[];
   id?: string;
@@ -310,7 +309,6 @@ export function EditorialAttribution({
 
 export function RelatedResources({
   title = "Related security tools and guides",
-  eyebrow,
   lead,
   items,
   id = "related-resources-title",
@@ -323,15 +321,11 @@ export function RelatedResources({
   const content = (
     <>
       <div className="max-w-2xl">
-        {eyebrow && (
-          <p className="font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-coral">{eyebrow}</p>
-        )}
         <h2
           id={id}
           className={cn(
             "font-semibold tracking-tight text-foreground",
             variant === "section" ? "text-2xl sm:text-3xl" : "text-xl",
-            eyebrow && "mt-2",
           )}
         >
           {title}

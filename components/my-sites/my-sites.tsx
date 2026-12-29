@@ -66,7 +66,7 @@ export function MySites() {
 
   return (
     <>
-      <header className="border-b border-white/[0.06]">
+      <header className="border-b-[3px] border-[#0b1020] bg-[#070b17]">
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between gap-4 px-5 sm:px-6">
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full page load, because this page has its own security policy */}
           <a href="/" aria-label="BugSnaps home"><Logo /></a>
@@ -80,7 +80,7 @@ export function MySites() {
           )}
         </div>
       </header>
-      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-5 py-8 sm:px-6 sm:py-14">
+      <main id="main" className={cn("flex-1", state === "ready" && !user && "tone-blue bg-[#2456f5]")}><div className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 sm:py-14">
         {state === "loading" && (
           <p role="status" className="flex items-center justify-center gap-2 py-24 text-sm text-muted">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Opening your websites…
@@ -93,7 +93,7 @@ export function MySites() {
         )}
         {state === "ready" && !user && <Welcome domain={domain} />}
         {state === "ready" && user && <Sites key={user.uid} suggested={domain} />}
-      </main>
+      </div></main>
     </>
   );
 }
@@ -102,8 +102,8 @@ function Welcome({ domain }: { domain: string | null }) {
   return (
     <div className="grid gap-7 lg:grid-cols-[1fr_420px] lg:items-center lg:gap-12">
       <div>
-        <h1 className="text-3xl font-semibold leading-tight tracking-tight text-balance sm:text-4xl">
-          {domain ? <>Keep your report for <span className="break-words text-sky-200">{domain}</span></> : "Keep your website reports"}
+        <h1 className="text-4xl font-bold leading-[1.06] tracking-[-0.045em] text-balance sm:text-5xl">
+          {domain ? <>Keep your report for <span className="break-words text-[#ffd02e]">{domain}</span></> : "Keep your website reports"}
         </h1>
         <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted sm:text-base">
           Sign in free and we&apos;ll save it. Check again after a fix to see what&apos;s better and what&apos;s new.
@@ -115,7 +115,7 @@ function Welcome({ domain }: { domain: string | null }) {
             { icon: ShieldCheck, text: "No need to prove you own the site. We read only what any visitor can see." },
           ].map(({ icon: Icon, text }) => (
             <li key={text} className="flex items-center gap-3 text-[15px] text-foreground">
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-accent/25 bg-accent/[0.08] text-accent"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl border-[3px] border-[#0b1020] bg-[#ffd02e] text-[#0b1020]"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
               {text}
             </li>
           ))}

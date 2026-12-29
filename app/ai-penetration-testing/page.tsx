@@ -66,8 +66,8 @@ export default function AiPenetrationTestingPage() {
       <JsonLd data={softwareJsonLd} />
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
+        tone="sun"
         crumbs={[{ name: "Products", path: "/products" }, { name: "AI Penetration Testing", path: "/ai-penetration-testing" }]}
-        eyebrow="Category & Evaluation Hub"
         title="AI penetration testing: how automated testing works & what to verify."
         lead="Evaluate automated penetration testing by its target verification, crawl depth, evidence quality, and limitations. MyPentest by BugSnaps runs 62 defined web checks with confidence labels and CVSS-scored remediation."
       >
@@ -80,7 +80,7 @@ export default function AiPenetrationTestingPage() {
       </PageHeader>
 
       <Section labelledBy="architecture-title">
-        <SectionTitle id="architecture-title" eyebrow="What MyPentest does" title="From a verified domain to actionable observations." lead="Judge automated penetration testing by what it checks, what it observes and how clearly it explains its limits." />
+        <SectionTitle id="architecture-title" title="From a verified domain to actionable observations." lead="Judge automated penetration testing by what it checks, what it observes and how clearly it explains its limits." />
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((p) => {
             const Icon = p.icon;
@@ -95,8 +95,8 @@ export default function AiPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="approaches-title" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle id="approaches-title" eyebrow="Choose the right approach" title="Different security workflows answer different questions." lead="Compare the scope and output you need before selecting an AI security tool, vulnerability scanner or manual pentest." />
+      <Section labelledBy="approaches-title" className="border-t border-white/[0.05]">
+        <SectionTitle id="approaches-title" title="Different security workflows answer different questions." lead="Compare the scope and output you need before selecting an AI security tool, vulnerability scanner or manual pentest." />
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {approaches.map((item) => (
             <div key={item.title} className="spot rounded-2xl border border-white/[0.07] bg-surface p-6">
@@ -111,7 +111,7 @@ export default function AiPenetrationTestingPage() {
       <Section labelledBy="comparison-title" className="border-t border-white/[0.05]">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <SectionTitle id="comparison-title" eyebrow="Review the evidence" title="A useful comparison starts with the same target and scope." lead="Detection accuracy, speed and coverage need reproducible measurements. We do not publish an accuracy percentage or superiority claim without a supporting run." />
+            <SectionTitle id="comparison-title" title="A useful comparison starts with the same target and scope." lead="Detection accuracy, speed and coverage need reproducible measurements. We do not publish an accuracy percentage or superiority claim without a supporting run." />
             <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
               <p>Our benchmark page explains how to record fixture versions, target routes, test accounts, findings, missed cases and inconclusive results. An example report demonstrates the report format; it is not a general accuracy benchmark.</p>
               <p>Try the free assessment to review the workflow on your own authorized application. Check the pricing page for current report visibility and scan limits.</p>
@@ -133,7 +133,7 @@ export default function AiPenetrationTestingPage() {
       </Section>
 
       <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Questions about AI penetration testing." />
+        <SectionTitle id="faq-title" title="Questions about AI penetration testing." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">
@@ -144,7 +144,6 @@ export default function AiPenetrationTestingPage() {
         </div>
       </Section>
       <RelatedResources
-        eyebrow="Explore the AI pentesting cluster"
         title="Continue evaluating automated pentesting workflows"
         lead="Review free tier limits, SPA and authenticated testing coverage, and side-by-side AI assistant comparisons."
         includeMyPentestCta={false}

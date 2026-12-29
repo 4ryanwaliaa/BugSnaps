@@ -48,7 +48,6 @@ export default function ApiPenetrationTestingPage() {
           { name: "Solutions", path: "/solutions" },
           { name: "API Penetration Testing", path: "/solutions/api-penetration-testing" },
         ]}
-        eyebrow="API Security"
         title="API Penetration Testing: REST, GraphQL & Microservices Security"
         lead="Assess how your REST and GraphQL APIs enforce authentication and access boundaries. Start with supported automated checks, or scope expert testing for complex roles and business logic."
       />
@@ -95,7 +94,7 @@ export default function ApiPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="comparison-link-title" className="border-t border-white/[0.05] bg-surface/30">
+      <Section labelledBy="comparison-link-title" className="border-t border-white/[0.05]">
         <h2 id="comparison-link-title" className="text-2xl font-semibold tracking-tight">
           Choose Automated or Expert API Testing
         </h2>
@@ -127,7 +126,6 @@ export default function ApiPenetrationTestingPage() {
       <Section labelledBy="demo-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="demo-title"
-          eyebrow="MyPentest Walkthrough"
           title="See DNS-verified automated penetration testing in action."
           lead="Watch how MyPentest verifies domain ownership, executes 62 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
         />
@@ -136,10 +134,9 @@ export default function ApiPenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="pricing-title" className="border-t border-white/[0.05] bg-surface/35">
+      <Section labelledBy="pricing-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="pricing-title"
-          eyebrow="MyPentest Plans"
           title="Start free, then try MyPentest Monthly free for 3 days."
           lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 3-day free trial, then 10 scans a month with every finding shown."
         />
@@ -168,7 +165,6 @@ export default function ApiPenetrationTestingPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Tools & next steps"
         title="Inspect API surfaces, headers, and sample pentest output"
         includeMyPentestCta={false}
         items={[

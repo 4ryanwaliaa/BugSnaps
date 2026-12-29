@@ -23,7 +23,7 @@ export default function UsVsCompetitorsPage() {
       path: "/us-vs-competitors",
       items: ordered.map((c) => ({ name: `MyPentest vs ${c.name}`, path: versusPath(c.slug) })),
     })} />
-    <PageHeader crumbs={[{ name: "Compare", path: "/compare" }, { name: "BugSnaps vs competitors", path: "/us-vs-competitors" }]} eyebrow="Sourced product comparisons" title="BugSnaps vs AI Tools, Strix and Web Scanners" lead="Compare BugSnaps MyPentest with AI assistants, automation platforms, autonomous pentesting agents and web security scanners. Start with your scope, then compare the evidence you can act on.">
+    <PageHeader crumbs={[{ name: "Compare", path: "/compare" }, { name: "BugSnaps vs competitors", path: "/us-vs-competitors" }]} title="BugSnaps vs AI Tools, Strix and Web Scanners" lead="Compare BugSnaps MyPentest with AI assistants, automation platforms, autonomous pentesting agents and web security scanners. Start with your scope, then compare the evidence you can act on.">
       <div className="flex flex-wrap gap-3">
         <Link href="/compare/mypentest-vs-ai-assistants" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-accent">Compare AI assistants</Link>
         <Link href="/why-bugsnaps" className="rounded-full border border-white/15 px-5 py-3 text-sm font-medium hover:border-accent/50">Why try BugSnaps?</Link>

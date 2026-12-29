@@ -3,14 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, ShieldAlert } from "lucide-react";
 import Link from "@/components/site/content-link";
 import { LocalProductVideo } from "@/components/site/local-product-video";
-import {
-  CtaBand,
-  JsonLd,
-  PageHeader,
-  Section,
-  SectionTitle,
-  SiteShell,
-} from "@/components/site/page-parts";
+import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { ProductPricingStrip } from "@/components/pricing";
 import {
   PROMO_HUB_PATH,
@@ -28,16 +21,16 @@ export function generateStaticParams() {
   return PROMO_PAGES.map((page) => ({ slug: page.slug }));
 }
 
+const PRODUCT_TONE = { mypentest: "sun", phishlens: "violet", endpointradar: "mint", myrecon: "coral" } as const;
+
 const PRODUCT_META: Record<
   PromoProductId,
   {
     name: string;
     href: string;
     ctaLabel: string;
-    videoEyebrow: string;
     videoTitle: string;
     videoLead: string;
-    pricingEyebrow: string;
     pricingTitle: string;
     pricingLead: string;
     ctaTitle: string;
@@ -50,11 +43,9 @@ const PRODUCT_META: Record<
     name: "MyPentest Automated Pentesting",
     href: "/mypentest",
     ctaLabel: "Open MyPentest workspace",
-    videoEyebrow: "MyPentest Walkthrough",
     videoTitle: "See DNS-verified automated web & API pentesting in action.",
     videoLead:
       "Watch how MyPentest verifies domain ownership, executes 62 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence.",
-    pricingEyebrow: "MyPentest Plans",
     pricingTitle: "Start free, then try MyPentest Monthly free for 3 days.",
     pricingLead:
       "A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 3-day free trial, then 10 scans a month with every finding shown.",
@@ -68,11 +59,9 @@ const PRODUCT_META: Record<
     name: "PhishLens Phishing Link Checker",
     href: "/phishing-detector",
     ctaLabel: "Open PhishLens link checker",
-    videoEyebrow: "PhishLens Walkthrough",
     videoTitle: "See local phishing link inspection and team batch triage.",
     videoLead:
       "Watch how PhishLens unpacks Punycode, @ traps, nested redirects, 100-URL team batches, and redacted exports without visiting untrusted URLs.",
-    pricingEyebrow: "PhishLens Plans",
     pricingTitle: "Free browser link inspection, plus a shared team inbox.",
     pricingLead:
       "Inspect links free in your browser, or start a 3-day free trial of PhishLens Team for a shared review inbox.",
@@ -86,11 +75,9 @@ const PRODUCT_META: Record<
     name: "EndpointRadar (EDR)",
     href: "/endpointradar",
     ctaLabel: "Explore EndpointRadar (EDR)",
-    videoEyebrow: "EndpointRadar (EDR) Walkthrough",
     videoTitle: "Inspect MITRE ATT&CK LOLBins, sockets, persistence, FIM, and Windows posture.",
     videoLead:
       "See the Apache-2.0 Python CLI collect point-in-time EDR telemetry locally or over WinRM and compare up to 100 host scans tab-locally.",
-    pricingEyebrow: "EndpointRadar (EDR) Plans",
     pricingTitle: "Apache-2.0 CLI & local workspace free, or go managed.",
     pricingLead:
       "Audit endpoint JSON snapshots free in your browser, or start a 3-day free trial of EndpointRadar Managed (beta), a shared workspace for your devices' scans.",
@@ -104,11 +91,9 @@ const PRODUCT_META: Record<
     name: "MyOSINT OSINT & Footprint Platform",
     href: "/myrecon",
     ctaLabel: "Explore MyOSINT OSINT",
-    videoEyebrow: "MyOSINT Walkthrough",
     videoTitle: "Inspect WHOIS timelines, DNS posture, IP context, and username leads.",
     videoLead:
       "See MyOSINT across web (myosintapp.com), Android 11+, and the scope-guarded Apache-2.0 Community CLI with clear attribution boundaries.",
-    pricingEyebrow: "MyOSINT Plans",
     pricingTitle: "Free web & Android OSINT lookups. Paid plans on myosintapp.com.",
     pricingLead:
       "Start with MyOSINT free on web and Android. MyOSINT is a separate product with its own plans on myosintapp.com.",
@@ -175,7 +160,8 @@ export default async function PromoSolutionPage({
           { name: "Solutions", path: PROMO_HUB_PATH },
           { name: page.breadcrumbLabel, path: promoPath(page.slug) },
         ]}
-        eyebrow={page.eyebrow}
+        label={page.eyebrow}
+        tone={PRODUCT_TONE[page.productId]}
         title={page.h1}
         lead={page.lead}
       >
@@ -194,7 +180,6 @@ export default async function PromoSolutionPage({
         <div className="max-w-3xl">
           <SectionTitle
             id="overview-title"
-            eyebrow="Overview"
             title={page.overview.heading}
           />
           <div className="mt-6 space-y-4 text-[16px] leading-[1.75] text-muted">
@@ -206,11 +191,10 @@ export default async function PromoSolutionPage({
 
       <Section
         labelledBy="checks-title"
-        className="border-t border-white/[0.05] bg-surface/35"
+        className="border-t border-white/[0.05]"
       >
         <SectionTitle
           id="checks-title"
-          eyebrow="Technical Checks"
           title="What this workflow inspects and surfaces"
         />
         <div className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -238,7 +222,6 @@ export default async function PromoSolutionPage({
       <Section labelledBy="workflow-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="workflow-title"
-          eyebrow="Execution"
           title="Step-by-step operational workflow"
         />
         <ol className="mt-10 grid gap-6 lg:grid-cols-3">
@@ -263,11 +246,10 @@ export default async function PromoSolutionPage({
 
       <Section
         labelledBy="limits-title"
-        className="border-t border-white/[0.05] bg-surface/35"
+        className="border-t border-white/[0.05]"
       >
         <SectionTitle
           id="limits-title"
-          eyebrow="Remediation & Boundaries"
           title={page.remediationAndLimits.heading}
         />
         <div className="mt-8 grid gap-6 md:grid-cols-2">
@@ -295,7 +277,6 @@ export default async function PromoSolutionPage({
       <Section labelledBy="demo-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="demo-title"
-          eyebrow={meta.videoEyebrow}
           title={meta.videoTitle}
           lead={meta.videoLead}
         />
@@ -306,11 +287,10 @@ export default async function PromoSolutionPage({
 
       <Section
         labelledBy="pricing-title"
-        className="border-t border-white/[0.05] bg-surface/35"
+        className="border-t border-white/[0.05]"
       >
         <SectionTitle
           id="pricing-title"
-          eyebrow={meta.pricingEyebrow}
           title={meta.pricingTitle}
           lead={meta.pricingLead}
         />
@@ -327,7 +307,6 @@ export default async function PromoSolutionPage({
       <Section labelledBy="ecosystem-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="ecosystem-title"
-          eyebrow="Explore Further"
           title="Related workflows and BugSnaps resources"
         />
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -401,11 +380,10 @@ export default async function PromoSolutionPage({
       <Section
         id="faq"
         labelledBy="faq-title"
-        className="border-t border-white/[0.05] bg-surface/35"
+        className="border-t border-white/[0.05]"
       >
         <SectionTitle
           id="faq-title"
-          eyebrow="FAQ"
           title="Frequently Asked Questions"
         />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">

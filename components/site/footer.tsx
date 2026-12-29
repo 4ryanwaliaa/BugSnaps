@@ -227,9 +227,9 @@ function Brand({ brand, hardLinks }: { brand: FooterBrand; hardLinks: boolean })
 
 export function Footer({ brand = "bugsnaps", hardLinks = false }: { brand?: FooterBrand; hardLinks?: boolean }) {
   return (
-    <footer className="px-4 pb-6 pt-10 sm:px-6 sm:pb-8">
-      <div className="mx-auto w-full max-w-7xl rounded-2xl border border-white/[0.06] bg-[#0c0c0e] px-6 py-12 sm:px-10 sm:py-14 xl:px-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-[minmax(10rem,1fr)_repeat(5,minmax(0,1fr))] xl:gap-x-0 xl:gap-y-0">
+    <footer className="border-t-[3px] border-white/20 bg-[#070b17] px-6 pb-8 pt-14 sm:pt-20">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-[minmax(15rem,1.5fr)_repeat(5,minmax(0,1fr))] xl:gap-x-0 xl:gap-y-0">
           <div className="col-span-2 flex flex-col justify-between gap-8 sm:col-span-3 xl:col-span-1 xl:pr-8">
             <div>
               <Brand brand={brand} hardLinks={hardLinks} />
@@ -248,12 +248,12 @@ export function Footer({ brand = "bugsnaps", hardLinks = false }: { brand?: Foot
             <nav
               key={column.heading}
               aria-label={`${column.heading} links`}
-              className="border-l border-white/[0.08] pl-5 xl:px-6"
+              className="xl:pl-8"
             >
-              <h2 className="font-mono text-[12.5px] font-medium uppercase tracking-[0.14em] text-muted-2">
+              <h2 className="text-[16px] font-bold tracking-tight text-foreground">
                 {column.heading}
               </h2>
-              <ul className="mt-6 space-y-4">
+              <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <FooterAnchor link={link} hardLinks={hardLinks} />

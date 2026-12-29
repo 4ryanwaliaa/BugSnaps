@@ -31,7 +31,7 @@ export function ThreatCheck({ hostname, onResult }: { hostname: string; onResult
   };
   const liveness: Record<string, string> = { serving: "Serving at last check", "dns-active": "DNS active at last check", inactive: "Inactive at last check" };
   return (
-    <section aria-labelledby="intel-title" className="overflow-hidden rounded-2xl border border-violet-300/15 bg-gradient-to-br from-violet-400/[.065] to-[#0c141b] shadow-[0_18px_55px_-35px_rgba(0,0,0,.8)]">
+    <section aria-labelledby="intel-title" className="overflow-hidden rounded-2xl border border-violet-300/15 bg-violet-400/[.065] ">
       <div className="p-5 sm:p-6">
         <div className="flex items-start gap-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-violet-300/20 bg-violet-300/10 text-violet-300"><Database aria-hidden="true" className="h-5 w-5" /></span>

@@ -26,7 +26,6 @@ export function HomeResearch() {
     <Section labelledBy="research-title" className="border-t border-white/[0.05]">
       <SectionTitle
         id="research-title"
-        eyebrow="Security research"
         title="Zero-day vulnerabilities disclosed by BugSnaps."
       />
       <ul className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">

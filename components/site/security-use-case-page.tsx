@@ -36,7 +36,6 @@ export function SecurityUseCasePage({ item }: { item: SecurityUseCase }) {
       <article>
         <PageHeader
           crumbs={[{ name: "Use cases", path: "/use-cases" }, { name: item.label, path }]}
-          eyebrow={`Testing plan · ${item.label}`}
           title={item.title}
           lead={item.description}
         >
@@ -69,8 +68,8 @@ export function SecurityUseCasePage({ item }: { item: SecurityUseCase }) {
           </div>
         </Section>
 
-        <Section id="scope" labelledBy="scope-title" className="scroll-mt-24 border-t border-white/[0.05] bg-surface/30">
-          <SectionTitle id="scope-title" eyebrow="Scope" title="Define the assets, actors and boundaries." lead="Use this plan to agree an assessment scope. The exact checks depend on your application, authorization and available test access." />
+        <Section id="scope" labelledBy="scope-title" className="scroll-mt-24 border-t border-white/[0.05]">
+          <SectionTitle id="scope-title" title="Define the assets, actors and boundaries." lead="Use this plan to agree an assessment scope. The exact checks depend on your application, authorization and available test access." />
           <div className="mt-8 overflow-x-auto rounded-2xl border border-white/[0.08]">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <caption className="sr-only">Assets, test roles and priorities for {item.label.toLowerCase()}</caption>
@@ -89,15 +88,15 @@ export function SecurityUseCasePage({ item }: { item: SecurityUseCase }) {
         </Section>
 
         <Section id="preparation" labelledBy="preparation-title" className="scroll-mt-24 border-t border-white/[0.05]">
-          <SectionTitle id="preparation-title" eyebrow="Before the assessment" title="Prepare representative access and a clear scope." />
+          <SectionTitle id="preparation-title" title="Prepare representative access and a clear scope." />
           <ul className="mt-7 max-w-3xl list-disc space-y-4 pl-5 text-[16px] leading-relaxed text-muted">
             {item.preparation.map((line) => <li key={line}>{line}</li>)}
           </ul>
           <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted-2">Only test systems you own or have explicit permission to assess. Agree target boundaries, data handling and stop conditions before active testing.</p>
         </Section>
 
-        <Section id="workflow" labelledBy="workflow-title" className="scroll-mt-24 border-t border-white/[0.05] bg-surface/30">
-          <SectionTitle id="workflow-title" eyebrow="Workflow" title="Move from a baseline to verified repairs." />
+        <Section id="workflow" labelledBy="workflow-title" className="scroll-mt-24 border-t border-white/[0.05]">
+          <SectionTitle id="workflow-title" title="Move from a baseline to verified repairs." />
           <ol className="mt-9 grid gap-5 md:grid-cols-2">
             {item.workflow.map((step, index) => <li key={step.title} className="rounded-2xl border border-white/[0.08] bg-surface p-6">
               <p className="font-mono text-xs text-accent">Step {index + 1}</p>
@@ -108,7 +107,7 @@ export function SecurityUseCasePage({ item }: { item: SecurityUseCase }) {
         </Section>
 
         <Section id="evidence" labelledBy="evidence-title" className="scroll-mt-24 border-t border-white/[0.05]">
-          <SectionTitle id="evidence-title" eyebrow="Report evidence" title="Keep enough detail to verify and repair the issue." lead="Use controlled records, remove secrets and keep the result tied to the permission or workflow that failed." />
+          <SectionTitle id="evidence-title" title="Keep enough detail to verify and repair the issue." lead="Use controlled records, remove secrets and keep the result tied to the permission or workflow that failed." />
           <ul className="mt-7 max-w-3xl list-disc space-y-4 pl-5 text-[16px] leading-relaxed text-muted">
             {item.evidence.map((line) => <li key={line}>{line}</li>)}
           </ul>
@@ -118,8 +117,8 @@ export function SecurityUseCasePage({ item }: { item: SecurityUseCase }) {
           </div>
         </Section>
 
-        <Section id="limits" labelledBy="limits-title" className="scroll-mt-24 border-t border-white/[0.05] bg-surface/30">
-          <SectionTitle id="limits-title" eyebrow="Coverage and limits" title="Know what automation establishes and what needs a reviewer." />
+        <Section id="limits" labelledBy="limits-title" className="scroll-mt-24 border-t border-white/[0.05]">
+          <SectionTitle id="limits-title" title="Know what automation establishes and what needs a reviewer." />
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             <div className="rounded-2xl border border-white/[0.08] bg-surface p-6">
               <h3 className="text-lg font-semibold">Automated baseline</h3>
@@ -135,7 +134,7 @@ export function SecurityUseCasePage({ item }: { item: SecurityUseCase }) {
         </Section>
 
         <Section id="questions" labelledBy="questions-title" className="scroll-mt-24 border-t border-white/[0.05]">
-          <SectionTitle id="questions-title" eyebrow="Common questions" title={`Questions about testing ${item.label.toLowerCase()}.`} />
+          <SectionTitle id="questions-title" title={`Questions about testing ${item.label.toLowerCase()}.`} />
           <div className="mt-8 max-w-3xl divide-y divide-white/[0.08] rounded-2xl border border-white/[0.08] bg-surface">
             {item.faq.map((faq) => <details key={faq.question} className="group px-6 py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-medium"><span>{faq.question}</span><span aria-hidden="true" className="text-muted group-open:rotate-45">+</span></summary>
@@ -144,7 +143,7 @@ export function SecurityUseCasePage({ item }: { item: SecurityUseCase }) {
           </div>
         </Section>
 
-        <Section labelledBy="references-title" className="border-t border-white/[0.05] bg-surface/30">
+        <Section labelledBy="references-title" className="border-t border-white/[0.05]">
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
               <h2 id="references-title" className="text-2xl font-semibold tracking-tight">References for this testing plan</h2>

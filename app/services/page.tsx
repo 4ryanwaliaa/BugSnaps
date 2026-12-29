@@ -44,7 +44,6 @@ export default function ServicesPage() {
       <JsonLd data={servicesItemList} />
       <PageHeader
         crumbs={[{ name: "Services", path: "/services" }]}
-        eyebrow="Services"
         title="Expert-led security testing, scoped to what you've built."
         lead="When automation isn't enough - business logic, compliance evidence, complex permissions - our testers take it from there. Delivered remotely from Gurugram, India and worldwide, aligned with OWASP Top 10 and OWASP API Security Top 10, with every engagement quoted in writing."
       />
@@ -96,9 +95,9 @@ export default function ServicesPage() {
         </ul>
       </Section>
 
-      <Section labelledBy="pricing-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="pricing-title" className="border-t border-white/[0.05]">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <SectionTitle id="pricing-title" eyebrow="Pricing" title={SERVICE_PRICING.headline} lead={SERVICE_PRICING.detail} />
+          <SectionTitle id="pricing-title" title={SERVICE_PRICING.headline} lead={SERVICE_PRICING.detail} />
           <ul className="space-y-3">
             {SERVICE_PRICING.included.map((item) => (
               <li key={item} className="flex gap-3 text-[15px] text-muted">
@@ -113,7 +112,6 @@ export default function ServicesPage() {
       <Section labelledBy="solutions-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="solutions-title"
-          eyebrow="Industry Solutions"
           title="Tailored testing for your industry and architecture."
           lead="Whether you're securing a multi-tenant SaaS, a fintech payment gateway, or preparing for an enterprise SOC 2 audit, BugSnaps delivers specialized testing workflows."
         />
@@ -168,7 +166,6 @@ export default function ServicesPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Start with automated & passive checks"
         title="Prepare for a penetration test with BugSnaps tools"
         items={[
           {

@@ -156,7 +156,7 @@ export function InstantSecurityCheck({
         <label htmlFor={`${errorId}-input`} className="mb-3 block pl-1 text-sm font-medium text-foreground">
           {heading}
         </label>
-        <div className="glass flex items-center gap-1.5 rounded-full p-1.5 pl-5 transition-shadow focus-within:border-accent/40 focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.12)] max-sm:flex-col max-sm:items-stretch max-sm:rounded-3xl max-sm:p-2">
+        <div className="scan-box glass flex items-center gap-1.5 rounded-full p-1.5 pl-5 transition-shadow focus-within:border-accent/40 focus-within:shadow-[0_0_0_4px_rgb(59_130_246/0.12)] max-sm:flex-col max-sm:items-stretch max-sm:rounded-3xl max-sm:p-2">
           <Globe className="h-[18px] w-[18px] flex-none text-muted-2 max-sm:hidden" aria-hidden="true" />
           <input
             id={`${errorId}-input`}
@@ -179,7 +179,7 @@ export function InstantSecurityCheck({
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-11 flex-none items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-white shadow-[0_0_0_1px_rgb(255_255_255/0.08)_inset,0_8px_24px_-8px_rgb(37_99_235/0.5)] transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-80"
+            className="inline-flex h-11 flex-none items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-white transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-80"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
             {loading ? "Checking…" : "Check my site free"}
@@ -425,7 +425,7 @@ function SaveReportCta({ domain, className }: { domain: string; className?: stri
 /** The step from "what anyone can see" to an authorised test of the app. */
 export function FullScanCta({ domain, className }: { domain: string; className?: string }) {
   return (
-    <div className={cn("rounded-2xl border border-accent/25 bg-gradient-to-br from-primary/[0.14] to-transparent p-5", className)}>
+    <div className={cn("rounded-2xl border border-accent/25 bg-primary/[0.14] p-5", className)}>
       <p className="text-[15px] font-semibold text-foreground">This only checked the outside of {domain}.</p>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
         Many breaches start inside the app - broken logins, leaky APIs, injection, other users&apos; data. A MyPentest scan tests those

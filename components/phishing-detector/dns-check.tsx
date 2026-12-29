@@ -20,7 +20,7 @@ export function DnsCheck({ hostname, onResult }: { hostname: string; onResult: (
 
   const label = status?.status === "filtered" ? "Cloudflare DNS filter signal" : status?.status === "unlisted" ? "No DNS filter signal observed" : status?.status === "inconclusive" ? "DNS check inconclusive" : "DNS check unavailable";
   return (
-    <section aria-labelledby="dns-check-title" className="overflow-hidden rounded-2xl border border-sky-300/15 bg-gradient-to-br from-sky-400/[.065] to-[#0c141b] shadow-[0_18px_55px_-35px_rgba(0,0,0,.8)]">
+    <section aria-labelledby="dns-check-title" className="overflow-hidden rounded-2xl border border-sky-300/15 bg-sky-400/[.065] ">
       <div className="p-5 sm:p-6">
         <div className="flex items-start gap-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-sky-300/20 bg-sky-300/10 text-sky-300"><Globe2 aria-hidden="true" className="h-5 w-5" /></span>

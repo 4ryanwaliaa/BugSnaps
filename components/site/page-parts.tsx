@@ -1,12 +1,13 @@
-import { SketchUnderline } from "@/components/ui/sketch-underline";
 import Link from "@/components/site/content-link";
 import type { ReactNode } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
-import { Bug } from "@/components/home/bugs";
+import { Bug, Viewfinder, type BugKind } from "@/components/home/bugs";
+import { TrustRow } from "@/components/site/trust-row";
 import { Navbar } from "@/components/site/navbar";
 import { Footer, type FooterBrand } from "@/components/site/footer";
 import { breadcrumbJsonLd } from "@/lib/site";
-import { newAssessmentUrl } from "@/lib/mypentest";
+import { newAssessmentUrl, routes } from "@/lib/mypentest";
+import { SUBSCRIPTION } from "@/lib/plans";
 import { cn } from "@/lib/utils";
 
 export {
@@ -29,22 +30,28 @@ export function JsonLd({ data }: { data: unknown }) {
   );
 }
 
-/** Navbar, main landmark, footer. Every public page uses it. */
+/**
+ * Navbar, main landmark, footer. Every public page uses it. Page sections turn
+ * white and dark one after the other, starting white (`flip` starts dark).
+ */
 export function SiteShell({
   children,
   className,
   footer = "bugsnaps",
+  flip = false,
 }: {
   children: ReactNode;
   className?: string;
   footer?: FooterBrand;
+  flip?: boolean;
 }) {
   return (
     <>
       <Navbar />
-      <main id="main" className={cn("public-site", className)}>
+      <main id="main" className={cn("public-site", flip && "flip", className)}>
         {children}
       </main>
+      <TrustRow />
       <Footer brand={footer} />
     </>
   );
@@ -56,7 +63,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(items)} />
-      <nav aria-label="Breadcrumb" className="font-mono text-[12px] text-muted-2">
+      <nav aria-label="Breadcrumb" className="text-[14px] text-muted-2">
         <ol className="flex flex-wrap items-center gap-1.5">
           <li>
             <Link href="/" className="transition-colors hover:text-foreground">
@@ -83,53 +90,73 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-const PAGE_BUGS = [["beetle", "#ffd02e"], ["ladybird", "#ff8a6b"], ["ant", "#5fd9a9"], ["tick", "#86c5ff"], ["spider", "#b7a2ff"]] as const;
+/** One flat colour per product, the same as its card on the homepage. Everything else is blue. */
+export type Tone = "blue" | "sun" | "mint" | "violet" | "coral" | "sky" | "pink";
+export const TONES: Record<Tone, { color: string; bug: BugKind; bugColor: string }> = {
+  blue: { color: "#2456f5", bug: "beetle", bugColor: "#ffd02e" },
+  sun: { color: "#ffd02e", bug: "beetle", bugColor: "#ff8a6b" },
+  mint: { color: "#5fd9a9", bug: "tick", bugColor: "#ffffff" },
+  violet: { color: "#b7a2ff", bug: "spider", bugColor: "#ffd02e" },
+  coral: { color: "#ff8a6b", bug: "moth", bugColor: "#ffd02e" },
+  sky: { color: "#86c5ff", bug: "ant", bugColor: "#ffffff" },
+  pink: { color: "#ff9fc2", bug: "ladybird", bugColor: "#ffffff" },
+};
+const BLUE_BUGS: [BugKind, string][] = [["beetle", "#ffd02e"], ["ladybird", "#ff8a6b"], ["ant", "#5fd9a9"], ["tick", "#86c5ff"], ["spider", "#b7a2ff"], ["moth", "#ff9fc2"]];
 
-/** The top of an inner page: breadcrumbs, one H1, a short lead. */
+/** The top of an inner page: breadcrumbs, one H1, a short lead, and a bug that walks in and gets caught. */
 export function PageHeader({
   crumbs,
-  eyebrow,
+  label,
   title,
+  heading,
   lead,
+  tone = "blue",
+  aside,
   children,
 }: {
   crumbs: Crumb[];
-  eyebrow?: string;
+  /** A few plain words above the title, when the breadcrumb doesn't already say them. */
+  label?: string;
   title: string;
+  /** The title with a part marked, when plain text isn't enough. Same words as `title`. */
+  heading?: ReactNode;
   lead?: ReactNode;
+  tone?: Tone;
+  /** Replaces the bug, for pages with their own picture. */
+  aside?: ReactNode;
   children?: ReactNode;
 }) {
-  // Each page keeps the same bug, picked from its title.
-  const [kind, color] = PAGE_BUGS[title.length % PAGE_BUGS.length];
+  // Each blue page keeps the same bug, picked from its title.
+  const [bug, bugColor] = tone === "blue" ? BLUE_BUGS[title.length % BLUE_BUGS.length] : [TONES[tone].bug, TONES[tone].bugColor];
   return (
-    <header className="relative overflow-hidden border-b-[3px] border-white/20 bg-[#0b1020]">
-      <span aria-hidden="true" className="page-bug"><Bug kind={kind} color={color} /></span>
-      <div className="relative mx-auto w-full max-w-6xl px-6 pt-28 pb-14 max-sm:pt-22 sm:pt-36 sm:pb-20 lg:px-8">
-        <Breadcrumbs items={crumbs} />
-        {eyebrow && (
-          <p className="mt-8 font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-coral">{eyebrow}</p>
-        )}
-        <h1
-          className={cn(
-            "max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl",
-            eyebrow ? "mt-4" : "mt-8",
-          )}
-        >
-          <span>{title}</span>
-        </h1>
-        <SketchUnderline className="mt-3 h-8 w-48 max-sm:hidden" />
-        {lead && (
-          <p data-ai-summary="lead" className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty max-sm:mt-4 max-sm:text-base">
-            {lead}
-          </p>
-        )}
-        {children && (
-          <div className="mt-8">
-            {children}
+    <header className={cn("page-top", `tone-${tone}`, tone !== "blue" && "tone-light")}>
+      <Container>
+        <div className="page-top-grid" data-wide={aside ? "" : undefined}>
+          <div className="min-w-0">
+            <Breadcrumbs items={crumbs} />
+            {label && <p className="page-top-label">{label}</p>}
+            <h1 data-long={title.length > 34 ? "" : undefined}>{heading ?? title}</h1>
+            {lead && <p data-ai-summary="lead" className="page-top-lead">{lead}</p>}
+            {children && <div className="mt-8">{children}</div>}
           </div>
-        )}
-      </div>
+          {aside ?? (
+            <div aria-hidden="true" className="page-catch">
+              <Bug kind={bug} color={bugColor} />
+              <Viewfinder />
+            </div>
+          )}
+        </div>
+      </Container>
     </header>
+  );
+}
+
+/** Holds a tool right under a `PageHeader`, half on its colour. */
+export function ToolStage({ tone = "blue", id, className, children }: { tone?: Tone; id?: string; className?: string; children: ReactNode }) {
+  return (
+    <div id={id} className="tool-stage scroll-mt-20" style={{ "--tone": TONES[tone].color } as React.CSSProperties}>
+      <Container className={className}>{children}</Container>
+    </div>
   );
 }
 
@@ -157,26 +184,20 @@ export function Section({
 
 export function SectionTitle({
   id,
-  eyebrow,
   title,
   lead,
   className,
 }: {
   id?: string;
-  eyebrow?: string;
   title: string;
   lead?: ReactNode;
   className?: string;
 }) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      {eyebrow && (
-        <p className="font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-coral">{eyebrow}</p>
-      )}
-      <h2 id={id} className={cn("text-3xl font-semibold tracking-tight text-balance sm:text-4xl", eyebrow && "mt-3")}>
+      <h2 id={id} className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
         {title}
       </h2>
-      <SketchUnderline className="mt-2 h-7 w-40" />
       {lead && <p className="mt-4 text-[17px] leading-relaxed text-muted text-pretty">{lead}</p>}
     </div>
   );
@@ -229,6 +250,10 @@ export function CtaBand({
               </Link>
             )}
           </div>
+          <p className="cta-trial">
+            Scan often?{" "}
+            <a href={routes.billing}>Start the {SUBSCRIPTION.trialDays}-day free trial</a>: {SUBSCRIPTION.trialScans} full scans, nothing to pay today. It needs a payment method, and you can cancel before day {SUBSCRIPTION.trialDays}.
+          </p>
           <Bug kind="beetle" color="#ff8a6b" />
         </div>
       </Container>

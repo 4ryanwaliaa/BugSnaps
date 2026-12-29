@@ -1,12 +1,11 @@
 
-import { SketchUnderline } from "@/components/ui/sketch-underline";
 import { AdSlot } from "@/components/site/ad-slot";
 import { ProductReading } from "@/components/site/product-reading";
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Link from "@/components/site/content-link";
-import { ArrowDown, ArrowUpRight, Binary, Eye, LockKeyhole, ScanSearch, ShieldAlert, Sparkles, Waypoints } from "lucide-react";
-import { Breadcrumbs, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { ArrowUpRight, Binary, LockKeyhole, ScanSearch, ShieldAlert, Sparkles, Waypoints } from "lucide-react";
+import { JsonLd, Section, SectionTitle, SiteShell, PageHeader, ToolStage } from "@/components/site/page-parts";
 import { PageSummary } from "@/components/site/page-summary";
 import { TrialPrompt } from "@/components/site/trial-prompt";
 import { LocalProductVideo } from "@/components/site/local-product-video";
@@ -92,36 +91,18 @@ export default async function PhishingDetectorPage({
       <JsonLd data={faqJsonLd(faqs)} />
       <JsonLd data={phishlensProduct} />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "PhishLens", applicationCategory: "SecurityApplication", operatingSystem: "Web", url: `${SITE_URL}/phishing-detector`, description: "A browser-first tool for investigating suspicious links, with team triage and an offline community CLI.", featureList: ["Local URL lexical and Punycode inspection", "Batch URL review up to 100 links", "Optional Cloudflare DNS and PhishDestroy domain context", "Redacted evidence report export"], publisher: { "@id": ORG_ID }, offers: phishlensOffers }} />
-      <div className="relative isolate overflow-hidden border-b border-white/[.07] bg-[#080e11]">
-        <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
-        <div aria-hidden="true" className="pointer-events-none absolute -top-32 right-[-10%] h-[520px] w-[620px] rounded-full bg-emerald-500/[.11] blur-[140px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-[-10%] h-[340px] w-[450px] rounded-full bg-indigo-500/[.08] blur-[120px]" />
-        <div className="relative mx-auto max-w-7xl px-5 pt-20 pb-12 sm:px-8 sm:pt-28 sm:pb-16 lg:px-10">
-          <Breadcrumbs items={[{ name: "Products", path: "/products" }, { name: "PhishLens", path: "/phishing-detector" }]} />
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-10">
-            <p className="inline-flex items-center gap-2 font-mono text-xs text-emerald-300">
-              <Eye className="h-4 w-4" aria-hidden="true" /> PhishLens by BugSnaps
-            </p>
-            <p className="text-sm text-zinc-300">No account required</p>
-          </div>
-          <div className="mt-5 mb-6 sm:mt-7 sm:mb-9">
-            <h1 className="max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-.04em] text-zinc-50 sm:text-5xl lg:text-[3.65rem]">
-              Free phishing link checker
-            </h1>
-            <SketchUnderline className="mt-3 hidden h-8 w-48 sm:block" />
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
-              Copy the suspicious link address and paste it below. PhishLens checks the address in your browser without opening the destination.
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-6">
-              <a href="#checker" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-300 px-4 text-sm font-semibold text-[#071b17] transition-colors hover:bg-emerald-200">
-                Check a link <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <p className="flex items-start gap-2 text-sm leading-relaxed text-zinc-300">
-                <LockKeyhole className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
-                External checks run only when you choose them.
-              </p>
-            </div>
-          </div>
+      <PageHeader
+        tone="violet"
+        crumbs={[{ name: "Products", path: "/products" }, { name: "PhishLens", path: "/phishing-detector" }]}
+        title="Free phishing link checker"
+        lead="Copy the suspicious link address and paste it below. PhishLens checks the address in your browser without opening the destination."
+      >
+        <p className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[15px] font-semibold">
+          <span>No account required</span>
+          <span className="flex items-center gap-2"><LockKeyhole className="h-4 w-4 shrink-0" aria-hidden="true" />External checks run only when you choose them</span>
+        </p>
+      </PageHeader>
+      <ToolStage tone="violet">
           <PhishLensWorkspace />
           <TrialPrompt product="phishlens" displayedRegion={region} className="mt-6" />
           <p className="mt-3 text-sm text-zinc-400">
@@ -131,28 +112,26 @@ export default async function PhishingDetectorPage({
               Open team inbox <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </p>
-        </div>
-      </div>
+      </ToolStage>
       <AdSlot placement="afterTool" className="pt-10" />
       <Section labelledBy="how-title">
         <PageSummary className="mb-12">
           PhishLens reads a link&apos;s address and points out the tricks scammers use, such as lookalike names, hidden destinations and odd characters. It never opens the link. Checking up to 100 links at a time is free and needs no account. A clean result does not prove a link is safe, so confirm unexpected requests with the sender another way.
         </PageSummary>
         <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="font-mono text-xs uppercase tracking-[.2em] text-emerald-400">A clearer first look</p><h2 id="how-title" className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">A little more context for an unfamiliar link.</h2></div><p className="max-w-sm text-sm leading-relaxed text-zinc-400">A focused workflow for reviewing details that are easy to miss.</p></div>
-        <div className="mt-10 grid gap-4 md:grid-cols-3">{layers.map(({ icon: Icon, label, title, detail, color, surface }) => <article key={label} className="rounded-2xl border border-white/[.08] bg-gradient-to-b from-white/[.045] to-white/[.015] p-6"><div className="flex items-center justify-between"><span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${surface} ${color}`}><Icon className="h-5 w-5" aria-hidden="true" /></span><span className="font-mono text-xs text-zinc-500">{label} / 03</span></div><h3 className="mt-6 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-zinc-400">{detail}</p></article>)}</div>
+        <div className="mt-10 grid gap-4 md:grid-cols-3">{layers.map(({ icon: Icon, label, title, detail, color, surface }) => <article key={label} className="rounded-2xl border border-white/[.08] bg-surface p-6"><div className="flex items-center justify-between"><span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${surface} ${color}`}><Icon className="h-5 w-5" aria-hidden="true" /></span><span className="font-mono text-xs text-zinc-500">{label} / 03</span></div><h3 className="mt-6 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-zinc-400">{detail}</p></article>)}</div>
       </Section>
-      <Section labelledBy="limits-title" className="border-t border-white/[.07] bg-[#0d1115]">
+      <Section labelledBy="limits-title" className="border-t border-white/[.07]">
         <div className="grid gap-5 lg:grid-cols-2">
-          <div className="rounded-3xl border border-amber-400/15 bg-gradient-to-br from-amber-400/[.07] to-transparent p-7 sm:p-9"><ShieldAlert className="h-6 w-6 text-amber-300" aria-hidden="true" /><p className="mt-6 font-mono text-xs uppercase tracking-[.2em] text-amber-300">Know the boundaries</p><h2 id="limits-title" className="mt-4 text-3xl font-semibold tracking-tight">Evidence helps. It doesn’t guarantee safety.</h2><p className="mt-4 text-sm leading-relaxed text-zinc-400">URL patterns are clues, not proof. Dangerous links can look ordinary, and legitimate links can trigger warnings. The optional PhishDestroy and Cloudflare checks cover domains, not complete URL reputation or page contents. Provider results may be unavailable, incomplete or outdated.</p></div>
-          <div className="flex flex-col justify-between rounded-3xl border border-violet-400/15 bg-gradient-to-br from-violet-400/[.07] to-transparent p-7 sm:p-9"><div><Sparkles className="h-6 w-6 text-violet-300" aria-hidden="true" /><p className="mt-6 font-mono text-xs uppercase tracking-[.2em] text-violet-300">Stay a step ahead</p><h3 className="mt-4 text-2xl font-semibold tracking-tight">When in doubt, go directly.</h3><p className="mt-4 text-sm leading-relaxed text-zinc-400">PhishLens does not visit the destination, follow redirects, inspect page content, or verify domain ownership. If a message is unexpected, contact the sender through a known channel or navigate to the service using an address you already trust.</p></div><div className="mt-7 flex flex-wrap gap-x-6 gap-y-3"><a href="https://github.com/4ryanwalia/Phishing-detection" className="inline-flex items-center gap-2 text-sm font-medium text-violet-300 hover:text-violet-200">Original research <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href="/privacy" className="inline-flex items-center gap-2 text-sm font-medium text-violet-300 hover:text-violet-200">Privacy policy <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></div></div>
+          <div className="rounded-3xl border border-amber-400/15 bg-amber-400/[.07] p-7 sm:p-9"><ShieldAlert className="h-6 w-6 text-amber-300" aria-hidden="true" /><p className="mt-6 font-mono text-xs uppercase tracking-[.2em] text-amber-300">Know the boundaries</p><h2 id="limits-title" className="mt-4 text-3xl font-semibold tracking-tight">Evidence helps. It doesn’t guarantee safety.</h2><p className="mt-4 text-sm leading-relaxed text-zinc-400">URL patterns are clues, not proof. Dangerous links can look ordinary, and legitimate links can trigger warnings. The optional PhishDestroy and Cloudflare checks cover domains, not complete URL reputation or page contents. Provider results may be unavailable, incomplete or outdated.</p></div>
+          <div className="flex flex-col justify-between rounded-3xl border border-violet-400/15 bg-violet-400/[.07] p-7 sm:p-9"><div><Sparkles className="h-6 w-6 text-violet-300" aria-hidden="true" /><p className="mt-6 font-mono text-xs uppercase tracking-[.2em] text-violet-300">Stay a step ahead</p><h3 className="mt-4 text-2xl font-semibold tracking-tight">When in doubt, go directly.</h3><p className="mt-4 text-sm leading-relaxed text-zinc-400">PhishLens does not visit the destination, follow redirects, inspect page content, or verify domain ownership. If a message is unexpected, contact the sender through a known channel or navigate to the service using an address you already trust.</p></div><div className="mt-7 flex flex-wrap gap-x-6 gap-y-3"><a href="https://github.com/4ryanwalia/Phishing-detection" className="inline-flex items-center gap-2 text-sm font-medium text-violet-300 hover:text-violet-200">Original research <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href="/privacy" className="inline-flex items-center gap-2 text-sm font-medium text-violet-300 hover:text-violet-200">Privacy policy <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></div></div>
         </div>
       </Section>
-      <Section labelledBy="phishlens-video-title" className="border-t border-white/[0.07] bg-[#0d1115]">
+      <Section labelledBy="phishlens-video-title" className="border-t border-white/[0.07]">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div>
             <SectionTitle
               id="phishlens-video-title"
-              eyebrow="Product walkthrough"
               title="See PhishLens inspect a suspicious link locally."
               lead="Watch how PhishLens checks hostname structure, Punycode labels, and batch URLs in your browser without opening the destination."
             />
@@ -179,7 +158,6 @@ export default async function PhishingDetectorPage({
       <Section labelledBy="phishlens-pricing-title" className="border-t border-white/[0.07]">
         <SectionTitle
           id="phishlens-pricing-title"
-          eyebrow="Pricing & 3-day trial"
           title="Free browser inspection, PhishLens Team with a 3-day trial."
           lead="Inspect up to 100 links per batch free with no account. PhishLens Team adds a shared inbox for reported messages: ₹99 / US$0.99 a month after a 3-day free trial."
           className="mb-8"

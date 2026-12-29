@@ -53,7 +53,7 @@ export default function SecurityPlaybooks() {
           items: playbooks.map((p) => ({ name: p.title, path: p.links[0].href })),
         })}
       />
-      <PageHeader crumbs={[{ name: "Resources", path: "/resources" }, { name: "Security playbooks", path: "/security-playbooks" }]} eyebrow="Security playbooks" title="Security Playbooks for Web, APIs, Endpoints & Phishing" lead="Choose a workflow for your application, endpoint, public footprint or suspicious link. Each path connects practical guidance with the relevant BugSnaps tools and services." />
+      <PageHeader crumbs={[{ name: "Resources", path: "/resources" }, { name: "Security playbooks", path: "/security-playbooks" }]} title="Security Playbooks for Web, APIs, Endpoints & Phishing" lead="Choose a workflow for your application, endpoint, public footprint or suspicious link. Each path connects practical guidance with the relevant BugSnaps tools and services." />
       <Section labelledBy="playbooks-title">
         <h2 id="playbooks-title" className="text-2xl font-semibold tracking-tight">Choose a starting point</h2>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">

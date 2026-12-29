@@ -40,9 +40,7 @@ export function LocalProductVideo({
           })}
         />
       ) : null}
-      <p className="mb-4 font-mono text-xs uppercase tracking-wider text-accent">
-        {eyebrowLabel}
-      </p>
+      {showWatchLink && <p className="mb-4 text-sm font-semibold text-accent">{eyebrowLabel}</p>}
       <div className={containerClass}>
         <video
           controls

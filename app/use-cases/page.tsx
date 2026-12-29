@@ -21,7 +21,7 @@ export default function SecurityUseCasesHub() {
   return (
     <SiteShell>
       <JsonLd data={collection} />
-      <PageHeader crumbs={[{ name: "Use cases", path: "/use-cases" }]} eyebrow="Security testing use cases" title="Security Testing Use Cases and Practical Test Plans" lead="Choose a workflow, prepare the right accounts and define the evidence you need. These plans combine an authorized automated baseline with specific decisions about manual review." />
+      <PageHeader crumbs={[{ name: "Use cases", path: "/use-cases" }]} title="Security Testing Use Cases and Practical Test Plans" lead="Choose a workflow, prepare the right accounts and define the evidence you need. These plans combine an authorized automated baseline with specific decisions about manual review." />
       <Section labelledBy="plans-title">
         <SectionTitle id="plans-title" title={`${SECURITY_USE_CASES.length} practical security testing plans.`} lead="Each plan covers assets, roles, preparation, report evidence and the limits of automation. Choose by application architecture or the decision your team needs to make." />
         <ul className="mt-9 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -35,7 +35,7 @@ export default function SecurityUseCasesHub() {
           </li>)}
         </ul>
       </Section>
-      <Section labelledBy="choose-title" className="border-t border-white/[0.05] bg-surface/30">
+      <Section labelledBy="choose-title" className="border-t border-white/[0.05]">
         <SectionTitle id="choose-title" title="Choose the plan by the boundary you need to test." />
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           <div><h3 className="text-lg font-semibold">Customer data boundaries</h3><p className="mt-3 text-sm leading-relaxed text-muted">Use the SaaS, multi-tenant or authenticated plans when the question is who can access a customer&apos;s record, organization or privileged action.</p></div>

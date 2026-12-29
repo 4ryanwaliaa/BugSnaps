@@ -37,11 +37,10 @@ export default function CompareHub() {
       />
       <PageHeader
         crumbs={[{ name: "Compare", path: "/compare" }]}
-        eyebrow="Compare"
         title="Compare Automated Pentesting, Scanners & AI Tools"
         lead="Honest, sourced comparisons with the tools you're probably weighing up - including where MyPentest is not the right answer."
       />
-      <Section labelledBy="phishing-comparison-title" className="!pb-0">
+      <Section labelledBy="phishing-comparison-title">
         <h2 id="phishing-comparison-title" className="text-2xl font-semibold">Compare tools for checking suspicious links</h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
           Compare five link checkers, including PhishLens and CheckPhish, by what they find and what data they receive.
@@ -50,7 +49,7 @@ export default function CompareHub() {
           Compare phishing link checkers
         </Link>
       </Section>
-      <Section labelledBy="benchmarks-banner-title" className="pb-0">
+      <Section labelledBy="benchmarks-banner-title">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-accent/25 bg-accent/[0.06] p-6 sm:p-8">
             <span className="font-mono text-xs uppercase tracking-wider text-accent font-semibold">Benchmark Results</span>
@@ -63,7 +62,7 @@ export default function CompareHub() {
             <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href="/benchmarks"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white"
               >
                 View Benchmarks <ArrowRight className="h-4 w-4" />
               </Link>
@@ -95,7 +94,7 @@ export default function CompareHub() {
         </div>
       </Section>
 
-      <Section labelledBy="ai-comparison-title" className="pb-0">
+      <Section labelledBy="ai-comparison-title">
         <h2 id="ai-comparison-title" className="text-2xl font-semibold">Choosing between AI assistance and a web security assessment?</h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
           ChatGPT, Claude Code and workflow automation can help with security work. Compare the setup, execution, evidence and retest workflow you need for an authorized application.
@@ -135,7 +134,7 @@ export default function CompareHub() {
         </ul>
       </Section>
 
-      <Section labelledBy="matrix-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="matrix-title" className="border-t border-white/[0.05]">
         <h2 id="matrix-title" className="mb-6 text-2xl font-semibold tracking-tight">
           Everything at a glance
         </h2>

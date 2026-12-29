@@ -29,13 +29,10 @@
 .er-demo {
   width: min(90%, 480px);
   justify-self: end;
-  background: linear-gradient(140deg, #0c252d77, #07121dc9);
-  border: 1px solid #467a8366;
+  background: #0b1a20;
+  border: 3px solid #0b1020;
   border-radius: 24px;
   padding: 20px 25px;
-  box-shadow:
-    0 30px 90px #02071455,
-    inset 0 2px 2px #a5ffe80a;
 }
 .er-demo-bar,
 .er-demo-bar span,

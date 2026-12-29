@@ -123,11 +123,11 @@ export default async function MyReconPage({
       <JsonLd data={faqJsonLd(faqs)} />
 
       <PageHeader
+        tone="coral"
         crumbs={[
           { name: "Products", path: "/products" },
           { name: "MyOSINT", path: "/myrecon" },
         ]}
-        eyebrow="OSINT & Attack-Surface Discovery"
         title="MyOSINT: digital footprint and attack-surface discovery."
         lead="Use MyOSINT on the web and MyRecon on Android to review your public footprint. Both are built by BugSnaps founder Aryan Walia."
       >
@@ -155,7 +155,6 @@ export default async function MyReconPage({
           <div>
             <SectionTitle
               id="myrecon-video-title"
-              eyebrow="Product walkthrough"
               title="See MyOSINT across web and Android."
               lead="Watch the 43-second vertical overview of username leads, email breach exposure checks, and digital footprint research."
             />
@@ -185,10 +184,9 @@ export default async function MyReconPage({
         lead="Pip checks usernames on more than 560 sites from your phone, and looks at a QR code before you open it. The app is free, with a short ad before each search."
       />
 
-      <Section labelledBy="myrecon-pricing-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="myrecon-pricing-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="myrecon-pricing-title"
-          eyebrow="Pricing"
           title="Free web & Android access. Paid plans on myosintapp.com."
           lead="Use MyOSINT free under standard limits. MyOSINT is a separate product: its paid plans are sold on myosintapp.com and are not part of any BugSnaps plan."
           className="mb-8"
@@ -199,7 +197,6 @@ export default async function MyReconPage({
       <Section labelledBy="capabilities-title">
         <SectionTitle
           id="capabilities-title"
-          eyebrow="Platform Capabilities"
           title="Research public signals with clear limits."
           lead="Use the current tools at myosintapp.com to answer a specific question. Coverage depends on the tool and its data sources."
         />
@@ -217,10 +214,9 @@ export default async function MyReconPage({
         </ul>
       </Section>
 
-      <Section labelledBy="workflow-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="workflow-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="workflow-title"
-          eyebrow="Methodology"
           title="From a research question to a reviewed result."
           lead="Choose a tool, inspect its evidence and verify the context before taking the next step."
         />
@@ -240,7 +236,6 @@ export default async function MyReconPage({
           <div>
             <SectionTitle
               id="integration-title"
-              eyebrow="Ecosystem Synergy"
               title="Reconnaissance meets automated penetration testing."
               lead="Public research can inform your assessment plan. Testing still requires a verified target, written permission where applicable and an agreed scope."
             />
@@ -286,7 +281,7 @@ export default async function MyReconPage({
       </Section>
 
       <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Frequently asked questions about MyOSINT." />
+        <SectionTitle id="faq-title" title="Frequently asked questions about MyOSINT." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">

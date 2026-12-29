@@ -46,7 +46,7 @@ export function GuideSearchFilter({
   const trimmed = query.trim();
 
   return (
-    <Section labelledBy="find-guide-title" className="!pb-0">
+    <Section labelledBy="find-guide-title">
       <div className="max-w-2xl">
         <h2 id="find-guide-title" className="text-xl font-semibold">Find a guide</h2>
         <label htmlFor={fieldId} className="mt-3 block text-sm text-muted">

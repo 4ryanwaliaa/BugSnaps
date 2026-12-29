@@ -37,7 +37,6 @@ export default async function AlternativeGuide({ params }: Params) {
       }} />
       <PageHeader
         crumbs={[{ name: "Alternatives", path: "/alternatives" }, { name: `${tool.name} alternatives`, path: alternativePath(page.slug) }]}
-        eyebrow={`Selection guide · ${tool.category}`}
         title={page.title}
         lead={page.answer}
       >
@@ -53,7 +52,7 @@ export default async function AlternativeGuide({ params }: Params) {
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-2">Changing tools should solve a documented coverage or workflow problem. Preserve requirements that the current process already meets before comparing a simpler interface or entry price.</p>
         <a href={tool.sources[0].url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-1.5 text-sm text-accent hover:underline">Vendor scope and documentation <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
       </Section>
-      <Section labelledBy="shortlist-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="shortlist-title" className="border-t border-white/[0.05]">
         <h2 id="shortlist-title" className="text-2xl font-semibold tracking-tight">A shortlist for different needs</h2>
         <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-muted">These options have different purposes and are not ranked. Validate the required edition and scope in a pilot before treating one as a replacement.</p>
         <div className="mt-6 grid gap-4 lg:grid-cols-3">
@@ -81,7 +80,7 @@ export default async function AlternativeGuide({ params }: Params) {
           </li>)}
         </ol>
       </Section>
-      <Section labelledBy="transition-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="transition-title" className="border-t border-white/[0.05]">
         <h2 id="transition-title" className="text-2xl font-semibold tracking-tight">Plan a verifiable transition</h2>
         <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted">{page.transition}</p>
         <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted">Agree ownership and written scope, use suitable test accounts, and define permitted actions. Prefer a representative staging target for evaluation. Report failed logins, unreachable areas and excluded checks explicitly instead of calling them secure.</p>
@@ -90,7 +89,7 @@ export default async function AlternativeGuide({ params }: Params) {
         <h2 id="faq-title" className="text-2xl font-semibold tracking-tight">{tool.name} alternatives: common questions</h2>
         <dl className="mt-6 max-w-3xl space-y-6">{page.faq.map((item) => <div key={item.question}><dt className="font-semibold">{item.question}</dt><dd className="mt-2 text-[15px] leading-relaxed text-muted">{item.answer}</dd></div>)}</dl>
       </Section>
-      <Section labelledBy="sources-title" id="sources" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="sources-title" id="sources" className="border-t border-white/[0.05]">
         <h2 id="sources-title" className="text-2xl font-semibold tracking-tight">Primary vendor sources</h2>
         <ul className="mt-5 space-y-3">{tool.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline">{source.label}<ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></li>)}</ul>
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted-2">Checked {formatCheckedOn(page.updated)}. Plans and capabilities change. {tool.name} is a trademark of its owner; BugSnaps is not affiliated with {tool.vendor}. This is a BugSnaps editorial guide, with our product included and its limits disclosed.</p>

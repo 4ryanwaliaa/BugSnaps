@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { ArrowRight, ArrowUpRight, Github, Laptop, Wifi, Network } from "lucide-react";
 import { PcCheckSteps } from "@/components/endpointradar/pc-check-steps";
-import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { JsonLd, Section, SectionTitle, SiteShell, PageHeader } from "@/components/site/page-parts";
 import { PageSummary } from "@/components/site/page-summary";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ToolFilms } from "@/components/site/tool-films";
@@ -145,24 +145,22 @@ export default async function EndpointRadarPage({
       <JsonLd data={endpointRadarProduct} />
       <JsonLd data={endpointRadarHowTo} />
       <JsonLd data={faqJsonLd(faqs)} />
-      <section className="suite-hero er-hero">
-        <div className="suite-width suite-intro">
-          <div>
-            <p className="suite-kicker">EndpointRadar · Windows EDR</p>
-            <h1>Know your PC.<br/><span>Know your Wi-Fi.</span></h1>
-            <p className="suite-sub">See what’s running on your Windows PC and which devices are on your Wi-Fi. Start free, without an account, and get steps to fix what’s wrong.</p>
-            <div className="suite-actions">
-              <a href="/endpointradar/scan"><Laptop size={18}/> Check my PC</a>
-              <Link href="/wifi-device-checker"><Wifi size={18}/> Check my Wi-Fi</Link>
-            </div>
-            <div className="suite-trust">
-              <a href={endpointRadarRepository}><Github size={16}/> Apache-2.0 source</a>
-              <a href="/endpointradar-console/index.html"><Network size={16}/> Network console</a>
-            </div>
-          </div>
-          <RadarDemo/>
+      <PageHeader
+        tone="mint"
+        crumbs={[{ name: "Products", path: "/products" }, { name: "EndpointRadar", path: "/endpointradar" }]}
+        title="Know your PC. Know your Wi-Fi."
+        lead="See what’s running on your Windows PC and which devices are on your Wi-Fi. Start free, without an account, and get steps to fix what’s wrong."
+        aside={<RadarDemo/>}
+      >
+        <div className="flex flex-wrap gap-3">
+          <a href="/endpointradar/scan" className="site-button site-button-primary min-h-13 px-6"><Laptop size={18} aria-hidden="true"/> Check my PC</a>
+          <Link href="/wifi-device-checker" className="site-button site-button-secondary min-h-13 px-6"><Wifi size={18} aria-hidden="true"/> Check my Wi-Fi</Link>
         </div>
-      </section>
+        <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-medium">
+          <a href={endpointRadarRepository} className="inline-flex items-center gap-2"><Github size={16} aria-hidden="true"/> Apache-2.0 source</a>
+          <a href="/endpointradar-console/index.html" className="inline-flex items-center gap-2"><Network size={16} aria-hidden="true"/> Network console</a>
+        </p>
+      </PageHeader>
       <Section labelledBy="pick-a-check">
         <PageSummary className="mb-12">
           EndpointRadar is a set of free checks for Windows PCs and Wi-Fi, plus an open-source EDR scanner for IT teams. It shows what is running, what starts with Windows, which ports are open and whether Defender and the firewall are on. Each check is one look at one moment: it does not watch your PC or block attacks.
@@ -173,7 +171,7 @@ export default async function EndpointRadarPage({
             ["/endpointradar/scan","Something feels wrong","See what’s running, what starts with Windows and what’s open to your network. Paste one line, no install.",`In your browser · ${GUEST_CHECKS} check without an account, then ${FREE_CHECKS_PER_MONTH} a month free`],
             ["/suspicious-command-checker","I was told to paste a command","Fake “prove you’re human” pages do this. Check the command before you run it.","Free, no limit · works on a phone"],
             ["#check-my-pc","Is my PC set up safely?","Look at antivirus, firewall, updates, drive encryption and Remote Desktop.","Free, no limit · one small download"],
-          ].map(([href,title,body,cost])=><a key={href} href={href} className="group flex flex-col rounded-2xl border border-white/10 bg-[#0a141d] p-6 transition-colors hover:border-teal-300/60">
+          ].map(([href,title,body,cost])=><a key={href} href={href} className="group flex flex-col rounded-2xl border border-white/10 bg-surface p-6 transition-colors ">
             <h3 className="flex items-start justify-between gap-3 text-lg font-semibold">{title}<ArrowRight size={18} aria-hidden="true" className="mt-1 flex-none text-teal-200 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"/></h3>
             <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-300">{body}</p>
             <p className="mt-5 text-sm text-teal-200">{cost}</p>
@@ -188,7 +186,7 @@ export default async function EndpointRadarPage({
             <p className="mt-4 text-sm leading-relaxed text-muted-2">It’s a one-time look at your settings. It doesn’t search for viruses or watch your PC.</p>
             <a href="/endpointradar/app?example=1" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-teal-300 hover:underline">See an example result first <ArrowRight size={16} aria-hidden="true"/></a>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-[#0a141d] p-6 sm:p-8">
+          <div className="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
             <PcCheckSteps lastStep={<><h3 className="font-semibold">Open your result</h3><p className="mt-1 text-sm leading-relaxed text-slate-300">Drop the file from your Desktop onto the results page. It’s read in your browser and isn’t uploaded.</p><a href="/endpointradar/app" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-5 text-sm font-semibold hover:bg-white/[0.1]">Open the results page <ArrowRight size={16} aria-hidden="true"/></a></>}/>
           </div>
         </div>
@@ -201,19 +199,18 @@ export default async function EndpointRadarPage({
             ["/open-source#edr-package","Deeper PC scan for IT teams","The open-source Python scanner also covers running programs, open ports and startup items. It needs Python."],
             ["#enrollment","PCs missing from your EDR","Compare your company’s device list with your EDR console to find PCs that aren’t protected."],
             ["/endpointradar-console/index.html","Saved network traffic","Look inside a saved PCAP or PCAPNG network capture. The file isn’t uploaded."],
-          ].map(([href,title,body])=><a key={href} href={href} className="rounded-2xl border border-white/10 bg-[#0a141d] p-6 hover:border-teal-300/60">
+          ].map(([href,title,body])=><a key={href} href={href} className="rounded-2xl border border-white/10 bg-surface p-6 ">
             <h3 className="flex items-center justify-between gap-2 font-semibold text-teal-200">{title}<ArrowUpRight size={18}/></h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">{body}</p>
           </a>)}
         </div>
         <p className="mt-6 text-sm leading-relaxed text-slate-400">These checks are free without an account. Only inspect devices and networks you own or manage. <a href="#endpointradar-pricing-title" className="text-teal-300">Compare Managed plans</a></p>
       </Section>
-      <Section labelledBy="endpointradar-video-title" className="border-b border-white/[0.07] bg-surface/40">
+      <Section labelledBy="endpointradar-video-title" className="border-b border-white/[0.07]">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div>
             <SectionTitle
               id="endpointradar-video-title"
-              eyebrow="Product walkthrough"
               title="See EndpointRadar (EDR) in action."
               lead="Watch the 43-second walkthrough of local and WinRM endpoint checks, risk scoring, and browser workspace filtering."
             />
@@ -245,7 +242,7 @@ export default async function EndpointRadarPage({
         <h2 id="how-it-works" className="mt-4 max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">From local EDR telemetry to a clearer next step.</h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-3">{steps.map((step) => <li key={step.n} className="rounded-2xl border border-white/[.08] bg-surface p-6"><span className="font-mono text-xs text-blue-400">{step.n}</span><h3 className="mt-5 text-lg font-semibold">{step.title}</h3><p className="mt-3 text-sm leading-relaxed text-muted">{step.body}</p></li>)}</ol>
       </Section>
-      <Section labelledBy="coverage" className="border-t border-white/[.07] bg-surface/40">
+      <Section labelledBy="coverage" className="border-t border-white/[.07]">
         <div className="grid gap-10 lg:grid-cols-2"><div><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">EDR telemetry &amp; posture</p><h2 id="coverage" className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">The checks that make a difference.</h2><p className="mt-5 max-w-lg leading-relaxed text-muted">The local collector inspects running processes against MITRE ATT&CK LOLBin rules, maps listening TCP/UDP sockets to PIDs, audits startup persistence, checks SHA-256 file integrity baselines, and examines antivirus, firewall profiles, patching, and installed software. Visibility depends on permissions and is reported explicitly in warnings.</p></div><div className="rounded-2xl border border-white/10 bg-background p-7"><Laptop className="h-6 w-6 text-blue-400" aria-hidden="true" /><h3 className="mt-5 text-lg font-semibold">Point-in-time user-space EDR telemetry</h3><p className="mt-3 text-sm leading-relaxed text-muted">EndpointRadar (EDR) runs as an Apache-2.0 point-in-time user-space or WinRM collector rather than installing a continuous kernel driver. The browser workspace reads exported JSON snapshots; it never touches your device directly.</p><div className="mt-5 flex flex-wrap gap-4"><Link href="/open-source#edr-package" className="inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:underline">Run open-source EDR locally <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link><a href="https://github.com/4ryanwalia/EndpointRadar#readme" className="inline-flex items-center gap-2 text-sm font-medium text-muted hover:text-foreground">GitHub documentation <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></div></div></div>
       </Section>
       <Section labelledBy="agentless-edr" className="border-t border-white/[.07]">
@@ -263,10 +260,9 @@ export default async function EndpointRadarPage({
           </div>
         </div>
       </Section>
-      <Section labelledBy="endpointradar-pricing-title" className="border-t border-white/[.07] bg-surface/40">
+      <Section labelledBy="endpointradar-pricing-title" className="border-t border-white/[.07]">
         <SectionTitle
           id="endpointradar-pricing-title"
-          eyebrow="Pricing & 3-day trial"
           title="Free checks, and a plan with no limit."
           lead="Start free. EndpointRadar Managed takes the limit off PC checks and adds a shared workspace (beta) for several PCs. The first 3 days are free."
           className="mb-8"
@@ -274,10 +270,10 @@ export default async function EndpointRadarPage({
         <ProductPricingStrip productId="endpointradar" region={region} allowRegionToggle={true} headingLevel="h3" />
       </Section>
       <Section labelledBy="free-workspace" className="border-t border-white/[.07]">
-        <div className="flex flex-col gap-8 rounded-3xl border border-blue-400/20 bg-blue-500/[.06] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between"><div className="max-w-2xl"><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Free workspace</p><h2 id="free-workspace" className="mt-4 text-3xl font-semibold tracking-tight">Review your devices together.</h2><p className="mt-4 text-sm leading-relaxed text-muted">Import up to 100 scan records, compare dated results and print a client report. Data stays in the current browser tab. Scheduled scans, alerts and client accounts are not available in this workspace.</p></div><a href="/endpointradar/app" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold hover:bg-blue-500">Open free workspace <ArrowRight className="h-4 w-4" aria-hidden="true" /></a></div>
+        <div className="flex flex-col gap-8 rounded-3xl border border-blue-400/20 bg-blue-500/[.06] p-8 sm:p-10 lg:flex-row lg:items-center lg:justify-between"><div className="max-w-2xl"><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Free workspace</p><h2 id="free-workspace" className="mt-4 text-3xl font-semibold tracking-tight">Review your devices together.</h2><p className="mt-4 text-sm leading-relaxed text-muted">Import up to 100 scan records, compare dated results and print a client report. Data stays in the current browser tab. Scheduled scans, alerts and client accounts are not available in this workspace.</p></div><a href="/endpointradar/app" className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white">Open free workspace <ArrowRight className="h-4 w-4" aria-hidden="true" /></a></div>
       </Section>
-      {managedReady && <Section labelledBy="managed-workspace" className="border-t border-white/[.07] bg-surface/40">
-        <div className="max-w-3xl"><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Managed workspace · beta</p><h2 id="managed-workspace" className="mt-4 text-3xl font-semibold tracking-tight">Keep client device reviews together.</h2><p className="mt-4 leading-relaxed text-muted">Enroll Windows devices, set scan schedules, review posture changes and missing-report alerts, confirm checks on retest, and download client PDFs with changes since the last completed review. Each client has separate membership and administrator controls.</p><p className="mt-3 text-sm leading-relaxed text-muted-2">Beta: scheduled scans did not start on their own on the PC we tested, so don’t rely on them yet. Scans you start yourself work. You need a verified account, and a small Windows helper that runs while its user is signed in.</p><a href="/endpointradar/managed" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold hover:bg-blue-500">Open managed dashboard <ArrowRight className="h-4 w-4" /></a></div>
+      {managedReady && <Section labelledBy="managed-workspace" className="border-t border-white/[.07]">
+        <div className="max-w-3xl"><p className="font-mono text-xs uppercase tracking-[.2em] text-blue-400">Managed workspace · beta</p><h2 id="managed-workspace" className="mt-4 text-3xl font-semibold tracking-tight">Keep client device reviews together.</h2><p className="mt-4 leading-relaxed text-muted">Enroll Windows devices, set scan schedules, review posture changes and missing-report alerts, confirm checks on retest, and download client PDFs with changes since the last completed review. Each client has separate membership and administrator controls.</p><p className="mt-3 text-sm leading-relaxed text-muted-2">Beta: scheduled scans did not start on their own on the PC we tested, so don’t rely on them yet. Scans you start yourself work. You need a verified account, and a small Windows helper that runs while its user is signed in.</p><a href="/endpointradar/managed" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white">Open managed dashboard <ArrowRight className="h-4 w-4" /></a></div>
       </Section>}
       <Section labelledBy="endpoint-guides" className="border-t border-white/[.07]">
         <h2 id="endpoint-guides" className="text-2xl font-semibold tracking-tight">Put endpoint findings in context.</h2>
@@ -290,7 +286,7 @@ export default async function EndpointRadarPage({
         <Link href="/guides#endpoint-security" className="mt-5 inline-flex text-sm font-medium text-blue-400 hover:underline">Explore Windows endpoint guides <ArrowRight className="ml-2 h-4 w-4" /></Link>
       </Section>
       <Section labelledBy="faq-title" id="faq" className="border-t border-white/[.07]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Questions about EndpointRadar." />
+        <SectionTitle id="faq-title" title="Questions about EndpointRadar." />
         <div className="mt-8 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">

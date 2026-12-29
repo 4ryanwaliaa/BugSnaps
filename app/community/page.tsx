@@ -58,7 +58,6 @@ export default function CommunityPage() {
 
       <PageHeader
         crumbs={[{ name: "Community", path: "/community" }]}
-        eyebrow="BugSnaps community"
         title="Community editions, local tooling, and security collaboration."
         lead="Run BugSnaps community editions locally on systems you own or have permission to test, inspect detection rules, and contribute improvements under Apache-2.0."
       >
@@ -75,7 +74,6 @@ export default function CommunityPage() {
       <Section labelledBy="editions-title" id="editions">
         <SectionTitle
           id="editions-title"
-          eyebrow="Local community editions"
           title="Run practical checks locally across all four BugSnaps tools."
           lead="Every community edition focuses on transparent, verifiable local checks—pairing with hosted MyPentest, PhishLens, EndpointRadar, and MyRecon workflows when your team needs deeper assessment coverage."
         />
@@ -113,10 +111,9 @@ export default function CommunityPage() {
         </div>
       </Section>
 
-      <Section labelledBy="contribute-title" id="contribute" className="border-y border-white/[0.05] bg-surface/40">
+      <Section labelledBy="contribute-title" id="contribute" className="border-y border-white/[0.05]">
         <SectionTitle
           id="contribute-title"
-          eyebrow="How to contribute"
           title="Four practical ways to collaborate."
           lead="Contributions prioritize deterministic behavior, zero external dependency bloat, and offline test coverage."
         />
@@ -141,7 +138,6 @@ export default function CommunityPage() {
       <Section labelledBy="governance-title" id="governance">
         <SectionTitle
           id="governance-title"
-          eyebrow="Community standards"
           title="Authorized testing and evidence-first engineering."
           lead="BugSnaps community tooling is built for defensive practitioners, security engineers, and educators."
         />
@@ -187,8 +183,8 @@ export default function CommunityPage() {
         </div>
       </Section>
 
-      <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Community and local-edition questions." />
+      <Section labelledBy="faq-title" id="faq" className="border-t border-white/[0.05]">
+        <SectionTitle id="faq-title" title="Community and local-edition questions." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-surface">
           {COMMUNITY_FAQS.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">

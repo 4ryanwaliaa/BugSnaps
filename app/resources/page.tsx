@@ -69,7 +69,6 @@ export default function ResourcesPage() {
       />
       <PageHeader
         crumbs={[{ name: "Resources", path: "/resources" }]}
-        eyebrow="Security resources"
         title="Security Testing Resources, Guides & Comparisons"
         lead="Start with a question, follow a workflow for your application, and compare tools against the tests and evidence you need."
       >

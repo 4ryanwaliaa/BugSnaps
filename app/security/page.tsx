@@ -82,7 +82,6 @@ export default function SecurityPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
         crumbs={[{ name: "Security & trust", path: "/security" }]}
-        eyebrow="Security & trust"
         title="Security & Trust: How BugSnaps Protects Your Data"
         lead="A clear view of the safeguards behind BugSnaps and MyPentest, the infrastructure we use, and the scope of our security assurances."
       >
@@ -98,7 +97,7 @@ export default function SecurityPage() {
       </PageHeader>
 
       <Section labelledBy="data-protection-title">
-        <SectionTitle id="data-protection-title" eyebrow="Data protection" title="Protection at each step." />
+        <SectionTitle id="data-protection-title" title="Protection at each step." />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {protections.map(({ icon: Icon, title, description }) => (
             <article key={title} className="rounded-2xl border border-white/[0.08] bg-surface p-7">
@@ -118,10 +117,9 @@ export default function SecurityPage() {
         </p>
       </Section>
 
-      <Section labelledBy="infrastructure-title" id="infrastructure" className="border-y border-white/[0.05] bg-surface/40">
+      <Section labelledBy="infrastructure-title" id="infrastructure" className="border-y border-white/[0.05]">
         <SectionTitle
           id="infrastructure-title"
-          eyebrow="Infrastructure assurance"
           title="Built on established cloud providers."
           lead="Our core hosting and identity providers publish their own security and compliance information. Follow the source links to review their scope and report access requirements."
         />
@@ -164,7 +162,7 @@ export default function SecurityPage() {
       <Section labelledBy="account-controls-title">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <SectionTitle id="account-controls-title" eyebrow="Your account and reports" title="Access follows your account." />
+            <SectionTitle id="account-controls-title" title="Access follows your account." />
             <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-muted">
               <p>
                 Firebase Authentication handles sign-in. The hosted API verifies identity tokens and checks the
@@ -196,7 +194,7 @@ export default function SecurityPage() {
       </Section>
 
       <Section labelledBy="security-faq-title" className="border-t border-white/[0.05]">
-        <SectionTitle id="security-faq-title" eyebrow="Assurance & transparency" title="Clear answers for your security review." />
+        <SectionTitle id="security-faq-title" title="Clear answers for your security review." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">
@@ -210,10 +208,9 @@ export default function SecurityPage() {
         </div>
       </Section>
 
-      <Section labelledBy="security-contact-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="security-contact-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="security-contact-title"
-          eyebrow="Security contact"
           title="Found something we should investigate?"
           lead="Send a private vulnerability report with the affected URL, reproduction steps and the minimum evidence needed. Avoid including other customers' data or live credentials."
         />
@@ -229,7 +226,6 @@ export default function SecurityPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Methodology, standards & governance"
         title="Review BugSnaps trust, editorial, and testing documentation"
         items={[
           {

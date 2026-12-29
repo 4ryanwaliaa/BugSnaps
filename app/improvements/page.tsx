@@ -126,7 +126,6 @@ export default function ImprovementsPage() {
       />
       <PageHeader
         crumbs={[{ name: "Resources", path: "/resources" }, { name: "Security improvements", path: "/improvements" }]}
-        eyebrow="Find. Fix. Fortify."
         title="Turn pentest findings into website security improvements."
         lead="A vulnerability report is the start of the work. MyPentest gives your team evidence and remediation guidance so you can choose the next fix, verify it and keep a useful record of what changed."
       >
@@ -143,7 +142,6 @@ export default function ImprovementsPage() {
       <Section labelledBy="workflow-title">
         <SectionTitle
           id="workflow-title"
-          eyebrow="A practical remediation workflow"
           title="Find the issue. Fix the cause. Check the result."
           lead="Use the same evidence throughout the process. This workflow is a guide for your team, rather than a promise that the scanner will implement or approve your patch."
         />
@@ -170,10 +168,9 @@ export default function ImprovementsPage() {
         </figure>
       </Section>
 
-      <Section labelledBy="priorities-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="priorities-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="priorities-title"
-          eyebrow="Web application vulnerability remediation"
           title="Choose fixes that reduce the risk you actually have."
           lead="Use these examples to write actionable development tasks. Their order is a starting point; a finding's business impact, exposure and supporting evidence should guide your own queue."
         />
@@ -200,7 +197,6 @@ export default function ImprovementsPage() {
           <div>
             <SectionTitle
               id="checklist-title"
-              eyebrow="Your next pull request"
               title="A checklist for a fix you can verify."
               lead="Copy these steps into your issue tracker. A ticket should say how you will verify the change before it says the issue is closed."
             />
@@ -222,10 +218,9 @@ export default function ImprovementsPage() {
         </div>
       </Section>
 
-      <Section labelledBy="available-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="available-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="available-title"
-          eyebrow="Product status"
           title="Know what you can use today."
           lead="The improvement workflow starts with the assessment and reports already in MyPentest. Planned conveniences are listed separately so you can make a decision using the current product."
         />
@@ -272,7 +267,6 @@ export default function ImprovementsPage() {
         <div className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 sm:p-9">
           <SectionTitle
             id="try-title"
-            eyebrow="A useful first trial"
             title="Start with one application and one verifiable improvement."
             lead="Review the example report, verify an authorized staging domain, and configure realistic test accounts. Use the first assessment to decide whether the evidence and fix guidance fit how your team works."
           />
@@ -288,7 +282,7 @@ export default function ImprovementsPage() {
       </Section>
 
       <Section labelledBy="faq-title" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Security improvement and retesting questions." />
+        <SectionTitle id="faq-title" title="Security improvement and retesting questions." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((item) => (
             <details key={item.question} className="group px-6 py-5">

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/reveal";
+import { PageHeader } from "@/components/site/page-parts";
 import { Button } from "@/components/ui/button";
 
 const EASE = [0.21, 0.47, 0.32, 0.98] as const;
@@ -32,48 +33,27 @@ const WEB3FORMS_ACCESS_KEY = "c74ca709-a8b6-45b8-8cad-a3b3bcc12d6a";
 
 export function PersonalHero() {
   return (
-    <div className="relative overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0">
-        <div className="dot-grid absolute inset-0" />
-        <div className="animate-glow-drift absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-primary/[0.13] blur-[140px]" />
+    <PageHeader
+      tone="sky"
+      crumbs={[{ name: "BugSnaps Personal", path: "/personal" }]}
+      title="Erase the accounts you forgot you had."
+      lead="Old profiles, dead forums, data-broker listings, breach leaks - your past is scattered across the internet. We find every account tied to your name, then help you delete it before someone else uses it."
+      aside={<FootprintVisual />}
+    >
+      <div className="flex flex-wrap items-center gap-3">
+        <Button href="#start" size="lg">
+          Start with a free scan
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+        <Button href="#how" size="lg" variant="secondary">
+          How it works
+        </Button>
       </div>
-
-      <section className="relative mx-auto grid w-full max-w-6xl gap-12 px-6 pt-10 pb-16 sm:pt-14 sm:pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[13px] font-medium text-muted">
-            <Fingerprint className="h-3.5 w-3.5 text-accent" />
-            BugSnaps Personal · for individuals
-          </span>
-
-          <h1 className="mt-6 text-5xl font-semibold leading-[1.04] tracking-tight text-balance sm:text-6xl lg:text-[4rem]">
-            Erase the accounts you forgot you had.
-          </h1>
-
-          <p data-ai-summary="lead" className="mt-6 max-w-xl text-lg leading-relaxed text-muted text-pretty">
-            Old profiles, dead forums, data-broker listings, breach leaks - your
-            past is scattered across the internet. We find every account tied to
-            your name, then help you delete it before someone else uses it.
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Button href="#start" size="lg">
-              Start with a free scan
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button href="#how" size="lg" variant="secondary">
-              How it works
-            </Button>
-          </div>
-
-          <p className="mt-8 flex items-center gap-2 font-mono text-[12px] tracking-wide text-muted-2">
-            <Lock className="h-3.5 w-3.5" />
-            Consent-first · your data, your call · nothing without your say-so
-          </p>
-        </div>
-
-        <FootprintVisual />
-      </section>
-    </div>
+      <p className="mt-6 flex items-center gap-2 text-[15px] font-semibold">
+        <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
+        Nothing happens without your say-so
+      </p>
+    </PageHeader>
   );
 }
 
@@ -111,7 +91,7 @@ function FootprintVisual() {
       className="relative mx-auto w-full max-w-[420px]"
       aria-hidden="true"
     >
-      <div className="glass rounded-[26px] p-5 shadow-[0_28px_90px_-30px_rgba(0,0,0,0.85)]">
+      <div className="ink rounded-[20px] border-[3px] border-[#0b1020] bg-[#0f1629] p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Fingerprint className="h-4 w-4 text-accent" />
@@ -223,9 +203,8 @@ const STEPS = [
 
 export function PersonalHowItWorks() {
   return (
-    <Section id="how" className="border-y border-white/[0.05] bg-surface/40">
+    <Section id="how" className="border-y border-white/[0.05]">
       <SectionHeading
-        eyebrow="How it works"
         title="Four steps. You approve every one."
         description="Nothing is searched, deleted, or recovered without your explicit go-ahead. You are always in control."
       />
@@ -285,7 +264,6 @@ export function PersonalWhatWeFind() {
   return (
     <Section id="what">
       <SectionHeading
-        eyebrow="Why it matters"
         title="Your old accounts are a map to you"
         description="Every dormant login is a door you left open - a way for a stranger to impersonate you, reset your passwords, or piece your identity together."
       />
@@ -365,9 +343,8 @@ const PROMISES = [
 
 export function PersonalTrust() {
   return (
-    <Section id="trust" className="border-y border-white/[0.05] bg-surface/40">
+    <Section id="trust" className="border-y border-white/[0.05]">
       <SectionHeading
-        eyebrow="Done right, done legal"
         title="A cleanup you can stand behind"
         description="We're a security company - we hold ourselves to the same line we'd expect anyone testing us to hold. Here's exactly where that line is."
       />
@@ -462,7 +439,6 @@ export function PersonalPricing() {
   return (
     <Section id="pricing">
       <SectionHeading
-        eyebrow="Pricing"
         title="Start free. Pay only if you want the cleanup."
         description="We scan first and show you what's out there at no cost. If you want us to clean it up, you get a fixed quote before anything happens - no surprises."
       />
@@ -473,7 +449,7 @@ export function PersonalPricing() {
               className={
                 "relative flex h-full flex-col rounded-2xl border p-6 sm:p-8 " +
                 (plan.highlight
-                  ? "border-accent/40 bg-surface shadow-[0_0_60px_-20px_rgb(37_99_235/0.35)]"
+                  ? "border-accent/40 bg-surface "
                   : "card-hover border-white/[0.07] bg-surface")
               }
             >
@@ -568,10 +544,6 @@ export function PersonalIntake() {
 
   return (
     <Section id="start" className="overflow-hidden border-t border-white/[0.05]">
-      <div
-        aria-hidden="true"
-        className="absolute top-0 left-1/2 h-[380px] w-[680px] -translate-x-1/2 rounded-full bg-primary/[0.08] blur-[140px]"
-      />
       <Reveal className="relative mx-auto max-w-2xl text-center">
         <p className="font-mono text-[13px] font-medium uppercase tracking-[0.2em] text-accent">
           Start free

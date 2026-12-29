@@ -25,7 +25,7 @@ const TONES = ["from-cyan-400 to-blue-500", "from-violet-400 to-fuchsia-500", "f
 
 function Row({ name, date, i }: { name: string; date: string; i: number }) {
   return (
-    <li className="flex items-center gap-3 rounded-2xl border border-white/[.07] bg-[#0d151b]/90 p-3 shadow-[0_8px_30px_rgb(0_0_0/.25)]">
+    <li className="flex items-center gap-3 rounded-2xl border border-white/[.07] bg-[#0d151b]/90 p-3 ">
       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${TONES[i % TONES.length]} text-sm font-bold text-white`}>{name.slice(0, 1)}</span>
       <div className="min-w-0 flex-1">
         <p className="flex items-center justify-between gap-2"><span className="truncate text-sm font-semibold text-zinc-100">{name}</span><span className="shrink-0 font-mono text-[10px] text-zinc-500">{date}</span></p>
@@ -39,7 +39,6 @@ function Row({ name, date, i }: { name: string; date: string; i: number }) {
 export function HeroFeed() {
   return (
     <div aria-hidden="true" className="ebc-float relative hidden lg:block">
-      <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-cyan-400/10 via-violet-500/10 to-rose-500/10 blur-2xl" />
       <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0a1116]/90 backdrop-blur">
         <div className="flex items-center justify-between border-b border-white/[.07] px-4 py-3">
           <div className="flex items-center gap-2">
@@ -52,7 +51,7 @@ export function HeroFeed() {
           <ul className="ebc-feed space-y-2.5 py-3">
             {[...BREACHES, ...BREACHES].map((b, i) => <Row key={`${b.name}-${i}`} {...b} i={i} />)}
           </ul>
-          <div className="ebc-sweep pointer-events-none absolute inset-x-0 h-16 bg-gradient-to-b from-transparent via-cyan-300/[.07] to-transparent" />
+          <div className="ebc-sweep pointer-events-none absolute inset-x-0 h-16 bg-white/10" />
         </div>
         <p className="border-t border-white/[.07] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[.14em] text-zinc-500">Real breaches · dates as listed by LeakCheck</p>
       </div>

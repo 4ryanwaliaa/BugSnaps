@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
-import { Breadcrumbs } from "@/components/site/page-parts";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,10 +10,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ResponsibleDisclosurePage() {
   return (
-    <LegalPage title="Responsible Disclosure" updated="July 2026"
+    <LegalPage title="Responsible Disclosure" path="/responsible-disclosure" updated="July 2026"
       summary="Found a security problem in a BugSnaps website or tool? This page explains how to report it to us safely, and what we promise in return."
     >
-      <Breadcrumbs items={[{ name: "Responsible Disclosure", path: "/responsible-disclosure" }]} />
       <section>
         <h2>We welcome reports</h2>
         <p className="mt-3">

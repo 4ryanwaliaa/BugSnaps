@@ -8,7 +8,6 @@ export function ProductVideo({ name, videoId }: { name: string; videoId: string 
 
   return (
     <div className="relative w-full">
-      <p className="mb-4 font-mono text-xs uppercase tracking-wider text-accent">See {name} in action</p>
       <div className="aspect-video overflow-hidden rounded-2xl border border-white/10 bg-background">
         {loaded ? (
           <iframe
@@ -24,7 +23,7 @@ export function ProductVideo({ name, videoId }: { name: string; videoId: string 
             type="button"
             onClick={() => setLoaded(true)}
             aria-label={`Play ${name} product video`}
-            className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-primary/20 via-surface to-accent/10 px-6 text-center transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+            className="flex h-full w-full flex-col items-center justify-center gap-4 bg-primary/20 px-6 text-center transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
           >
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white"><Play className="h-7 w-7" aria-hidden="true" /></span>
             <span className="text-lg font-semibold sm:text-2xl">Watch {name}</span>

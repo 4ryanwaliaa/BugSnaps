@@ -29,7 +29,7 @@ export function InvestigationCheck({ hostname, onResult }: { hostname: string; o
     setResult(answer); onResult(answer); setBusy(false); cooldown.start(answer.retryAfterSeconds);
   }
   const data = result?.evidence;
-  return <section aria-labelledby="deep-title" className="overflow-hidden rounded-2xl border border-emerald-300/15 bg-gradient-to-br from-emerald-400/[.065] to-[#0c141b] shadow-[0_18px_55px_-35px_rgba(0,0,0,.8)]">
+  return <section aria-labelledby="deep-title" className="overflow-hidden rounded-2xl border border-emerald-300/15 bg-emerald-400/[.065] ">
     <div className="p-5 sm:p-6">
       <div className="flex items-start gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-300/20 bg-emerald-300/10 text-emerald-300"><Fingerprint aria-hidden="true" className="h-5 w-5" /></span>

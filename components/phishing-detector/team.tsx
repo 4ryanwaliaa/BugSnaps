@@ -10,9 +10,9 @@ import { api } from "@/lib/mypentest/api";
 import type { Region } from "@/lib/plans";
 import { createTeam, deleteReview, getTeam, setMember, submitReview, updateReview, type Review, type ReviewStatus, type Team, type TeamRole } from "@/lib/phishlens-team";
 
-const field = "mt-2 w-full rounded-xl border border-white/10 bg-[#090f15] px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-cyan-300/60 focus:outline-none";
-const button = "rounded-xl bg-cyan-300 px-4 py-3 text-sm font-semibold text-[#092126] hover:bg-cyan-200 disabled:opacity-50";
-const panel = "rounded-2xl border border-white/10 bg-white/[.03] p-5";
+const field = "mt-2 w-full rounded-xl border border-white/10 bg-background px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-cyan-300/60 focus:outline-none";
+const button = "rounded-xl bg-[#ffd02e] px-4 py-3 text-sm font-bold text-[#0b1020] hover:bg-[#ffe07a] disabled:opacity-50";
+const panel = "rounded-2xl border border-white/10 bg-surface p-5";
 function errorText(error: unknown): string {
   const code = (error as { code?: string })?.code;
   if (code === "PERMISSION_DENIED" || code === "database/permission-denied") return "Access denied. Check the team ID and ask its administrator to add your user ID. Creating a team, and reporting or deciding on messages, need the team owner's PhishLens Team plan (3-day free trial) to be active.";
@@ -85,8 +85,8 @@ export function PhishLensTeam({ region = "intl" }: { region?: Region }) {
     if (nextTeam?.owner && nextTeam.owner !== user?.uid) void api.refreshToolOwner("phishlens", nextTeam.owner).catch(() => undefined);
     if (version === sessionVersion.current) { setTeam(nextTeam); setTeamId(id); }
   }
-  return <main className="mx-auto max-w-5xl px-5 pt-28 pb-20 text-white">
-    <a href="/phishing-detector" className="text-sm text-cyan-300 hover:underline">← Back to PhishLens</a><h1 className="mt-5 text-3xl font-semibold sm:text-4xl">Team review inbox</h1><p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">Report suspicious messages, record a decision and spot repeated senders or domains. Team members can read submitted content; do not include passwords or one-time codes.</p>
+  return <div className="mx-auto max-w-5xl px-5 pb-20 pt-10 text-white">
+    <a href="/phishing-detector" className="text-sm text-cyan-300 hover:underline">← Back to PhishLens</a>
     {(error || notice) && <p role={error ? "alert" : "status"} className={`mt-5 rounded-xl border p-4 text-sm ${error ? "border-rose-400/30 text-rose-200" : "border-emerald-400/30 text-emerald-200"}`}>{error || notice}</p>}
     {!ready ? <p className="mt-8 text-zinc-400">Loading sign-in…</p> : !user ? <BugSnapsSignIn place="phishlens" product="PhishLens Team" note="Your team admin adds you by the user ID shown after you sign in." initialMode="signup" className="mt-8" /> : <>
       <div className={`${panel} mt-7 flex flex-wrap items-center justify-between gap-4`}><div><p className="text-sm">Signed in as {user.email || "Firebase user"}</p><p className="mt-1 break-all text-xs text-zinc-400">Your user ID: {user.uid}</p></div><button onClick={() => void run(async () => { await signOutUser(); })} className="text-sm text-cyan-300 hover:underline">Sign out</button></div>
@@ -99,5 +99,5 @@ export function PhishLensTeam({ region = "intl" }: { region?: Region }) {
         <div className="flex items-center justify-between"><h3 className="text-xl font-semibold">Review history</h3><button className="text-sm text-cyan-300 hover:underline" onClick={() => void run(() => refresh())}>Refresh</button></div>{team.reviews.length ? team.reviews.map((item) => <ReviewCard key={item.id} review={item} admin={admin} onSave={async (review, status, notes) => { await run(async (isCurrent) => { await updateReview(teamId, review, status, notes); if (isCurrent()) await refresh(); }, "Decision saved."); }} onDelete={async (review) => { await run(async (isCurrent) => { await deleteReview(teamId, review.id); if (isCurrent()) await refresh(); }, "Report deleted."); }} />) : <p className="text-sm text-zinc-400">No reports yet.</p>}
       </section>}
     </>}
-  </main>;
+  </div>;
 }

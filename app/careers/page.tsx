@@ -50,7 +50,6 @@ export default function CareersPage() {
       />
       <PageHeader
         crumbs={[{ name: "Careers", path: "/careers" }]}
-        eyebrow="Careers"
         title="Break things, legally. Help us build BugSnaps."
         lead="An independent offensive security company in Gurugram—small team, zero bureaucracy, and direct engineering ownership across four live security tools."
       />

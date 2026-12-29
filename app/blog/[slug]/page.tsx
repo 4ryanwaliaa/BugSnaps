@@ -179,7 +179,7 @@ export default async function BlogPost({ params }: Params) {
   }
 
   return (
-    <SiteShell>
+    <SiteShell flip>
       <JsonLd data={articleJsonLd} />
       <PageHeader
         crumbs={[
@@ -199,7 +199,7 @@ export default async function BlogPost({ params }: Params) {
         <PreferredSource />
       </PageHeader>
 
-      <article className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 lg:px-8">
+      <div className="paper"><article className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 lg:px-8">
         {found.breachSummary && <BreachSummaryCard summary={found.breachSummary} />}
         {summary && <PageSummary className="mb-8">{summary}</PageSummary>}
         <FreeToolLine items={contextualTools} className="mb-8" />
@@ -251,15 +251,14 @@ export default async function BlogPost({ params }: Params) {
         </aside>
         <RelatedResources
           variant="embedded"
-          eyebrow="Free tools & testing"
           title="Put these security checks into practice"
           items={contextualTools}
           includeMyPentestCta={false}
         />
-        {(found.productId === "phishlens" || found.productId === "endpointradar") && (
-          <TrialPrompt product={found.productId} className="mt-10 max-w-3xl" />
+        {found.productId !== "myrecon" && (
+          <TrialPrompt product={found.productId ?? "mypentest"} className="mt-10 max-w-3xl" />
         )}
-      </article>
+      </article></div>
 
       <CtaBand
         title={featuredProduct ? `Put this guide into practice with ${featuredProduct.name}.` : "Run a vulnerability scan on your website."}

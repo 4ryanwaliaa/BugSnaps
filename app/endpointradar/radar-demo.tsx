@@ -15,7 +15,7 @@ export function RadarDemo() {
   const [selected, select] = useState(0);
   const device = sample[selected];
   return (
-    <div className="er-demo">
+    <div className="er-demo ink">
       <div className="er-demo-bar">
         <span>
           <Wifi size={15} /> Sample network

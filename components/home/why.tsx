@@ -24,7 +24,7 @@ const POINTS = [
 export function HomeWhy() {
   return (
     <Section labelledBy="why-title" className="border-t border-white/[0.05]">
-      <SectionTitle id="why-title" eyebrow="Why BugSnaps" title="Testing you can act on." />
+      <SectionTitle id="why-title" title="Testing you can act on." />
       <RevealGroup className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] sm:mt-12 sm:grid-cols-2">
         {POINTS.map((point, i) => (
           <RevealItem key={point.title} className="spot h-full bg-background p-6 sm:p-8">

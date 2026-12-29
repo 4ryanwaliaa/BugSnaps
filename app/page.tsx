@@ -51,14 +51,14 @@ function LinkCard({ path, title, text }: { path: string; title: string; text: st
 
 export default function Home() {
   return (
-    <SiteShell>
+    <SiteShell flip>
       <LegacyHashRedirect />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "ItemList", name: "BugSnaps security products",
         itemListElement: [["MyPentest","/mypentest"],["EndpointRadar","/endpointradar"],["PhishLens","/phishing-detector"],["MyOSINT","/myrecon"],["MyRecon",MYOSINT_ANDROID_PAGE],["Email Breach Check","/email-breach-check"]]
           .map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,url:absoluteUrl(path)}))
       }} />
-      <section className="hunt-hero">
+      <section className="own-look hunt-hero">
         <div className="suite-width hunt-hero-grid">
           <div>
             <h1>Find the bugs in your website <mark>before hackers do.</mark></h1>
@@ -77,7 +77,7 @@ export default function Home() {
           <BugHunt/>
         </div>
       </section>
-      <section className="hunt-steps" aria-labelledby="hunt-steps-title">
+      <section className="own-look hunt-steps" aria-labelledby="hunt-steps-title">
         <div className="suite-width">
           <h2 id="hunt-steps-title">From an address to a fixed website in four steps.</h2>
           <HuntPath/>
@@ -89,10 +89,9 @@ export default function Home() {
           <p>One film for all of them: what looks after your website, your PC and Wi-Fi, the links you get, and what the public web shows about you.</p>
         </FilmFeature>
       </Section>
-      <Section labelledBy="suite-bundle-title" className="border-t border-white/5 bg-surface/30">
+      <Section labelledBy="suite-bundle-title" className="border-t border-white/5">
         <SectionTitle
           id="suite-bundle-title"
-          eyebrow="Pricing"
           title="Start free. Upgrade one product at a time."
           lead="Your first MyPentest scan is free. After that, pay once for 2 full scans or go monthly. Monthly plans start with a 3-day free trial, in US$ or ₹. MyOSINT has separate plans."
           className="mb-10"
@@ -115,7 +114,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <section className="hunt-test" aria-labelledby="hunt-test-title">
+      <section className="own-look hunt-test" aria-labelledby="hunt-test-title">
         <div className="suite-width">
           <h2 id="hunt-test-title">We hid 24 bugs from our own scanner. It caught {CAUGHT}.</h2>
           <p>
@@ -135,7 +134,7 @@ export default function Home() {
       </section>
 
       <Section labelledBy="choose-security-check" className="border-t border-white/5">
-        <SectionTitle id="choose-security-check" eyebrow="Free tools" title="Check a site before launch." />
+        <SectionTitle id="choose-security-check" title="Check a site before launch." />
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {[
             { path: "/free-website-security-check", title: "Free website security check", text: "Review HTTPS, cookies and domain settings without creating an account." },
@@ -153,7 +152,6 @@ export default function Home() {
       <Section labelledBy="security-resources-title" className="border-t border-white/5">
         <SectionTitle
           id="security-resources-title"
-          eyebrow="Free resources"
           title="Plan your security assessment."
           lead="Understand what to test, choose a workflow for your application, and compare the tools that fit your scope."
         />
@@ -179,7 +177,6 @@ export default function Home() {
       <Section labelledBy="advisory-guides-title" className="border-t border-white/5">
         <SectionTitle
           id="advisory-guides-title"
-          eyebrow="Vulnerability briefings"
           title="Check what the security headlines mean for your site."
           lead="Understand affected software, verify deployed patches and use a scoped scan to review supported security checks."
         />

@@ -20,7 +20,6 @@ export function HomeSafety() {
     <Section labelledBy="safety-title" className="border-t border-white/[0.05]">
       <SectionTitle
         id="safety-title"
-        eyebrow="Safe to try"
         title="Built to test your site, not break it."
         lead="MyPentest only runs on a domain you prove you own, and it sticks to checks that read and probe - never ones that change things."
       />

@@ -15,7 +15,7 @@ export function BreachSummaryCard({
       data-ai-summary="breach-summary"
       className={
         isEditorial
-          ? "my-10 border-2 border-[#17231f] bg-[#fbf9ef] p-6 text-[#17231f] shadow-[6px_6px_0_#17231f] sm:p-8"
+          ? "my-10 border-2 border-[#17231f] bg-[#fbf9ef] p-6 text-[#17231f] sm:p-8"
           : "mb-8 max-w-3xl rounded-2xl border border-accent/30 bg-surface p-6"
       }
     >

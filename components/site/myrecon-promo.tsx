@@ -18,8 +18,8 @@ export function MyReconLinks() {
 
 export function MyReconPromo() {
   return (
-    <Section labelledBy="myrecon-platforms" className="border-t border-white/[0.06] bg-surface/40">
-      <SectionTitle id="myrecon-platforms" eyebrow="MyOSINT" title="Your digital footprint on the web and Android" lead="MyOSINT builds on the MyRecon project. Explore public profile leads, check breach exposure and review domain information." />
+    <Section labelledBy="myrecon-platforms" className="border-t border-white/[0.06]">
+      <SectionTitle id="myrecon-platforms" title="Your digital footprint on the web and Android" lead="MyOSINT builds on the MyRecon project. Explore public profile leads, check breach exposure and review domain information." />
       <div className="mt-9 grid gap-5 md:grid-cols-2">
         <article className="rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
           <Globe className="h-7 w-7 text-accent" aria-hidden="true" />

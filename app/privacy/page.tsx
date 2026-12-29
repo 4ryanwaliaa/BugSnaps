@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
-import { Breadcrumbs } from "@/components/site/page-parts";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,10 +10,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="December 27, 2026"
+    <LegalPage title="Privacy Policy" path="/privacy" updated="December 27, 2026"
       summary="How BugSnaps collects, uses and protects your data across its website, tools and security work, how long we keep it, and how to ask us to delete it."
     >
-      <Breadcrumbs items={[{ name: "Privacy Policy", path: "/privacy" }]} />
       <section>
         <h2>Overview</h2>
         <p className="mt-3">

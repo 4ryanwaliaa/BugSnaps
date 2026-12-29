@@ -35,7 +35,6 @@ export const metadata: Metadata = pageMetadata({
 const PRODUCT_SECTIONS: {
   id: PromoProductId;
   sectionId: string;
-  eyebrow: string;
   title: string;
   lead: string;
   productHref: string;
@@ -46,7 +45,6 @@ const PRODUCT_SECTIONS: {
   {
     id: "mypentest",
     sectionId: "mypentest-solutions",
-    eyebrow: "Main Flagship Tool · Automated Pentesting",
     title: "MyPentest Web & API Penetration Testing Solutions",
     lead: "DNS-verified automated web and API security testing running 62 checks (39 passive + 23 safe-active) with CVSS 3.1 scoring and PDF, JSON, and SARIF 2.1.0 exports.",
     productHref: "/mypentest",
@@ -57,7 +55,6 @@ const PRODUCT_SECTIONS: {
   {
     id: "phishlens",
     sectionId: "phishlens-solutions",
-    eyebrow: "Local Link Triage & .eml Analysis",
     title: "PhishLens Phishing URL Checker & Team Triage Solutions",
     lead: "Browser-local phishing link analysis with Punycode decoding, IOC refanging, 100-URL team batch queues, redacted CSV/JSON exports, and offline .eml header CLI inspection.",
     productHref: "/phishing-detector",
@@ -67,7 +64,6 @@ const PRODUCT_SECTIONS: {
   {
     id: "endpointradar",
     sectionId: "endpointradar-solutions",
-    eyebrow: "Endpoint Detection & Response (EDR)",
     title: "EndpointRadar (EDR) Host Telemetry & Windows Posture Solutions",
     lead: "Apache-2.0 zero-dependency Python EndpointRadar (EDR) for MITRE ATT&CK LOLBin checks, socket-to-PID mapping, persistence audits, SHA-256 FIM, and WinRM remote triage.",
     productHref: "/endpointradar",
@@ -77,7 +73,6 @@ const PRODUCT_SECTIONS: {
   {
     id: "myrecon",
     sectionId: "myrecon-solutions",
-    eyebrow: "Public OSINT & Scope-Guarded CLI",
     title: "MyOSINT Digital Footprint & OSINT Investigation Solutions",
     lead: "Unified public-source WHOIS, DNS/MX, IP context, breach exposure, and username leads on web (myosintapp.com) and Android 11+, paired with scope-guarded TLS and CSP CLI checks.",
     productHref: "/myrecon",
@@ -122,7 +117,6 @@ export default function SolutionsHubPage() {
 
       <PageHeader
         crumbs={[{ name: "Solutions", path: PROMO_HUB_PATH }]}
-        eyebrow={`Security Solutions Hub · ${totalCount} Workflows`}
         title="Security Workflows Across All Four BugSnaps Tools"
         lead="Browse industry playbooks, technical check deep-dives, compliance readiness workflows, and team guides across MyPentest (flagship web and API pentesting), PhishLens, EndpointRadar (EDR), and MyOSINT."
       >
@@ -135,7 +129,7 @@ export default function SolutionsHubPage() {
             >
               <span>{group.title.split(" ")[0]}</span>
               {group.badge ? (
-                <span className="rounded-full bg-coral/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-coral">
+                <span className="rounded-full bg-coral/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-coral">
                   {group.badge}
                 </span>
               ) : null}
@@ -149,7 +143,6 @@ export default function SolutionsHubPage() {
           <div>
             <SectionTitle
               id="overview-bundle-title"
-              eyebrow="Unified Ecosystem"
               title="Pick the exact tool workflow matching your environment."
               lead="BugSnaps separates active DNS-verified web and API penetration testing (MyPentest), local URL and .eml phishing triage (PhishLens), host EDR telemetry and Windows posture (EndpointRadar), and passive public OSINT (MyOSINT) so each control stays transparent and honest about its boundaries."
             />
@@ -194,7 +187,6 @@ export default function SolutionsHubPage() {
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <SectionTitle
                 id={`${group.id}-heading`}
-                eyebrow={group.eyebrow}
                 title={group.title}
                 lead={group.lead}
               />

@@ -589,41 +589,27 @@ summary::-webkit-details-marker {
 @media print { .ink-pen { display: none; } .ink-stroke { animation: none; stroke-dashoffset: 0 !important; } }
 
 /* ── Email Breach Check (ebc-*): styles used only by /email-breach-check ── */
-@property --ebc-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-@keyframes ebc-spin { to { --ebc-angle: 360deg; } }
 @keyframes ebc-feed { to { transform: translateY(-50%); } }
 @keyframes ebc-beam { 0% { transform: translateX(-120%); } 100% { transform: translateX(320%); } }
 @keyframes ebc-sweep { 0% { top: -10%; } 100% { top: 110%; } }
-@keyframes ebc-shimmer { to { background-position: 200% center; } }
 @keyframes ebc-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes ebc-ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.4); opacity: 0; } }
-/* A slowly turning gradient ring around the checker card. */
-.ebc-ring { position: relative; isolation: isolate; }
-.ebc-ring::before {
-  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; padding: 1px;
-  background: conic-gradient(from var(--ebc-angle), rgb(34 211 238 / .08), rgb(34 211 238 / .7), rgb(167 139 250 / .55), rgb(244 63 94 / .35), rgb(34 211 238 / .08) 70%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  animation: ebc-spin 7s linear infinite;
-}
+.ebc-ring { position: relative; border: 3px solid #0b1020; outline: 2px solid #ffffff3d; }
 .ebc-feed { animation: ebc-feed 38s linear infinite; }
 .ebc-feed-wrap:hover .ebc-feed { animation-play-state: paused; }
 .ebc-feed-mask { mask-image: linear-gradient(to bottom, transparent, black 14%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 14%, black 80%, transparent); }
 .ebc-beam { animation: ebc-beam 1.3s cubic-bezier(.5, 0, .5, 1) infinite; }
 .ebc-sweep { animation: ebc-sweep 2.2s linear infinite; }
-.ebc-shimmer-text {
-  background: linear-gradient(90deg, #67e8f9, #a78bfa, #fb7185, #67e8f9); background-size: 200% auto;
-  -webkit-background-clip: text; background-clip: text; color: transparent; animation: ebc-shimmer 6s linear infinite;
-}
+.ebc-shimmer-text { color: var(--sun); }
 .ebc-float { animation: ebc-float 5s ease-in-out infinite; }
 .ebc-ping { animation: ebc-ping 1.8s cubic-bezier(0, 0, .2, 1) infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .ebc-ring::before, .ebc-feed, .ebc-beam, .ebc-sweep, .ebc-shimmer-text, .ebc-float, .ebc-ping { animation: none !important; }
+  .ebc-feed, .ebc-beam, .ebc-sweep, .ebc-float, .ebc-ping { animation: none !important; }
   .ebc-sweep { display: none; }
 }
-@media print { .ebc-ring::before { display: none; } }
 
-/* AdSense: collapse a slot Google left unfilled instead of showing an empty box. */
-.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+/* AdSense: collapse a slot Google left unfilled, or that an ad blocker stopped, instead of showing an empty box. */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]), [data-ads-blocked] .ad-slot {
   display: none;
 }
 
@@ -702,7 +688,7 @@ summary::-webkit-details-marker {
 .catch-board b { display: block; font-size: 12.5px; }
 .catch-board li[data-missed] { background: transparent; color: var(--color-foreground); outline: 2px dashed #6d7894; outline-offset: -2px; --bug-legs: #98a2ba; }
 .catch-board li[data-missed] .bug [stroke="#0b1020"] { stroke: #98a2ba; }
-.catch-board li[data-missed] b { color: #ffb39c; }
+.catch-board li[data-missed] b { color: var(--color-coral); }
 @media (max-width: 1023px) { .catch-board { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 639px) { .catch-board { grid-template-columns: minmax(0, 1fr); gap: 8px; } .catch-board li { padding: 10px 14px; } .catch-board .bug { width: 38px; height: 38px; } }
 

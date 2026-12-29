@@ -1,5 +1,5 @@
 import Link from "@/components/site/content-link";
-import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { JsonLd, SiteShell, PageHeader, ToolStage } from "@/components/site/page-parts";
 import { PageSummary } from "@/components/site/page-summary";
 import { FilmFeature } from "@/components/site/tool-films";
 import { absoluteUrl, faqJsonLd, ORG_ID, pageMetadata } from "@/lib/site";
@@ -70,23 +70,21 @@ export default function WifiPage() {
         }}
       />
       <JsonLd data={faqJsonLd(faqs)} />
-      <div className="wifi-width">
-        <Link href="/endpointradar" className="suite-kicker">
-          EndpointRadar · Free Wi-Fi device checker
-        </Link>
-        <h1>
-          Who’s on <span>my Wi-Fi?</span>
-        </h1>
-        <p className="suite-sub">
-          Review a router list or your PC’s cached devices. Compare two snapshots to find new addresses. No sign-in
-          or upload.
-        </p>
+      <PageHeader
+        tone="mint"
+        crumbs={[{ name: "EndpointRadar", path: "/endpointradar" }, { name: "Wi-Fi device checker", path }]}
+        title="Who’s on my Wi-Fi?"
+        lead="Review a router list or your PC’s cached devices. Compare two snapshots to find new addresses. No sign-in or upload."
+      />
+      <ToolStage tone="mint">
         <Checker />
         <p className="mt-5 text-sm leading-relaxed text-slate-400">
           Only use networks you own or administer. Never paste passwords or router backups. For current
           connections, check your router’s live client list.
         </p>
-        <FilmFeature film="er3" placement="wifi_checker" title="See how comparing two lists works" className="mt-16">
+      </ToolStage>
+      <div className="paper"><div className="mx-auto w-[min(90%,860px)] py-16 sm:py-24">
+        <FilmFeature film="er3" placement="wifi_checker" title="See how comparing two lists works">
           <p>Save your router&apos;s device list today and again next week. This 26-second film shows how the checker points at what is new. A new device is not always a stranger: it might be your new speaker.</p>
         </FilmFeature>
         <PageSummary className="mt-16">
@@ -120,7 +118,7 @@ export default function WifiPage() {
             <Link href="/endpointradar">EndpointRadar EDR</Link>.
           </p>
         </section>
-      </div>
+      </div></div>
     </SiteShell>
   );
 }

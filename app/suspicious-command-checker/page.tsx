@@ -1,5 +1,5 @@
 import Link from "@/components/site/content-link";
-import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { JsonLd, SiteShell, PageHeader, ToolStage } from "@/components/site/page-parts";
 import { PageSummary } from "@/components/site/page-summary";
 import { FilmFeature } from "@/components/site/tool-films";
 import { absoluteUrl, faqJsonLd, ORG_ID, pageMetadata } from "@/lib/site";
@@ -62,7 +62,7 @@ const faqs = [
 
 export default function SuspiciousCommandPage() {
   return (
-    <SiteShell className="er-page bg-[#060912]">
+    <SiteShell className="er-page">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -77,14 +77,17 @@ export default function SuspiciousCommandPage() {
         }}
       />
       <JsonLd data={faqJsonLd(faqs)} />
-      <div className="mx-auto w-[min(90%,860px)] pb-20 pt-28 sm:pt-32">
-        <Link href="/endpointradar" className="suite-kicker">EndpointRadar · Command checker</Link>
-        <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-6xl">Told to paste a command? Check it first</h1>
-        <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-slate-300">
-          Fake &ldquo;prove you&apos;re human&rdquo; pages and fake support calls ask you to paste a command. Put it here instead and see what it would do.
-        </p>
-        <CommandChecker />
-        <FilmFeature film="er2" placement="command_checker" title="How the fake “prove you're human” trick works" className="mt-16">
+      <PageHeader
+        tone="mint"
+        crumbs={[{ name: "EndpointRadar", path: "/endpointradar" }, { name: "Command checker", path }]}
+        title="Told to paste a command? Check it first"
+        lead={<>Fake &ldquo;prove you&apos;re human&rdquo; pages and fake support calls ask you to paste a command. Put it here instead and see what it would do.</>}
+      />
+      <ToolStage tone="mint">
+        <div className="tool-panel"><CommandChecker /></div>
+      </ToolStage>
+      <div className="paper"><div className="mx-auto w-[min(90%,860px)] py-16 sm:py-24">
+        <FilmFeature film="er2" placement="command_checker" title="How the fake “prove you're human” trick works">
           <p>A page asks you to press Windows + R, paste and press Enter. That is a command, not a test. Watch it happen in 26 seconds. The scam page in the film is a drawing.</p>
         </FilmFeature>
         <PageSummary className="mt-16">
@@ -121,7 +124,7 @@ export default function SuspiciousCommandPage() {
             Got a strange link instead of a command? Use the <Link href="/phishing-detector" className="text-teal-200 hover:underline">PhishLens link checker</Link>. More free tools are on the <Link href="/free-tools" className="text-teal-200 hover:underline">free tools page</Link>.
           </p>
         </section>
-      </div>
+      </div></div>
     </SiteShell>
   );
 }

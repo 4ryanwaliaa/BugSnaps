@@ -117,12 +117,12 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
   };
 
   return (
-    <SiteShell>
+    <SiteShell flip>
       <JsonLd data={articleSchema} />
       <JsonLd data={faqJsonLd(guide.faqs)} />
       <PageHeader
         crumbs={[{ name: "Security guides", path: "/guides" }, { name: guide.title, path }]}
-        eyebrow={guide.category}
+        label={guide.category}
         title={guide.title}
         lead={guide.description}
       >
@@ -136,7 +136,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
         <PreferredSource />
       </PageHeader>
 
-      <article className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 lg:px-8">
+      <div className="paper"><article className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(210px,1fr)] lg:gap-16">
           <div className="min-w-0">
             <section aria-labelledby="direct-answer-title" data-ai-summary="direct-answer" className="max-w-3xl rounded-2xl border border-accent/20 bg-accent/[0.04] p-6 sm:p-8">
@@ -254,7 +254,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
             </ol>
           </aside>
         </div>
-      </article>
+      </article></div>
 
       <Section labelledBy="related-guides-title" className="border-t border-white/[0.06]">
         <h2 id="related-guides-title" className="text-2xl font-semibold tracking-tight">Continue the assessment</h2>
@@ -291,7 +291,6 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
       </Section>
 
       <RelatedResources
-        eyebrow="Free tools & testing"
         title="Verify these controls with BugSnaps tools"
         items={contextualTools}
         includeMyPentestCta={false}
@@ -305,7 +304,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
         <a href={cta.href} className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent">
           {cta.label}
         </a>
-        {(isEndpoint || isPhishing) && <TrialPrompt product={isPhishing ? "phishlens" : "endpointradar"} className="mt-10 max-w-3xl" />}
+        <TrialPrompt product={isPhishing ? "phishlens" : isEndpoint ? "endpointradar" : "mypentest"} className="mt-10" />
       </Section>
     </SiteShell>
   );

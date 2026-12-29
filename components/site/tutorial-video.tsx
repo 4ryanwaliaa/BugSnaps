@@ -7,9 +7,9 @@ export function TutorialVideo() {
   const [loaded, setLoaded] = useState(false);
 
   return (
-    <section id="how-to-use" aria-labelledby="tutorial-title" className="mx-auto w-full max-w-6xl px-6 py-16 lg:px-8">
-      <p className="font-mono text-xs uppercase tracking-wider text-accent">Video walkthrough</p>
-      <h2 id="tutorial-title" className="mt-3 text-3xl font-semibold tracking-tight">How to use BugSnaps</h2>
+    <section id="how-to-use" aria-labelledby="tutorial-title" className="py-20 sm:py-24">
+      <div className="mx-auto w-full max-w-7xl px-6">
+      <h2 id="tutorial-title" className="text-3xl font-semibold tracking-tight">How to use BugSnaps</h2>
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
         Get to know MyPentest, BugSnaps&apos; web application security assessment tool, in this quick video.
       </p>
@@ -27,7 +27,7 @@ export function TutorialVideo() {
           <button
             type="button"
             onClick={() => setLoaded(true)}
-            className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-primary/20 via-surface to-accent/10 px-6 text-center transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+            className="flex h-full w-full flex-col items-center justify-center gap-4 bg-primary/20 px-6 text-center transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
           >
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white"><Play className="h-7 w-7" aria-hidden="true" /></span>
             <span className="text-lg font-semibold sm:text-2xl">Watch the MyPentest walkthrough</span>
@@ -38,6 +38,7 @@ export function TutorialVideo() {
       <a href="https://www.youtube.com/watch?v=wZM29H-GTvU" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm text-accent hover:underline">
         Watch on YouTube ↗
       </a>
+      </div>
     </section>
   );
 }

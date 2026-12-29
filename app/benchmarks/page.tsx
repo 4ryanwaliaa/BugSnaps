@@ -130,7 +130,6 @@ export default function BenchmarksPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
         crumbs={[{ name: "Compare", path: "/compare" }, { name: "Benchmarks", path: "/benchmarks" }]}
-        eyebrow="Tested on ourselves"
         title="Pentesting benchmark: what we caught and missed."
         lead="Our own scanner, scored on websites with planted flaws, with every miss shown. Below that is the method we suggest for comparing any two tools fairly."
       >
@@ -147,7 +146,6 @@ export default function BenchmarksPage() {
       <Section labelledBy="results-title">
         <SectionTitle
           id="results-title"
-          eyebrow="MyPentest, 29 December 2026"
           title={`It caught ${caught} of ${UNSEEN_FLAWS.length} planted flaws on sites it had never seen.`}
           lead="We built 24 small websites, each with one real flaw, and locked them before we changed the scanner. Then we scanned each one next to a copy with the flaw fixed. It did not report the fixed flaw on any copy."
         />
@@ -182,7 +180,7 @@ export default function BenchmarksPage() {
         </div>
       </Section>
 
-      <Section labelledBy="phishlens-benchmark-title" className="!pb-0">
+      <Section labelledBy="phishlens-benchmark-title">
         <h2 id="phishlens-benchmark-title" className="text-2xl font-semibold">PhishLens offline evaluation</h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
           Review offline verdicts for threat-listed hostnames and registered U.S. .gov domains, with methods, limitations and aggregate counts.
@@ -192,10 +190,9 @@ export default function BenchmarksPage() {
         </Link>
       </Section>
 
-      <Section labelledBy="cases-title" id="evaluation-cases" className="scroll-mt-24 border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="cases-title" id="evaluation-cases" className="scroll-mt-24 border-t border-white/[0.05]">
         <SectionTitle
           id="cases-title"
-          eyebrow="Proposed lab cases"
           title="Evaluate useful security outcomes."
           lead="These examples describe fixtures to build and evidence to review. They are evaluation criteria, not completed scans or claims that a tool detects every case."
         />
@@ -220,7 +217,6 @@ export default function BenchmarksPage() {
       <Section labelledBy="metrics-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="metrics-title"
-          eyebrow="Counts before percentages"
           title="What to measure in a pentesting benchmark."
           lead="A high finding count is not enough. Measure validated issues, missed cases, coverage and the total work needed to turn a report into a decision."
         />
@@ -242,13 +238,12 @@ export default function BenchmarksPage() {
         </p>
       </Section>
 
-      <Section labelledBy="evidence-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="evidence-title" className="border-t border-white/[0.05]">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <ShieldCheck className="mb-5 h-6 w-6 text-accent" aria-hidden="true" />
             <SectionTitle
               id="evidence-title"
-              eyebrow="Finding review"
               title="Define what counts as a confirmed finding."
               lead="A reviewer should be able to follow the report from the affected boundary to a repeatable observation. An AI explanation or a generic error does not replace that evidence."
             />
@@ -268,7 +263,7 @@ export default function BenchmarksPage() {
       </Section>
 
       <Section labelledBy="protocol-title" className="border-t border-white/[0.05]">
-        <SectionTitle id="protocol-title" eyebrow="Repeatable method" title="The benchmark protocol." lead="Use this sequence for every configuration so the results remain comparable and the limits stay visible." />
+        <SectionTitle id="protocol-title" title="The benchmark protocol." lead="Use this sequence for every configuration so the results remain comparable and the limits stay visible." />
         <ol className="mt-10 grid gap-4">
           {protocol.map(([title, body], index) => (
             <li key={title} className="flex gap-5 rounded-2xl border border-white/[0.07] bg-surface p-6">
@@ -282,12 +277,11 @@ export default function BenchmarksPage() {
         </p>
       </Section>
 
-      <Section labelledBy="templates-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="templates-title" className="border-t border-white/[0.05]">
         <div className="rounded-2xl border border-white/[0.07] bg-surface p-6 sm:p-9">
           <ListChecks className="mb-5 h-6 w-6 text-accent" aria-hidden="true" />
           <SectionTitle
             id="templates-title"
-            eyebrow="Bring your own evidence"
             title="Download empty evaluation templates."
             lead="The run record captures configuration, counts, time and cost. The case record connects each expected result to an observation and a review outcome. Both files contain a header only; they are not benchmark data."
           />
@@ -303,7 +297,7 @@ export default function BenchmarksPage() {
       </Section>
 
       <Section labelledBy="faq-title" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="AI pentesting benchmark questions." />
+        <SectionTitle id="faq-title" title="AI pentesting benchmark questions." />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {faqs.map((item) => (
             <details key={item.question} className="group px-6 py-5">

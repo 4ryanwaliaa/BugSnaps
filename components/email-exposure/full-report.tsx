@@ -155,7 +155,7 @@ function Locked({ access, onRefresh }: { access: AccessState; onRefresh: () => v
   }
 
   return (
-    <section className="max-w-2xl overflow-hidden rounded-2xl border border-cyan-300/25 bg-gradient-to-br from-cyan-300/[.08] via-transparent to-violet-400/[.07] p-5 sm:p-7" aria-labelledby="locked-title">
+    <section className="max-w-2xl overflow-hidden rounded-2xl border border-cyan-300/25 bg-cyan-300/[.08] p-5 sm:p-7" aria-labelledby="locked-title">
       <Lock className="h-6 w-6 text-cyan-200" aria-hidden="true" />
       <p className="mt-4 font-mono text-[10px] uppercase tracking-[.16em] text-cyan-300">Signed in as <span className="normal-case tracking-normal">{access.email}</span> · verified</p>
       <h2 id="locked-title" className="mt-2 text-xl font-semibold text-white">Open your full report: {price} for 30 days</h2>

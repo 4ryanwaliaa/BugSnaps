@@ -297,7 +297,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <JsonLd data={faqJsonLd(faqItems)} />
       <PageHeader
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
-        eyebrow="Pricing"
         title="BugSnaps plans and pricing"
         lead={`Your first MyPentest scan is free, with no card. After that, pay ${pack} once for 2 full scans, or ${monthly} a month if you scan often.`}
       >
@@ -318,7 +317,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <Section labelledBy="plans-title">
         <SectionTitle
           id="plans-title"
-          eyebrow="Flagship tool"
           title="MyPentest automated pentest plans."
           lead="Not sure yet? Run the free scan first and see what it finds."
           className="mb-10"
@@ -346,7 +344,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <Section labelledBy="per-tool-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="per-tool-title"
-          eyebrow="Per-tool pricing"
           title="Compare free and paid plans by product."
           lead="MyOSINT is listed for reference: it is a separate product billed on myosintapp.com."
           className="mb-10"
@@ -373,7 +370,6 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <Section labelledBy="how-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="how-title"
-          eyebrow="How paying works"
           title="See what it finds before you pay."
         />
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
@@ -388,8 +384,8 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </ol>
       </Section>
 
-      <Section labelledBy="promises-title" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle id="promises-title" eyebrow="Before you pay" title="What we promise." />
+      <Section labelledBy="promises-title" className="border-t border-white/[0.05]">
+        <SectionTitle id="promises-title" title="What we promise." />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PROMISES.map(({ icon: Icon, title, text, href }) => (
             <li key={title} className="min-w-0 rounded-2xl border border-white/[0.08] bg-background/60 p-6">
@@ -428,7 +424,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       </Section>
 
       <Section labelledBy="faq-title" className="border-t border-white/[0.05]">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Questions people ask before paying." />
+        <SectionTitle id="faq-title" title="Questions people ask before paying." />
         <div className="mt-8 divide-y divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-surface">
           {FAQ.map(({ q, a }) => (
             <details key={q} className="group px-6 py-5">
@@ -458,11 +454,10 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </p>
       </Section>
 
-      <Section labelledBy="services-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="services-title" className="border-t border-white/[0.05]">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <SectionTitle
             id="services-title"
-            eyebrow="Expert-led testing"
             title={`Manual engagements: ${SERVICE_PRICING.headline.toLowerCase()}.`}
             lead={SERVICE_PRICING.detail}
           />

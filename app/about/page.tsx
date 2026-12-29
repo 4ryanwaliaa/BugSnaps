@@ -40,7 +40,6 @@ export default function AboutPage() {
       <JsonLd data={personJsonLd()} />
       <PageHeader
         crumbs={[{ name: "About", path: "/about" }]}
-        eyebrow="About"
         title="A penetration-testing company that builds its own tools."
         lead="BugSnaps combines CEH-led offensive security engagements with four live tools built in-house: MyPentest (flagship) for web & API pentesting, PhishLens for link inspection, open-source EndpointRadar (EDR) for endpoint telemetry and Windows posture, and MyOSINT for OSINT."
       />
@@ -127,7 +126,6 @@ export default function AboutPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Trust & methodology"
         title="Inspect how BugSnaps operates, tests, and handles data"
         items={[
           {

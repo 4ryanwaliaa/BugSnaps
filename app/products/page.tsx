@@ -3,8 +3,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/site/content-link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Fingerprint, Laptop, Link2, ScanSearch, Sparkles } from "lucide-react";
-import { Breadcrumbs, Container, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Fingerprint, Laptop, Link2, ScanSearch, } from "lucide-react";
+import { Container, JsonLd, Section, SectionTitle, SiteShell, PageHeader } from "@/components/site/page-parts";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ToolPriceList, TrialCtaButton } from "@/components/pricing";
 import { TOOL_PRICING_PLANS, type ToolProductId, formatToolPrice } from "@/lib/plans";
@@ -96,26 +96,17 @@ export default function ProductsPage() {
   return (
     <SiteShell>
       <JsonLd data={itemList} />
-      <header className="relative overflow-hidden border-b border-white/[0.07]">
-        <div aria-hidden="true" className="dot-grid absolute inset-0" />
-        <div aria-hidden="true" className="absolute -top-32 right-0 h-[500px] w-[600px] rounded-full bg-coral/[0.08] blur-[130px]" />
-        <Container className="relative pt-28 pb-16 sm:pt-36 sm:pb-20">
-          <Breadcrumbs items={[{ name: "Products", path: "/products" }]} />
-          <div className="mt-10 grid gap-9 lg:grid-cols-[1fr_.7fr] lg:items-end">
-            <div>
-              <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-coral"><Sparkles className="h-4 w-4" aria-hidden="true" /> The BugSnaps toolkit</p>
-              <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight sm:text-5xl lg:text-6xl">Cybersecurity products<span className="text-blue-400"> by BugSnaps.</span></h1>
-              <p data-ai-summary="lead" className="mt-6 max-w-xl text-lg leading-relaxed text-muted">Explore MyPentest for web and API testing, PhishLens for suspicious links, EndpointRadar for Windows and Wi-Fi, and MyOSINT and MyRecon for public footprint research.</p>
-            </div>
-            <div className="rounded-3xl border border-white/10 bg-white/[0.035] p-6 sm:p-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">What&apos;s on your mind?</p>
+      <PageHeader
+        crumbs={[{ name: "Products", path: "/products" }]}
+        title="Cybersecurity products by BugSnaps."
+        lead="Explore MyPentest for web and API testing, PhishLens for suspicious links, EndpointRadar for Windows and Wi-Fi, and MyOSINT and MyRecon for public footprint research."
+      >
+        <div className="max-w-2xl">
               <nav aria-label="Jump to a product" className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {showcaseEntries.map(({ id, product, icon: Icon, color }) => <a key={id} href={`#${id}`} className="group flex min-h-12 items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-black/20 px-3 text-sm transition-colors hover:border-white/20 hover:bg-white/[0.05]"><span className="flex items-center gap-2"><Icon className={`h-4 w-4 ${color}`} aria-hidden="true" />{product.name}</span><ArrowDown className="h-3.5 w-3.5 text-muted-2 transition-transform group-hover:translate-y-1" aria-hidden="true" /></a>)}
+                {showcaseEntries.map(({ id, product, icon: Icon, color }) => <a key={id} href={`#${id}`} className="group flex min-h-12 items-center justify-between gap-2 rounded-xl border border-white/20 px-3 text-sm transition-colors hover:border-white/20 hover:bg-white/[0.05]"><span className="flex items-center gap-2"><Icon className={`h-4 w-4 ${color}`} aria-hidden="true" />{product.name}</span><ArrowDown className="h-3.5 w-3.5 text-muted-2 transition-transform group-hover:translate-y-1" aria-hidden="true" /></a>)}
               </nav>
-            </div>
-          </div>
-        </Container>
-      </header>
+        </div>
+      </PageHeader>
 
       <section aria-labelledby="showcase-title" className="py-16 sm:py-24">
         <Container>
@@ -130,7 +121,6 @@ export default function ProductsPage() {
               const cadenceUnit = pricing.cadence === "monthly" ? "/mo" : " pack";
               return (
                 <article key={id} id={id} className="relative scroll-mt-24 overflow-hidden rounded-[28px] border border-white/10 bg-surface">
-                  <div aria-hidden="true" className={`pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full blur-[100px] ${glow}`} />
                   <div className="relative grid gap-8 p-6 sm:p-9 lg:grid-cols-2 lg:items-center lg:gap-12 lg:p-12">
                     <div className={index % 2 ? "lg:order-2" : ""}>
                       <div className="flex items-center gap-3">
@@ -147,7 +137,7 @@ export default function ProductsPage() {
                       <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted sm:text-base">{why}</p>
                       <ul className="mt-6 space-y-3">{uses.map((use) => <li key={use} className="flex gap-3 text-sm leading-relaxed text-zinc-300"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${color}`} aria-hidden="true" />{use}</li>)}</ul>
                       <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
-                        <Link href={product.href} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-zinc-950 transition-colors hover:bg-blue-200">{product.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+                        <Link href={product.href} className="inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-6 text-sm font-semibold text-white transition-colors hover:bg-[#1a44d2]">{product.cta}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
                         <TrialCtaButton targetId={id} variant="secondary" />
                         <Link href={product.openSourceHref ?? "/open-source"} className="inline-flex min-h-10 items-center text-sm text-accent hover:underline">
                           {product.openSourceHref === "/open-source" ? "Open-source EDR" : "Community CLI"}
@@ -168,10 +158,9 @@ export default function ProductsPage() {
         </Container>
       </section>
 
-      <Section labelledBy="products-bundle-title" className="border-t border-white/[0.07] bg-surface/40">
+      <Section labelledBy="products-bundle-title" className="border-t border-white/[0.07]">
         <SectionTitle
           id="products-bundle-title"
-          eyebrow="Pricing & open source"
           title="One price per tool, or run local Apache-2.0 editions."
           lead="MyPentest, PhishLens Team and EndpointRadar Managed each start with a 3-day free trial. MyOSINT is billed separately on myosintapp.com. Or explore our open-source packages."
           className="mb-10"

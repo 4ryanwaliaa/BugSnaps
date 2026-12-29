@@ -78,14 +78,14 @@
 }
 .wifi-body p,
 .wifi-faq p {
-  color: #adbed2;
+  color: var(--color-muted);
   font-size: 14px;
   line-height: 1.7;
   margin-top: 10px;
 }
 .wifi-body a,
 .wifi-faq a {
-  color: #75e7d2;
+  color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

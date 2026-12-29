@@ -102,7 +102,7 @@ function ProsCons({ title, pros, cons, ours = false }: { title: string; pros: st
     <div
       className={cn(
         "flex flex-col rounded-2xl border bg-surface p-6 sm:p-7",
-        ours ? "border-primary/30 shadow-[0_0_0_1px_rgb(37_99_235/0.08)]" : "border-white/[0.07]",
+        ours ? "border-primary/30 " : "border-white/[0.07]",
       )}
     >
       <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
@@ -151,7 +151,6 @@ export function VersusPageView({ them, plans }: { them: Competitor; plans: Plan[
           { name: "Compare", path: "/compare" },
           { name: title, path },
         ]}
-        eyebrow={`Compare · ${them.category}`}
         title={`${title}: an honest comparison.`}
         lead={them.lead}
       >
@@ -181,7 +180,7 @@ export function VersusPageView({ them, plans }: { them: Competitor; plans: Plan[
       </PageHeader>
 
       <Section labelledBy="glance-title">
-        <SectionTitle id="glance-title" eyebrow="At a glance" title="Compare the workflow your team needs." />
+        <SectionTitle id="glance-title" title="Compare the workflow your team needs." />
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <div className="spot rounded-2xl border border-primary/30 bg-surface p-6 sm:p-7">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-accent">MyPentest · by BugSnaps</p>
@@ -225,10 +224,9 @@ export function VersusPageView({ them, plans }: { them: Competitor; plans: Plan[
         )}
       </Section>
 
-      <Section labelledBy="matrix-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="matrix-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="matrix-title"
-          eyebrow="Feature by feature"
           title={`What MyPentest and ${them.name} each do.`}
           lead={`Including where MyPentest says no. Where ${them.name}'s site doesn't say, we don't guess.`}
         />
@@ -241,7 +239,6 @@ export function VersusPageView({ them, plans }: { them: Competitor; plans: Plan[
       <Section labelledBy="pc-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="pc-title"
-          eyebrow="Pros and cons"
           title="Strengths and trade-offs - ours too."
           lead="Every tool gives something up. Here's what each one does well, and what you accept by choosing it."
         />
@@ -251,8 +248,8 @@ export function VersusPageView({ them, plans }: { them: Competitor; plans: Plan[
         </div>
       </Section>
 
-      <Section labelledBy="price-title" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle id="price-title" eyebrow="Pricing" title="What each one costs." />
+      <Section labelledBy="price-title" className="border-t border-white/[0.05]">
+        <SectionTitle id="price-title" title="What each one costs." />
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <div className="flex flex-col spot rounded-2xl border border-primary/30 bg-surface p-6 sm:p-7">
             <h3 className="text-lg font-semibold tracking-tight">MyPentest</h3>
@@ -295,7 +292,7 @@ export function VersusPageView({ them, plans }: { them: Competitor; plans: Plan[
       </Section>
 
       <Section labelledBy="choose-title" className="border-t border-white/[0.05]">
-        <SectionTitle id="choose-title" eyebrow="Selection criteria" title="Which workflow fits your requirements?" />
+        <SectionTitle id="choose-title" title="Which workflow fits your requirements?" />
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <div className="spot rounded-2xl border border-primary/30 bg-surface p-6 sm:p-7">
             <h3 className="text-base font-semibold">Choose MyPentest if…</h3>
@@ -319,8 +316,8 @@ export function VersusPageView({ them, plans }: { them: Competitor; plans: Plan[
         </p>
       </Section>
 
-      <Section labelledBy="faq-title" className="border-t border-white/[0.05] bg-surface/40">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title={`MyPentest vs ${them.name}: common questions.`} />
+      <Section labelledBy="faq-title" className="border-t border-white/[0.05]">
+        <SectionTitle id="faq-title" title={`MyPentest vs ${them.name}: common questions.`} />
         <div className="mt-10 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/[0.07] bg-surface">
           {them.faq.map((item) => (
             <details key={item.question} className="group px-6 py-5">

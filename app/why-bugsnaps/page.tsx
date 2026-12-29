@@ -29,7 +29,7 @@ export default function WhyBugSnapsPage() {
   return (
     <SiteShell>
       <JsonLd data={faqJsonLd(faqs)} />
-      <PageHeader crumbs={[{ name: "Why BugSnaps", path: "/why-bugsnaps" }]} eyebrow="Find. Fix. Fortify." title="Why BugSnaps: Web and API Security Testing You Can Act On" lead="BugSnaps MyPentest connects a verified web application with finding evidence and remediation. Give it a try when you want a hosted assessment with a clear path to review and fix.">
+      <PageHeader crumbs={[{ name: "Why BugSnaps", path: "/why-bugsnaps" }]} title="Why BugSnaps: Web and API Security Testing You Can Act On" lead="BugSnaps MyPentest connects a verified web application with finding evidence and remediation. Give it a try when you want a hosted assessment with a clear path to review and fix.">
         <div className="flex flex-wrap gap-3"><Link href="/mypentest" className="rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-accent">Explore MyPentest</Link><Link href="/mypentest/example-report" className="rounded-full border border-white/15 px-5 py-3 text-sm font-medium hover:border-accent/50">View an example report</Link></div>
       </PageHeader>
 
@@ -38,7 +38,7 @@ export default function WhyBugSnapsPage() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{reasons.map(reason => <article key={reason.title} className="flex flex-col rounded-2xl border border-white/10 bg-surface p-6"><h3 className="font-semibold">{reason.title}</h3><p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{reason.body}</p><Link href={reason.href} className="mt-5 text-sm text-accent hover:underline">{reason.label}</Link></article>)}</div>
       </Section>
 
-      <Section labelledBy="workflow-title" className="border-t border-white/10 bg-surface/30">
+      <Section labelledBy="workflow-title" className="border-t border-white/10">
         <SectionTitle id="workflow-title" title="From a target to a reviewed fix." lead="Keep scope and evidence visible at each step. An AI coding assistant can help implement a change; your team still reviews the patch and the test result." />
         <figure className="mt-8 rounded-2xl border border-white/10 bg-surface p-6 sm:p-8">
           <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

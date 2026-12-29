@@ -34,7 +34,7 @@ const STEPS = [
   "Reading your email domain’s SPF and DMARC records",
 ];
 
-export function ExposureChecker({ intro, aside }: { intro?: ReactNode; aside?: ReactNode }) {
+export function ExposureChecker({ aside }: { aside?: ReactNode }) {
   const reduce = useReducedMotion();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -85,8 +85,7 @@ export function ExposureChecker({ intro, aside }: { intro?: ReactNode; aside?: R
     <div>
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-14 xl:grid-cols-[minmax(0,1fr)_420px]">
         <div className="min-w-0">
-          {intro}
-          <form onSubmit={submit} className="ebc-ring mt-8 rounded-3xl bg-[#0b1318]/95 p-4 shadow-[0_20px_80px_-20px_rgb(34_211_238/.25)] sm:p-5">
+          <form onSubmit={submit} className="ebc-ring rounded-3xl bg-[#0b1318]/95 p-4 sm:p-5">
             <label htmlFor="exposure-email" className="flex items-center justify-between gap-2 px-1 text-sm font-medium text-zinc-200">
               <span className="flex items-center gap-2"><Mail className="h-4 w-4 text-cyan-300" aria-hidden="true" /> Your email address</span>
               <span className="font-mono text-[10px] uppercase tracking-[.16em] text-emerald-300/80">Free · no sign-up</span>
@@ -94,9 +93,9 @@ export function ExposureChecker({ intro, aside }: { intro?: ReactNode; aside?: R
             <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
               <div className="relative min-w-0 flex-1">
                 <input id="exposure-email" type="email" inputMode="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@gmail.com" className="h-14 w-full rounded-2xl border border-white/10 bg-black/40 px-4 font-mono text-base text-zinc-100 placeholder:font-sans placeholder:text-zinc-600 focus:border-cyan-300/60 focus:outline-none focus:ring-4 focus:ring-cyan-300/10" />
-                {busy && <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"><span className="ebc-beam absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-cyan-300/25 to-transparent" /></span>}
+                {busy && <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"><span className="ebc-beam absolute inset-y-0 w-1/3 bg-white/10" /></span>}
               </div>
-              <button disabled={busy} className="group relative inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-300 px-6 text-sm font-bold text-[#061015] shadow-[0_0_30px_rgb(34_211_238/.35)] transition-transform hover:scale-[1.02] active:scale-[.98] disabled:opacity-70 disabled:hover:scale-100">
+              <button disabled={busy} className="group relative inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-cyan-300 px-6 text-sm font-bold text-[#061015] transition-transform hover:scale-[1.02] active:scale-[.98] disabled:opacity-70 disabled:hover:scale-100">
                 {busy ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Scanning…</> : <>Scan my email <ScanSearch className="h-4 w-4 transition-transform group-hover:rotate-12" aria-hidden="true" /></>}
               </button>
             </div>
@@ -159,8 +158,6 @@ export function ExposureChecker({ intro, aside }: { intro?: ReactNode; aside?: R
 function Upsell() {
   return (
     <section aria-labelledby="upsell-title" className="ebc-ring relative overflow-hidden rounded-3xl bg-[#0a1015]">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-violet-500/20 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl" />
       <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:gap-12">
         <div>
           <p className="inline-flex items-center gap-1.5 rounded-full border border-violet-300/25 bg-violet-300/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[.16em] text-violet-200"><Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Full report</p>
@@ -168,7 +165,7 @@ function Upsell() {
           <p className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-tight text-white">{PRICE}</span><span className="text-sm text-zinc-400">for {EMAIL_EXPOSURE_PERIOD_DAYS} days · one-time, doesn’t renew</span></p>
           <ul className="mt-5 space-y-2.5">{premium.map((item) => <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-zinc-300"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />{item}</li>)}</ul>
           {/* A full page load: the report page needs its own security policy for sign-in. */}
-          <a href={REPORT_PATH} className="group mt-6 inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-6 text-sm font-bold text-[#061015] shadow-[0_0_40px_rgb(255_255_255/.15)] transition-transform hover:scale-[1.02]"><FileText className="h-4 w-4" aria-hidden="true" /> Open my full report <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+          <a href={REPORT_PATH} className="group mt-6 inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-6 text-sm font-bold text-[#061015] transition-transform hover:scale-[1.02]"><FileText className="h-4 w-4" aria-hidden="true" /> Open my full report <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
           <p className="mt-4 max-w-xl text-xs leading-relaxed text-zinc-500">The full report only opens for the email you sign in with, so nobody can pull one on someone else. Sign in with Google or verify your email to prove it’s yours.</p>
         </div>
         <div aria-hidden="true" className="relative rounded-2xl border border-white/10 bg-black/40 p-4">

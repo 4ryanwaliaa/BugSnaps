@@ -83,6 +83,7 @@ export default function PhishingLinkCheckerBenchmark() {
         }} />
       ))}
       <PageHeader
+        tone="violet"
         crumbs={[
           { name: "Benchmarks", path: "/benchmarks" },
           { name: "Phishing link checker", path },

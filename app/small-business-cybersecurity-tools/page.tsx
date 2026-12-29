@@ -1,5 +1,5 @@
 import Link from "@/components/site/content-link";
-import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { JsonLd, SiteShell, PageHeader, ToolStage, Section } from "@/components/site/page-parts";
 import { collectionPageJsonLd, pageMetadata } from "@/lib/site";
 import "@/components/home/suite.css";
 import { Planner } from "./planner";
@@ -51,18 +51,12 @@ export default function SmallBusiness() {
   return (
     <SiteShell>
       <JsonLd data={collectionPageJsonLd({ name: title, description, path, items: steps })} />
-      <div className="wifi-main pb-24 pt-32">
-        <div className="suite-width">
-          <p className="suite-kicker">US small business · USD pricing</p>
-          <h1 className="max-w-4xl">
-            Small business
-            <br />
-            <span>cybersecurity tools</span>
-          </h1>
-          <p data-ai-summary="lead" className="suite-sub max-w-2xl">
-            Start with six free checks. Select the extra features your team needs to estimate your monthly software
-            budget in US dollars.
-          </p>
+      <PageHeader
+        crumbs={[{ name: "Small business tools", path }]}
+        title="Small business cybersecurity tools"
+        lead="Start with six free checks. Select the extra features your team needs to estimate your monthly software budget in US dollars."
+      />
+      <ToolStage>
           <Planner />
           <p className="mt-5 max-w-3xl text-sm leading-relaxed text-slate-400">
             Estimates exclude annual billing, separately sold MyOSINT plans, email report passes and manual
@@ -76,7 +70,9 @@ export default function SmallBusiness() {
             </Link>
             .
           </p>
-          <h2 id="free-checklist" className="mt-20 text-3xl font-semibold tracking-tight">
+      </ToolStage>
+      <Section labelledBy="free-checklist">
+          <h2 id="free-checklist" className="text-3xl font-semibold tracking-tight">
             Free security checklist for your team
           </h2>
           <p className="mt-3 text-slate-400">
@@ -85,7 +81,7 @@ export default function SmallBusiness() {
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {steps.map((s, i) => (
-              <article key={s.name} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+              <article key={s.name} className="rounded-2xl border border-white/10 bg-surface p-6">
                 <h3 className="text-lg font-semibold">
                   <span className="mr-2 font-mono text-sm text-blue-300">0{i + 1}</span> {s.name}
                 </h3>
@@ -106,8 +102,7 @@ export default function SmallBusiness() {
             </Link>{" "}
             and confirm the required evidence before buying software.
           </p>
-        </div>
-      </div>
+      </Section>
     </SiteShell>
   );
 }

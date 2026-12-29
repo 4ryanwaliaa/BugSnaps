@@ -88,6 +88,7 @@ export default function PhishingLinkCheckerComparisonPage() {
     <SiteShell>
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
+        tone="violet"
         crumbs={[
           { name: "Compare", path: "/compare" },
           { name: "Phishing link checkers", path: pathname },
@@ -96,7 +97,7 @@ export default function PhishingLinkCheckerComparisonPage() {
         lead="You can review a suspicious link without opening it. Decide whether you need to read the address, check reputation or see where a public URL leads, and whether you can share that URL with a service."
       >
         <div className="flex flex-wrap items-center gap-5">
-          <Link href="/phishing-detector" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-black transition-opacity hover:opacity-90">
+          <Link href="/phishing-detector" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90">
             Check a link with PhishLens <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <a href="#checker-comparison" className="py-2 text-sm font-medium text-accent hover:underline">
@@ -139,7 +140,7 @@ export default function PhishingLinkCheckerComparisonPage() {
         </div>
       </Section>
 
-      <Section labelledBy="how-to-check-title" className="border-t border-white/10 bg-surface/30">
+      <Section labelledBy="how-to-check-title" className="border-t border-white/10">
         <SectionTitle id="how-to-check-title" title="How to check a suspicious link without opening it" />
         <ol className="mt-6 max-w-3xl list-decimal space-y-4 pl-5 text-sm leading-relaxed text-muted sm:text-base">
           <li>Use your device’s copy-link command and paste the address into a local inspector. Check the actual hostname and compare it with the sender’s claim.</li>
@@ -153,7 +154,7 @@ export default function PhishingLinkCheckerComparisonPage() {
       </Section>
 
       <Section labelledBy="faq-title" id="faq" className="border-t border-white/10">
-        <SectionTitle id="faq-title" eyebrow="FAQ" title="Questions about phishing link checkers" />
+        <SectionTitle id="faq-title" title="Questions about phishing link checkers" />
         <div className="mt-8 max-w-3xl divide-y divide-white/[0.06] rounded-2xl border border-white/10 bg-surface">
           {faqs.map((faq) => (
             <details key={faq.question} className="group px-6 py-5">
@@ -168,7 +169,6 @@ export default function PhishingLinkCheckerComparisonPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Related defensive tools"
         title="Inspect links, sender authentication, and email exposure"
         includeMyPentestCta={false}
         items={[

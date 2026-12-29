@@ -101,7 +101,6 @@ export function ComparePageView({ page }: { page: ComparePage }) {
           { name: "Compare", path: "/compare" },
           { name: page.metaTitle, path: page.path },
         ]}
-        eyebrow="Compare"
         title={page.h1}
         lead={page.lead}
       >
@@ -173,7 +172,6 @@ export function ComparePageView({ page }: { page: ComparePage }) {
       )}
 
       <RelatedResources
-        eyebrow="Next steps"
         title="Explore BugSnaps tools, pricing, and methodology"
         items={COMPARE_RELATED_RESOURCES}
         includeMyPentestCta={false}

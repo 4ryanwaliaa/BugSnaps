@@ -116,7 +116,6 @@ export default function SiteMapPage() {
     <SiteShell>
       <PageHeader
         crumbs={[{ name: "Site map", path: "/site-map" }]}
-        eyebrow="Browse BugSnaps"
         title="BugSnaps Site Map: All Security Pages & Guides"
         lead="Every public guide, comparison, use case, benchmark, and service in one place. Search engines can also use our XML sitemap."
       />

@@ -3,7 +3,7 @@ import { AlertTriangle, CheckCircle2, CircleHelp, XCircle } from "lucide-react";
 import { riskFor } from "@/lib/email-exposure/advice";
 import type { Breach, CheckState, DomainFacts } from "@/lib/email-exposure/types";
 
-export const panel = "rounded-2xl border border-white/[.08] bg-gradient-to-b from-white/[.045] to-white/[.015] p-5 sm:p-6";
+export const panel = "rounded-2xl border border-white/[.08] bg-surface p-5 sm:p-6";
 
 const RISK_CHIP = {
   high: "border-rose-400/30 bg-rose-400/10 text-rose-200",

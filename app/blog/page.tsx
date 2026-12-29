@@ -186,7 +186,6 @@ export default function BlogIndex() {
       />
       <PageHeader
         crumbs={[{ name: "Blog", path: "/blog" }]}
-        eyebrow="Security field notes"
         title="Security Blog: Breaches, CVEs & Pentest Guides"
         lead="Clear explanations of recent breaches alongside practical guides to Windows posture, suspicious links, digital footprints, and web vulnerabilities."
       >
@@ -202,7 +201,7 @@ export default function BlogIndex() {
           </Link>
         </nav>
       </PageHeader>
-      <Section labelledBy="new-posts" className="!pb-0">
+      <Section labelledBy="new-posts">
         <h2 id="new-posts" className="text-3xl font-semibold tracking-tight">New: what we built and what we learned</h2>
         <div className="new-posts">
           {FEATURED.map(({ slug, kind, color, bug }) => {

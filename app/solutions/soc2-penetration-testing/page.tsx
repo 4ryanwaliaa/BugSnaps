@@ -48,7 +48,6 @@ export default function Soc2PenetrationTestingPage() {
           { name: "Solutions", path: "/solutions" },
           { name: "SOC 2 Penetration Testing", path: "/solutions/soc2-penetration-testing" },
         ]}
-        eyebrow="Planning for a security review"
         title="SOC 2 Penetration Testing: Scope and Reports for Security Reviews"
         lead="Prepare a testing scope around the evidence your reviewer needs. Discuss expert-led testing, report contents and remediation follow-up separately from MyPentest automated scans."
       />
@@ -91,7 +90,7 @@ export default function Soc2PenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="comparison-link-title" className="border-t border-white/[0.05] bg-surface/30">
+      <Section labelledBy="comparison-link-title" className="border-t border-white/[0.05]">
         <h2 id="comparison-link-title" className="text-2xl font-semibold tracking-tight">
           Compare Testing Scope and Evidence
         </h2>
@@ -121,7 +120,6 @@ export default function Soc2PenetrationTestingPage() {
       <Section labelledBy="demo-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="demo-title"
-          eyebrow="MyPentest Walkthrough"
           title="See DNS-verified automated penetration testing in action."
           lead="Watch how MyPentest verifies domain ownership, executes 62 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
         />
@@ -130,10 +128,9 @@ export default function Soc2PenetrationTestingPage() {
         </div>
       </Section>
 
-      <Section labelledBy="pricing-title" className="border-t border-white/[0.05] bg-surface/35">
+      <Section labelledBy="pricing-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="pricing-title"
-          eyebrow="MyPentest Plans"
           title="Start free, then try MyPentest Monthly free for 3 days."
           lead="A free account includes 1 scan (up to 200 URLs). MyPentest Monthly starts with a 3-day free trial, then 10 scans a month with every finding shown."
         />
@@ -162,7 +159,6 @@ export default function Soc2PenetrationTestingPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Tools & next steps"
         title="Prepare baseline evidence and review BugSnaps deliverables"
         includeMyPentestCta={false}
         items={[

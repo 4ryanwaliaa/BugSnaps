@@ -207,7 +207,7 @@ export default function WebsiteSecurityChecklistPage() {
         </div>
       </Section>
 
-      <Section labelledBy="release-decision-title" className="border-t border-white/[0.05] bg-surface/40">
+      <Section labelledBy="release-decision-title" className="border-t border-white/[0.05]">
         <SectionTitle
           id="release-decision-title"
           title="Decide whether to release"
@@ -231,7 +231,6 @@ export default function WebsiteSecurityChecklistPage() {
       </Section>
 
       <RelatedResources
-        eyebrow="Run the checks now"
         title="Verify headers, TLS, email DNS, and live application posture"
         items={[
           {

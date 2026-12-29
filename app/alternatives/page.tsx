@@ -32,7 +32,6 @@ export default function AlternativesHub() {
       }} />
       <PageHeader
         crumbs={[{ name: "Alternatives", path: "/alternatives" }]}
-        eyebrow="Selection guides"
         title={`Compare ${TOOL_COUNT} Security Testing Tool Alternatives`}
         lead={`${TOOL_COUNT} practical guides for choosing a security tool by scope, evidence and operating effort. Each explains when to keep the original tool and where MyPentest has limits.`}
       />
