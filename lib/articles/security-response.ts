@@ -330,6 +330,8 @@ export const securityResponsePosts: Post[] = [
       },
     ],
     related: [
+      { label: "Why a vulnerability scan stays incomplete", href: "/blog/partial-security-scan-result-meaning" },
+      { label: "Our scanner benchmark, with every miss", href: "/blog/mypentest-benchmark-48-web-flaws" },
       { label: "Run a website security scan", href: "/mypentest" },
       { label: "See the example report and coverage section", href: "/mypentest/example-report" },
       { label: "Verify a deployed React or Next.js patch", href: "/blog/verify-react-nextjs-security-patch-production" },
@@ -667,6 +669,7 @@ export const securityResponsePosts: Post[] = [
       },
     ],
     related: [
+      { label: "Website security checklist for 2027", href: "/blog/website-security-checklist-2027" },
       { label: "Official Next.js React Server Components RCE advisory", href: "https://nextjs.org/blog/CVE-2025-66478" },
       { label: "React official CVE-2025-55182 security advisory", href: "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components" },
       { label: "Current Next.js release and security announcements", href: "https://nextjs.org/blog" },

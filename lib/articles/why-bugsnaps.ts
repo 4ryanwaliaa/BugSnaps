@@ -602,6 +602,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
     ],
     related: [
+      { label: "Our scanner benchmark, with every miss", href: "/blog/mypentest-benchmark-48-web-flaws" },
       { label: "See an example MyPentest report", href: "/mypentest/example-report" },
       { label: "Automated vs manual penetration testing", href: "/compare/automated-vs-manual-penetration-testing" },
       { label: "API security testing", href: "/api-security-testing" },
@@ -894,6 +895,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
     ],
     related: [
+      { label: "Strix, ZAP, Nuclei and MyPentest compared", href: "/blog/strix-zap-nuclei-or-mypentest" },
       { label: "Compare MyPentest vs Strix", href: "/compare/mypentest-vs-strix" },
       { label: "Compare MyPentest vs OWASP ZAP", href: "/compare/mypentest-vs-owasp-zap" },
       { label: "Start an assessment with MyPentest", href: "/mypentest" },
@@ -1536,6 +1538,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
     ],
     related: [
+      { label: "Verify website ownership with DNS or a file", href: "/blog/verify-website-ownership-file-or-dns" },
       { label: "Responsible disclosure policy", href: "/responsible-disclosure" },
       { label: "Terms of service and scanning authorization", href: "/terms" },
       { label: "Start safe scanning with MyPentest", href: "/mypentest" },
@@ -1845,6 +1848,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
     ],
     related: [
+      { label: "What each MyPentest plan costs", href: "/blog/mypentest-plans-free-pay-once-monthly" },
       { label: "View BugSnaps transparent pricing", href: "/pricing" },
       { label: "BugSnaps vs traditional pentest costs", href: "/compare/bugsnaps-vs-traditional-pentest" },
       { label: "Explore MyPentest", href: "/mypentest" },
@@ -2147,6 +2151,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
     ],
     related: [
+      { label: "Which vulnerability to fix first", href: "/blog/which-security-finding-to-fix-first" },
       { label: "See example developer remediation in our report", href: "/mypentest/example-report" },
       { label: "BOLA testing and remediation guide", href: "/guides/bola-testing" },
       { label: "Access control testing matrix", href: "/guides/access-control-testing" },

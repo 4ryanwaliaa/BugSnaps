@@ -658,6 +658,7 @@ export const originalPosts: Post[] = [
       },
     ],
     related: [
+      { label: "Why hackers attack small business websites", href: "/blog/why-small-business-websites-get-attacked" },
       { label: "Startup penetration testing in India", href: "/solutions/startup-penetration-testing" },
       { label: "MyPentest plans and pricing", href: "/pricing" },
       { label: "Run a free automated assessment", href: "/mypentest" },
@@ -1032,6 +1033,8 @@ export const originalPosts: Post[] = [
       },
     ],
     related: [
+      { label: "Our scanner benchmark, with every miss", href: "/blog/mypentest-benchmark-48-web-flaws" },
+      { label: "What changed in MyPentest in December 2026", href: "/blog/mypentest-december-2026-update" },
       { label: "See an example MyPentest report", href: "/mypentest/example-report" },
       { label: "Automated vs manual penetration testing", href: "/compare/automated-vs-manual-penetration-testing" },
       { label: "Penetration testing services", href: "/penetration-testing" },

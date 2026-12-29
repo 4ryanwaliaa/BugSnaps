@@ -770,6 +770,7 @@ export const architectureIndustryPosts: Post[] = [
       },
     ],
     related: [
+      { label: "Website security checklist for 2027", href: "/blog/website-security-checklist-2027" },
       { label: "E-commerce security testing use case", href: "/use-cases/ecommerce" },
       { label: "Web application pentesting", href: "/web-application-pentesting" },
       { label: "Try MyPentest automated scan", href: "/mypentest" },
@@ -3124,6 +3125,8 @@ export const architectureIndustryPosts: Post[] = [
       },
     ],
     related: [
+      { label: "Check package-lock.json for known vulnerabilities", href: "/blog/check-package-lock-for-known-vulnerabilities" },
+      { label: "How to open a SARIF file, ZAP report or SBOM", href: "/blog/read-sarif-zap-sbom-reports-in-browser" },
       { label: "SCA vs DAST for new CVE checks", href: "/blog/sca-vs-dast-new-cve-website-checks" },
       { label: "What automated penetration testing finds", href: "/blog/what-automated-penetration-testing-finds" },
       { label: "MyPentest automated scanner", href: "/mypentest" },
@@ -3913,6 +3916,7 @@ export const architectureIndustryPosts: Post[] = [
       },
     ],
     related: [
+      { label: "How to prove a vulnerability is fixed", href: "/blog/prove-a-vulnerability-is-fixed" },
       { label: "Remediation and retesting guide", href: "/guides/remediation-retesting" },
       { label: "BugSnaps penetration testing services", href: "/penetration-testing" },
       { label: "Example penetration test report", href: "/mypentest/example-report" },
