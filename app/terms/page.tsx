@@ -11,7 +11,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="December 24, 2026">
+    <LegalPage title="Terms of Service" updated="December 24, 2026"
+      summary="The rules for using the BugSnaps website and tools: which sites you may scan, how one-time purchases and subscriptions work, and how security work is agreed."
+    >
       <Breadcrumbs items={[{ name: "Terms of Service", path: "/terms" }]} />
       <section>
         <h2>Agreement</h2>

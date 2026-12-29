@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EyeOff, Fingerprint, Hash, KeyRound, LockKeyhole, Mail, ShieldCheck, UserRoundSearch } from "lucide-react";
 import { Breadcrumbs, JsonLd, RelatedResources, Section, SiteShell } from "@/components/site/page-parts";
+import { PageSummary } from "@/components/site/page-summary";
 import { AdSlot } from "@/components/site/ad-slot";
 import { FilmFeature } from "@/components/site/tool-films";
 import { ExposureChecker } from "@/components/email-exposure/checker";
@@ -72,6 +73,9 @@ export default function EmailBreachCheckPage() {
       <AdSlot placement="afterTool" className="pt-10" />
 
       <Section labelledBy="tiers-title">
+        <PageSummary className="mb-12">
+          Type an email address to see which known breaches it is in, when they happened and what kind of data leaked. The check is free and needs no account. We send a scrambled hash to LeakCheck, never the address itself. If your email is listed, change that password first, then change it anywhere else you used it.
+        </PageSummary>
         <p className="font-mono text-xs uppercase tracking-[.2em] text-cyan-400">What you get</p>
         <h2 id="tiers-title" className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">Find out what leaked. Then fix it.</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">

@@ -7,6 +7,8 @@ import dynamic from "next/dynamic";
 import Link from "@/components/site/content-link";
 import { ArrowDown, ArrowUpRight, Binary, Eye, LockKeyhole, ScanSearch, ShieldAlert, Sparkles, Waypoints } from "lucide-react";
 import { Breadcrumbs, JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { PageSummary } from "@/components/site/page-summary";
+import { TrialPrompt } from "@/components/site/trial-prompt";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ToolFilms } from "@/components/site/tool-films";
 import { ProductPricingStrip } from "@/components/pricing";
@@ -26,7 +28,7 @@ const PhishLensWorkspace = dynamic(
 );
 
 export const metadata: Metadata = pageMetadata({
-  title: "Free Phishing Link Checker | PhishLens",
+  title: "Free Phishing Link Checker: Is This Link Safe? | PhishLens",
   description: "Check a suspicious link without opening it. PhishLens reviews URL warning signs in your browser, with optional domain checks. Free, no sign-up.",
   path: "/phishing-detector",
 });
@@ -121,20 +123,21 @@ export default async function PhishingDetectorPage({
             </div>
           </div>
           <PhishLensWorkspace />
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-cyan-300/20 bg-cyan-300/[.04] p-5">
-            <div>
-              <h2 className="font-semibold text-zinc-100">Review suspicious messages with your team</h2>
-              <p className="mt-1 text-sm leading-relaxed text-zinc-400">Submit messages, record decisions, and revisit previous reviews.</p>
-            </div>
+          <TrialPrompt product="phishlens" displayedRegion={region} className="mt-6" />
+          <p className="mt-3 text-sm text-zinc-400">
+            Already on a team?{" "}
             {/* The team page needs its own document security policy for Firebase. */}
-            <a href="/phishing-detector/team" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-300/30 px-4 text-sm font-semibold text-cyan-200 hover:bg-cyan-300/10">
+            <a href="/phishing-detector/team" className="inline-flex min-h-11 items-center gap-1.5 font-medium text-cyan-200 hover:underline">
               Open team inbox <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
-          </div>
+          </p>
         </div>
       </div>
       <AdSlot placement="afterTool" className="pt-10" />
       <Section labelledBy="how-title">
+        <PageSummary className="mb-12">
+          PhishLens reads a link&apos;s address and points out the tricks scammers use, such as lookalike names, hidden destinations and odd characters. It never opens the link. Checking up to 100 links at a time is free and needs no account. A clean result does not prove a link is safe, so confirm unexpected requests with the sender another way.
+        </PageSummary>
         <div className="flex flex-wrap items-end justify-between gap-5"><div><p className="font-mono text-xs uppercase tracking-[.2em] text-emerald-400">A clearer first look</p><h2 id="how-title" className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">A little more context for an unfamiliar link.</h2></div><p className="max-w-sm text-sm leading-relaxed text-zinc-400">A focused workflow for reviewing details that are easy to miss.</p></div>
         <div className="mt-10 grid gap-4 md:grid-cols-3">{layers.map(({ icon: Icon, label, title, detail, color, surface }) => <article key={label} className="rounded-2xl border border-white/[.08] bg-gradient-to-b from-white/[.045] to-white/[.015] p-6"><div className="flex items-center justify-between"><span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${surface} ${color}`}><Icon className="h-5 w-5" aria-hidden="true" /></span><span className="font-mono text-xs text-zinc-500">{label} / 03</span></div><h3 className="mt-6 text-lg font-semibold">{title}</h3><p className="mt-3 text-sm leading-relaxed text-zinc-400">{detail}</p></article>)}</div>
       </Section>

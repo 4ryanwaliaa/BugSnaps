@@ -9,6 +9,7 @@ import { newAssessmentUrl } from "@/lib/mypentest";
 import { cn } from "@/lib/utils";
 
 export {
+  FreeToolLine,
   EditorialAttribution,
   RelatedResources,
   getContextualToolResources,
@@ -115,7 +116,7 @@ export function PageHeader({
         </h1>
         <SketchUnderline className="mt-3 h-8 w-48 max-sm:hidden" />
         {lead && (
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty max-sm:mt-4 max-sm:text-base">
+          <p data-ai-summary="lead" className="mt-6 max-w-2xl text-lg leading-relaxed text-muted text-pretty max-sm:mt-4 max-sm:text-base">
             {lead}
           </p>
         )}

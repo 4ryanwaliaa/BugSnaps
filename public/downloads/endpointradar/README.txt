@@ -7,9 +7,9 @@ assess. The uploaded posture data includes host identifiers, security settings,
 findings and recommended actions. It excludes the full software inventory.
 
 1. Install Python 3.10 or newer and Git. In a non-elevated PowerShell window,
-   install the scanner revision that emits explicit retest evidence:
+   install the scanner revision that emits retest and Secure Boot servicing evidence:
 
-   python -m pip install "git+https://github.com/4ryanwalia/EndpointRadar.git@1cf2f97"
+   python -m pip install "git+https://github.com/4ryanwalia/EndpointRadar.git@9df90240f762d0fde4ad086e8ffa6cdde36873c7"
 
    Use the same Windows account that will run the task. Find its installed CLI
    path with `(Get-Command endpointradar.exe).Source`. If that command is not
@@ -60,3 +60,11 @@ device in the workspace and unregister that task. Then remove the
 EndpointRadarAgent directory under the account's LOCALAPPDATA if it is no longer
 needed. The reporting helper is not a security boundary against someone who
 controls the same Windows account or machine administrators.
+
+Existing installations use their installed copy of run-agent.ps1, not the
+download on this site. To enable the Secure Boot certificate servicing status
+and error in managed reports, update the scanner in the same Windows account,
+disable the EndpointRadar Agent task, wait for any running scan to finish,
+replace run-agent.ps1 in the EndpointRadarAgent directory under LOCALAPPDATA
+with the latest downloaded copy, then re-enable the task. Your existing device
+enrollment is retained. Older scans remain unknown and are not updated.

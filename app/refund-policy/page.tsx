@@ -12,7 +12,9 @@ export const metadata: Metadata = pageMetadata({
 
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Refund and Cancellation Policy" updated="December 24, 2026">
+    <LegalPage title="Refund and Cancellation Policy" updated="December 24, 2026"
+      summary="One-time purchases never renew. Subscriptions renew after a 3-day free trial until you cancel. If a paid scan fails on our side, you can get a rescan or a refund."
+    >
       <Breadcrumbs items={[{ name: "Refund Policy", path: "/refund-policy" }]} />
       <section>
         <h2>The short version</h2>

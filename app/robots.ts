@@ -27,8 +27,16 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: ["Googlebot", "Google-InspectionTool"],
-        // These two signed-out shells need to be fetched to expose their noindex.
-        allow: ["/", "/endpointradar/managed$", "/mypentest/app/billing$"],
+        // Google can only obey a page's noindex if it may fetch the page. Links
+        // add ?region=, which "$" doesn't match, so the query form is listed too.
+        allow: [
+          "/",
+          "/endpointradar/managed$",
+          "/endpointradar/managed?",
+          "/phishing-detector/team$",
+          "/phishing-detector/team?",
+          "/mypentest/app/billing$",
+        ],
         disallow: blockedPaths,
       },
       {

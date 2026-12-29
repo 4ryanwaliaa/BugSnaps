@@ -1,5 +1,6 @@
 import Link from "@/components/site/content-link";
 import { JsonLd, SiteShell } from "@/components/site/page-parts";
+import { PageSummary } from "@/components/site/page-summary";
 import { FilmFeature } from "@/components/site/tool-films";
 import { absoluteUrl, faqJsonLd, ORG_ID, pageMetadata } from "@/lib/site";
 import { CommandChecker } from "./checker";
@@ -11,7 +12,32 @@ const description =
   "A website told you to press Windows+R and paste something? Paste it here first. See in plain words what the command would do. Free, no account, never run.";
 export const metadata = pageMetadata({ path, title: "Is This Command Safe? Free Suspicious Command Checker", description });
 
+/*
+ * Parts of a command, never a whole one. Antivirus programs look for complete
+ * scam commands in text, and one printed here could get this page blocked.
+ */
+const riskyParts = [
+  { part: "-w hidden", meaning: "Hides the window, so you can’t see that it is running." },
+  { part: "-enc or -EncodedCommand", meaning: "The real command is scrambled into a long row of letters. This page unscrambles it for you." },
+  { part: "iex or Invoke-Expression", meaning: "Runs whatever text it is given. After a download, that means running code nobody has read." },
+  { part: "| bash or | sh", meaning: "The same trick on a Mac or Linux computer: what was downloaded runs straight away." },
+  { part: "mshta", meaning: "Opens a web page as if it were a program on your PC. Rarely needed today." },
+  { part: "msiexec with a web address", meaning: "Installs a program directly from the internet." },
+  { part: "-ExclusionPath", meaning: "Tells Microsoft Defender to ignore a folder, so harmful files there are not caught." },
+  { part: "schtasks", meaning: "Sets something to run again by itself, even after a restart." },
+  { part: "vssadmin", meaning: "Can delete the copies Windows keeps for getting files back." },
+  { part: "“I am not a robot”", meaning: "Text added so the command looks like a CAPTCHA. A real one never asks you to run anything." },
+];
+
 const faqs = [
+  {
+    question: "How do I verify a command online before I run it?",
+    answer: "Copy the command, paste it into the box on this page and read the result. It lists each risky part in plain words and shows any scrambled text. Then ask where the command came from. If a pop-up, a CAPTCHA page or a caller gave it to you, don't run it, whatever the result says.",
+  },
+  {
+    question: "Are all PowerShell commands from the internet dangerous?",
+    answer: "No. Many trusted guides use them, and some well-known installers download a script and run it. What matters is who published the command and whether you went looking for it. Get it from the maker's own website, and be careful with any command you were rushed into running.",
+  },
   {
     question: "A page says press Windows+R and Ctrl+V to prove I'm human. Is that real?",
     answer: "No. A real “I'm not a robot” check happens inside the web page. It never needs Run, PowerShell or Terminal. The page has put a command on your clipboard, and pasting it runs it on your PC. Security companies call this trick ClickFix. Close the page.",
@@ -61,6 +87,26 @@ export default function SuspiciousCommandPage() {
         <FilmFeature film="er2" placement="command_checker" title="How the fake “prove you're human” trick works" className="mt-16">
           <p>A page asks you to press Windows + R, paste and press Enter. That is a command, not a test. Watch it happen in 26 seconds. The scam page in the film is a drawing.</p>
         </FilmFeature>
+        <PageSummary className="mt-16">
+          Paste a command before you run it, and this page tells you in plain words what it would do and which parts are risky. It reads commands for the Windows Run box, PowerShell, Command Prompt, Mac and Linux. The command is never run and never leaves your browser. No match does not mean a command is safe: ask who gave it to you and why.
+        </PageSummary>
+        <section aria-labelledby="command-parts" className="mt-12">
+          <h2 id="command-parts" className="text-2xl font-semibold tracking-tight">Parts of a command that should make you stop</h2>
+          <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-slate-300">
+            You don&apos;t need to understand the whole command. If a website or a caller gave you something with one of these in it, don&apos;t run it.
+          </p>
+          <dl className="mt-5 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02]">
+            {riskyParts.map(({ part, meaning }) => (
+              <div key={part} className="grid gap-1.5 px-5 py-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6">
+                <dt className="break-words font-mono text-[13px] leading-relaxed text-teal-200">{part}</dt>
+                <dd className="text-[15px] leading-relaxed text-slate-300">{meaning}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-slate-300">
+            Already ran one? <a href="/endpointradar/scan" className="text-teal-200 hover:underline">Check what is running on your PC</a>, then run a full scan with your antivirus.
+          </p>
+        </section>
         <section aria-labelledby="command-faq" className="mt-16">
           <h2 id="command-faq" className="text-2xl font-semibold tracking-tight">Common questions</h2>
           <div className="mt-5 space-y-7">

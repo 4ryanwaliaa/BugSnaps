@@ -44,6 +44,9 @@ export default async function WatchProductVideo({ params }: { params: Promise<{ 
     <div className="mx-auto max-w-4xl px-6 pb-20 pt-28 sm:pt-32">
       <Breadcrumbs items={[{ name: video.productName, path: productPaths[video.id] }, { name: "Video", path: `/watch/${video.id}` }]} />
       <h1 className="mb-5 mt-6 text-3xl font-semibold sm:text-4xl">{video.title}</h1>
+      {(video.id === "phishlens" || video.id === "endpointradar") && (
+        <p data-ai-summary="lead" className="mb-6 max-w-2xl leading-relaxed text-muted">{video.description}</p>
+      )}
       <LocalProductVideo productId={video.id} showWatchLink={false} />
       <a href={productPaths[video.id]} className="mt-8 inline-block text-accent hover:underline">Explore {video.productName} →</a>
     </div>

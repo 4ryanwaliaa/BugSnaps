@@ -16,12 +16,15 @@ $global:failPost = $true
 $global:obsoletePost = $false
 $global:obsoleteStatus = 409
 $global:failureEvents = 0
+$global:servicingSource = @{ state='in_progress'; error_code=2147483648; private_extra='never-upload' }
+$global:lastPayload = $null
 function Invoke-WebRequest {
     param($Uri,$Headers,$Method,[switch]$UseBasicParsing,$MaximumRedirection,$TimeoutSec,$ContentType,$Body)
     if ($Uri -ne 'https://bugsnaps.in/endpointradar/api/device/workspace/device') { throw 'Incorrect host or endpoint' }
     if ($Method -eq 'Get') { return @{ StatusCode=200; Content=($global:fakeSchedule | ConvertTo-Json) } }
     $payload = [Text.Encoding]::UTF8.GetString($Body) | ConvertFrom-Json
     if ($payload.event -eq 'scan_error') { $global:failureEvents++; return @{ StatusCode=200 } }
+    $global:lastPayload = $payload
     $global:postIds += $payload.scanId
     if ($global:obsoletePost) {
         $obsoleteError = New-Object System.Exception('obsolete capture')
@@ -36,7 +39,7 @@ function Start-Process {
     if ($WindowStyle -ne 'Hidden') { throw 'Background scanner must not open a visible window' }
     $global:scanCalls++
     $output = $ArgumentList[-1].Trim('"')
-    @{ hostname='test-machine'; vulnerabilities=@(); last_scan_at='2026-10-28T00:00:00Z' } | ConvertTo-Json | Set-Content -LiteralPath $output
+    @{ hostname='test-machine'; vulnerabilities=@(); last_scan_at='2026-10-28T00:00:00Z'; secure_boot_servicing=$global:servicingSource } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $output
     $process = New-Object PSObject -Property @{ ExitCode=0 }
     $process | Add-Member ScriptMethod WaitForExit { param($timeout) return $true }
     return $process
@@ -44,6 +47,7 @@ function Start-Process {
 try {
     try { & $runner; throw 'Expected a simulated failure' } catch { if ($_.Exception.Message -ne 'simulated lost response') { throw } }
     if (-not (Test-Path (Join-Path $base 'pending.json'))) { throw 'Failed upload did not preserve pending scan' }
+    if ($global:lastPayload.scan.secure_boot_servicing.state -ne 'in_progress' -or $global:lastPayload.scan.secure_boot_servicing.error_code -ne 2147483648 -or $null -ne $global:lastPayload.scan.secure_boot_servicing.private_extra) { throw 'Servicing evidence was not safely filtered' }
     $queuedStart = (Get-Content (Join-Path $base 'pending.json') -Raw | ConvertFrom-Json).scanStartedAt
     if (-not $queuedStart) { throw 'Pending scan has no start anchor' }
     $global:failPost = $false
@@ -55,8 +59,10 @@ try {
     & $runner
     if ($global:scanCalls -ne 1) { throw 'Interval was not respected' }
     $global:fakeSchedule.scanRequestedAt = [DateTimeOffset]::UtcNow.ToString('o')
+    $global:servicingSource = @{ state='updated<script>'; error_code='0'; private_extra='never-upload' }
     & $runner
     if ($global:scanCalls -ne 2) { throw 'Retest request was not honored' }
+    if ($global:lastPayload.scan.secure_boot_servicing.state -ne 'unknown' -or $null -ne $global:lastPayload.scan.secure_boot_servicing.error_code) { throw 'Malformed servicing evidence was not treated as unknown' }
     & $runner
     if ($global:scanCalls -ne 2) { throw 'Retest request was repeated' }
     # The task and a scan started by hand must not run at the same time.

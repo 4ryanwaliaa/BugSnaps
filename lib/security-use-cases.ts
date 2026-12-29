@@ -444,7 +444,7 @@ export const SECURITY_USE_CASES: SecurityUseCase[] = [
       { question: "How often should a small team assess its app?", answer: "Repeat relevant checks after meaningful changes to authentication, data permissions or critical workflows, and use a regular cadence your team can triage. Keep the build and scope comparable across runs." },
       { question: "How should we prioritize a long report?", answer: "Start with confirmed evidence, the affected customer or business boundary and exploit prerequisites. Assign repair owners, retest fixes and separate missing coverage from verified defects." },
     ],
-    related: [{ label: "Attack surface inventory guide", href: "/guides/attack-surface-inventory" }, { label: "Automated and manual testing guide", href: "/guides/automated-vs-manual-testing" }, { label: "Pre-launch testing plan", href: "/use-cases/startup-before-launch" }, { label: "MyPentest product and scope", href: "/mypentest" }, { label: "Automated and manual approaches", href: "/compare/automated-vs-manual-penetration-testing" }],
+    related: [{ label: "Attack surface inventory guide", href: "/guides/attack-surface-inventory" }, { label: "Automated and manual testing guide", href: "/guides/automated-vs-manual-testing" }, { label: "Testing plan for agencies", href: "/use-cases/agencies" }, { label: "Pre-launch testing plan", href: "/use-cases/startup-before-launch" }, { label: "MyPentest product and scope", href: "/mypentest" }, { label: "Automated and manual approaches", href: "/compare/automated-vs-manual-penetration-testing" }],
     sources: [SSDF],
   },
 ];

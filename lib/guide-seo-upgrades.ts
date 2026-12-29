@@ -33,6 +33,42 @@ export const GUIDE_SEO_UPGRADES: Record<string, GuideSeoUpgrade> = {
       { label: "Website security checklist before launch", href: "/website-security-checklist" },
     ],
   },
+  "windows-security-protection-history": {
+    title: "Windows Defender Protection History: Find and Read It",
+    description:
+      "Where to find Protection history in Windows 10 and 11, what blocked, quarantined and incomplete mean, and what to do when it is empty or not showing.",
+    updated: "2026-12-27",
+    quickFacts: [
+      { label: "Where it is", value: "Start, Windows Security, Virus & threat protection, Protection history. The path is the same in Windows 10 and Windows 11." },
+      { label: "How long it is kept", value: "Two weeks. Older entries are removed by Windows." },
+      { label: "Threat blocked", value: "Defender blocked and removed the item. You don’t have to do anything else to that file." },
+      { label: "Threat quarantined", value: "Defender locked the item away so it can’t run. Leave it there unless you are sure it is safe." },
+      { label: "Remediation incomplete", value: "Defender could not finish cleaning up. Open the card, follow its action, then run a full scan." },
+      { label: "Empty or not showing", value: "The entry may be over two weeks old, hidden by a filter, or held by another antivirus app." },
+    ],
+    readNext: [
+      { label: "What a SmartScreen warning means", href: "/guides/windows-smartscreen-warning-review" },
+      { label: "Recover a PC after malware", href: "/guides/windows-endpoint-recovery-after-malware" },
+      { label: "Check whether antivirus is on and up to date", href: "/guides/windows-antivirus-state-review" },
+    ],
+    extraFaqs: [
+      {
+        question: "Why is Windows Defender Protection history not showing anything?",
+        answer:
+          "Entries disappear after two weeks, so an older alert will be gone. Check the filter at the top of the list, and check whether another antivirus app is in charge: open Windows Security, Settings, Manage providers. If another app is listed as on, look for the history in that app.",
+      },
+      {
+        question: "Should I clear Protection history?",
+        answer:
+          "You don’t need to. Windows removes entries after two weeks. Clearing the list does not remove a threat, and it hides a record that you or a support person may want to read.",
+      },
+      {
+        question: "Does an entry in Protection history mean my PC is infected?",
+        answer:
+          "Not by itself. Blocked and quarantined mean Defender stopped the item. Pay attention if a card says remediation is incomplete, asks for an action, or if the same threat keeps coming back. Then run a full scan, or the Offline scan, which checks before Windows starts.",
+      },
+    ],
+  },
   "windows-smartscreen-warning-review": {
     title: "Microsoft Defender SmartScreen Warning: What to Do",
     description:

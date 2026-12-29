@@ -1,6 +1,7 @@
 import Link from "@/components/site/content-link";
 import {
   EditorialAttribution,
+  FreeToolLine,
   JsonLd,
   PageHeader,
   Prose,
@@ -9,10 +10,60 @@ import {
   SiteShell,
   getContextualToolResources,
 } from "@/components/site/page-parts";
-import { guidePath, getSecurityGuide, type SecurityGuide } from "@/lib/security-guides";
+import { guidePath, getSecurityGuide, SECURITY_GUIDES, type SecurityGuide, type SecurityGuideCategory } from "@/lib/security-guides";
+import { nextSiblings } from "@/lib/sibling-links";
 import { newAssessmentUrl } from "@/lib/mypentest";
 import { absoluteUrl, faqJsonLd, OG_IMAGE, ORG, ORG_ID } from "@/lib/site";
+import { TrialPrompt } from "@/components/site/trial-prompt";
 import { PreferredSource } from "@/components/site/preferred-source";
+
+type FooterLink = { href: string; label: string };
+
+const TESTING_LINKS: FooterLink[] = [
+  { href: "/guides/api-security-test-cases", label: "API test-case template" },
+  { href: "/guides/pentest-report-template", label: "Pentest report template" },
+  { href: "/mypentest/example-report", label: "View an example assessment report" },
+  { href: "/website-security-checklist", label: "Website security checklist" },
+  { href: "/security-playbooks", label: "Security playbooks" },
+  { href: "/compare", label: "Compare security testing approaches" },
+  { href: "/contact", label: "Discuss assessment scope" },
+];
+
+// Someone reading about Windows or phishing isn't after a pentest template.
+const CATEGORY_LINKS: Partial<Record<SecurityGuideCategory, FooterLink[]>> = {
+  "Endpoint security": [
+    { href: "/blog/windows-security-event-ids-1102-4672-5140-5145-guide", label: "Windows security event IDs explained" },
+    { href: "/blog/windows-security-posture-checklist", label: "Windows security posture checklist" },
+    { href: "/blog/endpoint-posture-scanner-vs-edr", label: "Posture scanner or EDR: the difference" },
+    { href: "/endpointradar", label: "Free open-source EDR for Windows" },
+    { href: "/security-playbooks", label: "Security playbooks" },
+  ],
+  "Phishing and fraud": [
+    { href: "/blog/how-to-read-a-suspicious-url", label: "How to read a suspicious URL" },
+    { href: "/blog/phishing-link-checker-results-explained", label: "What a link checker result means" },
+    { href: "/blog/lookalike-domain-courier-and-ecommerce-phishing-check", label: "Fake courier and shop links" },
+    { href: "/phishing-detector", label: "Check a suspicious link free" },
+    { href: "/security-playbooks", label: "Security playbooks" },
+  ],
+  "Digital footprint": [
+    { href: "/blog/breach-exposure-check-results-explained", label: "What a breach check result means" },
+    { href: "/blog/username-search-digital-footprint-review", label: "Review your old usernames" },
+    { href: "/email-breach-check", label: "Check an email for breaches free" },
+    { href: "/spf-dmarc-checker", label: "Check a domain's SPF and DMARC" },
+    { href: "/security-playbooks", label: "Security playbooks" },
+  ],
+};
+
+const CATEGORY_NAMES: Record<SecurityGuideCategory, string> = {
+  "API security": "API security",
+  "Web security": "web security",
+  "Identity and access": "sign-in and access",
+  "Endpoint security": "Windows and endpoint",
+  "Cloud and network": "cloud and network",
+  "Phishing and fraud": "phishing and fraud",
+  "Digital footprint": "digital footprint",
+  "Testing workflow": "security testing",
+};
 
 export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
   const path = guidePath(guide.slug);
@@ -25,8 +76,14 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
   const contextualTools = getContextualToolResources(
     `${guide.slug} ${guide.title} ${guide.category}`,
     undefined,
-    4,
+    6,
   );
+  const siblings = nextSiblings(
+    SECURITY_GUIDES.filter((item) => item.category === guide.category),
+    guide.slug,
+    new Set(guide.related),
+  );
+  const footerLinks = CATEGORY_LINKS[guide.category] ?? TESTING_LINKS;
   const isEndpoint = guide.category === "Endpoint security";
   const isPhishing = guide.category === "Phishing and fraud";
   const isRecon = guide.category === "Digital footprint";
@@ -47,6 +104,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
     "@id": `${absoluteUrl(path)}#article`,
     headline: guide.title,
     description: guide.description,
+    abstract: guide.answer,
     datePublished: guide.published ?? guide.updated,
     dateModified: guide.updated,
     inLanguage: "en",
@@ -81,7 +139,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
       <article className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(210px,1fr)] lg:gap-16">
           <div className="min-w-0">
-            <section aria-labelledby="direct-answer-title" className="max-w-3xl rounded-2xl border border-accent/20 bg-accent/[0.04] p-6 sm:p-8">
+            <section aria-labelledby="direct-answer-title" data-ai-summary="direct-answer" className="max-w-3xl rounded-2xl border border-accent/20 bg-accent/[0.04] p-6 sm:p-8">
               <h2 id="direct-answer-title" className="font-mono text-[12px] font-medium uppercase tracking-[0.16em] text-accent">
                 Direct answer
               </h2>
@@ -89,11 +147,14 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
               {guide.download && <a href={guide.download.path} download className="mt-5 inline-flex rounded-full bg-primary px-5 py-3 text-sm font-medium text-white hover:bg-accent">{guide.download.label}</a>}
             </section>
 
-            {isEndpoint && /^(windows|defender)-/.test(guide.slug) && (
+            {isEndpoint && /^(windows|defender)-/.test(guide.slug) ? (
               <p className="mt-5 max-w-3xl text-[15px] leading-relaxed text-muted">
-                Looking at one PC? <a href="/endpointradar#check-my-pc" className="font-medium text-accent hover:underline">Run the free settings check</a> to see
-                which Windows security settings are on and how to fix the rest. No account needed.
+                Looking at one PC? <a href="/endpointradar/scan" className="font-medium text-accent hover:underline">Check what is running on it</a> and
+                what starts with Windows, or <a href="/endpointradar#check-my-pc" className="font-medium text-accent hover:underline">run the free settings check</a> to
+                see which security settings are on and how to fix the rest. Neither one needs an account to start.
               </p>
+            ) : (
+              <FreeToolLine items={contextualTools} className="mt-5" />
             )}
 
             {guide.quickFacts && guide.quickFacts.length > 0 && (
@@ -209,14 +270,23 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
             );
           })}
         </ul>
+        {siblings.length > 0 && (
+          <nav aria-labelledby="more-guides-title" className="mt-8">
+            <h3 id="more-guides-title" className="text-sm font-semibold">More {CATEGORY_NAMES[guide.category]} guides</h3>
+            <ul className="mt-3 space-y-2">
+              {siblings.map((item) => (
+                <li key={item.slug}>
+                  <Link href={guidePath(item.slug)} className="text-sm text-accent hover:underline">{item.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm">
           <Link href="/guides" className="text-accent hover:underline">Browse all security guides</Link>
-          <Link href="/guides/api-security-test-cases" className="text-accent hover:underline">API test-case template</Link>
-          <Link href="/guides/pentest-report-template" className="text-accent hover:underline">Pentest report template</Link>
-          <Link href="/mypentest/example-report" className="text-accent hover:underline">View an example assessment report</Link>
-          <Link href="/website-security-checklist" className="text-accent hover:underline">Website security checklist</Link>
-          <Link href="/compare" className="text-accent hover:underline">Compare security testing approaches</Link>
-          <Link href="/contact" className="text-accent hover:underline">Discuss assessment scope</Link>
+          {footerLinks.map((item) => (
+            <Link key={item.href} href={item.href} className="text-accent hover:underline">{item.label}</Link>
+          ))}
         </div>
       </Section>
 
@@ -235,6 +305,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
         <a href={cta.href} className="mt-6 inline-flex rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent">
           {cta.label}
         </a>
+        {(isEndpoint || isPhishing) && <TrialPrompt product={isPhishing ? "phishlens" : "endpointradar"} className="mt-10 max-w-3xl" />}
       </Section>
     </SiteShell>
   );

@@ -9,6 +9,7 @@ import Link from "@/components/site/content-link";
 import { ArrowRight, ArrowUpRight, Github, Laptop, Wifi, Network } from "lucide-react";
 import { PcCheckSteps } from "@/components/endpointradar/pc-check-steps";
 import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { PageSummary } from "@/components/site/page-summary";
 import { LocalProductVideo } from "@/components/site/local-product-video";
 import { ToolFilms } from "@/components/site/tool-films";
 import { ProductPricingStrip } from "@/components/pricing";
@@ -23,8 +24,8 @@ const endpointRadarRepository = "https://github.com/4ryanwalia/EndpointRadar";
 const endpointRadarId = `${endpointRadarUrl}#software`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "EndpointRadar | Free Windows EDR & Wi-Fi Device Checker",
-  description: "Check who is on your Wi-Fi with router lists, compare devices and review Windows security reports. Free browser tools and open-source EndpointRadar EDR.",
+  title: "Free Open-Source EDR Scanner for Windows | EndpointRadar",
+  description: "Free open-source EDR scanner for Windows. Check running programs, open ports, startup items and Defender, or see which devices are on your Wi-Fi.",
   path: endpointRadarPath,
 });
 
@@ -163,6 +164,9 @@ export default async function EndpointRadarPage({
         </div>
       </section>
       <Section labelledBy="pick-a-check">
+        <PageSummary className="mb-12">
+          EndpointRadar is a set of free checks for Windows PCs and Wi-Fi, plus an open-source EDR scanner for IT teams. It shows what is running, what starts with Windows, which ports are open and whether Defender and the firewall are on. Each check is one look at one moment: it does not watch your PC or block attacks.
+        </PageSummary>
         <h2 id="pick-a-check" className="text-3xl font-semibold tracking-tight sm:text-4xl">What do you want to check?</h2>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {[
