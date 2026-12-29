@@ -1,6 +1,6 @@
 const { spawn } = require('node:child_process');
 const path = require('node:path');
-const server = spawn(process.execPath, [path.resolve('node_modules/next/dist/bin/next'), 'dev', '-p', '3018'], {env:{...process.env,ENDPOINTRADAR_ALLOW_EMULATOR:'true',FIREBASE_AUTH_EMULATOR_HOST:'127.0.0.1:19099',FIREBASE_DATABASE_EMULATOR_HOST:'127.0.0.1:19100'}});
+const server = spawn(process.execPath, [path.resolve('node_modules/next/dist/bin/next'), 'dev', '--webpack', '-p', '3018'], {env:{...process.env,ENDPOINTRADAR_ALLOW_EMULATOR:'true',FIREBASE_AUTH_EMULATOR_HOST:'127.0.0.1:19099',FIREBASE_DATABASE_EMULATOR_HOST:'127.0.0.1:19100'}});
 let log = '';
 for (const stream of [server.stdout,server.stderr]) stream.on('data', data => { log = (log + data).slice(-12000); });
 // Not spawnSync: that stops this process from reading the server's output, and

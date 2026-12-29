@@ -22,7 +22,7 @@ In another terminal, set the emulator endpoints for the Next.js process only:
 $env:ENDPOINTRADAR_ALLOW_EMULATOR='true'
 $env:FIREBASE_AUTH_EMULATOR_HOST='127.0.0.1:19099'
 $env:FIREBASE_DATABASE_EMULATOR_HOST='127.0.0.1:19100'
-node node_modules/next/dist/bin/next dev -p 3018
+node node_modules/next/dist/bin/next dev --webpack -p 3018
 ```
 
 Then run `node scripts/check-endpointradar-managed.cjs`. Emulator data persists for that emulator session; start with fresh emulator state if capacity limits are hit. The test creates temporary accounts and workspace records in the emulator only. The `ENDPOINTRADAR_ALLOW_EMULATOR` bypass is ignored by production builds.
