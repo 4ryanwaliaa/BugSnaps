@@ -181,7 +181,7 @@ export const products: Product[] = [
       "Observed evidence and confidence labels",
       "Passive and non-destructive safe-active modes",
       "Technical findings to support security reviews",
-      "Benchmark methodology and balanced comparisons",
+      "Benchmark results and balanced comparisons",
     ],
   },
 ];

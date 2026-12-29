@@ -135,7 +135,7 @@ export default function SecurityReadinessPage() {
             href="/benchmarks"
             className="inline-flex h-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-6 text-sm font-medium transition-colors hover:border-white/20"
           >
-            View Benchmark Methodology
+            View Benchmark Results
           </Link>
           <Link
             href="/contact"

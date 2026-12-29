@@ -119,5 +119,5 @@ export const BLOG_SUMMARIES: Record<string, string> = {
   "website-security-checklist-2027":
     "Several dates in 2027 can break or weaken a website: shorter certificates from March, PHP and Node versions that stop getting fixes, and new privacy duties. This list says what to check and by when.",
   "mypentest-benchmark-48-web-flaws":
-    "MyPentest found 14 of 24 planted flaws on websites it had never seen, with no false alarms. The post shows all four scores, what the scanner missed, and the faults that the first run helped us fix.",
+    "MyPentest found 14 of 24 planted flaws on websites it had never seen, and stayed silent about all 24 once they were repaired. The post shows all four scores, what the scanner missed, and the faults that the first run helped us fix.",
 };

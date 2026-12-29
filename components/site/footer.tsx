@@ -19,7 +19,7 @@ export type FooterBrand = "bugsnaps" | "mypentest";
 const COMPARE: Column = {
   heading: "Compare",
   links: [
-    { label: "Benchmark methodology", href: "/benchmarks" },
+    { label: "Benchmark results", href: "/benchmarks" },
     { label: "BugSnaps vs Competitors", href: "/us-vs-competitors" },
     { label: "MyPentest vs AI assistants", href: "/compare/mypentest-vs-ai-assistants" },
     { label: "MyPentest vs Strix", href: "/compare/mypentest-vs-strix" },

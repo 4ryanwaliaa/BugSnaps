@@ -8,7 +8,7 @@ export function TrialSteps({ region }: { region: Region }) {
   const price = formatToolPrice(region === "in" ? SUBSCRIPTION.inr : SUBSCRIPTION.usdCents, region);
   const nothing = region === "in" ? "₹0" : "US$0";
   const steps = [
-    { when: "Today", cost: nothing, text: `You approve ${region === "in" ? "UPI Autopay or a card with Razorpay" : "the plan with PayPal"} and get ${SUBSCRIPTION.trialScans} full scans to use straight away.` },
+    { when: "Today", cost: nothing, text: `You approve ${region === "in" ? "UPI Autopay or a card with Razorpay" : "the plan with PayPal"} and get ${SUBSCRIPTION.trialScans} scans with every finding shown, up to 200 URLs each.` },
     { when: `Before day ${SUBSCRIPTION.trialDays}`, cost: nothing, text: "Not for you? Press Cancel trial on the Plans page. Nothing is charged." },
     { when: `Day ${SUBSCRIPTION.trialDays}`, cost: price, text: `The first month is charged and you get ${SUBSCRIPTION.scansPerMonth} scans. The Plans page shows the exact date.` },
     { when: "Every month", cost: price, text: "It renews until you cancel. Cancel later and you keep the month you paid for." },

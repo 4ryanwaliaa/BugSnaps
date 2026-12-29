@@ -32,7 +32,7 @@ const faqs = [
   {
     question: "Does BugSnaps have measured SaaS accuracy scores against other scanners?",
     answer:
-      "No completed head-to-head benchmark artifacts are published on this site. The benchmark page provides a proposed evaluation method and test cases, rather than measured detection percentages or an industry ranking.",
+      "No completed head-to-head benchmark artifacts are published on this site. The benchmark page shows how MyPentest scored on our own test sites, with every miss, and a method for comparing tools. It is not an industry ranking.",
   },
   {
     question: "Does a SaaS assessment provide a compliance attestation?",

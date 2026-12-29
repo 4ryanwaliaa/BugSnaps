@@ -34,7 +34,7 @@ const collections = [
   { title: "API security test cases (CSV)", path: "/guides/api-security-test-cases", text: "Download eight starting cases with positive controls, expected behavior and evidence fields." },
   { title: "Pentest findings and retest template", path: "/guides/pentest-report-template", text: "Download a blank findings register and learn what to include in scope, executive summaries and retests." },
   { title: "Security readiness and scope", path: "/security-readiness", text: "Review authorization, assessment boundaries, report limitations and when to bring in an expert penetration tester." },
-  { title: "Pentesting benchmark methodology", path: "/benchmarks", text: "A reproducible protocol for detection, evidence, false positives and operating cost, with recording templates. Measured head-to-head results are pending." },
+  { title: "Pentesting benchmark results", path: "/benchmarks", text: "How MyPentest scored on test sites with planted flaws, misses included, plus a method and templates for comparing tools yourself." },
   { title: "Improve your website security", path: "/improvements", text: "Turn a vulnerability finding into a fix, prioritize engineering work and retest the affected path before closing the issue." },
   { title: "Why give BugSnaps a try?", path: "/why-bugsnaps", text: "See who MyPentest fits, what the free trial shows and how to evaluate the product on an application you own." },
   { title: "MyPentest vs AI assistants", path: "/compare/mypentest-vs-ai-assistants", text: "Compare a scoped web security assessment with ChatGPT, Claude Code and general AI workflow automation." },

@@ -119,8 +119,8 @@ export default function Home() {
         <div className="suite-width">
           <h2 id="hunt-test-title">We hid 24 bugs from our own scanner. It caught {CAUGHT}.</h2>
           <p>
-            Each bug sat on its own test website that the scanner had never seen. It raised no false alarms on the
-            repaired copies. The ones that got away are listed too, because you should know what a scan can miss.
+            Each bug sat on its own test website that the scanner had never seen. It didn&apos;t report
+            any of them once we had repaired the sites. The ones that got away are listed too, because you should know what a scan can miss.
           </p>
           <ul aria-hidden="true">
             {UNSEEN_FLAWS.map(([name, , caught], i) => (

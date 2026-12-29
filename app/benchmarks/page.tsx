@@ -149,7 +149,7 @@ export default function BenchmarksPage() {
           id="results-title"
           eyebrow="MyPentest, 29 December 2026"
           title={`It caught ${caught} of ${UNSEEN_FLAWS.length} planted flaws on sites it had never seen.`}
-          lead="We built 24 small websites, each with one real flaw, and locked them before we changed the scanner. Then we scanned each one once, next to a copy with the flaw fixed. There were no false alarms on the fixed copies."
+          lead="We built 24 small websites, each with one real flaw, and locked them before we changed the scanner. Then we scanned each one next to a copy with the flaw fixed. It did not report the fixed flaw on any copy."
         />
         <div className="mt-10"><CatchBoard flaws={UNSEEN_FLAWS} labelledBy="results-title" /></div>
 
@@ -157,7 +157,7 @@ export default function BenchmarksPage() {
         <div className="mt-6 overflow-x-auto rounded-2xl border border-white/15" role="region" aria-label="Benchmark scores" tabIndex={0}>
           <table className="w-full min-w-[680px] text-left text-sm">
             <caption className="sr-only">MyPentest benchmark scores by test set and scanner version</caption>
-            <thead className="bg-surface"><tr>{["Test", "Solved", "False alarms", "How to read it"].map((heading) => <th key={heading} scope="col" className="p-4 font-medium">{heading}</th>)}</tr></thead>
+            <thead className="bg-surface"><tr>{["Test", "Solved", "Fixed flaws still reported", "How to read it"].map((heading) => <th key={heading} scope="col" className="p-4 font-medium">{heading}</th>)}</tr></thead>
             <tbody>{SCORES.map(([test, solved, alarms, meaning]) => (
               <tr key={test} className="border-t border-white/10">
                 <th scope="row" className="p-4 align-top font-medium">{test}</th>
@@ -170,7 +170,8 @@ export default function BenchmarksPage() {
         </div>
         <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-muted">
           We made this test and ran it ourselves, so treat it as our own homework, not as an independent review. The sites are small and each
-          has one flaw. A real website is larger and messier. We have not run Strix, ZAP or any other tool on these sites, so
+          has one flaw. The 24 unseen sites use types of flaw from the first 48, on different sites with other pages and addresses.
+          General remarks that appeared on every site, such as missing HTTPS, were not scored. A real website is larger and messier. We have not run Strix, ZAP or any other tool on these sites, so
           the scores say nothing about how MyPentest compares with them.
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium text-accent">

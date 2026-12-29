@@ -245,7 +245,7 @@ export default function SecurityPage() {
             description: "Understand authorization rules, non-destructive testing limits, and severity ratings.",
           },
           {
-            title: "Benchmark Methodology",
+            title: "Benchmark Results",
             href: "/benchmarks",
             badge: "Testing protocol",
             description: "See how we structure reproducible scanner evaluations and phishing link benchmarks.",

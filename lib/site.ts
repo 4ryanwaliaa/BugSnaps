@@ -187,7 +187,7 @@ export function organizationJsonLd() {
           "Broken Object Level Authorization (BOLA)",
           "Server-Side Request Forgery (SSRF)",
           "Vulnerability remediation and retesting",
-          "Penetration testing benchmark methodology",
+          "Penetration testing benchmark results",
           "Authenticated web application testing",
           "Security assessment evidence and confidence",
           "Vulnerability disclosure management",

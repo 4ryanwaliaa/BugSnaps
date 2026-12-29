@@ -117,7 +117,7 @@ export default function AiPenetrationTestingPage() {
               <p>Try the free assessment to review the workflow on your own authorized application. Check the pricing page for current report visibility and scan limits.</p>
             </div>
             <div className="mt-6 flex flex-wrap gap-4">
-              <Link href="/benchmarks" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">Benchmark methodology <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link href="/benchmarks" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">Benchmark results <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
               <Link href="/us-vs-competitors" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground">Compare testing approaches <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
           </div>
@@ -174,7 +174,7 @@ export default function AiPenetrationTestingPage() {
             description: "Explore all 62 passive and safe-active checks, workflow steps, and pricing.",
           },
           {
-            title: "Benchmark Methodology",
+            title: "Benchmark Results",
             href: "/benchmarks",
             badge: "Methodology",
             description: "Inspect how automated scanners should be evaluated on reproducible targets.",

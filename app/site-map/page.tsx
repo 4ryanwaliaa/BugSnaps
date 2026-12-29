@@ -58,7 +58,7 @@ const names = new Map<string, string>([
   ["/use-cases", "Security testing use cases"],
   ["/alternatives", "Security tool alternatives"],
   ["/us-vs-competitors", "BugSnaps vs Competitors: Scope & Evidence"],
-  ["/benchmarks", "Pentesting Benchmark Methodology"],
+  ["/benchmarks", "Pentesting Benchmark Results"],
   ["/benchmarks/phishing-link-checker", "Phishing Link Checker Benchmark"],
   ["/improvements", "Website Security Improvements and Fix Retesting"],
   ["/why-bugsnaps", "Why Try BugSnaps and MyPentest"],

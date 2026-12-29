@@ -66,7 +66,7 @@ export function BugHunt() {
   const flaw = FLAWS[at];
 
   return (
-    <div ref={root} className="hunt" data-walking={visible ? "" : undefined}>
+    <div ref={root} className="hunt" data-walking={visible && playing ? "" : undefined}>
       <div className="hunt-window">
         <div className="hunt-bar" aria-hidden="true">
           <i /><i /><i />

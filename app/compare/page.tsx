@@ -53,7 +53,7 @@ export default function CompareHub() {
       <Section labelledBy="benchmarks-banner-title" className="pb-0">
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-accent/25 bg-accent/[0.06] p-6 sm:p-8">
-            <span className="font-mono text-xs uppercase tracking-wider text-accent font-semibold">Benchmark Methodology</span>
+            <span className="font-mono text-xs uppercase tracking-wider text-accent font-semibold">Benchmark Results</span>
             <h2 id="benchmarks-banner-title" className="mt-1 text-xl sm:text-2xl font-bold tracking-tight">
               Reproducible Pentesting Evaluation
             </h2>
