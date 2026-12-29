@@ -96,30 +96,33 @@ function render(block: Block, index: number) {
           )}
         </figure>
       );
-    case "table":
+    case "table": {
+      // On phones, wordy tables become one card a row; tables of short values stay tables.
+      const short = block.rows.every((row) => row.slice(1).every((cell) => cell.length <= 14));
       return (
         <div key={index} className="not-prose !my-8 overflow-x-auto rounded-xl border border-white/10">
-          <table className="w-full min-w-[34rem] text-left text-sm">
+          <table role="table" className={short ? "w-full text-left text-sm" : "post-table w-full text-left text-sm sm:min-w-[34rem]"}>
             <caption className="px-4 pt-4 text-left text-sm font-semibold text-foreground/90">{block.caption}</caption>
-            <thead>
-              <tr className="border-b border-white/10">
+            <thead role="rowgroup">
+              <tr role="row" className="border-b border-white/10">
                 {block.head.map((cell, cellIndex) => (
-                  <th key={`${index}-head-${cellIndex}`} scope="col" className="px-4 py-3 font-semibold text-foreground/90">{cell}</th>
+                  <th key={`${index}-head-${cellIndex}`} role="columnheader" scope="col" className="px-4 py-3 font-semibold text-foreground/90">{cell}</th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06]">
+            <tbody role="rowgroup" className="divide-y divide-white/[0.06]">
               {block.rows.map((row, rowIndex) => (
-                <tr key={`${index}-${rowIndex}`}>
+                <tr role="row" key={`${index}-${rowIndex}`}>
                   {row.map((cell, cellIndex) => cellIndex === 0
-                    ? <th key={`${index}-${rowIndex}-${cellIndex}`} scope="row" className="px-4 py-3 align-top font-mono text-[13px] font-medium text-foreground/90">{cell}</th>
-                    : <td key={`${index}-${rowIndex}-${cellIndex}`} className="px-4 py-3 align-top leading-relaxed text-muted">{cell}</td>)}
+                    ? <th key={`${index}-${rowIndex}-${cellIndex}`} role="rowheader" scope="row" className="px-4 py-3 align-top font-mono text-[13px] font-medium text-foreground/90">{cell}</th>
+                    : <td role="cell" data-label={block.head[cellIndex]} key={`${index}-${rowIndex}-${cellIndex}`} className="px-4 py-3 align-top leading-relaxed text-muted">{cell}</td>)}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       );
+    }
     default: {
       const exhaustive: never = block;
       return exhaustive;

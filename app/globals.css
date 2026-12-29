@@ -715,3 +715,14 @@ summary::-webkit-details-marker {
 .new-posts p { margin-top: 10px; font-size: 15px; line-height: 1.5; }
 @media (max-width: 1023px) { .new-posts { grid-template-columns: minmax(0, 1fr); gap: 12px; } .new-posts a { position: relative; padding: 20px; } .new-posts .bug { position: absolute; right: 18px; top: 16px; width: 50px; } .new-posts h3 { margin-top: 0; padding-right: 62px; } }
 @media (prefers-reduced-motion: reduce) { .new-posts .bug { transition: none; } }
+
+@media (max-width: 639px) {
+  .post-table, .post-table caption, .post-table tbody, .post-table tr, .post-table th, .post-table td { display: block; }
+  .post-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .post-table caption { padding-bottom: 14px; border-bottom: 1px solid rgb(255 255 255 / 0.1); }
+  .post-table tr { padding: 14px 16px; }
+  .post-table tbody th, .post-table td { padding: 0; }
+  .post-table tbody th { font-family: inherit; font-size: 16px; font-weight: 600; }
+  .post-table td { margin-top: 8px; font-size: 15px; }
+  .post-table td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 600; color: var(--muted-2, #98a2ba); }
+}
