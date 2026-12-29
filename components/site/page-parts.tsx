@@ -2,6 +2,7 @@ import { SketchUnderline } from "@/components/ui/sketch-underline";
 import Link from "@/components/site/content-link";
 import type { ReactNode } from "react";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { Bug } from "@/components/home/bugs";
 import { Navbar } from "@/components/site/navbar";
 import { Footer, type FooterBrand } from "@/components/site/footer";
 import { breadcrumbJsonLd } from "@/lib/site";
@@ -82,6 +83,8 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
+const PAGE_BUGS = [["beetle", "#ffd02e"], ["ladybird", "#ff8a6b"], ["ant", "#5fd9a9"], ["tick", "#86c5ff"], ["spider", "#b7a2ff"]] as const;
+
 /** The top of an inner page: breadcrumbs, one H1, a short lead. */
 export function PageHeader({
   crumbs,
@@ -96,11 +99,11 @@ export function PageHeader({
   lead?: ReactNode;
   children?: ReactNode;
 }) {
+  // Each page keeps the same bug, picked from its title.
+  const [kind, color] = PAGE_BUGS[title.length % PAGE_BUGS.length];
   return (
-    <header className="relative overflow-hidden border-b border-white/[0.05]">
-      <div aria-hidden="true" className="dot-grid absolute inset-0 opacity-70" />
-      <div aria-hidden="true" className="absolute -right-32 top-0 h-80 w-96 rounded-full bg-coral/[0.07] blur-[100px]" />
-      <div aria-hidden="true" className="absolute -top-40 left-1/3 h-[380px] w-[620px] rounded-full bg-primary/[0.08] blur-[130px]" />
+    <header className="relative overflow-hidden border-b-[3px] border-white/20 bg-[#0b1020]">
+      <span aria-hidden="true" className="page-bug"><Bug kind={kind} color={color} /></span>
       <div className="relative mx-auto w-full max-w-6xl px-6 pt-28 pb-14 max-sm:pt-22 sm:pt-36 sm:pb-20 lg:px-8">
         <Breadcrumbs items={crumbs} />
         {eyebrow && (
@@ -212,42 +215,21 @@ export function CtaBand({
   return (
     <section aria-labelledby="cta-title" className="py-16 sm:py-24">
       <Container>
-        <div className="spot relative overflow-hidden rounded-[28px] border border-white/[0.08] bg-surface px-6 py-14 text-center sm:px-12 sm:py-16">
-          <div aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[900px] -translate-x-1/2 -translate-y-1/2">
-            <div className="radar-rings absolute inset-0 rounded-full" />
-            <div className="radar absolute inset-0 rounded-full [mask-image:radial-gradient(circle,black_30%,transparent_68%)]" />
+        <div className="cta-poster">
+          <h2 id="cta-title">{title}</h2>
+          <p>{lead}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href={primary.href} className="site-button cta-main min-h-14 w-full px-7 text-[15px] sm:w-auto">
+              {primary.label}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            {secondary && (
+              <Link href={secondary.href} className="site-button cta-more min-h-14 w-full px-5 text-[15px] sm:w-auto">
+                {secondary.label}
+              </Link>
+            )}
           </div>
-          <div
-            aria-hidden="true"
-            className="absolute -top-32 left-1/2 h-[300px] w-[600px] -translate-x-1/2 rounded-full bg-primary/[0.16] blur-[110px]"
-          />
-          <div className="relative">
-            <svg aria-hidden="true" viewBox="0 0 70 28" className="mx-auto mb-5 h-7 w-[70px] text-coral" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-              <path d="M8 23L17 11M35 18L36 3M54 22L64 12" />
-            </svg>
-            <h2 id="cta-title" className="mx-auto max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-              {title}
-            </h2>
-            <SketchUnderline className="mx-auto mt-2 h-7 w-40" />
-            <p className="mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-muted">{lead}</p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <a
-                href={primary.href}
-                className="site-button site-button-primary min-h-14 w-full px-7 text-[15px] sm:w-auto"
-              >
-                {primary.label}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              {secondary && (
-                <Link
-                  href={secondary.href}
-                  className="site-button site-button-secondary min-h-14 w-full px-5 text-[15px] sm:w-auto"
-                >
-                  {secondary.label}
-                </Link>
-              )}
-            </div>
-          </div>
+          <Bug kind="beetle" color="#ff8a6b" />
         </div>
       </Container>
     </section>

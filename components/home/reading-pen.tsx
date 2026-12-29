@@ -26,7 +26,7 @@ const KEY_PHRASES = [
   "attack surface", "within your scope only", "like an attacker", "stop at any time", "harmless probes",
   "evidence and fixes", "not break it", "never ones that change things", "never shared",
   "hand straight to engineering", "CVSS 3.1", "the exact fix", "prove it's yours", "clarity",
-  "what needs attention", "what a scan covers", "act on", "56 checks", "the specific fix",
+  "what needs attention", "what a scan covers", "act on", "62 checks", "the specific fix",
   "business logic", "non-destructive by design", "clear next step", "free plan",
 ];
 const PHRASE_PATTERN = new RegExp(

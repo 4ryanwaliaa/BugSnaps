@@ -1530,7 +1530,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         title: "Use MyPentest Separately for Full Crawl Testing",
         detail:
-          "When you need multi-page authenticated crawling and 56 active/passive web checks, verify your domain in MyPentest.",
+          "When you need multi-page authenticated crawling and 62 active/passive web checks, verify your domain in MyPentest.",
       },
     ],
     remediationAndLimits: {
@@ -1544,7 +1544,7 @@ export const MYRECON_PROMO_PAGES: PromoPage[] = [
       {
         question: "How is `myrecon-cli` header grading different from MyPentest?",
         answer:
-          "`myrecon-cli` performs a lightweight local passive header/CSP/TLS check on a URL, whereas MyPentest crawls verified apps across 56 passive and safe-active web/API security checks.",
+          "`myrecon-cli` performs a lightweight local passive header/CSP/TLS check on a URL, whereas MyPentest crawls verified apps across 62 passive and safe-active web/API security checks.",
       },
       {
         question: "Does `myrecon-cli` require Node.js or external Python packages?",

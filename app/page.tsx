@@ -5,11 +5,15 @@ import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page
 import { ScanForm } from "@/components/mypentest/scan-form";
 import { FilmFeature } from "@/components/site/tool-films";
 import { TutorialVideo } from "@/components/site/tutorial-video";
-import { Github, Laptop, Link2, Mail, ShieldCheck, Wifi } from "lucide-react";
-import { SuiteCore } from "@/components/home/suite-core";
+import { Laptop, Link2, Mail, Wifi } from "lucide-react";
+import { Bug } from "@/components/home/bugs";
+import { UNSEEN_FLAWS } from "@/lib/benchmark-results";
+import { BugHunt } from "@/components/home/bug-hunt";
+import { HuntPath } from "@/components/home/hunt-path";
 import { ProductLibrary } from "@/components/home/product-library";
 import { HomeResearch } from "@/components/home/research";
 import "@/components/home/suite.css";
+import "@/components/home/hunt.css";
 import { LegacyHashRedirect } from "@/components/home/legacy-hash-redirect";
 import { ToolPriceList } from "@/components/pricing";
 import { absoluteUrl, MYOSINT_ANDROID_PAGE, pageMetadata } from "@/lib/site";
@@ -23,8 +27,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
+const BUG_KINDS = ["beetle", "spider", "ladybird", "ant", "tick", "moth"] as const;
+const CAUGHT = UNSEEN_FLAWS.filter(([, , now]) => now).length;
+
 const CARD =
-  "group flex flex-col rounded-2xl border border-white/[0.08] bg-surface p-6 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-white/[0.03] motion-reduce:hover:translate-y-0";
+  "group flex flex-col rounded-2xl border-2 border-white/15 p-6 transition-[border-color,background-color] duration-200 hover:border-[#ffd02e] hover:bg-surface";
 
 /** A card that links to a tool or guide, with an arrow that nudges on hover. */
 function LinkCard({ path, title, text }: { path: string; title: string; text: string }) {
@@ -33,7 +40,7 @@ function LinkCard({ path, title, text }: { path: string; title: string; text: st
       <div className="flex items-start justify-between gap-4">
         <h3 className="font-semibold tracking-tight">{title}</h3>
         <ArrowUpRight
-          className="mt-0.5 h-4 w-4 shrink-0 text-muted-2 transition-[color,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+          className="mt-0.5 h-4 w-4 shrink-0 text-muted-2 transition-[color,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ffd02e]"
           aria-hidden="true"
         />
       </div>
@@ -51,28 +58,29 @@ export default function Home() {
         itemListElement: [["MyPentest","/mypentest"],["EndpointRadar","/endpointradar"],["PhishLens","/phishing-detector"],["MyOSINT","/myrecon"],["MyRecon",MYOSINT_ANDROID_PAGE],["Email Breach Check","/email-breach-check"]]
           .map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,url:absoluteUrl(path)}))
       }} />
-      <section className="suite-hero">
-        <div className="suite-width suite-intro">
+      <section className="hunt-hero">
+        <div className="suite-width hunt-hero-grid">
           <div>
-            <p className="suite-kicker">BugSnaps security suite</p>
-            <h1>Find security holes<br/><span>in your website.</span></h1>
-            <p data-ai-summary="lead" className="suite-sub">Type its address to get a security grade and a list of what to fix. Free, and no account needed.</p>
-            <ScanForm mode="instant" className="suite-scan" />
-            <div className="suite-paths">
+            <h1>Find the bugs in your website <mark>before hackers do.</mark></h1>
+            <p data-ai-summary="lead" className="hunt-sub">Type its address to get a security grade and a list of what to fix. Free, and no account needed.</p>
+            <ScanForm mode="instant" className="hunt-scan" />
+            <div className="hunt-also">
               <p id="other-checks">Or check something else</p>
               <ul aria-labelledby="other-checks">
                 <li><a href="/endpointradar/scan"><Laptop size={16} aria-hidden="true"/> My Windows PC</a></li>
-                <li><Link href="/phishing-detector"><Link2 size={16} aria-hidden="true"/> A suspicious link</Link></li>
+                <li><Link href="/phishing-detector"><Link2 size={16} aria-hidden="true"/> A strange link</Link></li>
                 <li><Link href="/email-breach-check"><Mail size={16} aria-hidden="true"/> My email</Link></li>
                 <li><Link href="/wifi-device-checker"><Wifi size={16} aria-hidden="true"/> My Wi-Fi</Link></li>
               </ul>
             </div>
-            <div className="suite-trust">
-              <Link href="/open-source"><Github size={16}/> Open-source editions</Link>
-              <Link href="/security-readiness"><ShieldCheck size={16}/> Trust center</Link>
-            </div>
           </div>
-          <SuiteCore/>
+          <BugHunt/>
+        </div>
+      </section>
+      <section className="hunt-steps" aria-labelledby="hunt-steps-title">
+        <div className="suite-width">
+          <h2 id="hunt-steps-title">From an address to a fixed website in four steps.</h2>
+          <HuntPath/>
         </div>
       </section>
       <ProductLibrary/>
@@ -107,38 +115,24 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* World-Ready Security & Trust Banner */}
-      <Section labelledBy="world-ready-trust-title" className="border-t border-white/5">
-        <div className="rounded-2xl border border-white/[0.08] bg-gradient-to-r from-primary/[0.08] via-surface to-coral/[0.05] p-8 sm:p-10">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <p className="font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-coral">
-                Trust &amp; methodology
-              </p>
-              <h2 id="world-ready-trust-title" className="mt-3 text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
-                Know exactly what a scan covers before you rely on it.
-              </h2>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">
-                We publish how MyPentest is tested, what it can and can&apos;t find, and when you need a human pentester instead. Read it, then decide.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-              <Link
-                href="/security-readiness"
-                className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent"
-              >
-                Visit the Trust Center <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/benchmarks"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-white/20 hover:bg-white/[0.08]"
-              >
-                Benchmark methodology
-              </Link>
-            </div>
+      <section className="hunt-test" aria-labelledby="hunt-test-title">
+        <div className="suite-width">
+          <h2 id="hunt-test-title">We hid 24 bugs from our own scanner. It caught {CAUGHT}.</h2>
+          <p>
+            Each bug sat on its own test website that the scanner had never seen. It raised no false alarms on the
+            repaired copies. The ones that got away are listed too, because you should know what a scan can miss.
+          </p>
+          <ul aria-hidden="true">
+            {UNSEEN_FLAWS.map(([name, , caught], i) => (
+              <li key={name} data-missed={caught ? undefined : ""}><Bug kind={BUG_KINDS[i % BUG_KINDS.length]} color={caught ? "#ffd02e" : "transparent"} /></li>
+            ))}
+          </ul>
+          <div className="hunt-test-links">
+            <Link href="/benchmarks">See all 24 <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link href="/security-readiness">Visit the Trust Center</Link>
           </div>
         </div>
-      </Section>
+      </section>
 
       <Section labelledBy="choose-security-check" className="border-t border-white/5">
         <SectionTitle id="choose-security-check" eyebrow="Free tools" title="Check a site before launch." />

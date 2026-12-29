@@ -48,7 +48,7 @@ const PRODUCT_SECTIONS: {
     sectionId: "mypentest-solutions",
     eyebrow: "Main Flagship Tool · Automated Pentesting",
     title: "MyPentest Web & API Penetration Testing Solutions",
-    lead: "DNS-verified automated web and API security testing running 56 checks (32 passive + 24 safe-active) with CVSS 3.1 scoring and PDF, JSON, and SARIF 2.1.0 exports.",
+    lead: "DNS-verified automated web and API security testing running 62 checks (39 passive + 23 safe-active) with CVSS 3.1 scoring and PDF, JSON, and SARIF 2.1.0 exports.",
     productHref: "/mypentest",
     productLabel: "Open MyPentest workspace",
     icon: ShieldCheck,

@@ -1,3 +1,4 @@
+import { Bug } from "@/components/home/bugs";
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { CtaBand, JsonLd, PageHeader, Section, SiteShell } from "@/components/site/page-parts";
@@ -58,6 +59,13 @@ const ARCHITECTURE_SLUGS = new Set([
 ]);
 
 const MYPENTEST_SLUGS = new Set([
+  "mypentest-december-2026-update",
+  "mypentest-benchmark-48-web-flaws",
+  "mypentest-plans-free-pay-once-monthly",
+  "strix-zap-nuclei-or-mypentest",
+  "partial-security-scan-result-meaning",
+  "verify-website-ownership-file-or-dns",
+  "read-sarif-zap-sbom-reports-in-browser",
   "why-bugsnaps-mypentest-is-better",
   "zero-false-positives-automated-pentesting",
   "hosted-pentesting-vs-complex-scanner-setups",
@@ -79,6 +87,12 @@ function classifyPost(post: Post): BlogHubId {
   if (MYPENTEST_SLUGS.has(post.slug)) return "mypentest";
   return "strategy";
 }
+
+const FEATURED = [
+  { slug: "mypentest-benchmark-48-web-flaws", kind: "beetle", color: "#ffd02e", bug: "#ff8a6b" },
+  { slug: "why-small-business-websites-get-attacked", kind: "spider", color: "#86c5ff", bug: "#ffd02e" },
+  { slug: "website-security-checklist-2027", kind: "ladybird", color: "#5fd9a9", bug: "#fff" },
+] as const;
 
 const HUBS: BlogHubMeta[] = [
   {
@@ -188,6 +202,21 @@ export default function BlogIndex() {
           </Link>
         </nav>
       </PageHeader>
+      <Section labelledBy="new-posts" className="!pb-0">
+        <h2 id="new-posts" className="text-3xl font-semibold tracking-tight">New: what we built and what we learned</h2>
+        <div className="new-posts">
+          {FEATURED.map(({ slug, kind, color, bug }) => {
+            const post = posts.find((item) => item.slug === slug)!;
+            return (
+              <Link key={slug} href={`/blog/${slug}`} style={{ background: color }}>
+                <Bug kind={kind} color={bug} />
+                <h3>{post.title}</h3>
+                <p>{post.description}</p>
+              </Link>
+            );
+          })}
+        </div>
+      </Section>
       <Section labelledBy="product-topics">
         <h2 id="product-topics" className="text-2xl font-semibold">Explore by security task</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">

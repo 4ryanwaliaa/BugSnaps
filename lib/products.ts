@@ -45,7 +45,7 @@ export const products: Product[] = [
     openSourceHref: "/community",
     capabilities: [
       "Attack-surface discovery from your domain",
-      "56 checks across web, API, auth and configuration",
+      "62 checks across web, API, auth and configuration",
       "Authenticated testing with your test accounts",
       "CVSS 3.1 severity, confidence and remediation for every finding",
       "Direct downloads: PDF, HTML, Markdown, JSON, SARIF",
@@ -143,7 +143,7 @@ export const products: Product[] = [
     capabilities: [
       "Free plan with no credit card required",
       "Ownership check with a small file or a DNS record",
-      "56 checks: 32 passive and 24 safe-active",
+      "62 checks: 39 passive and 23 safe-active",
       "Evidence, severity, confidence and remediation",
       "Direct report downloads after scan completion",
     ],

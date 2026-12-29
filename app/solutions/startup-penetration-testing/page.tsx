@@ -126,7 +126,7 @@ export default function StartupPenetrationTestingPage() {
           id="demo-title"
           eyebrow="MyPentest Walkthrough"
           title="See DNS-verified automated penetration testing in action."
-          lead="Watch how MyPentest verifies domain ownership, executes 56 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
+          lead="Watch how MyPentest verifies domain ownership, executes 62 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
         />
         <div className="mt-8">
           <LocalProductVideo productId="mypentest" />
@@ -173,7 +173,7 @@ export default function StartupPenetrationTestingPage() {
             title: "MyPentest Automated Pentest",
             href: "/mypentest",
             badge: "Flagship",
-            description: "Verify your startup domain and run 56 web and API security checks.",
+            description: "Verify your startup domain and run 62 web and API security checks.",
           },
           {
             title: "Example MyPentest Report",

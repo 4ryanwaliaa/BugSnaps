@@ -718,7 +718,7 @@ export const searchIntentPosts: Post[] = [
       { label: "Session security testing guide", href: "/guides/session-security-testing" },
       { label: "Security headers implementation guide", href: "/blog/security-headers-complete-implementation-guide" },
       { label: "Run a free website security scan with MyPentest", href: "/free-ai-pentesting" },
-      { label: "Explore MyPentest 56 automated checks", href: "/mypentest" },
+      { label: "Explore MyPentest 62 automated checks", href: "/mypentest" },
       { label: "MDN Web Docs: Using HTTP Cookies", href: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies" },
       { label: "OWASP: HttpOnly cookie defense", href: "https://owasp.org/www-community/HttpOnly" },
       { label: "OWASP Session Management Cheat Sheet", href: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html" },
@@ -1754,7 +1754,7 @@ export const searchIntentPosts: Post[] = [
           [
             "Free automated baseline (MyPentest Free)",
             "₹0 / US$0 one-time trial scan on a verified domain.",
-            "Minutes to verify DNS TXT and trigger 56 automated checks in the browser.",
+            "Minutes to verify DNS TXT and trigger 62 automated checks in the browser.",
             "Pre-launch hygiene: clearing exposed files, weak cookies, headers, and CORS bugs before paying consultants.",
           ],
           [

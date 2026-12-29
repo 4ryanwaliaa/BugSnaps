@@ -69,9 +69,11 @@ function loadSdk(clientId: string): Promise<SubscriptionSdk> {
   return promise;
 }
 
-export function PayPalCardButton({ clientId, disabled, createSubscription, onApprove, onCancel, onError }: {
+export function PayPalCardButton({ clientId, disabled, indiaOption, createSubscription, onApprove, onCancel, onError }: {
   clientId: string;
   disabled: boolean;
+  /** The panel also shows the Razorpay button under this one. */
+  indiaOption: boolean;
   /** Has the engine create the subscription and gives its id. It reports its own failures. */
   createSubscription: () => Promise<string>;
   onApprove: (subscriptionId: string) => void;
@@ -132,7 +134,15 @@ export function PayPalCardButton({ clientId, disabled, createSubscription, onApp
     };
   }, [clientId]);
 
-  if (phase === "off") return null;
+  // Say so, instead of leaving someone who came to pay by card with nothing.
+  if (phase === "off") {
+    return (
+      <p className="text-center text-[12.5px] leading-relaxed text-muted-2">
+        PayPal isn&apos;t offering its card form here right now. The PayPal button above still works, and many
+        countries can pay by card there.{indiaOption && " In India, you can also pay by card or UPI below."}
+      </p>
+    );
+  }
   // PayPal measures the box while it draws, so it keeps its width while hidden.
   return (
     <div className={cn(phase === "loading" && "h-0 overflow-hidden")} aria-hidden={phase === "loading"} inert={phase === "loading"}>

@@ -145,7 +145,7 @@ export default function SaasPenetrationTestingPage() {
           id="demo-title"
           eyebrow="MyPentest Walkthrough"
           title="See DNS-verified automated penetration testing in action."
-          lead="Watch how MyPentest verifies domain ownership, executes 56 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
+          lead="Watch how MyPentest verifies domain ownership, executes 62 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence."
         />
         <div className="mt-8">
           <LocalProductVideo productId="mypentest" />
@@ -192,7 +192,7 @@ export default function SaasPenetrationTestingPage() {
             title: "MyPentest Automated Pentest",
             href: "/mypentest",
             badge: "Flagship",
-            description: "Run 56 non-destructive web and API checks with paired-account BOLA testing.",
+            description: "Run 62 non-destructive web and API checks with paired-account BOLA testing.",
           },
           {
             title: "Example MyPentest Report",

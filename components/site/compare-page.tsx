@@ -18,7 +18,7 @@ const COMPARE_RELATED_RESOURCES: RelatedResourceItem[] = [
     title: "MyPentest Automated Pentest",
     href: "/mypentest",
     badge: "Flagship",
-    description: "Run 56 non-destructive web and API security checks on a verified domain, starting free.",
+    description: "Run 62 non-destructive web and API security checks on a verified domain, starting free.",
   },
   {
     title: "Plans & 3-Day Free Trials",

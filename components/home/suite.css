@@ -54,7 +54,6 @@
   width: 26px;
   height: 2px;
   background: #438dff;
-  box-shadow: 0 0 12px #207aff;
 }
 .suite-hero h1,
 .wifi-main h1 {
@@ -66,9 +65,7 @@
 }
 .suite-hero h1 span,
 .wifi-main h1 span {
-  background: linear-gradient(104deg, #4e8dff 12%, #75bfff 72%, #90e6ff);
-  background-clip: text;
-  color: transparent;
+  color: #8fbaff;
 }
 .suite-sub {
   font-size: clamp(16px, 1.29vw, 19px);
@@ -104,11 +101,8 @@
 }
 .suite-actions a:first-child,
 .suite-btn.primary {
-  background: linear-gradient(#387eff, #1b5ff3);
-  border-color: #558eff;
-  box-shadow:
-    0 5px 25px #2068ff33,
-    inset 0 1px #ffffff25;
+  background: #2456f5;
+  border-color: #2456f5;
   color: white;
 }
 .suite-actions a:hover,
@@ -310,7 +304,7 @@
   transform: translateY(-3px);
 }
 .suite-callout {
-  background: linear-gradient(110deg, #0c202b, #0b1222);
+  background: #0f1a2c;
   border: 1px solid #273748;
   border-radius: 16px;
   margin-top: 18px;

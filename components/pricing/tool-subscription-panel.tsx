@@ -366,6 +366,7 @@ export function ToolSubscriptionPanel({
             <PayPalCardButton
               key={shownCycle}
               clientId={current.paypal_client_id}
+              indiaOption={alternative === "razorpay"}
               disabled={locked}
               createSubscription={startCard}
               onApprove={(id) => void confirm({ subscription_id: id })}

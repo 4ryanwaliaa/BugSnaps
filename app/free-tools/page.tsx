@@ -157,7 +157,7 @@ const FAQS = [
   {
     question: "What is the difference between free passive tools and MyPentest?",
     answer:
-      "Passive tools inspect what is visible from the outside: certificates, headers, cookies, and DNS records. They cannot test authenticated user flows, broken object-level authorization (BOLA/IDOR), SQL injection, or hidden API routes. MyPentest runs 56 non-destructive active checks after you verify domain ownership via DNS.",
+      "Passive tools inspect what is visible from the outside: certificates, headers, cookies, and DNS records. They cannot test authenticated user flows, broken object-level authorization (BOLA/IDOR), SQL injection, or hidden API routes. MyPentest runs 62 non-destructive checks after you verify domain ownership via DNS.",
   },
   {
     question: "When should we choose a manual penetration test instead of automated tools?",
@@ -320,7 +320,7 @@ export default function FreeToolsHubPage() {
             </p>
             <p className="mt-3 text-[15px] leading-relaxed text-muted">
               With <Link href="/mypentest" className="text-accent hover:underline">MyPentest</Link>, you prove the site is yours with a small file or a DNS record
-              and run 56 non-destructive automated checks—including paired-account access-control probes when you supply test credentials. New accounts
+              and run 62 non-destructive automated checks—including paired-account access-control probes when you supply test credentials. New accounts
               get 1 free scan with no credit card, and can pay once for 2 full scans after that.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">

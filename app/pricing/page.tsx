@@ -5,6 +5,7 @@ import { Check, CreditCard, LockOpen, Mail, RotateCcw, ScanSearch, ShieldCheck, 
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { PricingPlans } from "@/components/mypentest/plan-cards";
 import { PerToolPricingGrid } from "@/components/pricing";
+import { TrialSteps } from "@/components/pricing/trial-steps";
 import {
   EMAIL_EXPOSURE_PERIOD_DAYS,
   EMAIL_EXPOSURE_PRICE_INR,
@@ -323,6 +324,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           className="mb-10"
         />
         <PricingPlans plans={plans} region={region} />
+        <TrialSteps region={region} />
         <p className="mx-auto mt-6 max-w-6xl text-[13px] text-muted-2">
           The free plan includes one scan per account, up to 200 URLs and 500 discovered pages. Trial scans keep those
           limits. Scans you pay for have no plan cap on URLs or pages, and each scan runs for at most one hour. India
@@ -330,7 +332,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </p>
         <div className="mx-auto mt-5 flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium">
           <Link href="/mypentest" className="text-accent hover:underline">
-            Explore MyPentest 56 security checks →
+            Explore MyPentest 62 security checks →
           </Link>
           <Link href="/mypentest/example-report" className="text-accent hover:underline">
             Inspect an example pentest report →

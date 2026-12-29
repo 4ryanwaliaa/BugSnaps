@@ -16,7 +16,7 @@ export function GET() {
     `- [Suspicious command checker](${absoluteUrl("/suspicious-command-checker")}): Paste a command a website or caller told you to run (ClickFix, fake CAPTCHA) and read in plain words what it would do. Free, no account.`,
     `- [Wi-Fi device checker](${absoluteUrl("/wifi-device-checker")}): Compare router client lists or Windows neighbor records in a browser with no account.`,
     `- [Small business cybersecurity tools](${absoluteUrl("/small-business-cybersecurity-tools")}): Free checklist and USD monthly cost calculator for US teams.`,
-    `- [MyPentest automated penetration testing](${absoluteUrl("/mypentest")}): Flagship automated web and API penetration testing with DNS verification, 56 checks, and CVSS-scored evidence.`,
+    `- [MyPentest automated penetration testing](${absoluteUrl("/mypentest")}): Flagship automated web and API penetration testing with DNS verification, 62 checks, and CVSS-scored evidence.`,
     `- [PhishLens phishing link checker](${absoluteUrl("/phishing-detector")}): Review URL structure and suspicious links locally without opening the destination. Optional external checks add domain context.`,
     `- [EndpointRadar (EDR) telemetry & Windows posture](${absoluteUrl("/endpointradar")}): Run open-source Python EDR telemetry (LOLBin rules, socket-to-PID mapping, persistence, SHA-256 FIM) and Windows firewall, antivirus, and update posture checks.`,
     `- [MyOSINT OSINT & digital footprint](${absoluteUrl("/myrecon")}): Explore public username leads, breach exposure, WHOIS, DNS, and IP context with MyOSINT on the web and MyRecon on Android.`,

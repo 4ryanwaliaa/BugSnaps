@@ -77,11 +77,11 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "h3",
-        text: "3. Defined 56-check catalog without personal LLM API keys",
+        text: "3. Defined 62-check catalog without personal LLM API keys",
       },
       {
         type: "p",
-        text: "A wave of recent autonomous pentesting wrappers asks you to paste your own OpenAI or Anthropic API key into a terminal config and hope the agent loop doesn't burn forty dollars of tokens retrying the same login redirect. MyPentest never asks for a personal LLM key. Its engine executes 56 defined passive and safe-active checks grounded in standards like the OWASP Web Security Testing Guide (WSTG) and NIST SP 800-115.",
+        text: "A wave of recent autonomous pentesting wrappers asks you to paste your own OpenAI or Anthropic API key into a terminal config and hope the agent loop doesn't burn forty dollars of tokens retrying the same login redirect. MyPentest never asks for a personal LLM key. Its engine executes 62 defined passive and safe-active checks grounded in standards like the OWASP Web Security Testing Guide (WSTG) and NIST SP 800-115.",
       },
       {
         type: "p",
@@ -133,7 +133,7 @@ export const whyBugsnapsPosts: Post[] = [
         head: ["Dimension", "BugSnaps MyPentest", "Legacy Enterprise DAST", "Local CLI Scanners"],
         rows: [
           ["Setup time", "Minutes in a browser after DNS TXT verification", "Days of procurement, agents, or appliance setup", "Hours configuring Docker, proxies, and templates"],
-          ["Personal LLM key", "Not required (56 defined deterministic checks)", "Usually not required, though AI add-ons vary", "Often required for newer AI-agent wrappers"],
+          ["Personal LLM key", "Not required (62 defined deterministic checks)", "Usually not required, though AI add-ons vary", "Often required for newer AI-agent wrappers"],
           ["Authenticated BOLA", "Supports paired test accounts for cross-user checks", "Complex macro recorders and brittle login scripts", "Manual proxy scripting or custom YAML workflows"],
           ["Pricing model", "1 free trial scan; one-time INR/USD scan packs", "Annual contracts, per-target or per-seat tiers", "Free OSS core, high engineering maintenance cost"],
           ["Report formats", "PDF, HTML, Markdown, JSON, and SARIF", "PDF and proprietary portals; SARIF varies", "Terminal stdout, JSON, or custom parsers"],
@@ -153,7 +153,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "h2",
-        text: "Inside a real 56-check assessment: what gets tested and what doesn't",
+        text: "Inside a real 62-check assessment: what gets tested and what doesn't",
       },
       {
         type: "p",
@@ -208,7 +208,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Next, testing runs through the 56 defined checks against everything discovered inside scope. A passive check notices that `/_next/static/chunks/app-88f1.js.map` is publicly readable and parses out an internal staging webhook secret that someone accidentally left in `NEXT_PUBLIC_` or a server build config. Simultaneously, the authenticated module signs in once as Account A and once as Account B, spots a numeric `invoiceId=1042` retrieved by Account A, and checks whether Account B's session token can fetch `invoiceId=1042` directly. When the server replies `200 OK` with Account A's customer name and tax ID instead of `403 Forbidden`, that isn't a theoretical warning—it is concrete cross-tenant exposure backed by two clean HTTP transcripts.",
+        text: "Next, testing runs through the 62 defined checks against everything discovered inside scope. A passive check notices that `/_next/static/chunks/app-88f1.js.map` is publicly readable and parses out an internal staging webhook secret that someone accidentally left in `NEXT_PUBLIC_` or a server build config. Simultaneously, the authenticated module signs in once as Account A and once as Account B, spots a numeric `invoiceId=1042` retrieved by Account A, and checks whether Account B's session token can fetch `invoiceId=1042` directly. When the server replies `200 OK` with Account A's customer name and tax ID instead of `403 Forbidden`, that isn't a theoretical warning—it is concrete cross-tenant exposure backed by two clean HTTP transcripts.",
       },
       {
         type: "p",
@@ -687,7 +687,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Under the hood, the hosted engine handles target discovery—crawling reachable pages, forms, JavaScript-referenced endpoints, OpenAPI schemas, GraphQL routes, and WebSocket surfaces inside your verified boundary—and runs 56 defined passive and safe-active checks. You watch live progress in the browser, stop the run anytime if staging traffic spikes, and download structured reports in PDF, HTML, Markdown, JSON, or OASIS SARIF as soon as it finishes.",
+        text: "Under the hood, the hosted engine handles target discovery—crawling reachable pages, forms, JavaScript-referenced endpoints, OpenAPI schemas, GraphQL routes, and WebSocket surfaces inside your verified boundary—and runs 62 defined passive and safe-active checks. You watch live progress in the browser, stop the run anytime if staging traffic spikes, and download structured reports in PDF, HTML, Markdown, JSON, or OASIS SARIF as soon as it finishes.",
       },
       {
         type: "table",
@@ -974,7 +974,7 @@ export const whyBugsnapsPosts: Post[] = [
         head: ["Evaluation Criterion", "Deterministic Engine (MyPentest)", "BYO-LLM Autonomous Agent"],
         rows: [
           ["API key requirement", "None — included in flat scan workflow", "Requires personal OpenAI/Anthropic key & billing"],
-          ["Repeatability across patches", "Identical 56-check catalog runs every time", "Varies with sampling, context limits, and agent loops"],
+          ["Repeatability across patches", "Identical 62-check catalog runs every time", "Varies with sampling, context limits, and agent loops"],
           ["Evidence standard", "Differential HTTP baseline vs probe vs control", "Natural-language reasoning over raw responses"],
           ["Prompt-injection surface", "Immune to HTML/header prompt-injection tricks", "Vulnerable if untrusted responses steer tool calls"],
           ["Cost predictability", "1 free scan; fixed one-time INR/USD packs", "Variable token spend scaling with page & retry count"],
@@ -986,7 +986,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "When BugSnaps engineered MyPentest, we made a deliberate architectural bet: keep the detection engine completely deterministic, rule-based, and self-contained. You never paste an OpenAI or Anthropic token into a config box. Instead, the scanner executes 56 defined passive and safe-active checks aligned with the OWASP Top Ten, OWASP Web Security Testing Guide, and NIST SP 800-115 testing phases.",
+        text: "When BugSnaps engineered MyPentest, we made a deliberate architectural bet: keep the detection engine completely deterministic, rule-based, and self-contained. You never paste an OpenAI or Anthropic token into a config box. Instead, the scanner executes 62 defined passive and safe-active checks aligned with the OWASP Top Ten, OWASP Web Security Testing Guide, and NIST SP 800-115 testing phases.",
       },
       {
         type: "p",
@@ -1007,7 +1007,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Being honest about deterministic checks means admitting what they don't do as loudly as what they do. A defined 56-check catalog won't invent a novel six-step chained exploit combining an obscure CSV export formula flaw with an internal SSO race condition. Neither will most autonomous LLM agents today, despite flashy Twitter demos on toy CTF boxes—they usually stall out on stateful business workflows just the same, only after burning fifteen dollars in API credits.",
+        text: "Being honest about deterministic checks means admitting what they don't do as loudly as what they do. A defined 62-check catalog won't invent a novel six-step chained exploit combining an obscure CSV export formula flaw with an internal SSO race condition. Neither will most autonomous LLM agents today, despite flashy Twitter demos on toy CTF boxes—they usually stall out on stateful business workflows just the same, only after burning fifteen dollars in API credits.",
       },
       {
         type: "p",
@@ -1056,7 +1056,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "callout",
-        text: "Security triage depends on reproducible evidence. MyPentest runs 56 defined checks with zero personal LLM API keys, flat scan-pack pricing, and repeatable HTTP proof.",
+        text: "Security triage depends on reproducible evidence. MyPentest runs 62 defined checks with zero personal LLM API keys, flat scan-pack pricing, and repeatable HTTP proof.",
       },
       {
         type: "h2",
@@ -1097,7 +1097,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Deterministic DAST engines don't suffer from context amnesia. Every single URL inside your verified crawl cap (500 pages / 200 URLs on Free, or full engine capacity within the one-hour window on scans you pay for) gets pushed onto an explicit queue and evaluated against the exact same 56 checks. Nothing gets skipped because a DOM tree was wordy.",
+        text: "Deterministic DAST engines don't suffer from context amnesia. Every single URL inside your verified crawl cap (500 pages / 200 URLs on Free, or full engine capacity within the one-hour window on scans you pay for) gets pushed onto an explicit queue and evaluated against the exact same 62 checks. Nothing gets skipped because a DOM tree was wordy.",
       },
       {
         type: "h2",
@@ -1613,7 +1613,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Pause and look closely at how fair that unlock mechanic is. Suppose you sign up, verify your staging domain via DNS TXT, and run your free trial scan. All 56 checks run—including discovery, passive checks, safe-active checks, and optional authenticated checks. Medium and low findings appear right away in full detail, complete with remediation guidance.",
+        text: "Pause and look closely at how fair that unlock mechanic is. Suppose you sign up, verify your staging domain via DNS TXT, and run your free trial scan. All 62 checks run—including discovery, passive checks, safe-active checks, and optional authenticated checks. Medium and low findings appear right away in full detail, complete with remediation guidance.",
       },
       {
         type: "p",
@@ -1789,7 +1789,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "An automated MyPentest run executes 56 defined checks against reachable HTTP endpoints for up to one hour using shared cloud compute. That keeps marginal compute cost tiny, which is why BugSnaps can price scan packs transparently for solo builders, startups, and product teams worldwide.",
+        text: "An automated MyPentest run executes 62 defined checks against reachable HTTP endpoints for up to one hour using shared cloud compute. That keeps marginal compute cost tiny, which is why BugSnaps can price scan packs transparently for solo builders, startups, and product teams worldwide.",
       },
       {
         type: "p",
@@ -1829,7 +1829,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Notice how MyPentest handles free trials differently so you can evaluate real technical depth without sales ambush. The free trial assessment runs the actual discovery crawler and all 56 engine checks—including authenticated testing if you configure test accounts—up to 200 tested URLs, 500 discovered pages, and a one-hour runtime cap. Medium and low findings appear right away in full detail, and all five export formats (PDF, HTML, Markdown, JSON, SARIF) work on completion. Only critical and high finding details sit behind the optional ₹199 / US$1.99 unlock (or the Plus pack), and even then you see the exact critical and high counts first so there is zero blind buying.",
+        text: "Notice how MyPentest handles free trials differently so you can evaluate real technical depth without sales ambush. The free trial assessment runs the actual discovery crawler and all 62 engine checks—including authenticated testing if you configure test accounts—up to 200 tested URLs, 500 discovered pages, and a one-hour runtime cap. Medium and low findings appear right away in full detail, and all five export formats (PDF, HTML, Markdown, JSON, SARIF) work on completion. Only critical and high finding details sit behind the optional ₹199 / US$1.99 unlock (or the Plus pack), and even then you see the exact critical and high counts first so there is zero blind buying.",
       },
       {
         type: "h2",
@@ -2214,7 +2214,7 @@ export const whyBugsnapsPosts: Post[] = [
         head: ["Dimension", "BugSnaps MyRecon (myrecon.xyz & Android)", "BugSnaps MyPentest (bugsnaps.in)"],
         rows: [
           ["Primary role", "Public-source OSINT & digital-footprint reconnaissance", "Scoped automated web & API security assessment"],
-          ["Data sources", "Public DNS, IP context, Certificate Transparency, breach & username leads", "Live HTTP crawling, JS bundles, OpenAPI/GraphQL, 56 active/passive checks"],
+          ["Data sources", "Public DNS, IP context, Certificate Transparency, breach & username leads", "Live HTTP crawling, JS bundles, OpenAPI/GraphQL, 62 active/passive checks"],
           ["Ownership gate", "Queries public open-source internet records only", "Requires account-bound DNS TXT ownership verification + authorization"],
           ["Authenticated testing", "Not applicable (unauthenticated public footprint)", "Supports synthetic test accounts & dual-account BOLA checks"],
           ["Direct pipeline link", "Completely separate product; never auto-launches scans", "Operates strictly on targets you manually verify inside MyPentest"],
@@ -2329,7 +2329,7 @@ export const whyBugsnapsPosts: Post[] = [
       },
       {
         type: "p",
-        text: "Inside MyPentest's discovery phase, parsing JavaScript bundles, OpenAPI/Swagger documents exposed on the host, GraphQL introspection responses, and WebSocket endpoints uncovers those unlinked API surfaces automatically within your verified domain scope. Then the 56-check engine tests them right alongside your main UI forms—checking whether 'hidden' routes actually enforce server-side authentication and object ownership or merely relied on nobody guessing the URL.",
+        text: "Inside MyPentest's discovery phase, parsing JavaScript bundles, OpenAPI/Swagger documents exposed on the host, GraphQL introspection responses, and WebSocket endpoints uncovers those unlinked API surfaces automatically within your verified domain scope. Then the 62-check engine tests them right alongside your main UI forms—checking whether 'hidden' routes actually enforce server-side authentication and object ownership or merely relied on nobody guessing the URL.",
       },
       {
         type: "h2",
@@ -3219,7 +3219,7 @@ export const whyBugsnapsPosts: Post[] = [
         head: ["Security Dimension", "Automated Baseline (MyPentest)", "Expert Manual Engagement (BugSnaps Services)"],
         rows: [
           ["Speed & release cadence", "Minutes to 1 hour on demand via browser; ideal after major features", "Scheduled multi-day or multi-week scoped engagement"],
-          ["Surface hygiene & configs", "56 checks: secrets in JS/.env/.git, headers, CORS, TLS, cookie flags, CVEs", "Validates contextual impact and prioritizes chained exposures"],
+          ["Surface hygiene & configs", "62 checks: secrets in JS/.env/.git, headers, CORS, TLS, cookie flags, CVEs", "Validates contextual impact and prioritizes chained exposures"],
           ["Injection & access control", "Differential canary probes + paired-account BOLA across discovered routes", "Deep custom payload crafting, race conditions, and complex tenant trees"],
           ["Business-logic abuse", "Cannot judge intended pricing, refund, promo, or approval rules", "Core focus: workflow skipping, coupon stacking, state-machine abuse"],
           ["Audit & buyer deliverables", "Self-serve PDF/HTML/MD/JSON/SARIF evidence (does not certify compliance)", "Custom executive + technical report, debrief, and formal manual retest"],

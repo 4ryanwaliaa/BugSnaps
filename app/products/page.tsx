@@ -36,7 +36,7 @@ const showcases: {
     id: "mypentest", number: "01", category: "FLAGSHIP · WEB & API SECURITY", platform: "WEB", icon: ScanSearch,
     headline: "Your app has an attack surface. Get to know it.",
     why: "BugSnaps' flagship automated penetration testing tool: explore and test your verified web app, then review CVSS-scored evidence and fixes.",
-    uses: ["Discover pages, APIs and exposed secrets", "Run 56 defined checks on your verified domain", "Review evidence, severity and suggested fixes"],
+    uses: ["Discover pages, APIs and exposed secrets", "Run 62 defined checks on your verified domain", "Review evidence, severity and suggested fixes"],
     note: "For applications you own or are authorised to test.",
     color: "text-blue-300", border: "border-blue-400/20", tint: "bg-blue-400/[0.08]", glow: "bg-blue-500/15",
   },

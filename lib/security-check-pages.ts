@@ -137,7 +137,7 @@ example.com.  IN  CAA  0 issue "letsencrypt.org"`,
     positioning: {
       heading: "Passive surface check vs active DAST testing",
       summary:
-        "This free check inspects your public perimeter in ~10 seconds without touching application logic, while MyPentest runs 56 verified web and API probes once you confirm domain ownership.",
+        "This free check inspects your public perimeter in ~10 seconds without touching application logic, while MyPentest runs 62 verified web and API probes once you confirm domain ownership.",
       points: [
         {
           title: "External posture in one pass",
@@ -218,7 +218,7 @@ example.com.  IN  CAA  0 issue "letsencrypt.org"`,
         path: "/mypentest",
         label: "MyPentest Automated Web & API Pentesting",
         badge: "Active DAST",
-        description: "Verify domain ownership and run 56 non-destructive checks across logins, APIs, and injection surfaces.",
+        description: "Verify domain ownership and run 62 non-destructive checks across logins, APIs, and injection surfaces.",
       },
     ],
     related: SHARED_RELATED,

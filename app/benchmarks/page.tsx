@@ -1,14 +1,25 @@
 import Link from "@/components/site/content-link";
-import { ArrowRight, Download, FlaskConical, ListChecks, ShieldCheck } from "lucide-react";
+import { ArrowRight, Download, ListChecks, ShieldCheck } from "lucide-react";
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { CatchBoard } from "@/components/site/catch-board";
+import { UNSEEN_FLAWS } from "@/lib/benchmark-results";
 import { faqJsonLd, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "AI Pentesting Benchmarks & Evaluation Method",
+  title: "Pentesting Benchmark: MyPentest Results & Method",
   description:
-    "Reproducible AI pentesting benchmark protocol for MyPentest, Strix, and DAST tools. Measure precision, recall, evidence, and cost with CSVs.",
+    "MyPentest scored on 72 test websites with planted flaws, misses included, plus a method and CSV templates for comparing any two pentesting tools.",
   path: "/benchmarks",
 });
+
+const caught = UNSEEN_FLAWS.filter(([, , now]) => now).length;
+
+const SCORES = [
+  ["24 unseen sites, current scanner", "14 of 24 (58%)", "0 of 24", "The fair score. The sites were locked before the scanner was changed."],
+  ["The same 24 sites, earlier scanner", "10 of 24 (42%)", "1 of 24", "Where we started, on the same sites."],
+  ["First 48 sites, earlier scanner", "17 of 48 (35%)", "1 of 48", "Our first run. It showed us what was broken."],
+  ["First 48 sites, current scanner", "32 of 48 (67%)", "0 of 48", "After fixing faults these sites revealed, so expect it to look better than real life."],
+] as const;
 
 const metrics = [
   ["Precision", "TP / (TP + FP)", "Deduplicate findings by vulnerability and endpoint; independently reproduce reported issues."],
@@ -84,7 +95,7 @@ const faqs = [
   {
     question: "Does BugSnaps publish measured results against Strix?",
     answer:
-      "No. This page publishes an evaluation method and proposed lab cases, not completed head-to-head results. Detection scores, false positive percentages and speed advantages are not established until reproducible run artifacts are published.",
+      "No. We have scored MyPentest on our own test sites, and every result is on this page. We have not run Strix or any other tool on those sites, so there is no head-to-head result.",
   },
   {
     question: "How should I compare AI penetration testing tools?",
@@ -94,7 +105,7 @@ const faqs = [
   {
     question: "Are the example test cases actual MyPentest results?",
     answer:
-      "No. The cases are proposed evaluation fixtures and evidence requirements. They do not report scans, scores or confirmed coverage by MyPentest or any competitor. The downloadable CSV files are empty recording templates.",
+      "The scores at the top are measured MyPentest results. The proposed cases below them are not: they describe how to build a wider comparison, and the CSV files are empty recording templates.",
   },
   {
     question: "What happens if a route or account is unavailable during a benchmark?",
@@ -102,7 +113,7 @@ const faqs = [
       "Record the access failure and its effect on coverage. Do not label an inaccessible case as a verified negative. Publish eligible cases, excluded cases and unresolved observations alongside scores so readers can see how much of the fixture was exercised.",
   },
   {
-    question: "Which tool should I choose before benchmark results exist?",
+    question: "Which tool should I choose without head-to-head results?",
     answer:
       "Compare workflow fit first. Review whether you need hosted web application assessment, an agent-driven testing workflow, source analysis or manual business-logic review. Check scope, data handling, evidence, setup and costs, then trial the same authorized staging target.",
   },
@@ -119,19 +130,56 @@ export default function BenchmarksPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
         crumbs={[{ name: "Compare", path: "/compare" }, { name: "Benchmarks", path: "/benchmarks" }]}
-        eyebrow="Reproducible evaluation"
-        title="AI pentesting benchmarks that you can verify."
-        lead="Compare MyPentest, Strix and DAST tools on the same target, with the same access and published ground truth. Measure the quality of the evidence and the effort to act on it before choosing a winner."
+        eyebrow="Tested on ourselves"
+        title="Pentesting benchmark: what we caught and missed."
+        lead="Our own scanner, scored on websites with planted flaws, with every miss shown. Below that is the method we suggest for comparing any two tools fairly."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
-          <a href="#evaluation-cases" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent">
-            Explore evaluation cases <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <a href="#results-title" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent">
+            See the results <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <a href="/benchmarks/run-template.csv" download className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm font-medium transition-colors hover:border-white/20">
             Download run template <Download className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
       </PageHeader>
+
+      <Section labelledBy="results-title">
+        <SectionTitle
+          id="results-title"
+          eyebrow="MyPentest, 29 December 2026"
+          title={`It caught ${caught} of ${UNSEEN_FLAWS.length} planted flaws on sites it had never seen.`}
+          lead="We built 24 small websites, each with one real flaw, and locked them before we changed the scanner. Then we scanned each one once, next to a copy with the flaw fixed. There were no false alarms on the fixed copies."
+        />
+        <div className="mt-10"><CatchBoard flaws={UNSEEN_FLAWS} labelledBy="results-title" /></div>
+
+        <h3 className="mt-14 text-2xl font-semibold tracking-tight">All four scores, not only the best one</h3>
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-white/15" role="region" aria-label="Benchmark scores" tabIndex={0}>
+          <table className="w-full min-w-[680px] text-left text-sm">
+            <caption className="sr-only">MyPentest benchmark scores by test set and scanner version</caption>
+            <thead className="bg-surface"><tr>{["Test", "Solved", "False alarms", "How to read it"].map((heading) => <th key={heading} scope="col" className="p-4 font-medium">{heading}</th>)}</tr></thead>
+            <tbody>{SCORES.map(([test, solved, alarms, meaning]) => (
+              <tr key={test} className="border-t border-white/10">
+                <th scope="row" className="p-4 align-top font-medium">{test}</th>
+                <td className="p-4 align-top font-semibold">{solved}</td>
+                <td className="p-4 align-top">{alarms}</td>
+                <td className="p-4 align-top leading-relaxed text-muted">{meaning}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <p className="mt-6 max-w-3xl text-[15px] leading-relaxed text-muted">
+          We made this test and ran it ourselves, so treat it as our own homework, not as an independent review. The sites are small and each
+          has one flaw. A real website is larger and messier. We have not run Strix, ZAP or any other tool on these sites, so
+          the scores say nothing about how MyPentest compares with them.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium text-accent">
+          <Link href="/blog/mypentest-benchmark-48-web-flaws" className="hover:underline">Read what it missed and why</Link>
+          <a href="/benchmarks/mypentest-web-flaws-2026-12-29.json" download className="hover:underline">Download every result (JSON)</a>
+          <Link href="/compare/mypentest-vs-strix" className="hover:underline">MyPentest vs Strix</Link>
+          <Link href="/mypentest/example-report" className="hover:underline">Review an example report</Link>
+        </div>
+      </Section>
 
       <Section labelledBy="phishlens-benchmark-title" className="!pb-0">
         <h2 id="phishlens-benchmark-title" className="text-2xl font-semibold">PhishLens offline evaluation</h2>
@@ -141,27 +189,6 @@ export default function BenchmarksPage() {
         <Link href="/benchmarks/phishing-link-checker" className="mt-4 inline-flex font-medium text-accent hover:underline">
           Read the phishing link checker benchmark
         </Link>
-      </Section>
-
-      <Section labelledBy="results-title">
-        <div className="rounded-2xl border border-primary/20 bg-primary/[0.04] p-6 sm:p-9">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 px-3 py-1 font-mono text-[11px] uppercase tracking-wide text-accent">
-            <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" /> Methodology only
-          </p>
-          <SectionTitle
-            id="results-title"
-            title="Results status: head-to-head measurements pending."
-            lead="Prepared by BugSnaps. Methodology updated 8 October 2026. No completed comparative run artifacts are published here. This is not an independent assessment."
-          />
-          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-muted">
-            The material below defines what a useful comparison should contain. It does not establish that MyPentest is more accurate, faster or cheaper than another tool. Product comparisons describe workflow fit; published run evidence is needed to support performance claims.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium text-accent">
-            <Link href="/compare/mypentest-vs-strix" className="hover:underline">MyPentest vs Strix</Link>
-            <Link href="/us-vs-competitors" className="hover:underline">Compare AI security workflows</Link>
-            <Link href="/mypentest/example-report" className="hover:underline">Review an example report</Link>
-          </div>
-        </div>
       </Section>
 
       <Section labelledBy="cases-title" id="evaluation-cases" className="scroll-mt-24 border-t border-white/[0.05] bg-surface/40">

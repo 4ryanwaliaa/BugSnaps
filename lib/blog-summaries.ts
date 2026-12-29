@@ -96,4 +96,28 @@ export const BLOG_SUMMARIES: Record<string, string> = {
     "Agree the scope in writing, choose staging or production, create test accounts for every role, and fix the easy findings first. Send everything 48 hours early so that day one goes to testing.",
   "post-pentest-remediation-and-retesting-workflow":
     "Sort findings by real impact, fix the cause instead of the one page in the report, and check similar pages. Add a test that would catch it again, then keep the retest result as proof.",
+  "mypentest-december-2026-update":
+    "MyPentest now ranks findings by what to fix first, reads reports from other tools in your browser, checks package files, compares two scans and says plainly when a check could not finish.",
+  "which-security-finding-to-fix-first":
+    "Start with problems that attackers already use and that anyone can reach without signing in. Then look at how serious they are and what the page protects. A severity score alone gives you the wrong order.",
+  "read-sarif-zap-sbom-reports-in-browser":
+    "You can open SARIF, ZAP and SBOM files in your browser and turn them into one sorted list. The file is read on your own computer, so the report never has to be uploaded to anyone.",
+  "check-package-lock-for-known-vulnerabilities":
+    "Your lock file lists the exact version of every package you installed, including the ones you never chose yourself. Check those versions against a public list of known flaws, then update the ones your site really uses.",
+  "prove-a-vulnerability-is-fixed":
+    "A problem that is missing from the second scan is only fixed if the same check ran again on the same page. Repeat the original request, keep both results, and add a test that would catch it next time.",
+  "partial-security-scan-result-meaning":
+    "Partial means that some checks could not finish, so the empty parts of the report are unknown, not safe. Read which pages and checks were left out, fix the cause, and scan again.",
+  "verify-website-ownership-file-or-dns":
+    "A file is quickest when you can upload to the site. A DNS record is better when a host or website builder controls the files. Both prove control, and neither gives the scanner access to your server.",
+  "strix-zap-nuclei-or-mypentest":
+    "Choose Strix if you want an AI agent and can run it yourself, ZAP for hands-on testing, Nuclei for fast template checks, and MyPentest if you want a hosted scan with nothing to install.",
+  "mypentest-plans-free-pay-once-monthly":
+    "Start free and see how many serious problems are found. Pay once if you need one full report, or take the monthly plan if you release often. This post shows what each plan includes and when you can skip paying.",
+  "why-small-business-websites-get-attacked":
+    "Most attacks start with automated searches for a known weakness, not with a company name. A small shop running old software is found the same way as a large one, and usually has fewer people to notice.",
+  "website-security-checklist-2027":
+    "Several dates in 2027 can break or weaken a website: shorter certificates from March, PHP and Node versions that stop getting fixes, and new privacy duties. This list says what to check and by when.",
+  "mypentest-benchmark-48-web-flaws":
+    "MyPentest found 14 of 24 planted flaws on websites it had never seen, with no false alarms. The post shows all four scores, what the scanner missed, and the faults that the first run helped us fix.",
 };

@@ -69,7 +69,7 @@ export default function AiPenetrationTestingPage() {
         crumbs={[{ name: "Products", path: "/products" }, { name: "AI Penetration Testing", path: "/ai-penetration-testing" }]}
         eyebrow="Category & Evaluation Hub"
         title="AI penetration testing: how automated testing works & what to verify."
-        lead="Evaluate automated penetration testing by its target verification, crawl depth, evidence quality, and limitations. MyPentest by BugSnaps runs 56 defined web checks with confidence labels and CVSS-scored remediation."
+        lead="Evaluate automated penetration testing by its target verification, crawl depth, evidence quality, and limitations. MyPentest by BugSnaps runs 62 defined web checks with confidence labels and CVSS-scored remediation."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <a href={newAssessmentUrl()} className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-medium text-white transition-colors hover:bg-accent">
@@ -171,7 +171,7 @@ export default function AiPenetrationTestingPage() {
             title: "MyPentest Product Overview",
             href: "/mypentest",
             badge: "Flagship",
-            description: "Explore all 56 passive and safe-active checks, workflow steps, and pricing.",
+            description: "Explore all 62 passive and safe-active checks, workflow steps, and pricing.",
           },
           {
             title: "Benchmark Methodology",

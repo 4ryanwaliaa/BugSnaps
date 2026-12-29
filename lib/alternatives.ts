@@ -289,7 +289,7 @@ const guides: Guide[] = [
     ],
     transition: "Audit active scan profiles and authorized target exclusions before transitioning. Run parallel staging assessments across both tools on the same authorized build to compare crawl depth and false-positive rates.",
     question: "Is BugSnaps MyPentest a drop-in replacement for Acunetix?",
-    response: "No. Acunetix offers enterprise on-premises and cloud DAST across larger inventories. BugSnaps MyPentest provides a focused, self-serve hosted web and API assessment with 56 defined checks, differential probe evidence, and one-time scan packs without local appliance setup.",
+    response: "No. Acunetix offers enterprise on-premises and cloud DAST across larger inventories. BugSnaps MyPentest provides a focused, self-serve hosted web and API assessment with 62 defined checks, differential probe evidence, and one-time scan packs without local appliance setup.",
   },
   {
     competitorSlug: "nessus",

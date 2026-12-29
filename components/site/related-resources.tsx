@@ -101,7 +101,7 @@ const TOOL_CATALOG: Record<
     title: "MyPentest Automated Pentest",
     href: "/mypentest",
     badge: "Flagship",
-    description: "Verify your domain and run 56 non-destructive web and API checks with CVSS evidence.",
+    description: "Verify your domain and run 62 non-destructive web and API checks with CVSS evidence.",
   },
   endpointradar: {
     title: "EndpointRadar (EDR)",
@@ -400,7 +400,7 @@ export function RelatedResources({
           <div className="max-w-xl">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">MyPentest · Automated Web & API Pentesting</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">
-              Verify domain ownership and run 56 non-destructive checks with CVSS-scored evidence and remediation guidance.
+              Verify domain ownership and run 62 non-destructive checks with CVSS-scored evidence and remediation guidance.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap items-center gap-3">

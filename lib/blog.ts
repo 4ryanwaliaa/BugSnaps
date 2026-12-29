@@ -57,6 +57,7 @@ import { inventoryAndNetworkPosts } from "@/lib/articles/inventory-and-network";
 import { endpointCommunityPosts } from "@/lib/articles/endpoint-community";
 import { searchIntentPosts } from "@/lib/articles/search-intent";
 import { endpointResearchPosts } from "@/lib/articles/endpoint-research";
+import { decemberReleasePosts } from "@/lib/articles/december-2026-release";
 
 const BINANCE_EXPLAINER_CHROME_WORDS = 765;
 
@@ -120,6 +121,7 @@ export const vulnerabilityPosts: Post[] = [
 ].map(withReadingTime);
 
 export const posts: Post[] = [
+  ...decemberReleasePosts,
   ...endpointCommunityPosts,
   ...inventoryAndNetworkPosts,
   ...endpointResearchPosts,

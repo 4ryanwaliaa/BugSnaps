@@ -53,7 +53,7 @@ const PRODUCT_META: Record<
     videoEyebrow: "MyPentest Walkthrough",
     videoTitle: "See DNS-verified automated web & API pentesting in action.",
     videoLead:
-      "Watch how MyPentest verifies domain ownership, executes 56 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence.",
+      "Watch how MyPentest verifies domain ownership, executes 62 non-destructive checks, and exports CVSS 3.1 PDF, JSON, and SARIF 2.1.0 evidence.",
     pricingEyebrow: "MyPentest Plans",
     pricingTitle: "Start free, then try MyPentest Monthly free for 3 days.",
     pricingLead:

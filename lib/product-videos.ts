@@ -24,7 +24,7 @@ export const PRODUCT_VIDEOS: Record<ProductVideoId, ProductVideoAsset> = {
     captionsSrc: "/videos/mypentest/mypentest-captions.vtt",
     title: "MyPentest: Automated Web Application Penetration Testing",
     description:
-      "60-second overview of MyPentest: verify DNS ownership, run 56 web and API security checks, and export CVSS-scored evidence reports.",
+      "60-second overview of MyPentest: verify DNS ownership, run 62 web and API security checks, and export CVSS-scored evidence reports.",
     durationIso: "PT1M",
     uploadDate: "2026-10-08T00:00:00+05:30",
     aspectRatio: "16:9",

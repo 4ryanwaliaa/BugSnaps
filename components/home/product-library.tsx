@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Fingerprint, Link2, Radar, ScanLine, Smartphone, MailCheck, Wifi } from "lucide-react";
+import { ArrowUpRight, Wifi } from "lucide-react";
+import { Bug, type BugKind } from "@/components/home/bugs";
 import Link from "@/components/site/content-link";
 import { MYOSINT_ANDROID_PAGE } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 
-export const catalog = [
+export const catalog: { id: string; name: string; bug: BugKind; bugColor: string; color: string; tag: string; path: string; copy: string }[] = [
   {
     id: "mypentest",
     name: "MyPentest",
-    icon: ScanLine,
-    color: "#679dff",
+    bug: "beetle",
+    bugColor: "#ff8a6b",
+    color: "#ffd02e",
     tag: "Web & API",
     path: "/mypentest",
     copy: "Test a website you own and get prioritized fixes with evidence from each check.",
@@ -19,8 +21,9 @@ export const catalog = [
   {
     id: "endpointradar",
     name: "EndpointRadar",
-    icon: Radar,
-    color: "#45dfc3",
+    bug: "tick",
+    bugColor: "#fff",
+    color: "#5fd9a9",
     tag: "Devices",
     path: "/endpointradar",
     copy: "Review Windows EDR reports, check Defender settings and compare devices on your Wi-Fi.",
@@ -28,8 +31,9 @@ export const catalog = [
   {
     id: "phishlens",
     name: "PhishLens",
-    icon: Link2,
-    color: "#bd96ff",
+    bug: "spider",
+    bugColor: "#ffd02e",
+    color: "#b7a2ff",
     tag: "Links & email",
     path: "/phishing-detector",
     copy: "Check a suspicious link for phishing signs in your browser before you open it.",
@@ -37,8 +41,9 @@ export const catalog = [
   {
     id: "myosint",
     name: "MyOSINT",
-    icon: Fingerprint,
-    color: "#ffb171",
+    bug: "moth",
+    bugColor: "#ffd02e",
+    color: "#ff8a6b",
     tag: "Identity",
     path: "/myrecon",
     copy: "Review your public footprint on the web, from username matches to breach exposure.",
@@ -46,8 +51,9 @@ export const catalog = [
   {
     id: "myrecon",
     name: "MyRecon",
-    icon: Smartphone,
-    color: "#61d1ff",
+    bug: "ant",
+    bugColor: "#fff",
+    color: "#86c5ff",
     tag: "Identity",
     path: MYOSINT_ANDROID_PAGE,
     copy: "Take public profile research to Android. Check each lead against the original source.",
@@ -55,8 +61,9 @@ export const catalog = [
   {
     id: "breach",
     name: "Email Breach Check",
-    icon: MailCheck,
-    color: "#fb94b5",
+    bug: "ladybird",
+    bugColor: "#fff",
+    color: "#ff9fc2",
     tag: "Links & email",
     path: "/email-breach-check",
     copy: "Look up an email address in known breaches and see which account details may be exposed.",
@@ -86,10 +93,10 @@ export function ProductLibrary() {
             ))}
           </div>
         </div>
-        <div className="suite-cards">
+        <div className="suite-cards" data-filtered={filter === filters[0] ? undefined : ""}>
           {catalog
             .filter((p) => filter === filters[0] || p.tag === filter)
-            .map(({ id, name, icon: Icon, color, tag, path, copy }) => (
+            .map(({ id, name, bug, bugColor, color, tag, path, copy }) => (
               <Link
                 key={id}
                 className="suite-card"
@@ -97,19 +104,14 @@ export function ProductLibrary() {
                 href={path}
                 onClick={() => trackEvent("navigation_product_click", { product: id, placement: "home" })}
               >
-                <div className="suite-card-top">
-                  <span>
-                    <Icon size={25} />
-                  </span>
-                  <span>{tag}</span>
-                  <ArrowUpRight size={19} />
-                </div>
+                <span className="suite-tag">{tag}</span>
+                <ArrowUpRight className="go" size={22} aria-hidden="true" />
+                <Bug kind={bug} color={bugColor} className="specimen" />
                 <h3>{name}</h3>
                 <p>{copy}</p>
               </Link>
             ))}
-        </div>
-        <div className="suite-row suite-callout">
+        {filter === filters[0] && <div className="suite-row suite-callout">
           <div>
             <Wifi aria-hidden="true" size={27} />
             <div>
@@ -120,6 +122,7 @@ export function ProductLibrary() {
           <Link href="/wifi-device-checker">
             Check Wi-Fi devices <ArrowUpRight size={17} />
           </Link>
+        </div>}
         </div>
         <Link href="/products" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-blue-300">
           Compare products and watch demos <ArrowUpRight size={16} />

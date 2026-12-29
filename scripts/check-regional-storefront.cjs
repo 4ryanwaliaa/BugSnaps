@@ -33,7 +33,7 @@ async function run() {
     await page.getByRole("button", { name: "Essential only" }).waitFor({ state: "hidden" });
     await click("All products");
     assert.equal(await page.locator(".suite-card").count(), 6);
-    await page.locator('.suite-node[href="/endpointradar"]').click();
+    await page.locator('.suite-card[href="/endpointradar"]').click();
     await page.waitForURL(origin + "/endpointradar");
     await click("Office printer");
     assert.match(await page.locator(".er-detail").innerText(), /192\.0\.2\.28/);
