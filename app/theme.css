@@ -152,8 +152,8 @@
 }
 
 /* ── A tool that sits on the edge of the coloured top ── */
-.tool-stage { position: relative; padding-bottom: 72px; background: linear-gradient(var(--tone) 72px, var(--ink) 72px, var(--ink) 75px, var(--color-background) 75px); }
-.page-top:has(+ .tool-stage) { border-bottom: 0; padding-bottom: 36px; }
+.tool-stage { display: flow-root; position: relative; padding-bottom: 72px; background: linear-gradient(var(--tone) 72px, var(--ink) 72px, var(--ink) 75px, var(--color-background) 75px); }
+.page-top:has(+ .tool-stage, + script + .tool-stage, + script + script + .tool-stage) { border-bottom: 0; padding-bottom: 36px; }
 .tool-panel { border: 3px solid #0b1020; outline: 2px solid #ffffff3d; border-radius: 22px; background: #0f1629; padding: clamp(16px, 3vw, 34px); }
 
 .tool-stage form > label { font-weight: 650; }

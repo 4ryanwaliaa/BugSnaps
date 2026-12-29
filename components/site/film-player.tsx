@@ -20,7 +20,7 @@ export function FilmPlayer({ film, placement, className }: { film: ToolFilm; pla
   }
 
   return (
-    <div className={cn("relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black", className)}>
+    <div className={cn("ink relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black", className)}>
       {playing ? (
         <video
           ref={(node) => node?.focus({ preventScroll: true })}

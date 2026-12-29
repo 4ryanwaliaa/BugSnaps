@@ -13,7 +13,7 @@ export function TutorialVideo() {
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
         Get to know MyPentest, BugSnaps&apos; web application security assessment tool, in this quick video.
       </p>
-      <div className="mt-8 aspect-video overflow-hidden rounded-2xl border border-white/10 bg-surface">
+      <div className="ink mt-8 aspect-video overflow-hidden rounded-2xl border border-white/10 bg-surface">
         {loaded ? (
           <iframe
             src="https://www.youtube-nocookie.com/embed/wZM29H-GTvU?autoplay=1"

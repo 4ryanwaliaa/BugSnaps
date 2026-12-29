@@ -288,7 +288,7 @@ export function BreachInbox({ breaches }: { breaches: Breach[] }) {
         <div className="flex items-center gap-2.5">
           <Inbox className="h-5 w-5 text-cyan-300" aria-hidden="true" />
           <h3 id="inbox-title" className="text-base font-semibold text-white">Breach inbox</h3>
-          <span className="rounded-full bg-rose-500/90 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">{breaches.length}</span>
+          <span className="rounded-full bg-rose-600 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">{breaches.length}</span>
           {newCount > 0 && <span className="hidden rounded-full border border-amber-400/30 px-2 py-0.5 font-mono text-[10px] text-amber-300 sm:inline">{newCount} recent</span>}
         </div>
         <label className="relative w-full sm:w-64">

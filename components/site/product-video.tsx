@@ -8,7 +8,7 @@ export function ProductVideo({ name, videoId }: { name: string; videoId: string 
 
   return (
     <div className="relative w-full">
-      <div className="aspect-video overflow-hidden rounded-2xl border border-white/10 bg-background">
+      <div className="ink aspect-video overflow-hidden rounded-2xl border border-white/10 bg-background">
         {loaded ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
