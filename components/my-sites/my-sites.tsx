@@ -257,7 +257,7 @@ function SiteCard({ site, busy, disabled, onCheck, onRemove }: { site: SavedSite
         </ul>
       )}
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/[0.06] pt-4">
-        <a href={`/free-website-security-check?domain=${encodeURIComponent(site.domain)}#checker`} className="inline-flex min-h-10 items-center text-sm font-medium text-accent hover:underline">How to fix these</a>
+        <a href={`/free-website-security-check?domain=${encodeURIComponent(site.domain)}#checker`} className="inline-flex min-h-10 items-center text-sm font-medium text-accent hover:underline">{count ? "How to fix these" : "See the full result"}</a>
         <a href={newAssessmentUrl(site.domain)} className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent hover:underline">
           Test logins and APIs too, first scan free <ArrowRight className="h-4 w-4 flex-none" aria-hidden="true" />
         </a>
