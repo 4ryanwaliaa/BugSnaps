@@ -257,6 +257,7 @@ export default async function EndpointRadarPage({
             <h3 className="text-lg font-semibold">Point-in-time EDR vs. continuous kernel drivers</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">EndpointRadar (EDR) gives teams deterministic LOLBin detection, socket-to-PID visibility, persistence auditing, SHA-256 FIM, and host posture in one open-source tool without kernel-mode hooks. Pair it with platform isolation controls when 24/7 kernel blocking is required.</p>
             <Link href="/guides/free-agentless-edr-vs-windows-security-assessment" className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:underline">Compare agentless EDR and Windows assessments <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link href="/compare/windows-edr-posture-tools" className="mt-3 block text-sm font-medium text-teal-300 hover:underline">Compare EndpointRadar vs Wazuh, Fibratus, osquery &amp; Sysmon →</Link>
           </div>
         </div>
       </Section>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowRight, BookmarkPlus, Check, CheckCircle2, ChevronDown, Copy, Globe, Loader2, Mail, Network, RotateCcw, ShieldCheck } from "lucide-react";
 import { SeverityPill } from "@/components/mypentest/severity";
+import { SecurityBadgeEmbed } from "@/components/security-check/growth-widgets";
 import { cleanTarget, newAssessmentUrl, routes } from "@/lib/mypentest";
 import { trackEvent } from "@/lib/analytics";
 import { SAVE_SITE_KEY, mySitesUrl } from "@/lib/my-sites/types";
@@ -228,10 +229,44 @@ export function InstantSecurityCheck({
             </button>
           </div>
 
-          <SaveReportCta domain={report.domain} className="mt-6" />
-          <FullScanCta domain={report.domain} className="mt-3" />
+          {/* Compact quick-action strip right under the score so findings stay above the fold */}
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ffd02e]/35 bg-[#2456f5]/[0.14] px-4 py-3 text-xs sm:text-sm">
+            <p className="min-w-0 flex-1 text-foreground">
+              {report.findings.filter((f) => f.severity !== "info").length > 0 ? (
+                <>
+                  <strong>Found {report.findings.filter((f) => f.severity !== "info").length} external issue{report.findings.filter((f) => f.severity !== "info").length === 1 ? "" : "s"}.</strong>{" "}
+                  Save this grade free with Google to track fixes, or run a free active pentest for logins &amp; APIs.
+                </>
+              ) : (
+                <>
+                  <strong>Outer setup looks solid.</strong> Save it so you can compare it later, or test logins &amp; APIs inside the app free.
+                </>
+              )}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href={mySitesUrl(report.domain)}
+                onClick={() => {
+                  try { sessionStorage.setItem(SAVE_SITE_KEY, report.domain); } catch { /* Filled in on /my-sites instead. */ }
+                  trackEvent("security_check_save_click", {});
+                }}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border-2 border-[#0b1020] bg-[#ffd02e] px-3.5 text-xs font-bold text-[#0b1020] hover:bg-[#ffe07a]"
+              >
+                <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
+                Save free with Google
+              </a>
+              <a
+                href={newAssessmentUrl(report.domain)}
+                onClick={() => trackEvent("security_check_full_scan_click", {})}
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white hover:bg-accent"
+              >
+                Test logins &amp; APIs free
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
 
-          <div className="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Filter results">
+          <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter results">
             {(["all", "website", "email", "dns"] as Filter[]).map((key) => {
               const count = key === "all" ? report.findings.length : report.findings.filter((f) => f.category === key).length;
               const Icon = key === "all" ? ShieldCheck : CATEGORY[key].icon;
@@ -315,6 +350,13 @@ export function InstantSecurityCheck({
             How the grade works: start at 100, subtract 40 per critical, 20 per high, 8 per medium and 3 per low issue; notes cost nothing.
             It grades only what is visible from outside - not your application&apos;s code, logins or APIs.
           </p>
+
+          {/* Next steps placed right after the findings & copy-paste fixes, when trust and intent peak */}
+          <div className="mt-7 space-y-3 border-t border-white/[0.08] pt-6">
+            <FullScanCta domain={report.domain} />
+            <SaveReportCta domain={report.domain} />
+            <SecurityBadgeEmbed domain={report.domain} grade={report.grade} score={report.score} />
+          </div>
         </div>
       ) : null}
 
@@ -402,9 +444,9 @@ function SaveReportCta({ domain, className }: { domain: string; className?: stri
   return (
     <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-5", className)}>
       <div className="min-w-0 flex-1 basis-64">
-        <p className="text-[15px] font-semibold text-foreground">Keep this report</p>
+        <p className="text-[15px] font-semibold text-foreground">Track {domain} &amp; unlock your free BugSnaps account</p>
         <p className="mt-1 text-sm leading-relaxed text-muted">
-          Fix something, check again, and see what&apos;s better and what&apos;s new. Free with Google, GitHub or email. No card.
+          1-click Google, GitHub or email sign-in. Save up to 5 sites with before/after fix diffs, get 1 free MyPentest active scan, and 3 monthly Windows PC checks. No card and no DNS proof required to save.
         </p>
       </div>
       <a
@@ -428,9 +470,7 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
     <div className={cn("rounded-2xl border border-accent/25 bg-primary/[0.14] p-5", className)}>
       <p className="text-[15px] font-semibold text-foreground">This only checked the outside of {domain}.</p>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
-        Many breaches start inside the app - broken logins, leaky APIs, injection, other users&apos; data. A MyPentest scan tests those
-        safely after you prove the site is yours with a small file or a DNS record. The first scan is free, with no card: medium and low
-        findings are shown in full, critical and high ones are counted.
+        Many breaches start inside the app - broken logins, leaky APIs, exposed <code className="font-mono text-xs">.env</code> secrets, injection, or one customer reading another&apos;s data (BOLA/IDOR). MyPentest runs 62 non-destructive checks after you prove the site is yours with one small file or DNS record. Your first scan is free with no card, or try 2 full scans (all critical &amp; high findings shown) in the 3-day free trial.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a
@@ -438,10 +478,13 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
           onClick={() => trackEvent("security_check_full_scan_click", {})}
           className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-white hover:bg-accent"
         >
-          Run a free pentest scan <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Run 1 free pentest (no card) <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+        <a href="/mypentest/app/billing" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#ffd02e]/60 bg-[#ffd02e]/10 px-4 text-sm font-medium text-[#ffd02e] hover:bg-[#ffd02e] hover:text-[#0b1020]">
+          Start 3-day full trial (2 scans)
         </a>
         <a href={routes.exampleReport} className="text-sm text-accent hover:underline">
-          See what a full report looks like
+          See an example full report
         </a>
       </div>
     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import type { User } from "firebase/auth";
 import { Check, ClipboardPaste, Eye, Loader2, Lock, MonitorSmartphone, Share2 } from "lucide-react";
 import { BugSnapsSignIn } from "@/components/auth/bugsnaps-sign-in";
@@ -360,18 +361,27 @@ function NextCheck({ allowance, onNext }: { allowance: CheckAllowance; onNext: (
   const guest = allowance.plan === "guest";
   const left = allowance.remaining ?? 0;
   return (
-    <aside className="mt-7 rounded-2xl border border-teal-300/20 bg-teal-300/[0.05] p-5 text-sm leading-relaxed text-slate-300">
-      <p className="font-semibold text-white">
-        {guest ? "Fixed something? Check again to be sure" : left ? `${left} free ${left === 1 ? "check" : "checks"} left this month` : "That was your last free check this month"}
+    <aside className="mt-7 rounded-2xl border border-teal-300/35 bg-teal-300/[0.08] p-5 text-sm leading-relaxed text-slate-200">
+      <p className="text-base font-semibold text-white">
+        {guest ? "Unlock 3 free PC checks every month — 1-click Google sign-in" : left ? `${left} free ${left === 1 ? "check" : "checks"} left this month` : "That was your last free check this month"}
       </p>
-      <p className="mt-1">
+      <p className="mt-1.5 text-slate-300">
         {guest
-          ? `A free account gives you ${FREE_CHECKS_PER_MONTH} checks every month. No card.`
+          ? `Fixed something and want to re-verify? A free BugSnaps account gives you ${FREE_CHECKS_PER_MONTH} Windows PC checks a month, plus 1 free MyPentest website scan. No card needed.`
           : left
-            ? "Use one after you fix something, or on another PC you own."
-            : `You get ${FREE_CHECKS_PER_MONTH} more on ${nextMonth()}. EndpointRadar Managed has no limit, and the first 3 days are free.`}
+            ? "Use another check after fixing an issue, or run it on another Windows PC you own."
+            : `You get ${FREE_CHECKS_PER_MONTH} more on ${nextMonth()}. Need unlimited checks or a multi-PC workspace now? Try EndpointRadar Managed free for 3 days, or buy a 7-day / 30-day one-time pass with no renewal.`}
       </p>
-      {(guest || !left) && <button type="button" onClick={onNext} className="er-button mt-3">{guest ? "Create a free account" : "See the 3-day trial"}</button>}
+      <div className="mt-3.5 flex flex-wrap items-center gap-3">
+        {(guest || !left) && (
+          <button type="button" onClick={onNext} className="er-button er-button-main">
+            {guest ? "Continue free with Google or email" : "Start 3-day trial or 7-day pass"}
+          </button>
+        )}
+        <Link href="/compare/windows-edr-posture-tools" className="text-xs font-medium text-teal-200 underline underline-offset-2 hover:text-white">
+          Compare EndpointRadar vs Wazuh, Fibratus &amp; Sysmon →
+        </Link>
+      </div>
     </aside>
   );
 }

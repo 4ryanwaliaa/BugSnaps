@@ -211,6 +211,11 @@ const nextConfig: NextConfig = {
       // navigation, which keeps the previous page's policy.)
       { source: "/email-breach-check/report", headers: subscriptionHeaders },
       { source: "/email-breach-check/api/:path*", headers: [{ key: "Cache-Control", value: "no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      // Grade badges are shown on other people's websites and GitHub READMEs.
+      {
+        source: "/api/badge/:path*",
+        headers: [{ key: "Cross-Origin-Resource-Policy", value: "cross-origin" }, { key: "X-Robots-Tag", value: "noindex" }],
+      },
       // The websites an account keeps. Links into it are full page loads, like the pages above.
       { source: "/my-sites", headers: [...signInHeaders, noindex] },
       { source: "/my-sites/api", headers: [{ key: "Cache-Control", value: "no-store" }, noindex] },

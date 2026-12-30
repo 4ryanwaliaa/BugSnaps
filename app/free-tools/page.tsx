@@ -206,6 +206,14 @@ export default function FreeToolsHubPage() {
             Inspect full pentest report
           </Link>
         </div>
+        <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+          <Link href="/compare/free-website-security-scanners" className="text-accent hover:underline">
+            Compare free website security scanners →
+          </Link>
+          <Link href="/compare/windows-edr-posture-tools" className="text-accent hover:underline">
+            Compare free Windows EDR tools (Wazuh, Fibratus, EndpointRadar) →
+          </Link>
+        </p>
       </PageHeader>
 
       <Section labelledBy="instant-tools-title">

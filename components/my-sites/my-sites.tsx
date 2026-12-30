@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { User } from "firebase/auth";
-import { ArrowRight, CheckCircle2, Globe, ListChecks, Loader2, LogOut, Plus, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowRight, Award, CheckCircle2, Globe, ListChecks, Loader2, LogOut, Plus, RotateCcw, ShieldCheck, Trash2 } from "lucide-react";
 import { BugSnapsSignIn } from "@/components/auth/bugsnaps-sign-in";
 import { SeverityPill } from "@/components/mypentest/severity";
 import { Notice, buttonClass, formatDate, inputClass } from "@/components/mypentest/app/ui";
+import { SecurityBadgeEmbed } from "@/components/security-check/growth-widgets";
 import { Logo } from "@/components/site/logo";
 import type { Grade } from "@/lib/domain-intel/report";
 import { idToken, onUser, signOutUser } from "@/lib/firebase-auth";
@@ -218,12 +219,37 @@ function Sites({ suggested }: { suggested: string | null }) {
           {sites.map((site) => <SiteCard key={site.domain} site={site} busy={busy === site.domain} disabled={busy !== null} onCheck={() => check(site.domain)} onRemove={() => remove(site.domain)} />)}
         </ul>
       )}
+
+      <aside className="mt-10 rounded-2xl border-[3px] border-[#0b1020] bg-[#2456f5] p-6 text-white sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-5">
+          <div className="max-w-xl">
+            <p className="inline-flex items-center gap-1.5 rounded-md bg-[#ffd02e] px-2.5 py-0.5 text-xs font-bold text-[#0b1020]">
+              Go deeper
+            </p>
+            <h2 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl">
+              Want your logins and APIs tested every month too?
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/90">
+              The grades above cover what anyone can see from outside: headers, certificates and DNS. MyPentest Monthly adds 10 full scans a month that also test logins and APIs on sites you prove are yours.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href="/mypentest/app/billing" className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#ffd02e] px-5 text-sm font-bold text-[#0b1020] hover:bg-[#ffe07a]">
+              Start 3-day free trial <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a href="/pricing" className="inline-flex h-11 items-center gap-2 rounded-xl border-2 border-white px-5 text-sm font-semibold text-white hover:bg-white hover:text-[#0b1020]">
+              See all plans
+            </a>
+          </div>
+        </div>
+      </aside>
     </>
   );
 }
 
 function SiteCard({ site, busy, disabled, onCheck, onRemove }: { site: SavedSite; busy: boolean; disabled: boolean; onCheck: () => void; onRemove: () => void }) {
   const count = site.issues.length;
+  const [showBadge, setShowBadge] = useState(false);
   return (
     <li className="rounded-2xl border border-white/[0.08] bg-surface p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
@@ -261,7 +287,20 @@ function SiteCard({ site, busy, disabled, onCheck, onRemove }: { site: SavedSite
         <a href={newAssessmentUrl(site.domain)} className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-accent hover:underline">
           Test logins and APIs too, first scan free <ArrowRight className="h-4 w-4 flex-none" aria-hidden="true" />
         </a>
+        <button
+          type="button"
+          onClick={() => setShowBadge((v) => !v)}
+          aria-expanded={showBadge}
+          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-foreground hover:text-[#ffd02e]"
+        >
+          <Award className="h-4 w-4 text-[#ffd02e]" aria-hidden="true" />
+          {showBadge ? "Hide grade badge" : "Embed grade badge"}
+        </button>
       </div>
+
+      {showBadge && (
+        <SecurityBadgeEmbed domain={site.domain} grade={site.grade} score={site.score} className="mt-4" />
+      )}
     </li>
   );
 }

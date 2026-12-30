@@ -145,7 +145,11 @@ export default function Home() {
             { path: "/mypentest/how-to-use", title: "MyPentest video tutorial", text: "Walk through proving a site is yours and your first website security test." },
           ].map(item=><LinkCard key={item.path} {...item}/>)}
         </div>
-        <Link href="/free-tools" className="mt-6 inline-flex items-center gap-2 text-blue-300">All free tools <ArrowRight size={16}/></Link>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+          <Link href="/free-tools" className="inline-flex items-center gap-2 text-blue-300 hover:underline">All free tools <ArrowRight size={16}/></Link>
+          <Link href="/compare/free-website-security-scanners" className="text-muted hover:text-foreground hover:underline">Compare free website scanners</Link>
+          <Link href="/compare/windows-edr-posture-tools" className="text-muted hover:text-foreground hover:underline">Compare Windows EDR &amp; posture tools</Link>
+        </div>
       </Section>
       <TutorialVideo />
       <HomeResearch />

@@ -18,6 +18,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const compareItems = [
+  { name: "Windows EDR & posture scanner comparison", path: "/compare/windows-edr-posture-tools" },
+  { name: "Free website security scanners compared", path: "/compare/free-website-security-scanners" },
   { name: "Phishing link checker comparison", path: "/compare/phishing-link-checkers" },
   ...competitors.map((c) => ({ name: `MyPentest vs ${c.name}`, path: versusPath(c.slug) })),
   ...comparePages.map((p) => ({ name: p.metaTitle, path: p.path })),
@@ -41,13 +43,36 @@ export default function CompareHub() {
         lead="Honest, sourced comparisons with the tools you're probably weighing up - including where MyPentest is not the right answer."
       />
       <Section labelledBy="phishing-comparison-title">
-        <h2 id="phishing-comparison-title" className="text-2xl font-semibold">Compare tools for checking suspicious links</h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
-          Compare five link checkers, including PhishLens and CheckPhish, by what they find and what data they receive.
-        </p>
-        <Link href="/compare/phishing-link-checkers" className="mt-4 inline-flex font-medium text-accent hover:underline">
-          Compare phishing link checkers
-        </Link>
+        <h2 id="phishing-comparison-title" className="text-2xl font-semibold">Compare free security tools by category</h2>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          <article className="flex flex-col rounded-2xl border border-white/10 bg-surface p-6">
+            <h3 className="text-base font-semibold">Windows EDR &amp; posture tools</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+              Compare EndpointRadar, Wazuh, Fibratus, osquery + Fleet, Velociraptor, and Sysmon by setup effort, kernel vs user-space scope, and licensing.
+            </p>
+            <Link href="/compare/windows-edr-posture-tools" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+              Compare Windows EDR tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+          <article className="flex flex-col rounded-2xl border border-white/10 bg-surface p-6">
+            <h3 className="text-base font-semibold">Free website security scanners</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+              Compare BugSnaps, MDN HTTP Observatory, SecurityHeaders, Qualys SSL Labs, Sucuri SiteCheck, and ImmuniWeb side by side.
+            </p>
+            <Link href="/compare/free-website-security-scanners" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+              Compare website scanners <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+          <article className="flex flex-col rounded-2xl border border-white/10 bg-surface p-6">
+            <h3 className="text-base font-semibold">Phishing link checkers</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+              Compare five link checkers, including PhishLens, Malwarebytes, CheckPhish, VirusTotal, and Google Safe Browsing by evidence and data sharing.
+            </p>
+            <Link href="/compare/phishing-link-checkers" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+              Compare phishing link checkers <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </article>
+        </div>
       </Section>
       <Section labelledBy="benchmarks-banner-title">
         <div className="grid gap-6 md:grid-cols-2">

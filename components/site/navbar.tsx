@@ -17,6 +17,7 @@ const products = [
   { href: "/myrecon", label: "MyOSINT", description: "Public digital footprint research", id: "myrecon" },
   { href: MYOSINT_ANDROID_PAGE, label: "MyRecon", description: "Digital footprint research on Android", id: "myrecon_android" },
   { href: "/wifi-device-checker", label: "Wi-Fi Device Checker", description: "Compare device lists for free", id: "wifi" },
+  { href: "/my-sites", label: "My websites", description: "Save sites and see what changed", id: "my_sites" },
   { href: "/products", label: "All products" },
 ];
 

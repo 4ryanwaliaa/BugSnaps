@@ -35,6 +35,8 @@ const { SITE_URL } = load("lib/site.ts");
 const { SITEMAP_PAGES } = load("lib/sitemap-pages.ts");
 const { competitors, versusPath } = load("lib/competitors.ts");
 const VERSUS_DYNAMIC_ROUTES = new Set(competitors.map((c) => versusPath(c.slug)));
+// /myrecon only introduces MyOSINT, so it names the MyOSINT website as its main address on purpose.
+const CANONICAL_ELSEWHERE = { "/myrecon": "https://www.myosintapp.com" };
 const LEGAL_ROUTES = new Set(["/privacy", "/terms", "/refund-policy", "/responsible-disclosure"]);
 const isBlogRoute = (route) => route.startsWith("/blog/");
 const isCatalogDynamicRoute = (route) =>
@@ -195,7 +197,7 @@ async function audit(route) {
         checkLength(route, `Description length ${description.length} outside ${minDesc}-165 chars`, enforceSnippet);
       }
     }
-    if (canonical !== correct) fail(route, `Canonical in the HTML head is ${canonical || "missing"}`);
+    if (canonical !== (CANONICAL_ELSEWHERE[route] ?? correct)) fail(route, `Canonical in the HTML head is ${canonical || "missing"}`);
     const ogImage = meta(html, "og:image");
     if (meta(html, "og:url") !== correct || !ogImage) fail(route, "Missing or incorrect social metadata");
     if (ogImage && !ogImage.startsWith("data:")) {

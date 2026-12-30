@@ -37,6 +37,8 @@ const names = new Map<string, string>([
   ["/network-pentesting", "External & Internal Network Penetration Testing"],
   ["/compare", "Compare Pentest Tools, Scanners & AI Assistants"],
   ["/compare/phishing-link-checkers", "Phishing Link Checker Comparison"],
+  ["/compare/windows-edr-posture-tools", "Windows EDR & Posture Scanner Comparison"],
+  ["/compare/free-website-security-scanners", "Free Website Security Scanners Compared"],
   ["/compare/mypentest-vs-vulnerability-scanners", "MyPentest vs Vulnerability Scanners"],
   ["/compare/bugsnaps-vs-traditional-pentest", "BugSnaps vs a Traditional Penetration Test"],
   ["/compare/automated-vs-manual-penetration-testing", "Automated vs Manual Penetration Testing"],
