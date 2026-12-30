@@ -187,9 +187,9 @@ const tests = {
     const me = await customer("prousd", { width: 390 });
     me.paying = { product: "pro", cycle: "yearly", trial: false };
     await open(me, "/plans/pro?region=intl");
-    await see(me, "US$29.00 a month");
+    await see(me, "US$19.99 a month");
     await press(me, /Yearly/);
-    await see(me, "US$290.00 a year");
+    await see(me, "US$199.90 a year");
     await shot(me, "pro-usd-yearly-390");
     me.dismiss = true;
     await press(me, /Subscribe/);
@@ -208,9 +208,9 @@ const tests = {
     const me = await customer("agency");
     me.paying = { product: "agency", cycle: "yearly", trial: false };
     await open(me, "/plans/agency?region=in");
-    await see(me, "₹4,999 a month");
+    await see(me, "₹2,499 a month");
     await press(me, /Yearly/);
-    await see(me, "US$990.00 a year");
+    await see(me, "US$499.90 a year");
     await see(me, /Yearly is in US\$ through PayPal/);
     assert.ok(!/UPI or card/.test(await text(me)), "a year can't be paid in rupees");
     await shot(me, "agency-yearly-in");
@@ -256,7 +256,7 @@ const tests = {
     await open(me, "/plans/agency?region=in");
     await press(me, /Subscribe/);
     await see(me, "Your subscription is active");
-    assert.equal(me.description, "₹4,999/month");
+    assert.equal(me.description, "₹2,499/month");
     await included(me, "BugSnaps Agency");
     return me;
   },
@@ -344,7 +344,7 @@ const tests = {
         assert.ok(await overflow(me) <= 0, `${route} is ${await overflow(me)}px too wide at ${width}px`);
         if (route.startsWith("/pricing") && [390, 1280].includes(width)) {
           const words = await me.page.locator('section[aria-labelledby="suite-title"]').innerText();
-          assert.match(words, route.endsWith("=in") ? /₹1,499[\s\S]*₹4,999[\s\S]*US\$990/ : /US\$29[\s\S]*US\$290[\s\S]*US\$99/);
+          assert.match(words, route.endsWith("=in") ? /₹1,499[\s\S]*₹2,499[\s\S]*US\$499\.90/ : /US\$19\.99[\s\S]*US\$199\.90[\s\S]*US\$49\.99/);
           if (process.env.SHOTS) await me.page.locator('section[aria-labelledby="suite-title"]').screenshot({ path: path.join(process.env.SHOTS, `pricing-${width}-${route.split("=")[1]}.png`) });
         }
       }
