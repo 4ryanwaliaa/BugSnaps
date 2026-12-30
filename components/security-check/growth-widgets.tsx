@@ -25,7 +25,7 @@ export function SecurityBadgeEmbed({
   const badgeUrl = `${SITE_URL}/api/badge/${encodeURIComponent(domain)}`;
   const reportUrl = `${SITE_URL}/free-website-security-check?domain=${encodeURIComponent(domain)}#checker`;
   const markdown = `[![BugSnaps Security Grade ${grade}](${badgeUrl})](${reportUrl})`;
-  const html = `<a href="${reportUrl}" target="_blank" rel="noopener"><img src="${badgeUrl}" alt="BugSnaps Security Grade ${grade} for ${domain}" width="236" height="28" /></a>`;
+  const html = `<a href="${reportUrl}" target="_blank" rel="noopener"><img src="${badgeUrl}" alt="BugSnaps Security Grade ${grade} for ${domain}" height="28" /></a>`;
   const snippet = format === "markdown" ? markdown : html;
 
   async function copy(text: string, kind: "snippet" | "link") {

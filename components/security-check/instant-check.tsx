@@ -470,7 +470,7 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
     <div className={cn("rounded-2xl border border-accent/25 bg-primary/[0.14] p-5", className)}>
       <p className="text-[15px] font-semibold text-foreground">This only checked the outside of {domain}.</p>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
-        Many breaches start inside the app - broken logins, leaky APIs, exposed <code className="font-mono text-xs">.env</code> secrets, injection, or one customer reading another&apos;s data (BOLA/IDOR). MyPentest runs 62 non-destructive checks after you prove the site is yours with one small file or DNS record. Your first scan is free with no card, or try 2 full scans (all critical &amp; high findings shown) in the 3-day free trial.
+        Many breaches start inside the app - broken logins, leaky APIs, exposed <code className="font-mono text-xs">.env</code> secrets, injection, or one customer reading another&apos;s data (BOLA/IDOR). MyPentest runs 62 non-destructive checks after you prove the site is yours with one small file or DNS record. Your first scan is free, with no card: medium and low findings are shown in full, critical and high ones are only counted. The 3-day free trial has 2 full scans that show them all.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a
