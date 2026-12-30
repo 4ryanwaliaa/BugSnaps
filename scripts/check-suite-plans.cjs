@@ -44,6 +44,23 @@ check("a yearly plan costs less than twelve months", () => {
   for (const [month, year] of plans) if (year !== null) assert.ok(year > month && year < month * 12, `${month} a month, ${year} a year`);
 });
 
+check("the site passes every plan's checkout on to the scanner, and nothing else", async () => {
+  const { NextRequest } = require("next/server");
+  const asked = [];
+  const route = loadTs({ "next/server": require("next/server") }, {
+    process: { env: { MYPENTEST_ENGINE_URL: "http://scanner.test", NODE_ENV: "test" } },
+    fetch: async (url) => { asked.push(new URL(url).pathname); return new Response("{}", { status: 200 }); },
+  })("app/mypentest/api/[...path]/route.ts");
+  const call = async (method, where) => (await route[method](new NextRequest(`http://site.test/mypentest/api/${where}`, { method, body: method === "POST" ? "{}" : undefined }), { params: Promise.resolve({ path: where.split("/") }) })).status;
+  for (const product of ["phishlens", "endpointradar", ...Object.keys(SUITE_PLANS)]) {
+    assert.equal(await call("GET", `tools/${product}/subscription`), 200, product);
+    for (const step of ["start", "confirm", "cancel", "refresh"]) assert.equal(await call("POST", `tools/${product}/subscription/${step}`), 200, `${product} ${step}`);
+  }
+  assert.equal(asked.length, 20);
+  for (const where of ["tools/other/subscription", "tools/pro/pass/start", "tools/pro/subscription/start/x"]) assert.equal(await call("POST", where), 404, where);
+  assert.equal(asked.length, 20);
+});
+
 check("no yearly plan in rupees is too large for the bank to renew by itself", () => {
   const AUTOMATIC_LIMIT = 1_500_000; // ₹15,000 in paise
   for (const paise of [SUBSCRIPTION.yearlyInr, team.yearlyInrPaise, managed.yearlyInrPaise, ...Object.values(SUITE_PLANS).map((plan) => plan.yearlyInrPaise)]) {

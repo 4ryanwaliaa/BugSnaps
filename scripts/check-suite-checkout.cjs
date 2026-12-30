@@ -31,6 +31,9 @@ const control = async (route, body) => {
   return answer.json();
 };
 
+/** The site's own forwarding to the scanner (app/mypentest/api), so an address it does not pass on fails here too. */
+const forwarding = loadTs({ "next/server": require("next/server") }, { process: { env: { MYPENTEST_ENGINE_URL: ENGINE, NODE_ENV: "test" } } })("app/mypentest/api/[...path]/route.ts");
+
 let browser;
 const customers = new Map();
 /** One customer in their own browser. `old`: how a scanner without the new plans answers. */
@@ -77,7 +80,11 @@ async function customer(name, { width = 1280, old = false } = {}) {
     const url = new URL(request.url());
     const where = url.pathname.replace("/mypentest/api", "/api");
     if (old && /tools\/(pro|agency)\//.test(where)) return route.fulfill({ status: 404, contentType: "application/json", body: '{"error":"No such product."}' });
-    const answer = await fetch(ENGINE + where + url.search, { method: request.method(), headers: { authorization: request.headers().authorization ?? "", "x-scanner-ui": request.headers()["x-scanner-ui"] ?? "", "content-type": "application/json" }, body: request.postData() ?? undefined });
+    const { NextRequest } = require("next/server");
+    const answer = await forwarding[request.method()](
+      new NextRequest(url, { method: request.method(), headers: { ...request.headers(), "x-forwarded-for": uid, "x-real-ip": uid }, body: request.postData() ?? undefined }),
+      { params: Promise.resolve({ path: where.replace("/api/", "").split("/") }) },
+    );
     let body = await answer.text();
     if (old) {
       const strip = (value) => { if (value && typeof value === "object") for (const key of Object.keys(value)) { if (["yearly_prices", "included", "includes"].includes(key)) delete value[key]; else strip(value[key]); } return value; };
