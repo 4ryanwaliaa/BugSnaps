@@ -1,7 +1,6 @@
 import Link from "@/components/site/content-link";
 import type { ReactNode } from "react";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import { Bug, Viewfinder, type BugKind } from "@/components/home/bugs";
+import { ArrowRight, ChevronRight, ShieldCheck, ScanSearch, Radar, Link2, Globe2, Mail, Fingerprint, BookOpen, CodeXml, ChartNoAxesCombined, Headset, Layers3, CreditCard, LockKeyhole } from "lucide-react";
 import { TrustRow } from "@/components/site/trust-row";
 import { Navbar } from "@/components/site/navbar";
 import { Footer, type FooterBrand } from "@/components/site/footer";
@@ -30,25 +29,20 @@ export function JsonLd({ data }: { data: unknown }) {
   );
 }
 
-/**
- * Navbar, main landmark, footer. Every public page uses it. Page sections turn
- * white and dark one after the other, starting white (`flip` starts dark).
- */
+/** Shared navigation and content landmarks across the public site. */
 export function SiteShell({
   children,
   className,
   footer = "bugsnaps",
-  flip = false,
 }: {
   children: ReactNode;
   className?: string;
   footer?: FooterBrand;
-  flip?: boolean;
 }) {
   return (
     <>
       <Navbar />
-      <main id="main" className={cn("public-site", flip && "flip", className)}>
+      <main id="main" className={cn("public-site", className)}>
         {children}
       </main>
       <TrustRow />
@@ -90,20 +84,13 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-/** One flat colour per product, the same as its card on the homepage. Everything else is blue. */
 export type Tone = "blue" | "sun" | "mint" | "violet" | "coral" | "sky" | "pink";
-export const TONES: Record<Tone, { color: string; bug: BugKind; bugColor: string }> = {
-  blue: { color: "#2456f5", bug: "beetle", bugColor: "#ffd02e" },
-  sun: { color: "#ffd02e", bug: "beetle", bugColor: "#ff8a6b" },
-  mint: { color: "#5fd9a9", bug: "tick", bugColor: "#ffffff" },
-  violet: { color: "#b7a2ff", bug: "spider", bugColor: "#ffd02e" },
-  coral: { color: "#ff8a6b", bug: "moth", bugColor: "#ffd02e" },
-  sky: { color: "#86c5ff", bug: "ant", bugColor: "#ffffff" },
-  pink: { color: "#ff9fc2", bug: "ladybird", bugColor: "#ffffff" },
+const symbols = { blue: ShieldCheck, sun: ScanSearch, mint: Radar, violet: Link2, sky: Globe2, pink: Mail, coral: Fingerprint };
+const topics: Record<string, typeof ShieldCheck> = {
+  blog: BookOpen, guides: BookOpen, contact: Headset, services: CodeXml, benchmarks: ChartNoAxesCombined,
+  products: Layers3, pricing: CreditCard, privacy: LockKeyhole, "free-tools": ScanSearch, resources: BookOpen,
 };
-const BLUE_BUGS: [BugKind, string][] = [["beetle", "#ffd02e"], ["ladybird", "#ff8a6b"], ["ant", "#5fd9a9"], ["tick", "#86c5ff"], ["spider", "#b7a2ff"], ["moth", "#ff9fc2"]];
 
-/** The top of an inner page: breadcrumbs, one H1, a short lead, and a bug that walks in and gets caught. */
 export function PageHeader({
   crumbs,
   label,
@@ -122,14 +109,13 @@ export function PageHeader({
   heading?: ReactNode;
   lead?: ReactNode;
   tone?: Tone;
-  /** Replaces the bug, for pages with their own picture. */
+  /** Optional interactive tool or product preview. */
   aside?: ReactNode;
   children?: ReactNode;
 }) {
-  // Each blue page keeps the same bug, picked from its title.
-  const [bug, bugColor] = tone === "blue" ? BLUE_BUGS[title.length % BLUE_BUGS.length] : [TONES[tone].bug, TONES[tone].bugColor];
+  const SymbolIcon = topics[crumbs.at(-1)?.path.split("/")[1] ?? ""] ?? symbols[tone];
   return (
-    <header className={cn("page-top", `tone-${tone}`, tone !== "blue" && "tone-light")}>
+    <header className="page-top">
       <Container>
         <div className="page-top-grid" data-wide={aside ? "" : undefined}>
           <div className="min-w-0">
@@ -140,9 +126,8 @@ export function PageHeader({
             {children && <div className="mt-8">{children}</div>}
           </div>
           {aside ?? (
-            <div aria-hidden="true" className="page-catch">
-              <Bug kind={bug} color={bugColor} />
-              <Viewfinder />
+            <div aria-hidden="true" className="topic-art">
+              <span><SymbolIcon size={76} strokeWidth={1.25} /></span>
             </div>
           )}
         </div>
@@ -151,17 +136,16 @@ export function PageHeader({
   );
 }
 
-/** Holds a tool right under a `PageHeader`, half on its colour. */
-export function ToolStage({ tone = "blue", id, className, children }: { tone?: Tone; id?: string; className?: string; children: ReactNode }) {
+export function ToolStage({ id, className, children }: { tone?: Tone; id?: string; className?: string; children: ReactNode }) {
   return (
-    <div id={id} className="tool-stage scroll-mt-20" style={{ "--tone": TONES[tone].color } as React.CSSProperties}>
+    <div id={id} className="tool-stage scroll-mt-20">
       <Container className={className}>{children}</Container>
     </div>
   );
 }
 
 export function Container({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-6 lg:px-8", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-[1248px] px-5 sm:px-6 lg:px-8", className)}>{children}</div>;
 }
 
 export function Section({
@@ -224,7 +208,7 @@ export function Prose({ children, className }: { children: ReactNode; className?
 /** The closing call to action most pages end on. */
 export function CtaBand({
   primary = { label: "Start your free pentest", href: newAssessmentUrl() },
-  title = "Run a real pentest on your app - free.",
+  title = "Test your application for free",
   lead = "Sign in, prove you own the domain, and MyPentest maps and tests it. No credit card.",
   secondary = { label: "Book a security consultation", href: "/contact" },
 }: {
@@ -240,12 +224,12 @@ export function CtaBand({
           <h2 id="cta-title">{title}</h2>
           <p>{lead}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href={primary.href} className="site-button cta-main min-h-14 w-full px-7 text-[15px] sm:w-auto">
+            <a href={primary.href} className="site-button site-button-primary min-h-14 w-full px-7 text-[15px] sm:w-auto">
               {primary.label}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             {secondary && (
-              <Link href={secondary.href} className="site-button cta-more min-h-14 w-full px-5 text-[15px] sm:w-auto">
+              <Link href={secondary.href} className="site-button site-button-secondary min-h-14 w-full px-5 text-[15px] sm:w-auto">
                 {secondary.label}
               </Link>
             )}
@@ -254,7 +238,7 @@ export function CtaBand({
             Scan often?{" "}
             <a href={routes.billing}>Start the {SUBSCRIPTION.trialDays}-day free trial</a>: {SUBSCRIPTION.trialScans} full scans, nothing to pay today. It needs a payment method, and you can cancel before day {SUBSCRIPTION.trialDays}.
           </p>
-          <Bug kind="beetle" color="#ff8a6b" />
+          <ShieldCheck className="cta-symbol" strokeWidth={1.1} aria-hidden />
         </div>
       </Container>
     </section>

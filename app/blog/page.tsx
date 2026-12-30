@@ -1,4 +1,4 @@
-import { Bug } from "@/components/home/bugs";
+import { BookOpen } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
 import { CtaBand, JsonLd, PageHeader, Section, SiteShell } from "@/components/site/page-parts";
@@ -89,9 +89,9 @@ function classifyPost(post: Post): BlogHubId {
 }
 
 const FEATURED = [
-  { slug: "mypentest-benchmark-48-web-flaws", kind: "beetle", color: "#ffd02e", bug: "#ff8a6b" },
-  { slug: "why-small-business-websites-get-attacked", kind: "spider", color: "#86c5ff", bug: "#ffd02e" },
-  { slug: "website-security-checklist-2027", kind: "ladybird", color: "#5fd9a9", bug: "#fff" },
+  { slug: "mypentest-benchmark-48-web-flaws" },
+  { slug: "why-small-business-websites-get-attacked" },
+  { slug: "website-security-checklist-2027" },
 ] as const;
 
 const HUBS: BlogHubMeta[] = [
@@ -204,11 +204,11 @@ export default function BlogIndex() {
       <Section labelledBy="new-posts">
         <h2 id="new-posts" className="text-3xl font-semibold tracking-tight">New: what we built and what we learned</h2>
         <div className="new-posts">
-          {FEATURED.map(({ slug, kind, color, bug }) => {
+          {FEATURED.map(({ slug }) => {
             const post = posts.find((item) => item.slug === slug)!;
             return (
-              <Link key={slug} href={`/blog/${slug}`} style={{ background: color }}>
-                <Bug kind={kind} color={bug} />
+              <Link key={slug} href={`/blog/${slug}`}>
+                <BookOpen className="text-accent" aria-hidden />
                 <h3>{post.title}</h3>
                 <p>{post.description}</p>
               </Link>

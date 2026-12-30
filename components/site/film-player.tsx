@@ -46,7 +46,7 @@ export function FilmPlayer({ film, placement, className }: { film: ToolFilm; pla
         <button
           type="button"
           onClick={start}
-          aria-label={`Play: ${film.title} (${film.seconds} seconds)`}
+          aria-label={`Play ${filmLength(film.seconds)} — ${film.title}`}
           className="group/film absolute inset-0 h-full w-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
         >
           {/* Pre-sized to 960x540, so it doesn't need the image optimiser. */}

@@ -31,9 +31,16 @@ async function run() {
     await visit("/");
     await click("Essential only");
     await page.getByRole("button", { name: "Essential only" }).waitFor({ state: "hidden" });
-    await click("All products");
-    assert.equal(await page.locator(".suite-card").count(), 6);
-    await page.locator('.suite-card[href="/endpointradar"]').click();
+    const quickTools = page.getByRole("navigation", { name: "Free security tools" });
+    for (const target of ["/free-website-security-check", "/phishing-detector", "/email-breach-check", "/endpointradar/scan", "/wifi-device-checker"]) {
+      assert.equal(await quickTools.locator('a[href="' + target + '"]').count(), 1, target);
+    }
+    await click("Products");
+    const menu = page.locator("#product-navigation");
+    for (const target of ["/mypentest", "/endpointradar", "/phishing-detector", "/myrecon", "/wifi-device-checker", "/products"]) {
+      assert.ok(await menu.locator('a[href="' + target + '"]').isVisible(), target);
+    }
+    await menu.locator('a[href="/endpointradar"]').click();
     await page.waitForURL(origin + "/endpointradar");
     await click("Office printer");
     assert.match(await page.locator(".er-detail").innerText(), /192\.0\.2\.28/);
@@ -42,7 +49,7 @@ async function run() {
     await click("Try a demo");
     await page.locator(".wifi-output li").first().waitFor();
     assert.equal(await page.locator(".wifi-output li").count(), 5);
-    console.log("PASS six products, EndpointRadar demo and Wi-Fi comparison");
+    console.log("PASS product navigation, free tools, EndpointRadar demo and Wi-Fi comparison");
 
     async function checkOffers(choice) {
       const usd = choice === "intl";

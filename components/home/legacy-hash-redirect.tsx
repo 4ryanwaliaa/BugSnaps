@@ -11,6 +11,13 @@ import { useRouter } from "next/navigation";
  * point straight at the pages; this is only for old bookmarks and backlinks.
  */
 const MAP: Record<string, string> = {
+  products: "/products",
+  "suite-heading": "/products",
+  "suite-bundle-title": "/pricing",
+  "hunt-test-title": "/benchmarks#results-title",
+  "choose-security-check": "/free-tools",
+  "security-resources-title": "/resources",
+  "advisory-guides-title": "/vulnerability-guides",
   services: "/services",
   pricing: "/pricing",
   contact: "/contact",

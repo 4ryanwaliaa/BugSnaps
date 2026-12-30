@@ -210,11 +210,11 @@ function Brand({ brand, hardLinks }: { brand: FooterBrand; hardLinks: boolean })
   return (
     <>
       {hardLinks ? (
-        <a href={routes.product} aria-label="MyPentest - overview" className="inline-flex">
+        <a href={routes.product} aria-label="MyPentest by BugSnaps overview" className="inline-flex">
           {mark}
         </a>
       ) : (
-        <Link href={routes.product} aria-label="MyPentest - overview" className="inline-flex">
+        <Link href={routes.product} aria-label="MyPentest by BugSnaps overview" className="inline-flex">
           {mark}
         </Link>
       )}
@@ -227,8 +227,8 @@ function Brand({ brand, hardLinks }: { brand: FooterBrand; hardLinks: boolean })
 
 export function Footer({ brand = "bugsnaps", hardLinks = false }: { brand?: FooterBrand; hardLinks?: boolean }) {
   return (
-    <footer className="border-t-[3px] border-white/20 bg-[#070b17] px-6 pb-8 pt-14 sm:pt-20">
-      <div className="mx-auto w-full max-w-7xl">
+    <footer className="border-t border-white/10 bg-background px-6 pb-8 pt-14 sm:pt-20">
+      <div className="mx-auto w-full max-w-[1184px]">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-[minmax(15rem,1.5fr)_repeat(5,minmax(0,1fr))] xl:gap-x-0 xl:gap-y-0">
           <div className="col-span-2 flex flex-col justify-between gap-8 sm:col-span-3 xl:col-span-1 xl:pr-8">
             <div>

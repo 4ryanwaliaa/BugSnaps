@@ -81,7 +81,7 @@ export function MySites() {
           )}
         </div>
       </header>
-      <main id="main" className={cn("flex-1", state === "ready" && !user && "tone-blue bg-[#2456f5]")}><div className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 sm:py-14">
+      <main id="main" className={cn("flex-1", state === "ready" && !user && "account-intro")}><div className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-6 sm:py-14">
         {state === "loading" && (
           <p role="status" className="flex items-center justify-center gap-2 py-24 text-sm text-muted">
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Opening your websites…
@@ -104,7 +104,7 @@ function Welcome({ domain }: { domain: string | null }) {
     <div className="grid gap-7 lg:grid-cols-[1fr_420px] lg:items-center lg:gap-12">
       <div>
         <h1 className="text-4xl font-bold leading-[1.06] tracking-[-0.045em] text-balance sm:text-5xl">
-          {domain ? <>Keep your report for <span className="break-words text-[#ffd02e]">{domain}</span></> : "Keep your website reports"}
+          {domain ? <>Keep your report for <span className="break-words text-blue-300">{domain}</span></> : "Keep your website reports"}
         </h1>
         <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted sm:text-base">
           Sign in free and we&apos;ll save it. Check again after a fix to see what&apos;s better and what&apos;s new.
@@ -116,7 +116,7 @@ function Welcome({ domain }: { domain: string | null }) {
             { icon: ShieldCheck, text: "No need to prove you own the site. We read only what any visitor can see." },
           ].map(({ icon: Icon, text }) => (
             <li key={text} className="flex items-center gap-3 text-[15px] text-foreground">
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl border-[3px] border-[#0b1020] bg-[#ffd02e] text-[#0b1020]"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-white/15 bg-[#93c4ff] text-[#0b1020]"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
               {text}
             </li>
           ))}
@@ -220,10 +220,10 @@ function Sites({ suggested }: { suggested: string | null }) {
         </ul>
       )}
 
-      <aside className="mt-10 rounded-2xl border-[3px] border-[#0b1020] bg-[#2456f5] p-6 text-white sm:p-7">
+      <aside className="mt-10 rounded-2xl border border-white/15 bg-[#102448] p-6 text-white sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-1.5 rounded-md bg-[#ffd02e] px-2.5 py-0.5 text-xs font-bold text-[#0b1020]">
+            <p className="inline-flex items-center gap-1.5 rounded-md bg-[#93c4ff] px-2.5 py-0.5 text-xs font-bold text-[#0b1020]">
               Go deeper
             </p>
             <h2 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl">
@@ -234,7 +234,7 @@ function Sites({ suggested }: { suggested: string | null }) {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href="/mypentest/app/billing" className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#ffd02e] px-5 text-sm font-bold text-[#0b1020] hover:bg-[#ffe07a]">
+            <a href="/mypentest/app/billing" className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#93c4ff] px-5 text-sm font-bold text-[#0b1020] hover:bg-[#c2e0ff]">
               Start 3-day free trial <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a href="/pricing" className="inline-flex h-11 items-center gap-2 rounded-xl border-2 border-white px-5 text-sm font-semibold text-white hover:bg-white hover:text-[#0b1020]">
@@ -291,9 +291,9 @@ function SiteCard({ site, busy, disabled, onCheck, onRemove }: { site: SavedSite
           type="button"
           onClick={() => setShowBadge((v) => !v)}
           aria-expanded={showBadge}
-          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-foreground hover:text-[#ffd02e]"
+          className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-foreground hover:text-blue-300"
         >
-          <Award className="h-4 w-4 text-[#ffd02e]" aria-hidden="true" />
+          <Award className="h-4 w-4 text-blue-300" aria-hidden="true" />
           {showBadge ? "Hide grade badge" : "Embed grade badge"}
         </button>
       </div>

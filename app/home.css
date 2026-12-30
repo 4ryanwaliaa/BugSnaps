@@ -1,0 +1,126 @@
+.prism {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: 72px;
+  background: radial-gradient(ellipse at 78% 52%, #09225470, transparent 54%), #030713;
+}
+.prism-layout {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  align-items: center;
+  min-height: clamp(540px, 43vw, 636px);
+  padding-block: clamp(74px, 6.3vw, 96px);
+}
+.prism-copy { position: relative; z-index: 1; }
+.prism h1 {
+  margin: 22px 0;
+  font-size: clamp(48px, 5.25vw, 71px);
+  font-weight: 650;
+  line-height: 1.065;
+  letter-spacing: -.059em;
+}
+.prism h1 span {
+  color: #73b6ff;
+  background: linear-gradient(108deg,#5693ff 4%,#62caff 90%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.prism-lead {
+  max-width: 530px;
+  font-size: clamp(17px,1.36vw,19px);
+  line-height: 1.62;
+  color: #b5c2db;
+  text-wrap: pretty;
+}
+.prism form { margin-top: 32px; max-width: 534px; }
+.prism-art {
+  position: relative;
+  width: 132%;
+  margin-left: -12%;
+  margin-bottom: -4%;
+  pointer-events: none;
+  aspect-ratio: 1457/1080;
+  mix-blend-mode: screen;
+}
+.prism-art img {
+  position: absolute;
+  width: 100%;
+  mask-image: linear-gradient(to right,transparent,#000 15% 85%,transparent),linear-gradient(to bottom,transparent,#000 5% 84%,transparent);
+  mask-composite: intersect;
+}
+.reticle { position: absolute; inset: 9% 13.5% 14% 14%; color: #60b0ffc9; }
+.reticle i { position: absolute; width: clamp(15px,1.7vw,24px); height: clamp(15px,1.7vw,24px); border-top: 2px solid; border-left: 2px solid; border-radius: 4px 0 0; }
+.reticle i:nth-child(2) { right: 0; rotate: 90deg; }
+.reticle i:nth-child(3) { right: 0; bottom: 0; rotate: 180deg; }
+.reticle i:nth-child(4) { bottom: 0; rotate: 270deg; }
+
+.quick-tools { padding-block: 32px 40px; background: #090f1e; border-block: 1px solid var(--line); }
+.quick-head, .quick-head a, .quick-tools li a, .business-paths span, .resource-list a { display: flex; align-items: center; gap: 9px; }
+.quick-head { justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+.quick-head a, .business-paths span, .business-links a, .home-evidence p a { font-size: 14px; color: var(--color-accent); font-weight: 550; }
+.quick-head a:hover, .business-links a:hover, .home-evidence p a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.quick-tools h2 { font-size: 20px; letter-spacing: -.025em; font-weight: 600; }
+.quick-tools ul { display: grid; grid-template-columns: repeat(5,1fr); margin-top: 26px; }
+.quick-tools li { padding-inline: clamp(14px,1.75vw,30px); border-left: 1px solid var(--line); }
+.quick-tools li:first-child { padding-left: 0; border: none; }
+.quick-tools li:last-child { padding-right: 0; }
+.quick-tools li a { gap: 14px; height: 100%; }
+.quick-tools li a > svg, .resource-list svg { margin-left: auto; color: #8396b7; transition: transform .18s; }
+.quick-tools li a:hover > svg, .resource-list a:hover svg { transform: translate(2px,-2px); color: var(--color-accent); }
+.tool-icon {
+  display: grid; place-items: center; flex: none;
+  width: 46px; height: 46px;
+  border-radius: 12px; background: linear-gradient(135deg,#172e55,#0c1932);
+  border: 1px solid #254374; color: #7dbbff;
+}
+.quick-tools li a:hover .tool-icon { border-color: #5d9bff; color: white; }
+.quick-tools strong { display: block; font-size: 15px; letter-spacing: -.015em; font-weight: 600; }
+.quick-tools small { display: block; margin-top: 3px; color: var(--color-muted); font-size: 13px; }
+.home > section:not(.prism) h2 { font-size: clamp(30px,3vw,42px); font-weight: 620; line-height: 1.14; }
+.home .eyebrow + h2 { margin-top: 14px; }
+.business-paths { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 34px; }
+.business-paths a { display: flex; flex-direction: column; align-items: start; gap: 14px; padding: 30px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(150deg,#101c32,#090f1e); }
+.business-paths a:hover { border-color: #467aca; }
+.business-paths svg { color: var(--color-accent); }
+.business-paths h3 { font-size: 22px; margin-top: 12px; }
+.business-paths p, .home-evidence p:not(.eyebrow) { line-height: 1.65; color: var(--color-muted); }
+.business-paths span { margin-top: auto; padding-top: 12px; }
+.business-links { display: flex; gap: 16px 28px; flex-wrap: wrap; margin-top: 28px; }
+.home-evidence { background: #090f1e; border-block: 1px solid var(--line); }
+.home-evidence p:not(.eyebrow) { max-width: 480px; margin-top: 20px; }
+.home-evidence .site-button { margin-top: 26px; }
+.home-evidence p:last-child { font-size: 14px; }
+.resource-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 60px; margin-top: 28px; }
+.resource-list a { border-top: 1px solid var(--line); padding: 18px 0; }
+.resource-list a:hover { color: var(--color-accent); }
+.home #how-to-use { border-top: 1px solid var(--line); background: #090f1e; }
+.home #how-to-use > div { max-width: 1232px; }
+@media(min-width: 901px) {
+  .prism-art { margin-block: -13%; top: 14px; }
+}
+@media(max-width: 1100px) {
+  .quick-tools li a { gap: 10px; }
+  .quick-tools li a > svg { display: none; }
+  .prism form { max-width: 96%; }
+}
+@media(max-width: 900px) {
+  .prism-layout { display: flex; flex-direction: column; padding-top: 54px; padding-bottom: 0; }
+  .prism-copy { width: min(100%,570px); }
+  .prism h1 { font-size: clamp(32px,9.4vw,64px); margin-block: 18px; }
+  .prism form { margin-top: 24px; max-width: 100%; }
+  .prism-art { width: min(113%,560px); margin: 16px 0 -5%; align-self: center; flex-shrink: 0; }
+  .business-paths, .resource-list { grid-template-columns: 1fr; }
+  .quick-tools ul { grid-template-columns: 1fr 1fr; gap: 22px; }
+  .quick-tools li { border: 0; padding: 0; }
+  .quick-tools li a > svg { display: block; }
+}
+@media(max-width: 550px) {
+  .prism-layout { padding-top: 36px; }
+  .prism-lead { font-size: 16px; }
+  .quick-tools { padding-block: 26px 16px; }
+  .quick-tools ul { grid-template-columns: 1fr; margin-top: 12px; gap: 0; }
+  .quick-tools li a { gap: 16px; padding: 12px 0; }
+  .quick-tools li + li { border-top: 1px solid var(--line); }
+  .business-paths a { padding: 24px; }
+}

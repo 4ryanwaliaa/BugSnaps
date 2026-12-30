@@ -2,7 +2,7 @@
   /* Edit these to match a different site palette. */
   --cookie-bg: #17171b;
   --cookie-fg: #fafafa;
-  --cookie-muted: #b1b1ba;
+  --cookie-muted: #c2cde1;
   --cookie-border: rgb(255 255 255 / 0.14);
   --cookie-accent: #3b82f6;
   --cookie-primary: #2563eb;
@@ -70,7 +70,7 @@
 .actions button {
   min-height: 39px;
   flex: 1;
-  border-radius: 999px;
+  border-radius: 9px;
   font-size: 12.5px;
   font-weight: 600;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;

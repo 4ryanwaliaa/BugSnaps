@@ -230,7 +230,7 @@ export function InstantSecurityCheck({
           </div>
 
           {/* Compact quick-action strip right under the score so findings stay above the fold */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ffd02e]/35 bg-[#2456f5]/[0.14] px-4 py-3 text-xs sm:text-sm">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ffd02e]/35 bg-[#102448]/[0.14] px-4 py-3 text-xs sm:text-sm">
             <p className="min-w-0 flex-1 text-foreground">
               {report.findings.filter((f) => f.severity !== "info").length > 0 ? (
                 <>
@@ -250,7 +250,7 @@ export function InstantSecurityCheck({
                   try { sessionStorage.setItem(SAVE_SITE_KEY, report.domain); } catch { /* Filled in on /my-sites instead. */ }
                   trackEvent("security_check_save_click", {});
                 }}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border-2 border-[#0b1020] bg-[#ffd02e] px-3.5 text-xs font-bold text-[#0b1020] hover:bg-[#ffe07a]"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-white/15 bg-[#93c4ff] px-3.5 text-xs font-bold text-[#0b1020] hover:bg-[#c2e0ff]"
               >
                 <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
                 Save free with Google
@@ -480,7 +480,7 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
         >
           Run 1 free pentest (no card) <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
-        <a href="/mypentest/app/billing" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#ffd02e]/60 bg-[#ffd02e]/10 px-4 text-sm font-medium text-[#ffd02e] hover:bg-[#ffd02e] hover:text-[#0b1020]">
+        <a href="/mypentest/app/billing" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#ffd02e]/60 bg-[#93c4ff]/10 px-4 text-sm font-medium text-blue-300 hover:bg-[#93c4ff] hover:text-[#0b1020]">
           Start 3-day full trial (2 scans)
         </a>
         <a href={routes.exampleReport} className="text-sm text-accent hover:underline">

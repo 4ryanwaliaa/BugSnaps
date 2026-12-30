@@ -117,7 +117,7 @@ export function BugSnapsSignIn({
     "h-11 w-full rounded-xl border-2 border-[#8d9abd] bg-background px-3.5 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-2 focus:border-accent focus:ring-4 focus:ring-accent/20";
 
   return (
-    <section className={cn("signin-card tone-light w-full max-w-md rounded-3xl border-[3px] border-[#0b1020] p-6 sm:p-7", className)}>
+    <section className={cn("signin-card bg-surface w-full max-w-md rounded-3xl border border-white/15 p-6 sm:p-7", className)}>
       <h2 className="text-2xl font-bold tracking-tight text-foreground">
         {mode === "reset" ? "Reset your password" : mode === "signup" ? title ?? "Create your BugSnaps account" : `Sign in to ${product}`}
       </h2>
@@ -214,8 +214,8 @@ function ProviderButton({ children, onClick, disabled, busy, primary }: {
       className={cn(
         "inline-flex h-11 items-center justify-center gap-2.5 rounded-xl border text-sm font-medium transition-colors disabled:opacity-60",
         primary
-          ? "border-2 border-[#0b1020] bg-[#ffd02e] font-bold text-[#0b1020] hover:bg-[#ffe07a]"
-          : "border-2 border-[#0b1020] bg-[#fff] text-[#0b1020] hover:bg-surface-2",
+          ? "border border-white/15 bg-[#93c4ff] font-bold text-[#0b1020] hover:bg-[#c2e0ff]"
+          : "border border-white/15 bg-surface-2 text-foreground hover:bg-surface-2",
       )}
     >
       {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}

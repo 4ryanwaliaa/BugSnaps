@@ -45,7 +45,7 @@ export function SecurityBadgeEmbed({
       <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <Award className="h-4 w-4 text-[#ffd02e]" aria-hidden="true" />
+            <Award className="h-4 w-4 text-blue-300" aria-hidden="true" />
             <p className="text-[15px] font-semibold text-foreground">
               {grade === "A" || grade === "B"
                 ? `Show off your Grade ${grade} live security badge`
@@ -61,7 +61,7 @@ export function SecurityBadgeEmbed({
         <button
           type="button"
           onClick={() => void copy(reportUrl, "link")}
-          className="inline-flex min-h-9 flex-none items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 text-xs font-medium text-foreground transition-colors hover:border-[#ffd02e] hover:text-[#ffd02e]"
+          className="inline-flex min-h-9 flex-none items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 text-xs font-medium text-foreground transition-colors hover:border-[#ffd02e] hover:text-blue-300"
         >
           {copied === "link" ? <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" /> : <Link2 className="h-3.5 w-3.5" aria-hidden="true" />}
           {copied === "link" ? "Report link copied" : "Copy report link"}
@@ -86,7 +86,7 @@ export function SecurityBadgeEmbed({
               aria-pressed={format === tab}
               className={cn(
                 "rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors",
-                format === tab ? "bg-[#ffd02e] text-[#0b1020]" : "border border-white/15 text-muted hover:text-foreground",
+                format === tab ? "bg-[#93c4ff] text-[#0b1020]" : "border border-white/15 text-muted hover:text-foreground",
               )}
             >
               {tab === "markdown" ? "Markdown" : "HTML"}

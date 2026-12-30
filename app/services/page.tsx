@@ -44,9 +44,11 @@ export default function ServicesPage() {
       <JsonLd data={servicesItemList} />
       <PageHeader
         crumbs={[{ name: "Services", path: "/services" }]}
-        title="Expert-led security testing, scoped to what you've built."
-        lead="When automation isn't enough - business logic, compliance evidence, complex permissions - our testers take it from there. Delivered remotely from Gurugram, India and worldwide, aligned with OWASP Top 10 and OWASP API Security Top 10, with every engagement quoted in writing."
-      />
+        title="Security testing for your business"
+        lead="Our testers review complex permissions, business logic and other risks that automated checks can miss. We work remotely with teams worldwide and agree on scope and costs in writing."
+      >
+        <Link href="/contact" className="site-button site-button-primary min-h-12 px-5 text-sm">Discuss your project</Link>
+      </PageHeader>
 
       <Section labelledBy="list-title">
         <div className="mb-8 rounded-2xl border border-white/[0.08] bg-surface/70 p-6">

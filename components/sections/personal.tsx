@@ -91,7 +91,7 @@ function FootprintVisual() {
       className="relative mx-auto w-full max-w-[420px]"
       aria-hidden="true"
     >
-      <div className="ink rounded-[20px] border-[3px] border-[#0b1020] bg-[#0f1629] p-5">
+      <div className="ink rounded-[20px] border border-white/15 bg-[#0f1629] p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Fingerprint className="h-4 w-4 text-accent" />

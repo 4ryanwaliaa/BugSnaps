@@ -1,7 +1,6 @@
 import { SUBSCRIPTION, formatToolPrice, type Region } from "@/lib/plans";
 import { routes } from "@/lib/mypentest";
 import { ArrowRight } from "lucide-react";
-import { Bug } from "@/components/home/bugs";
 
 /** What the free trial costs and when, before anyone clicks. Same terms as the checkout. */
 export function TrialSteps({ region }: { region: Region }) {
@@ -33,7 +32,6 @@ export function TrialSteps({ region }: { region: Region }) {
           </li>
         ))}
       </ol>
-      <Bug kind="ladybird" color="#ff8a6b" className="trial-steps-bug" />
     </section>
   );
 }

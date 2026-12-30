@@ -179,7 +179,7 @@ export default async function BlogPost({ params }: Params) {
   }
 
   return (
-    <SiteShell flip>
+    <SiteShell>
       <JsonLd data={articleJsonLd} />
       <PageHeader
         crumbs={[

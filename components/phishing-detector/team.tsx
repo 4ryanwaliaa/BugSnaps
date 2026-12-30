@@ -11,7 +11,7 @@ import type { Region } from "@/lib/plans";
 import { createTeam, deleteReview, getTeam, setMember, submitReview, updateReview, type Review, type ReviewStatus, type Team, type TeamRole } from "@/lib/phishlens-team";
 
 const field = "mt-2 w-full rounded-xl border border-white/10 bg-background px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-cyan-300/60 focus:outline-none";
-const button = "rounded-xl bg-[#ffd02e] px-4 py-3 text-sm font-bold text-[#0b1020] hover:bg-[#ffe07a] disabled:opacity-50";
+const button = "rounded-xl bg-[#93c4ff] px-4 py-3 text-sm font-bold text-[#0b1020] hover:bg-[#c2e0ff] disabled:opacity-50";
 const panel = "rounded-2xl border border-white/10 bg-surface p-5";
 function errorText(error: unknown): string {
   const code = (error as { code?: string })?.code;

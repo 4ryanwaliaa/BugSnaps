@@ -3,7 +3,8 @@ import { ArrowRight, Download, ListChecks, ShieldCheck } from "lucide-react";
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { CatchBoard } from "@/components/site/catch-board";
 import { UNSEEN_FLAWS } from "@/lib/benchmark-results";
-import { faqJsonLd, pageMetadata } from "@/lib/site";
+import { BenchmarkCitation } from "@/components/site/benchmark-citation";
+import { absoluteUrl, faqJsonLd, pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Pentesting Benchmark: MyPentest Results & Method",
@@ -12,6 +13,7 @@ export const metadata = pageMetadata({
   path: "/benchmarks",
 });
 
+const dataUrl = "/benchmarks/mypentest-web-flaws-2026-12-29.json";
 const caught = UNSEEN_FLAWS.filter(([, , now]) => now).length;
 
 const SCORES = [
@@ -130,8 +132,8 @@ export default function BenchmarksPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHeader
         crumbs={[{ name: "Compare", path: "/compare" }, { name: "Benchmarks", path: "/benchmarks" }]}
-        title="Pentesting benchmark: what we caught and missed."
-        lead="Our own scanner, scored on websites with planted flaws, with every miss shown. Below that is the method we suggest for comparing any two tools fairly."
+        title="What MyPentest caught and missed"
+        lead="We tested MyPentest against deliberately flawed websites and their repaired copies. Review the results, download the data or use the templates to compare scanners."
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <a href="#results-title" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-accent">
@@ -148,6 +150,10 @@ export default function BenchmarksPage() {
           id="results-title"
           title={`It caught ${caught} of ${UNSEEN_FLAWS.length} planted flaws on sites it had never seen.`}
           lead="We built 24 small websites, each with one real flaw, and locked them before we changed the scanner. Then we scanned each one next to a copy with the flaw fixed. It did not report the fixed flaw on any copy."
+        />
+        <BenchmarkCitation
+          citation={`BugSnaps. MyPentest web security benchmark, 29 December 2026. In this self-evaluation, MyPentest detected ${caught} of ${UNSEEN_FLAWS.length} planted flaws on previously unseen test sites. ${absoluteUrl("/benchmarks")}#results-title`}
+          dataUrl={dataUrl}
         />
         <div className="mt-10"><CatchBoard flaws={UNSEEN_FLAWS} labelledBy="results-title" /></div>
 
@@ -174,7 +180,6 @@ export default function BenchmarksPage() {
         </p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-4 text-sm font-medium text-accent">
           <Link href="/blog/mypentest-benchmark-48-web-flaws" className="hover:underline">Read what it missed and why</Link>
-          <a href="/benchmarks/mypentest-web-flaws-2026-12-29.json" download className="hover:underline">Download every result (JSON)</a>
           <Link href="/compare/mypentest-vs-strix" className="hover:underline">MyPentest vs Strix</Link>
           <Link href="/mypentest/example-report" className="hover:underline">Review an example report</Link>
         </div>

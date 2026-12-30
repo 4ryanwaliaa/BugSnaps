@@ -23,14 +23,14 @@ const products = [
 
 const links = [
   { href: "/free-tools", label: "Free tools" },
-  { href: "/pricing", label: "Pricing" },
   { href: "/services", label: "Services" },
   { href: "/resources", label: "Resources" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
 ];
 
 const focusStyle = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const navItem = "flex min-h-11 w-full items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-left text-sm font-medium text-muted transition-colors hover:bg-white/[0.05] hover:text-foreground aria-[current=page]:text-foreground lg:w-auto lg:px-2.5";
+const navItem = "flex min-h-11 w-full items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-left text-sm font-medium text-[#cad5eb] transition-colors hover:bg-white/[0.05] hover:text-foreground aria-[current=page]:text-foreground lg:w-auto lg:px-2.5";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -96,13 +96,13 @@ export function Navbar() {
   const productActive = products.some(({ href }) => pathname === href || pathname.startsWith(href + "/"));
 
   return (
-    <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#060912]/95 backdrop-blur-xl">
+    <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background/95 backdrop-blur-xl">
       <nav
         aria-label="Main"
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) closeNavigation();
         }}
-        className="mx-auto flex h-16 w-full max-w-[1248px] items-center justify-between gap-2 px-4 max-sm:gap-1 max-sm:px-3 sm:px-6 lg:gap-4 lg:px-8"
+        className="mx-auto flex h-[72px] w-full max-w-[1248px] items-center justify-between gap-2 px-4 max-sm:gap-1 max-sm:px-3 sm:px-6 lg:gap-4 lg:px-8"
       >
         <Link href="/" aria-label="BugSnaps home" onClick={closeNavigation} className={cn("shrink-0 rounded-md", focusStyle)}>
           <Logo />
@@ -111,7 +111,7 @@ export function Navbar() {
         <ul
           id="main-navigation"
           className={cn(
-            "absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-white/10 bg-background p-4 shadow-xl lg:static lg:flex lg:max-h-none lg:items-center lg:gap-0.5 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none",
+            "absolute inset-x-0 top-full max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-white/10 bg-background p-4 shadow-xl lg:static lg:flex lg:max-h-none lg:items-center lg:gap-0.5 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none",
             !mobileOpen && "hidden",
           )}
         >

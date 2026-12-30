@@ -1,206 +1,125 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, ScanLine, Globe2, Laptop, Link2, Mail, Wifi, ShieldCheck, MessagesSquare, FileCheck2, ScanSearch } from "lucide-react";
 import Link from "@/components/site/content-link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { JsonLd, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
+import { Container, JsonLd, Section, SiteShell } from "@/components/site/page-parts";
 import { ScanForm } from "@/components/mypentest/scan-form";
-import { FilmFeature } from "@/components/site/tool-films";
+import { ProductPreview } from "@/components/mypentest/product-preview";
 import { TutorialVideo } from "@/components/site/tutorial-video";
-import { Laptop, Link2, Mail, Wifi } from "lucide-react";
-import { Bug } from "@/components/home/bugs";
-import { UNSEEN_FLAWS } from "@/lib/benchmark-results";
-import { BugHunt } from "@/components/home/bug-hunt";
-import { HuntPath } from "@/components/home/hunt-path";
-import { ProductLibrary } from "@/components/home/product-library";
 import { HomeResearch } from "@/components/home/research";
-import "@/components/home/suite.css";
-import "@/components/home/hunt.css";
 import { LegacyHashRedirect } from "@/components/home/legacy-hash-redirect";
-import { ToolPriceList } from "@/components/pricing";
 import { absoluteUrl, MYOSINT_ANDROID_PAGE, pageMetadata } from "@/lib/site";
-import { recentAdvisoryPosts } from "@/lib/articles/recent-advisories";
+import { UNSEEN_FLAWS } from "@/lib/benchmark-results";
+import "./home.css";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Website Security Testing & Free Pentest Scan | BugSnaps",
+  title: "Free Website Security Check & Pentest Scanner | BugSnaps",
   absoluteTitle: true,
   description:
-    "Check your website's security free, then run a pentest scan that shows the evidence and the fix. Also: PC, Wi-Fi, phishing link and email breach checks.",
+    "Get a free website security grade, find fixes for your team and explore verified web and API testing, phishing checks and Windows endpoint security.",
   path: "/",
 });
 
-const BUG_KINDS = ["beetle", "spider", "ladybird", "ant", "tick", "moth"] as const;
-const CAUGHT = UNSEEN_FLAWS.filter(([, , now]) => now).length;
+const checks = [
+  { icon: Globe2, title: "Website", text: "Security grade", href: "/free-website-security-check" },
+  { icon: Link2, title: "Phishing", text: "Check a link", href: "/phishing-detector" },
+  { icon: Mail, title: "Email", text: "Breach lookup", href: "/email-breach-check" },
+  { icon: Laptop, title: "Windows PC", text: "Device health", href: "/endpointradar/scan" },
+  { icon: Wifi, title: "Wi-Fi", text: "Connected devices", href: "/wifi-device-checker" },
+];
 
-const CARD =
-  "group flex flex-col rounded-2xl border-2 border-white/15 p-6 transition-[border-color,background-color] duration-200 hover:border-[#ffd02e] hover:bg-surface";
+const paths = [
+  { icon: ScanSearch, title: "Test your application", text: "Verify your domain, run an automated MyPentest assessment and give developers a list of findings with evidence.", href: "/mypentest", action: "Explore MyPentest" },
+  { icon: FileCheck2, title: "Verify your fixes", text: "Save your website report, run another check after a fix and compare the results to see what changed.", href: "/my-sites", action: "View saved websites" },
+  { icon: MessagesSquare, title: "Work with a tester", text: "Discuss your application, the systems in scope and the evidence your customers need before you book a review.", href: "/contact", action: "Talk to an expert" },
+];
 
-/** A card that links to a tool or guide, with an arrow that nudges on hover. */
-function LinkCard({ path, title, text }: { path: string; title: string; text: string }) {
-  return (
-    <Link href={path} className={CARD}>
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="font-semibold tracking-tight">{title}</h3>
-        <ArrowUpRight
-          className="mt-0.5 h-4 w-4 shrink-0 text-muted-2 transition-[color,transform] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ffd02e]"
-          aria-hidden="true"
-        />
-      </div>
-      <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
-    </Link>
-  );
-}
+const resources = [
+  ["/website-security-checklist", "Website launch checklist"],
+  ["/guides/pentest-report-template", "Pentest report template"],
+  ["/small-business-cybersecurity-tools", "Small business cost calculator"],
+  ["/guides/api-security-test-cases", "API security test cases"],
+  ["/compare/free-website-security-scanners", "Compare free website scanners"],
+  ["/compare/windows-edr-posture-tools", "Compare Windows security tools"],
+];
+
+const caught = UNSEEN_FLAWS.filter(([, , found]) => found).length;
 
 export default function Home() {
   return (
-    <SiteShell flip>
+    <SiteShell className="home">
       <LegacyHashRedirect />
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "ItemList", name: "BugSnaps security products",
         itemListElement: [["MyPentest","/mypentest"],["EndpointRadar","/endpointradar"],["PhishLens","/phishing-detector"],["MyOSINT","/myrecon"],["MyRecon",MYOSINT_ANDROID_PAGE],["Email Breach Check","/email-breach-check"]]
           .map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,url:absoluteUrl(path)}))
       }} />
-      <section className="own-look hunt-hero">
-        <div className="suite-width hunt-hero-grid">
+      <section className="prism">
+        <Container className="prism-layout">
+          <div className="prism-copy">
+            <p className="eyebrow"><ScanLine size={18} aria-hidden /> Website security scanner</p>
+            <h1>Find security gaps.<br /><span>Fix them faster.</span></h1>
+            <p data-ai-summary="lead" className="prism-lead">Get a free website security grade in seconds, clear steps to fix issues, and expert help when you need it.</p>
+            <ScanForm mode="instant" />
+          </div>
+          <div aria-hidden className="prism-art">
+            <Image src="/bugsnaps-prism.webp" alt="" width={1457} height={1080} unoptimized preload />
+            <div className="reticle"><i /><i /><i /><i /></div>
+          </div>
+        </Container>
+      </section>
+
+      <nav className="quick-tools" aria-label="Free security tools">
+        <Container>
+          <div className="quick-head"><h2>Free security tools</h2><Link href="/free-tools">View all tools <ArrowRight size={16} aria-hidden /></Link></div>
+          <ul>{checks.map(({ icon: Icon, href, title, text }) => (
+            <li key={href}><Link href={href}>
+              <span className="tool-icon"><Icon size={23} aria-hidden /></span>
+              <span><strong>{title}</strong><small>{text}</small></span>
+              <ArrowUpRight size={16} aria-hidden />
+            </Link></li>
+          ))}</ul>
+        </Container>
+      </nav>
+
+      <Section labelledBy="business-title">
+        <div className="quick-head">
+          <div><p className="eyebrow">For businesses</p>
+            <h2 id="business-title">Security for your team</h2></div>
+          <Link href="/products">All products <ArrowRight size={16} aria-hidden /></Link>
+        </div>
+        <div className="business-paths">{paths.map(({ icon: Icon, href, title, text, action }) => (
+          <Link key={href} href={href}>
+            <Icon size={26} aria-hidden /><h3>{title}</h3><p>{text}</p>
+            <span>{action} <ArrowRight size={16} aria-hidden /></span>
+          </Link>
+        ))}</div>
+        <div className="business-links">
+          <Link href="/pricing">Compare plans</Link><Link href="/services">Security services</Link>
+          <Link href="/solutions">Solutions by use case</Link><Link href="/open-source">Open-source tools</Link>
+        </div>
+      </Section>
+
+      <Section labelledBy="report-title" className="home-evidence">
+        <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <h1>Find the bugs in your website <mark>before hackers do.</mark></h1>
-            <p data-ai-summary="lead" className="hunt-sub">Type its address to get a security grade and a list of what to fix. Free, and no account needed.</p>
-            <ScanForm mode="instant" className="hunt-scan" />
-            <div className="hunt-also">
-              <p id="other-checks">Or check something else</p>
-              <ul aria-labelledby="other-checks">
-                <li><a href="/endpointradar/scan"><Laptop size={16} aria-hidden="true"/> My Windows PC</a></li>
-                <li><Link href="/phishing-detector"><Link2 size={16} aria-hidden="true"/> A strange link</Link></li>
-                <li><Link href="/email-breach-check"><Mail size={16} aria-hidden="true"/> My email</Link></li>
-                <li><Link href="/wifi-device-checker"><Wifi size={16} aria-hidden="true"/> My Wi-Fi</Link></li>
-              </ul>
-            </div>
+            <p className="eyebrow"><ShieldCheck size={18} aria-hidden /> Testing and evidence</p>
+            <h2 id="report-title">See what a full scan finds</h2>
+            <p>The free check looks at public settings. For deeper testing, MyPentest requires proof of domain ownership. Explore a report from our test application before you sign up.</p>
+            <Link href="/mypentest/example-report" className="site-button site-button-primary min-h-12 px-5 text-sm">View example report <ArrowRight size={16} aria-hidden /></Link>
+            <p>In our own benchmark, MyPentest detected {caught} of {UNSEEN_FLAWS.length} planted flaws on previously unseen sites. <Link href="/benchmarks#results-title">Review the results and misses</Link></p>
           </div>
-          <BugHunt/>
-        </div>
-      </section>
-      <section className="own-look hunt-steps" aria-labelledby="hunt-steps-title">
-        <div className="suite-width">
-          <h2 id="hunt-steps-title">From an address to a fixed website in four steps.</h2>
-          <HuntPath/>
-        </div>
-      </section>
-      <ProductLibrary/>
-      <Section labelledBy="crew-film-title" className="border-t border-white/5">
-        <FilmFeature film="bs1" titleId="crew-film-title" placement="home" title="Meet the tools in 25 seconds.">
-          <p>One film for all of them: what looks after your website, your PC and Wi-Fi, the links you get, and what the public web shows about you.</p>
-        </FilmFeature>
-      </Section>
-      <Section labelledBy="suite-bundle-title" className="border-t border-white/5">
-        <SectionTitle
-          id="suite-bundle-title"
-          title="Start free. Upgrade one product at a time."
-          lead="Your first MyPentest scan is free. After that, pay once for 2 full scans or go monthly. Monthly plans start with a 3-day free trial, in US$ or ₹. MyOSINT has separate plans."
-          className="mb-10"
-        />
-        <ToolPriceList region="intl" />
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <Link href="/pricing" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
-            View per-tool pricing &amp; 3-day trials <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link href="/small-business-cybersecurity-tools" className="font-medium text-blue-300">Small business security cost calculator</Link>
-          <Link href="/solutions" className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline">
-            Browse all security solutions <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-          <Link href="/open-source" className="font-medium text-muted hover:text-foreground">
-            Open-source EndpointRadar EDR
-          </Link>
-          <Link href="/community" className="font-medium text-muted hover:text-foreground">
-            Community editions &amp; contributing
-          </Link>
+          <ProductPreview />
         </div>
       </Section>
-
-      <section className="own-look hunt-test" aria-labelledby="hunt-test-title">
-        <div className="suite-width">
-          <h2 id="hunt-test-title">We hid 24 bugs from our own scanner. It caught {CAUGHT}.</h2>
-          <p>
-            Each bug sat on its own test website that the scanner had never seen. It didn&apos;t report
-            any of them once we had repaired the sites. The ones that got away are listed too, because you should know what a scan can miss.
-          </p>
-          <ul aria-hidden="true">
-            {UNSEEN_FLAWS.map(([name, , caught], i) => (
-              <li key={name} data-missed={caught ? undefined : ""}><Bug kind={BUG_KINDS[i % BUG_KINDS.length]} color={caught ? "#ffd02e" : "transparent"} /></li>
-            ))}
-          </ul>
-          <div className="hunt-test-links">
-            <Link href="/benchmarks">See all 24 <ArrowRight size={17} aria-hidden="true" /></Link>
-            <Link href="/security-readiness">Visit the Trust Center</Link>
-          </div>
-        </div>
-      </section>
-
-      <Section labelledBy="choose-security-check" className="border-t border-white/5">
-        <SectionTitle id="choose-security-check" title="Check a site before launch." />
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { path: "/free-website-security-check", title: "Free website security check", text: "Review HTTPS, cookies and domain settings without creating an account." },
-            { path: "/security-headers-checker", title: "Security headers checker", text: "See how your site handles framing, scripts and referrers." },
-            { path: "/ssl-certificate-checker", title: "SSL certificate checker", text: "Check certificate expiration, hostname and the chain of trust." },
-            { path: "/spf-dmarc-checker", title: "SPF and DMARC checker", text: "Look for gaps in the records that protect your email domain." },
-            { path: "/mypentest/example-report", title: "Example pentest report", text: "See how a finding connects to evidence and a specific fix." },
-            { path: "/mypentest/how-to-use", title: "MyPentest video tutorial", text: "Walk through proving a site is yours and your first website security test." },
-          ].map(item=><LinkCard key={item.path} {...item}/>)}
-        </div>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
-          <Link href="/free-tools" className="inline-flex items-center gap-2 text-blue-300 hover:underline">All free tools <ArrowRight size={16}/></Link>
-          <Link href="/compare/free-website-security-scanners" className="text-muted hover:text-foreground hover:underline">Compare free website scanners</Link>
-          <Link href="/compare/windows-edr-posture-tools" className="text-muted hover:text-foreground hover:underline">Compare Windows EDR &amp; posture tools</Link>
-        </div>
+      <HomeResearch />
+      <Section labelledBy="resources-title" className="border-t border-white/10">
+        <div className="quick-head"><h2 id="resources-title">Practical resources</h2><Link href="/resources">All resources <ArrowRight size={16} aria-hidden /></Link></div>
+        <div className="resource-list">{resources.map(([href, label]) => (
+          <Link key={href} href={href}>{label}<ArrowUpRight size={16} aria-hidden /></Link>
+        ))}</div>
       </Section>
       <TutorialVideo />
-      <HomeResearch />
-      <Section labelledBy="security-resources-title" className="border-t border-white/5">
-        <SectionTitle
-          id="security-resources-title"
-          title="Plan your security assessment."
-          lead="Understand what to test, choose a workflow for your application, and compare the tools that fit your scope."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { path: "/guides/api-security-test-cases", title: "API security test cases", text: "Download a CSV matrix for ownership, roles and tenant boundaries." },
-            { path: "/guides/pentest-report-template", title: "Free pentest report template", text: "Track evidence, remediation and retest outcomes in a reusable CSV." },
-            { path: "/blog/bola-idor-vulnerability-prevention-guide", title: "BOLA vs IDOR explained", text: "Understand object authorization failures and how to verify a fix." },
-            { path: "/guides", title: "Practical security guides", text: "Access control, APIs, sessions, evidence and remediation." },
-            { path: "/use-cases", title: "Workflows for your application", text: "SaaS, ecommerce, multi-tenant apps and release validation." },
-            { path: "/alternatives", title: "Choose a testing tool", text: "Sourced alternatives with strengths and operating trade-offs." },
-          ].map((item) => <LinkCard key={item.path} {...item} />)}
-        </div>
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Link href="/resources" className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
-            All security resources <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </Link>
-          <Link href="/website-security-checklist" className="text-sm font-medium text-accent hover:underline">
-            Website security checklist before launch
-          </Link>
-        </div>
-      </Section>
-      <Section labelledBy="advisory-guides-title" className="border-t border-white/5">
-        <SectionTitle
-          id="advisory-guides-title"
-          title="Check what the security headlines mean for your site."
-          lead="Understand affected software, verify deployed patches and use a scoped scan to review supported security checks."
-        />
-        <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {recentAdvisoryPosts.map((article) => (
-            <Link key={article.slug} href={`/blog/${article.slug}`} prefetch={false} className={CARD}>
-              <h3 className="text-lg font-semibold tracking-tight">{article.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{article.description}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
-                Read the guide <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </span>
-            </Link>
-          ))}
-        </div>
-        <Link href="/vulnerability-guides" prefetch={false} className="group mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
-          Explore the React2Shell and framework vulnerability guide collection
-          <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-        </Link>
-      </Section>
-
     </SiteShell>
   );
 }

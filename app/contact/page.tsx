@@ -29,7 +29,7 @@ export default function ContactPage() {
       <PageHeader
         crumbs={[{ name: "Contact", path: "/contact" }]}
         title="Tell us what you're building."
-        lead="We reply within one business day with honest advice - even if that advice is that you don't need us yet, or that MyPentest's free tier will do."
+        lead="Tell us what you need tested, your timeline and the kind of report you need. We’ll reply within one business day with recommended next steps."
       />
       <div className="paper"><Container className="py-14 sm:py-20">
         <ContactForm />

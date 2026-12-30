@@ -117,7 +117,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
   };
 
   return (
-    <SiteShell flip>
+    <SiteShell>
       <JsonLd data={articleSchema} />
       <JsonLd data={faqJsonLd(guide.faqs)} />
       <PageHeader
@@ -148,13 +148,13 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
             </section>
 
             {isEndpoint && /^(windows|defender)-/.test(guide.slug) ? (
-              <aside className="mt-6 max-w-3xl rounded-2xl border-[3px] border-[#0b1020] bg-[#2456f5] p-5 text-white">
-                <p className="text-sm font-bold text-[#ffd02e]">Check your own Windows PC in 60 seconds (Free)</p>
+              <aside className="mt-6 max-w-3xl rounded-2xl border border-white/15 bg-[#102448] p-5 text-white">
+                <p className="text-sm font-bold text-blue-300">Check your own Windows PC in 60 seconds (Free)</p>
                 <p className="mt-1.5 text-sm leading-relaxed text-white/95">
                   Run our read-only browser PC check to inspect Defender status, startup programs, open ports, and firewall profiles with plain-language fixes. No install and no account needed to start.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <a href="/endpointradar/scan" className="inline-flex min-h-10 items-center rounded-xl bg-[#ffd02e] px-4 text-sm font-bold text-[#0b1020] hover:bg-[#ffe07a]">
+                  <a href="/endpointradar/scan" className="inline-flex min-h-10 items-center rounded-xl bg-[#93c4ff] px-4 text-sm font-bold text-[#0b1020] hover:bg-[#c2e0ff]">
                     Check my Windows PC free
                   </a>
                   <a href="/endpointradar#check-my-pc" className="inline-flex min-h-10 items-center rounded-xl border-2 border-white px-4 text-sm font-semibold text-white hover:bg-white hover:text-[#0b1020]">
@@ -165,16 +165,16 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
             ) : (
               <>
                 <FreeToolLine items={contextualTools} className="mt-5" />
-                <aside className="mt-5 max-w-3xl rounded-2xl border-2 border-[#0b1020] bg-[#eef1f9] p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
+                <aside className="mt-5 max-w-3xl rounded-2xl border border-white/15 bg-surface-2 p-4 sm:flex sm:items-center sm:justify-between sm:gap-4">
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-[#0b1020]">
+                    <p className="text-sm font-bold text-foreground">
                       {isPhishing
                         ? "Have a suspicious link right now?"
                         : isRecon
                           ? "Want to check if your email leaked?"
                           : "Test your own website in 10 seconds (Free)"}
                     </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-[#414c66]">
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted">
                       {isPhishing
                         ? "Inspect it in PhishLens without visiting the site. Free, and no account needed."
                         : isRecon
@@ -184,7 +184,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
                   </div>
                   <Link
                     href={isPhishing ? "/phishing-detector" : isRecon ? "/email-breach-check" : "/free-website-security-check"}
-                    className="mt-3 inline-flex min-h-10 flex-none items-center justify-center rounded-xl border-2 border-[#0b1020] bg-[#ffd02e] px-4 text-xs font-bold text-[#0b1020] hover:bg-[#ffe07a] sm:mt-0"
+                    className="mt-3 inline-flex min-h-10 flex-none items-center justify-center rounded-xl border border-white/15 bg-[#93c4ff] px-4 text-xs font-bold text-[#0b1020] hover:bg-[#c2e0ff] sm:mt-0"
                   >
                     {isPhishing ? "Check link free" : isRecon ? "Check email free" : "Check my site free"}
                   </Link>
