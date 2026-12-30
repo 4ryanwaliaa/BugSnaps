@@ -25,7 +25,7 @@ export function ProductPricingStrip({
   productId: ToolProductId;
   region?: Region;
   allowRegionToggle?: boolean;
-  /** Ignored: there is no bundle. Kept so existing callers still compile. */
+  /** Ignored. Kept so existing callers still compile. */
   includeBundleLink?: boolean;
   headingLevel?: "h2" | "h3";
   className?: string;

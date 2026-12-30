@@ -561,6 +561,9 @@ export const SUBSCRIPTION = {
   scansPerMonth: 10,
   inr: 99_900,
   usdCents: 999,
+  /** A year at once. The scans still refill every month. */
+  yearlyInr: 999_000,
+  yearlyUsdCents: 9_990,
 } as const;
 
 export const LAUNCH_OFFER = {
@@ -737,6 +740,8 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
         cadenceLabel: "per month · after a 3-day free trial",
         inrPaise: SUBSCRIPTION.inr,
         usdCents: SUBSCRIPTION.usdCents,
+        yearlyInrPaise: SUBSCRIPTION.yearlyInr,
+        yearlyUsdCents: SUBSCRIPTION.yearlyUsdCents,
         trialDays: TOOL_TRIAL_DAYS,
         trialScope: `${SUBSCRIPTION.trialScans} scans in the 3-day trial with every finding shown, then ${SUBSCRIPTION.scansPerMonth} scans a month.`,
         highlight: true,
@@ -801,6 +806,8 @@ export const TOOL_PRICING_PLANS: Record<ToolProductId, ToolPricingPlan> = {
         cadenceLabel: "per month · after a 3-day free trial",
         inrPaise: 9_900,
         usdCents: 99,
+        yearlyInrPaise: 99_000,
+        yearlyUsdCents: 990,
         trialDays: TOOL_TRIAL_DAYS,
         trialScope: "3-day free trial of the shared team inbox.",
         highlight: true,
@@ -1010,4 +1017,68 @@ export function listToolPricing(region: Region) {
   return (["mypentest", "phishlens", "endpointradar", "myrecon"] as const).map((id) =>
     getProductPricing(id, region),
   );
+}
+
+/* ── One plan for every tool ────────────────────────────────── */
+
+export interface SuitePlan {
+  id: "pro" | "agency";
+  name: string;
+  lead: string;
+  inrPaise: number;
+  usdCents: number;
+  /** Null when a year isn't sold in ₹: the bank would ask the customer to approve every renewal. */
+  yearlyInrPaise: number | null;
+  yearlyUsdCents: number;
+  href: string;
+  features: string[];
+}
+
+/**
+ * BugSnaps Pro and Agency, as the engine sells them (tool_subscriptions.py):
+ * one subscription that opens every tool, paid from the first day. The engine
+ * charges its own prices; scripts/check-suite-plans.cjs compares the two.
+ */
+export const SUITE_PLANS: Record<SuitePlan["id"], SuitePlan> = {
+  pro: {
+    id: "pro",
+    name: "BugSnaps Pro",
+    lead: "Every BugSnaps tool on one bill, for a small team that looks after a website, its inboxes and its PCs.",
+    inrPaise: 149_900,
+    usdCents: 2_900,
+    yearlyInrPaise: 1_499_000,
+    yearlyUsdCents: 29_000,
+    href: "/plans/pro",
+    features: [
+      `MyPentest: ${SUBSCRIPTION.scansPerMonth} scans a month with every finding shown`,
+      "PhishLens Team: the shared inbox for suspicious messages",
+      "EndpointRadar Managed: unlimited PC checks, and workspaces of up to 20 PCs each (beta)",
+      "Email Breach Check: the full report for your own email",
+    ],
+  },
+  agency: {
+    id: "agency",
+    name: "BugSnaps Agency",
+    lead: "Every BugSnaps tool with more scans and your own name on the reports, for people who look after clients' websites.",
+    inrPaise: 499_900,
+    usdCents: 9_900,
+    yearlyInrPaise: null,
+    yearlyUsdCents: 99_000,
+    href: "/plans/agency",
+    features: [
+      "MyPentest: 50 scans a month with every finding shown, on sites you prove you may test",
+      "Your name and logo on the PDF, web page and Markdown reports",
+      "EndpointRadar Managed: up to 10 workspaces, so clients stay apart, with up to 20 PCs each (beta)",
+      "PhishLens Team and the full Email Breach Check report for your own email",
+    ],
+  },
+};
+
+/** What Pro saves each month against buying the same things one by one; 0 when it saves nothing. */
+export function suiteSaving(region: Region): number {
+  const { phishlens, endpointradar } = TOOL_PRICING_PLANS;
+  const apart = region === "in"
+    ? SUBSCRIPTION.inr + phishlens.inrPaise + endpointradar.inrPaise + EMAIL_EXPOSURE_PRICE_INR
+    : SUBSCRIPTION.usdCents + phishlens.usdCents + endpointradar.usdCents;
+  return Math.max(0, apart - (region === "in" ? SUITE_PLANS.pro.inrPaise : SUITE_PLANS.pro.usdCents));
 }

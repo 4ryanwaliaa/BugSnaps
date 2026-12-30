@@ -4,7 +4,7 @@
  * page address or cookie is sent or kept. Without this, "nobody signs in" can't
  * be told apart from "sign-in is broken".
  */
-export const SIGN_IN_PLACES = ["mypentest", "phishlens", "endpointradar", "pc_check", "my_sites"] as const;
+export const SIGN_IN_PLACES = ["mypentest", "phishlens", "endpointradar", "pc_check", "my_sites", "plans"] as const;
 export type SignInPlace = (typeof SIGN_IN_PLACES)[number];
 
 /** Firebase's own error codes that we count by name. Anything else is "other". */

@@ -5,12 +5,14 @@ import { Check, CreditCard, LockOpen, Mail, RotateCcw, ScanSearch, ShieldCheck, 
 import { CtaBand, JsonLd, PageHeader, Section, SectionTitle, SiteShell } from "@/components/site/page-parts";
 import { PricingPlans } from "@/components/mypentest/plan-cards";
 import { PerToolPricingGrid } from "@/components/pricing";
+import { SuitePlans } from "@/components/pricing/suite-plans";
 import { TrialSteps } from "@/components/pricing/trial-steps";
 import {
   EMAIL_EXPOSURE_PERIOD_DAYS,
   EMAIL_EXPOSURE_PRICE_INR,
   SERVICE_PRICING,
   SUBSCRIPTION,
+  SUITE_PLANS,
   INTERNATIONAL_USD_CENTS,
   TOOL_PRICING_PLANS,
   UNLOCK_PRICE_INR,
@@ -27,6 +29,7 @@ const monthlyInr = `₹${(SUBSCRIPTION.inr / 100).toLocaleString("en-IN")}`;
 const monthlyUsd = `US$${(SUBSCRIPTION.usdCents / 100).toFixed(2)}`;
 const PL = TOOL_PRICING_PLANS.phishlens;
 const ER = TOOL_PRICING_PLANS.endpointradar;
+const PL_TIER = PL.tiers.find((tier) => tier.id === "phishlens-team")!;
 const ER_TIER = ER.tiers.find((tier) => tier.id === "endpointradar-managed")!;
 // USD leads in crawlable copy (metadata, FAQ, schema); visitors still see their
 // own currency in the region-aware UI below (lib/region.ts).
@@ -37,6 +40,10 @@ const endpointPasses = (ER.passes ?? []).map((pass) => `${pass.days} days for ${
 const PACK = TOOL_PRICING_PLANS.mypentest.payOnce!;
 const packPriceBoth = both(PACK.inrPaise, PACK.usdCents);
 const unlockPriceBoth = both(UNLOCK_PRICE_INR, INTERNATIONAL_USD_CENTS.unlock);
+const mypentestYearly = both(SUBSCRIPTION.yearlyInr, SUBSCRIPTION.yearlyUsdCents);
+const phishlensYearly = both(PL_TIER.yearlyInrPaise ?? 0, PL_TIER.yearlyUsdCents ?? 0);
+const proPrice = both(SUITE_PLANS.pro.inrPaise, SUITE_PLANS.pro.usdCents);
+const agencyPrice = both(SUITE_PLANS.agency.inrPaise, SUITE_PLANS.agency.usdCents);
 const endpointYearly = both(ER_TIER.yearlyInrPaise ?? 0, ER_TIER.yearlyUsdCents ?? 0);
 
 export const metadata: Metadata = pageMetadata({
@@ -92,11 +99,11 @@ const PROMISES = [
 const FAQ = [
   {
     q: "How do the 3-day free trials work?",
-    a: `Every monthly or yearly BugSnaps plan starts with 3 free days. You approve the subscription with Razorpay (₹, UPI Autopay or card, India) or PayPal (US$) when you start. On day 3 the price is charged automatically, then every period until you cancel. Each tool has its own trial, once per account.`,
+    a: `MyPentest, PhishLens Team and EndpointRadar Managed each start with 3 free days, monthly or yearly. You approve the subscription with Razorpay (₹, UPI Autopay or card, India) or PayPal (US$) when you start. On day 3 the price is charged automatically, then every period until you cancel. Each tool has its own trial, once per account. BugSnaps Pro and Agency have no trial: they are charged when you start.`,
   },
   {
     q: "What do the plans cost?",
-    a: `MyPentest: 2 full scans for ${packPriceBoth}, paid once, or ${monthlyUsd} / ${monthlyInr} a month for 10 scans. Unlocking one free report costs ${unlockPriceBoth}. PhishLens Team: ${phishlensPrice} a month. EndpointRadar Managed: ${endpointMonthly} a month, or ${endpointYearly} a year. EndpointRadar also has one-time passes: ${endpointPasses}. Each one is sold on its own; there is no bundle.`,
+    a: `MyPentest: 2 full scans for ${packPriceBoth}, paid once, or ${monthlyUsd} / ${monthlyInr} a month for 10 scans, or ${mypentestYearly} a year. Unlocking one free report costs ${unlockPriceBoth}. PhishLens Team: ${phishlensPrice} a month, or ${phishlensYearly} a year. EndpointRadar Managed: ${endpointMonthly} a month, or ${endpointYearly} a year. EndpointRadar also has one-time passes: ${endpointPasses}. Each one can be bought on its own. BugSnaps Pro has all of them for ${proPrice} a month, and BugSnaps Agency costs ${agencyPrice} a month.`,
   },
   {
     q: "Will I be charged automatically after the trial?",
@@ -104,7 +111,7 @@ const FAQ = [
   },
   {
     q: "Can I pay once, without a subscription?",
-    a: `Yes. On MyPentest, 2 full scans cost ${packPriceBoth}, and unlocking the critical and high findings in one free report costs ${unlockPriceBoth}. EndpointRadar Managed has passes: ${endpointPasses}. All of these are charged once and never renew. PhishLens Team is monthly only, and you can cancel it anytime.`,
+    a: `Yes. On MyPentest, 2 full scans cost ${packPriceBoth}, and unlocking the critical and high findings in one free report costs ${unlockPriceBoth}. EndpointRadar Managed has passes: ${endpointPasses}. All of these are charged once and never renew. PhishLens Team, BugSnaps Pro and BugSnaps Agency are subscriptions, and you can cancel them anytime.`,
   },
   {
     q: "Do I need a PayPal account to pay by card?",
@@ -116,11 +123,19 @@ const FAQ = [
   },
   {
     q: "How do I cancel?",
-    a: "Open the plan panel for that tool (MyPentest Plans, the PhishLens team page, or the EndpointRadar managed page) and press Cancel. Future charges stop at once at Razorpay or PayPal. Cancel in the trial and you're never charged; cancel after a payment and you keep access until the end of that period.",
+    a: "Open the plan panel for that tool (MyPentest Plans, the PhishLens team page, the EndpointRadar managed page, or the page of your Pro or Agency plan) and press Cancel. Future charges stop at once at Razorpay or PayPal. Cancel in the trial and you're never charged; cancel after a payment and you keep access until the end of that period.",
   },
   {
     q: "What do I get on MyPentest?",
     a: "The one-time pack is 2 full scans that wait on your account until you use them. MyPentest Monthly is 10 scans a month. Both show every finding, no cap on URLs or discovered pages (each scan runs up to one hour), and PDF, HTML, Markdown, JSON and SARIF downloads. Unused monthly scans don't carry over to the next month.",
+  },
+  {
+    q: "Can I move from one tool to Pro or Agency?",
+    a: "Yes. Cancel the tools you already pay for, then start the new plan. The checkout asks you to do this first, so two plans never renew side by side. What you already paid for stays open until its period ends and isn't refunded, so you can wait for that day before you start the new plan. If a tool is already paid for a long time ahead, contact us and we'll help you move.",
+  },
+  {
+    q: "How do yearly plans work?",
+    a: "You pay once for the year and it renews every year until you cancel. MyPentest scans still refill every month: 10 a month, not all at once. Agency's yearly price is in US$ through PayPal only, because Indian banks don't renew a payment that large by themselves.",
   },
   {
     q: "What stays free?",
@@ -350,6 +365,19 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         />
         <PerToolPricingGrid region={region} highlightTool="mypentest" allowRegionToggle />
         <p className="mx-auto mt-6 max-w-6xl text-[13px] text-muted-2">{TOOL_TRIAL_NOTE}</p>
+      </Section>
+
+      <Section labelledBy="suite-title" className="border-t border-white/[0.05]">
+        <SectionTitle
+          id="suite-title"
+          title="Every tool in one plan."
+          lead="For people who need more than one. There is no free trial here, so try each tool's own trial first."
+          className="mb-10"
+        />
+        <SuitePlans region={region} />
+        <p className="mx-auto mt-6 max-w-6xl text-[13px] text-muted-2">
+          Charged when you start, then every month or year until you cancel. MyOSINT is not included. EndpointRadar&apos;s managed workspace is in beta.
+        </p>
       </Section>
 
       <Section labelledBy="email-plan-title" className="border-t border-white/[0.05]">

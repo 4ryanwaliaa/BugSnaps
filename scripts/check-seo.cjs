@@ -270,6 +270,8 @@ async function audit(route) {
         target !== "/phishing-detector/team" &&
         target !== "/email-breach-check/report" &&
         target !== "/my-sites" &&
+        target !== "/plans/pro" &&
+        target !== "/plans/agency" &&
         !/^\/mypentest\/(app|api)(\/|$)/.test(target)
       ) fail(route, `Unlisted internal page link: ${target}`);
     }
@@ -330,6 +332,8 @@ async function audit(route) {
     "/endpointradar/managed": ["/endpointradar/managed$", "/endpointradar/managed?"],
     "/phishing-detector/team": ["/phishing-detector/team$", "/phishing-detector/team?"],
     "/mypentest/app/billing": ["/mypentest/app/billing$"],
+    "/plans/pro": [],
+    "/plans/agency": [],
   };
   for (const privatePath of Object.keys(shells)) {
     const signedOut = await get(privatePath);
@@ -408,7 +412,7 @@ async function audit(route) {
     const pricing = await get("/pricing?region=" + region);
     const destinations = new Set(links(pricing.body));
     assert(/<form[^>]*action="\/pricing#per-tool-title"/i.test(pricing.body), "Currency selector must change the whole page");
-    for (const checkout of ["/mypentest/app/billing", "/phishing-detector/team", "/endpointradar/managed"]) {
+    for (const checkout of ["/mypentest/app/billing", "/phishing-detector/team", "/endpointradar/managed", "/plans/pro", "/plans/agency"]) {
       const other = region === "in" ? "intl" : "in";
       assert(!destinations.has(checkout + "?region=" + other), "Mixed currencies on " + checkout);
       assert(destinations.has(checkout + "?region=" + region), "Missing " + region + " checkout link for " + checkout);

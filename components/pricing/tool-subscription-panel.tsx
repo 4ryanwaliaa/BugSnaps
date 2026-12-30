@@ -10,12 +10,14 @@ import { Notice, buttonClass } from "@/components/mypentest/app/ui";
 import { cn } from "@/lib/utils";
 import type { Region } from "@/lib/plans";
 import { PayPalCardButton } from "./paypal-card-button";
+import { CycleChoice, IncludedNotice } from "./plan-parts";
 import { day, money, unpaidText } from "./subscription-format";
 import { ToolPassOptions } from "./tool-pass-options";
 
 /**
  * The PhishLens Team / EndpointRadar Managed subscription: a 3-day free trial
- * that renews by itself, through Razorpay (₹, India) or PayPal (US$). Both are
+ * that renews by itself, or BugSnaps Pro / Agency, which cover every tool and
+ * have no trial. Paid through Razorpay (₹, India) or PayPal (US$). Both are
  * always offered; the region only decides which one comes first.
  *
  * Every state shown is what the engine read back from the provider; the page
@@ -27,9 +29,11 @@ import { ToolPassOptions } from "./tool-pass-options";
 const NAMES: Record<ToolProduct, { plan: string; unlocks: string }> = {
   phishlens: { plan: "PhishLens Team", unlocks: "the shared team inbox" },
   endpointradar: { plan: "EndpointRadar Managed", unlocks: "unlimited PC checks and the managed device workspace" },
+  pro: { plan: "BugSnaps Pro", unlocks: "MyPentest, PhishLens Team, EndpointRadar Managed and the full email breach report" },
+  agency: { plan: "BugSnaps Agency", unlocks: "every tool, 50 scans a month and reports with your own name" },
 };
 
-type Status = { tone: "info" | "ok" | "warn" | "error"; title: string; text: string; recheck?: boolean } | null;
+type Status = { tone: "info" | "ok" | "warn" | "error"; title: string; text: string; recheck?: boolean; manage?: boolean } | null;
 
 export function ToolSubscriptionPanel({
   product,
@@ -67,7 +71,8 @@ export function ToolSubscriptionPanel({
   /** Says what a plan the provider has just confirmed means for the customer. */
   const welcome = useCallback((next: ToolMembership) => {
     const currency = next.provider === "razorpay" ? "INR" : "USD";
-    const price = next.cycle && next.prices[next.cycle] ? money(next.prices[next.cycle]![currency], currency) : "";
+    const amount = next.cycle ? next.prices[next.cycle]?.[currency] : undefined;
+    const price = amount ? money(amount, currency) : "";
     setStatus({
       tone: "ok",
       title: next.status === "trialing" ? `Your ${next.trial_days}-day free trial has started` : "Your subscription is active",
@@ -100,9 +105,11 @@ export function ToolSubscriptionPanel({
 
   const fail = useCallback((err: unknown, fallback: string, recheck = false) => {
     const pending = err instanceof ApiError && err.status === 409 && err.data?.code === "not_confirmed";
+    const overlaps = err instanceof ApiError && err.data?.code === "cancel_first";
     setStatus({
-      tone: pending ? "info" : "error",
-      title: pending ? "Waiting for the payment provider" : fallback,
+      tone: pending ? "info" : overlaps ? "warn" : "error",
+      title: pending ? "Waiting for the payment provider" : overlaps ? "You already pay for part of this" : fallback,
+      manage: overlaps,
       text: err instanceof Error ? err.message : "Please try again in a minute.",
       recheck: recheck || pending,
     });
@@ -158,26 +165,35 @@ export function ToolSubscriptionPanel({
     );
   }
 
-  const preferred: "razorpay" | "paypal" | null =
-    region === "in"
-      ? current.available.razorpay ? "razorpay" : current.available.paypal ? "paypal" : null
-      : current.available.paypal ? "paypal" : current.available.razorpay ? "razorpay" : null;
+  if (current.included) {
+    return <IncludedNotice tool={names.plan} included={current.included} className={className} />;
+  }
+
+  const cycles = (Object.keys(current.prices) as ToolCycle[]).filter((c) => current.prices[c]);
+  const wantedCycle: ToolCycle = cycles.includes(cycle) ? cycle : "monthly";
+  // A yearly plan can be sold in US$ only, when its price in ₹ is too large to renew by itself.
+  const sells = (using: "razorpay" | "paypal") =>
+    current.available[using] && Boolean(current.prices[wantedCycle]?.[using === "razorpay" ? "INR" : "USD"]);
+  const [first, second] = region === "in" ? (["razorpay", "paypal"] as const) : (["paypal", "razorpay"] as const);
+  const preferred = sells(first) ? first : sells(second) ? second : null;
   const subscribed = current.provider && ["trialing", "active", "past_due", "canceled"].includes(current.status)
     ? current.provider
     : null;
-  const provider = subscribed ?? (choice && current.available[choice] ? choice : preferred);
+  const provider = subscribed ?? (choice && sells(choice) ? choice : preferred);
   // Always offered: the region is a guess, and it is wrong for travellers and VPNs.
   const alternative: "razorpay" | "paypal" | null =
-    provider === "razorpay" && current.available.paypal
+    provider === "razorpay" && sells("paypal")
       ? "paypal"
-      : provider === "paypal" && current.available.razorpay
+      : provider === "paypal" && sells("razorpay")
       ? "razorpay"
       : null;
   const currency = provider === "razorpay" ? "INR" : "USD";
-  const cycles = (Object.keys(current.prices) as ToolCycle[]).filter((c) => current.prices[c]);
-  const shownCycle: ToolCycle = subscribed && current.cycle ? current.cycle : cycles.includes(cycle) ? cycle : "monthly";
+  const shownCycle: ToolCycle = subscribed && current.cycle ? current.cycle : wantedCycle;
   const unit = shownCycle === "yearly" ? "year" : "month";
-  const priceOf = (c: ToolCycle, cur: "INR" | "USD") => (current.prices[c] ? money(current.prices[c]![cur], cur) : "");
+  const priceOf = (c: ToolCycle, cur: "INR" | "USD") => {
+    const amount = current.prices[c]?.[cur];
+    return amount ? money(amount, cur) : "";
+  };
   const price = priceOf(shownCycle, currency);
   const live = current.status === "trialing" || current.status === "active";
   const trialOffer = current.trial_eligible;
@@ -329,14 +345,11 @@ export function ToolSubscriptionPanel({
 
         <div className="w-full space-y-2.5 sm:w-64">
           {!live && !onPass && !subscribed && cycles.length > 1 && (
-            <div role="radiogroup" aria-label="Billing period" className="grid grid-cols-2 gap-1 rounded-full border border-white/10 bg-background p-1 text-xs">
-              {cycles.map((c) => (
-                <button key={c} type="button" role="radio" aria-checked={shownCycle === c} onClick={() => setCycle(c)}
-                  className={cn("rounded-full px-3 py-1.5 transition-colors", shownCycle === c ? "bg-primary text-white" : "text-muted hover:text-foreground")}>
-                  {c === "yearly" ? `Yearly · ${priceOf("yearly", currency)}` : `Monthly · ${priceOf("monthly", currency)}`}
-                </button>
-              ))}
-            </div>
+            <CycleChoice cycles={cycles} value={shownCycle} onChange={setCycle} disabled={locked}
+              priceOf={(c) => priceOf(c, currency) || priceOf(c, "USD")} />
+          )}
+          {!live && !onPass && !subscribed && region === "in" && shownCycle === "yearly" && !current.prices.yearly?.INR && (
+            <p className="text-center text-[12.5px] text-muted">Yearly is in US$ through PayPal. Indian banks don&apos;t renew a payment this large by themselves. Choose monthly to pay in ₹.</p>
           )}
           {live ? (
             <button type="button" onClick={() => void cancel()} disabled={locked} className={cn(buttonClass.secondary, "w-full")}>
@@ -399,6 +412,13 @@ export function ToolSubscriptionPanel({
           {status.text}
           {status.recheck && busy === null && (
             <button type="button" onClick={() => void refresh()} className="ml-2 text-accent hover:underline">Check again</button>
+          )}
+          {status.manage && (
+            <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+              <a href="/mypentest/app/billing" className="text-accent hover:underline">MyPentest plan</a>
+              <a href="/phishing-detector/team" className="text-accent hover:underline">PhishLens plan</a>
+              <a href="/endpointradar/managed" className="text-accent hover:underline">EndpointRadar plan</a>
+            </span>
           )}
         </Notice>
       )}

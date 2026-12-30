@@ -1,3 +1,4 @@
+import { SUITE_PLANS, formatToolPrice, type SuitePlan } from "@/lib/plans";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/site/legal-page";
 import { CONTACT_EMAIL, pageMetadata } from "@/lib/site";
@@ -5,20 +6,26 @@ import { CONTACT_EMAIL, pageMetadata } from "@/lib/site";
 export const metadata: Metadata = pageMetadata({
   title: "Refund and Cancellation Policy",
   description:
-    "One-time purchases never renew. Subscriptions renew after a 3-day free trial until you cancel. If a paid scan fails on our side, get a rescan or refund.",
+    "One-time purchases never renew. Subscriptions renew until you cancel. If a paid scan fails on our side, get a rescan or refund.",
   path: "/refund-policy",
 });
 
+/** "₹1,499 or US$29 a month, or …", from the prices the pricing page shows. */
+function bothPrices(plan: SuitePlan): string {
+  const year = [plan.yearlyInrPaise && formatToolPrice(plan.yearlyInrPaise, "in"), formatToolPrice(plan.yearlyUsdCents, "intl")].filter(Boolean).join(" or ");
+  return `${formatToolPrice(plan.inrPaise, "in")} or ${formatToolPrice(plan.usdCents, "intl")} a month, or ${year} a year`;
+}
+
 export default function RefundPolicyPage() {
   return (
-    <LegalPage title="Refund and Cancellation Policy" path="/refund-policy" crumb="Refund Policy" updated="December 24, 2026"
-      summary="One-time purchases never renew. Subscriptions renew after a 3-day free trial until you cancel. If a paid scan fails on our side, you can get a rescan or a refund."
+    <LegalPage title="Refund and Cancellation Policy" path="/refund-policy" crumb="Refund Policy" updated="December 30, 2026"
+      summary="One-time purchases never renew. Subscriptions renew until you cancel, and each tool's own plan starts with a 3-day free trial. If a paid scan fails on our side, you can get a rescan or a refund."
     >
       <section>
         <h2>The short version</h2>
         <p className="mt-3">
-          Scan packs, report unlocks and passes are charged once and never renew. MyPentest Monthly is a subscription: after
-          a 3-day free trial it is charged automatically every month until you cancel, and you can cancel at any time in one click. Cancel during the trial and you are never charged. If
+          Scan packs, report unlocks and passes are charged once and never renew. MyPentest Monthly and Yearly are subscriptions: after
+          a 3-day free trial they are charged automatically every month or year until you cancel, and you can cancel at any time in one click. Cancel during the trial and you are never charged. If
           what you paid for doesn&apos;t work because of us, you get it again or you get your money back.
         </p>
       </section>
@@ -42,10 +49,19 @@ export default function RefundPolicyPage() {
             mandate.
           </li>
           <li>
+            <strong>MyPentest Yearly</strong>: ₹9,990 or US$99.90 a year, for the same 10 scans every month. It has the same
+            3-day free trial. The first yearly charge is taken on day 3, and then on the same date every year.
+          </li>
+          <li>
             <strong>EndpointRadar Managed</strong>: ₹399 or US$3.99 a month, or ₹2,999 or US$29.99 a year.{" "}
-            <strong>PhishLens Team</strong>: ₹99 or US$0.99 a month. Each is its own subscription with its own 3-day free
+            <strong>PhishLens Team</strong>: ₹99 or US$0.99 a month, or ₹990 or US$9.90 a year. Each is its own subscription with its own 3-day free
             trial, once per account. The first charge is taken automatically on day 3, then every month (or year) until
             you cancel.
+          </li>
+          <li>
+            <strong>BugSnaps Pro and BugSnaps Agency</strong>: {bothPrices(SUITE_PLANS.pro)} for Pro, and {bothPrices(SUITE_PLANS.agency)} for
+            Agency. One subscription opens every tool it lists. There is no free trial: the first payment is taken when you
+            start, and then every month or year until you cancel.
           </li>
           <li>
             <strong>EndpointRadar one-time passes</strong>: 7 days for ₹149 or US$1.99, or 30 days for ₹399 or US$3.99.
@@ -66,12 +82,13 @@ export default function RefundPolicyPage() {
         <p className="mt-3">
           Cancel from the Plans page in MyPentest at any time. Cancelling stops every future charge at Razorpay or
           PayPal straight away. If you cancel during the free trial, you are never charged and keep your trial scans
-          until the trial ends. If you cancel after a monthly payment, you keep that month&apos;s scans until the end of
-          the month you paid for; that month is not refunded unless one of the cases below applies. You can also cancel
+          until the trial ends. If you cancel after a payment, you keep your scans until the end of
+          the month or year you paid for; that period is not refunded unless one of the cases below applies. You can also cancel
           the mandate from your UPI app or your PayPal account. Unused monthly scans don&apos;t carry over.
         </p>
         <p className="mt-3">
-          Cancel EndpointRadar Managed on the EndpointRadar managed page and PhishLens Team on the PhishLens team page. The
+          Cancel EndpointRadar Managed on the EndpointRadar managed page, PhishLens Team on the PhishLens team page, and
+          BugSnaps Pro or Agency on that plan&apos;s own page. The
           same rules apply: cancel during the trial and you are never charged; cancel after a payment and you keep access
           until the end of the period you paid for. A one-time pass is not refunded for unused days unless one of the
           cases below applies.

@@ -204,6 +204,8 @@ const nextConfig: NextConfig = {
       // must use a full page load so the correct CSP is applied.
       { source: "/phishing-detector/team", headers: subscriptionHeaders },
       { source: "/phishing-detector/team/:path*", headers: subscriptionHeaders },
+      // Checkout for the plans that cover every tool.
+      { source: "/plans/:plan", headers: subscriptionHeaders },
       // Email Breach Check: the owner-only report signs in with Firebase and sells
       // its pass through Razorpay, so it gets both sets of origins; links into it
       // are full page loads so this policy applies. (Pwned Passwords is in the

@@ -35,8 +35,8 @@ export default function TermsPage() {
         <p className="mt-3">
           MyPentest has a free plan and paid plans, with the prices, usage limits and inclusions shown on the pricing
           page. MyPentest Plus (2 full scans) and report unlocks are one-time purchases: you are charged once, nothing renews,
-          and the scans stay on your account until you use them. MyPentest Monthly is a subscription billed through Razorpay (in ₹, India) or PayPal (in US$): after a
-          3-day free trial it renews automatically every month at the price shown when you subscribed until you cancel,
+          and the scans stay on your account until you use them. MyPentest Monthly and Yearly are subscriptions billed through Razorpay (in ₹, India) or PayPal (in US$): after a
+          3-day free trial each renews automatically every month or year at the price shown when you subscribed until you cancel,
           which you can do at any time from the Plans page. If a payment fails, the payment provider tries it again
           automatically. Cancellations and refunds follow our{" "}
           <a href="/refund-policy">refund and cancellation policy</a>. MyPentest runs non-destructive checks, but no
@@ -49,7 +49,8 @@ export default function TermsPage() {
         <p className="mt-3">
           These are separate subscriptions with the prices and inclusions shown on the pricing page, billed through Razorpay
           (in ₹, India) or PayPal (in US$). After a 3-day free trial each renews automatically every month, or every year on
-          EndpointRadar&apos;s yearly plan, until you cancel. EndpointRadar Managed can also be bought as a one-time pass
+          a yearly plan, until you cancel. BugSnaps Pro and BugSnaps Agency cover several tools in one subscription. They have
+          no free trial: the first payment is taken when you start. EndpointRadar Managed can also be bought as a one-time pass
           for a set number of days, which is charged once and never renews. If a subscription payment fails, the payment
           provider tries it again automatically, as described in our{" "}
           <a href="/refund-policy">refund and cancellation policy</a>. Free tools and free usage limits are described on each

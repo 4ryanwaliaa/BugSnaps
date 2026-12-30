@@ -5,7 +5,7 @@ import Link from "@/components/site/content-link";
 import { type Region, TOOL_TRIAL_NOTE, listToolPricing } from "@/lib/plans";
 import { TrialCtaButton } from "./trial-cta";
 
-/** Every tool's paid price at a glance, each with its own 3-day trial. No bundle. */
+/** Every tool's paid price at a glance, each with its own 3-day trial. */
 export function ToolPriceList({
   region: initialRegion = "intl",
   headingLevel = "h3",
