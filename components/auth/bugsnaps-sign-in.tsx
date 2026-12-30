@@ -1,11 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import {
   friendlyError,
   otherWayIn,
-  prepareProviderSignIn,
   resetPassword,
   signInEmail,
   signInGitHub,
@@ -13,6 +12,7 @@ import {
   signUpEmail,
 } from "@/lib/firebase-auth";
 import { countSignIn, countSignInFailure, type SignInPlace } from "@/lib/signin-steps";
+import { useProviders } from "@/components/auth/use-providers";
 import { cn } from "@/lib/utils";
 
 type Mode = "signin" | "signup" | "reset";
@@ -43,26 +43,19 @@ export function BugSnapsSignIn({
   initialMode?: "signin" | "signup";
   className?: string;
 }) {
+  const passwordId = useId();
   const [mode, setMode] = useState<Mode>(initialMode);
+  const [emailOpen, setEmailOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState<null | "form" | "google" | "github">(null);
-  const [providers, setProviders] = useState<"preparing" | "ready" | "failed">("preparing");
-  const [attempt, setAttempt] = useState(0);
+  const providers = useProviders();
   const [message, setMessage] = useState<{ kind: "err" | "ok"; text: string; next?: "signin" | "signup" } | null>(null);
 
   useEffect(() => countSignIn(place, "shown"), [place]);
 
-  // Firebase's popup helper must be loaded before the click, or the first popup is blocked.
-  useEffect(() => {
-    let cancelled = false;
-    setProviders("preparing");
-    prepareProviderSignIn().then(
-      () => { if (!cancelled) setProviders("ready"); },
-      () => { if (!cancelled) setProviders("failed"); },
-    );
-    return () => { cancelled = true; };
-  }, [attempt]);
+
 
   async function via(which: "google" | "github") {
     setMessage(null);
@@ -111,18 +104,18 @@ export function BugSnapsSignIn({
     }
   }
 
-  const switchTo = (next: Mode) => { setMode(next); setMessage(null); setPassword(""); };
+  const switchTo = (next: Mode) => { setEmailOpen(true); setMode(next); setShowPassword(false); setMessage(null); setPassword(""); };
   const disabled = busy !== null;
   const field =
     "h-11 w-full rounded-xl border-2 border-[#8d9abd] bg-background px-3.5 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-2 focus:border-accent focus:ring-4 focus:ring-accent/20";
 
   return (
     <section className={cn("signin-card bg-surface w-full max-w-md rounded-3xl border border-white/15 p-6 sm:p-7", className)}>
-      <h2 className="text-2xl font-bold tracking-tight text-foreground">
+      <h2 className="text-2xl font-semibold tracking-tight text-foreground">
         {mode === "reset" ? "Reset your password" : mode === "signup" ? title ?? "Create your BugSnaps account" : `Sign in to ${product}`}
       </h2>
       <p className="mt-1.5 text-sm leading-relaxed text-muted">
-        One account for MyPentest, PhishLens and EndpointRadar.{note ? ` ${note}` : ""}
+        One account for BugSnaps tools.{note ? ` ${note}` : ""}
       </p>
 
       {message && (
@@ -147,42 +140,42 @@ export function BugSnapsSignIn({
 
       {mode !== "reset" && (
         <div className="mt-5 grid gap-2.5">
-          <ProviderButton primary onClick={() => via("google")} disabled={disabled || providers !== "ready"} busy={busy === "google"}>
+          <ProviderButton primary onClick={() => via("google")} disabled={disabled || providers.google !== "ready"} busy={busy === "google"}>
             <GoogleIcon />
             Continue with Google
           </ProviderButton>
-          <ProviderButton onClick={() => via("github")} disabled={disabled || providers !== "ready"} busy={busy === "github"}>
+          <ProviderButton onClick={() => via("github")} disabled={disabled || providers.github !== "ready"} busy={busy === "github"}>
             <GitHubIcon />
             Continue with GitHub
           </ProviderButton>
-          {providers === "preparing" && <p role="status" className="text-center text-xs text-muted-2">Preparing secure sign-in…</p>}
-          {providers === "failed" && (
-            <p role="alert" className="text-center text-xs text-critical">
-              Couldn&apos;t prepare Google or GitHub sign-in. Check your connection and{" "}
-              <button type="button" onClick={() => setAttempt((n) => n + 1)} className="underline">retry</button>.
-            </p>
-          )}
+          {providers.feedback}
           <div className="my-1 flex items-center gap-3 text-sm text-muted-2">
             <span className="h-px flex-1 bg-white/10" />or<span className="h-px flex-1 bg-white/10" />
           </div>
         </div>
       )}
 
-      <form onSubmit={submit} noValidate className={cn("grid gap-3", mode === "reset" && "mt-5")}>
+      {mode !== "reset" && !emailOpen && <button type="button" className="email-choice" onClick={() => setEmailOpen(true)}>Continue with email</button>}
+      <form hidden={mode !== "reset" && !emailOpen} onSubmit={submit} noValidate className={cn("grid gap-3", mode === "reset" && "mt-5")}>
         <label className="grid gap-1.5 text-sm text-muted">
           Email
           <input className={field} type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
         </label>
         {mode !== "reset" && (
-          <label className="grid gap-1.5 text-sm text-muted">
+          <div className="grid gap-1.5 text-sm text-muted">
             <span className="flex items-center justify-between">
-              Password
+              <label htmlFor={passwordId}>Password</label>
               {mode === "signin" && (
                 <button type="button" onClick={() => switchTo("reset")} className="text-xs text-accent hover:underline">Forgot password?</button>
               )}
             </span>
-            <input className={field} type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
-          </label>
+            <span className="relative">
+              <input id={passwordId} className={cn(field, "pr-12")} type={showPassword ? "text" : "password"} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
+              <button type="button" className="absolute inset-y-0 right-0 grid w-11 place-items-center" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(v => !v)}>
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </span>
+          </div>
         )}
         <button
           disabled={disabled}
@@ -199,6 +192,7 @@ export function BugSnapsSignIn({
           {mode === "signin" ? "Create a free account" : "Sign in"}
         </button>
       </p>
+      <p className="mt-5 text-center text-xs text-muted-2">Review our <a className="underline" href="/privacy">privacy policy</a> and <a className="underline" href="/terms">terms</a>.</p>
     </section>
   );
 }
@@ -214,8 +208,8 @@ function ProviderButton({ children, onClick, disabled, busy, primary }: {
       className={cn(
         "inline-flex h-11 items-center justify-center gap-2.5 rounded-xl border text-sm font-medium transition-colors disabled:opacity-60",
         primary
-          ? "border border-white/15 bg-[#93c4ff] font-bold text-[#0b1020] hover:bg-[#c2e0ff]"
-          : "border border-white/15 bg-surface-2 text-foreground hover:bg-surface-2",
+          ? "border border-white/15 provider-google font-semibold text-foreground"
+          : "border border-white/15 provider-github text-foreground",
       )}
     >
       {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}

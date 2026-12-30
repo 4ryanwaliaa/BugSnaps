@@ -76,6 +76,8 @@ export function InstantSecurityCheck({
   autoRunFromQuery?: boolean;
   heading?: string;
 }) {
+  const [ready, setReady] = useState(false);
+  const running = useRef<AbortController | null>(null);
   const [value, setValue] = useState("");
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState(0);
@@ -93,14 +95,19 @@ export function InstantSecurityCheck({
       inputRef.current?.focus();
       return;
     }
+    running.current?.abort();
+    const controller = new AbortController();
+    running.current = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 45000);
     setError("");
     setReport(null);
     setLoading(true);
     setStep(0);
     trackEvent("security_check_submit", { focus: focus ?? "all" });
     try {
-      const response = await fetch(`/api/security-check?domain=${encodeURIComponent(host)}`, { cache: "no-store" });
+      const response = await fetch(`/api/security-check?domain=${encodeURIComponent(host)}`, { cache: "no-store", signal: controller.signal });
       const body = await response.json().catch(() => ({}));
+      if (running.current !== controller) return;
       if (!response.ok || !body.report) {
         setError(body.error || "The check could not be completed. Please try again.");
         trackEvent("security_check_error", { status: response.status });
@@ -113,12 +120,17 @@ export function InstantSecurityCheck({
       const url = new URL(window.location.href);
       url.searchParams.set("domain", next.domain);
       window.history.replaceState(null, "", url.toString());
-      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "auto", block: "start" }));
     } catch {
-      setError("The check could not be completed. Check your connection and try again.");
+      if (running.current !== controller) return;
+      setError(controller.signal.aborted ? "This check timed out. Please retry or check another domain." : "We couldn’t finish the check. Check your connection and try again.");
       trackEvent("security_check_error", { status: 0 });
     } finally {
-      setLoading(false);
+      window.clearTimeout(timeout);
+      if (running.current === controller) {
+        running.current = null;
+        setLoading(false);
+      }
     }
   }, [focus]);
 
@@ -131,6 +143,7 @@ export function InstantSecurityCheck({
   }, [loading]);
 
   useEffect(() => {
+    setReady(true);
     if (!autoRunFromQuery) return;
     const domain = new URLSearchParams(window.location.search).get("domain");
     if (domain) {
@@ -141,11 +154,16 @@ export function InstantSecurityCheck({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => () => {
+    running.current?.abort();
+    running.current = null;
+  }, []);
+
   const shown = report ? report.findings.filter((f) => filter === "all" || f.category === filter) : [];
   const shownPasses = report ? report.passes.filter((p) => filter === "all" || p.category === filter) : [];
 
   return (
-    <div className={cn("w-full", className)}>
+    <div className={cn("check-workspace w-full", className)}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -162,6 +180,7 @@ export function InstantSecurityCheck({
           <input
             id={`${errorId}-input`}
             ref={inputRef}
+            disabled={!ready || loading}
             type="text"
             inputMode="url"
             autoComplete="off"
@@ -179,7 +198,7 @@ export function InstantSecurityCheck({
           />
           <button
             type="submit"
-            disabled={loading}
+            disabled={!ready || loading}
             className="inline-flex h-11 flex-none items-center justify-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-white transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-80"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
@@ -187,28 +206,40 @@ export function InstantSecurityCheck({
             {!loading ? <ArrowRight className="h-4 w-4" aria-hidden="true" /> : null}
           </button>
         </div>
-        <p id={errorId} role="alert" className="mt-2.5 min-h-5 pl-5 text-[13.5px] text-critical">
+        <p id={errorId} role="alert" className="mt-2.5 empty:hidden pl-1 text-[13.5px] text-critical">
           {error}
         </p>
-        <p className="pl-5 text-[13px] text-muted-2">
-          Instant · no sign-up · passive checks only (DNS, email, TLS, headers)
+        <p className="mt-3 pl-1 text-[13px] text-muted-2">
+          No sign-up needed. We check public DNS, email settings, certificates and headers.
         </p>
       </form>
 
       {loading ? (
-        <div role="status" aria-live="polite" className="mt-6 rounded-2xl border border-white/[0.08] bg-surface p-5 text-sm text-muted">
-          <Loader2 className="mr-2 inline h-4 w-4 animate-spin text-accent" aria-hidden="true" />
-          {STEPS[step]}… usually under 10 seconds.
+        <div className="check-progress">
+          <div role="status"><Loader2 className="animate-spin" size={21} /> Checking {value}</div>
+          <p>Included in this check</p>
+          <strong key={step}>{STEPS[step]}</strong>
+          <button type="button" onClick={() => {
+            running.current?.abort();
+            running.current = null;
+            setLoading(false);
+            requestAnimationFrame(() => inputRef.current?.focus());
+          }}>Cancel check</button>
         </div>
       ) : null}
 
       {report ? (
-        <div ref={resultRef} className="mt-8 scroll-mt-24 rounded-3xl border border-white/[0.08] bg-surface p-5 sm:p-7" aria-live="polite">
+        <div ref={resultRef} className="report-surface mt-8 scroll-mt-24 rounded-3xl border border-white/[0.08] bg-surface p-5 sm:p-7" aria-live="polite">
           <div className="flex flex-wrap items-center gap-5">
             <div
-              className={cn("flex h-20 w-20 flex-none flex-col items-center justify-center rounded-2xl border", GRADE_STYLE[report.grade])}
+              className={cn("report-grade", GRADE_STYLE[report.grade])}
+              role="img"
               aria-label={`Grade ${report.grade}, score ${report.score} out of 100`}
             >
+              <svg viewBox="0 0 100 100" aria-hidden>
+                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" opacity=".13" strokeWidth="6" />
+                <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" pathLength="100" strokeDasharray="100" strokeDashoffset={100 - report.score} />
+              </svg>
               <span className="text-4xl font-semibold leading-none">{report.grade}</span>
               <span className="mt-1 font-mono text-[11px]">{report.score}/100</span>
             </div>
@@ -229,44 +260,8 @@ export function InstantSecurityCheck({
             </button>
           </div>
 
-          {/* Compact quick-action strip right under the score so findings stay above the fold */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#ffd02e]/35 bg-[#102448]/[0.14] px-4 py-3 text-xs sm:text-sm">
-            <p className="min-w-0 flex-1 text-foreground">
-              {report.findings.filter((f) => f.severity !== "info").length > 0 ? (
-                <>
-                  <strong>Found {report.findings.filter((f) => f.severity !== "info").length} external issue{report.findings.filter((f) => f.severity !== "info").length === 1 ? "" : "s"}.</strong>{" "}
-                  Save this grade free with Google to track fixes, or run a free active pentest for logins &amp; APIs.
-                </>
-              ) : (
-                <>
-                  <strong>Outer setup looks solid.</strong> Save it so you can compare it later, or test logins &amp; APIs inside the app free.
-                </>
-              )}
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={mySitesUrl(report.domain)}
-                onClick={() => {
-                  try { sessionStorage.setItem(SAVE_SITE_KEY, report.domain); } catch { /* Filled in on /my-sites instead. */ }
-                  trackEvent("security_check_save_click", {});
-                }}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-white/15 bg-[#93c4ff] px-3.5 text-xs font-bold text-[#0b1020] hover:bg-[#c2e0ff]"
-              >
-                <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                Save free with Google
-              </a>
-              <a
-                href={newAssessmentUrl(report.domain)}
-                onClick={() => trackEvent("security_check_full_scan_click", {})}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-primary px-3.5 text-xs font-semibold text-white hover:bg-accent"
-              >
-                Test logins &amp; APIs free
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Filter results">
+          <SaveReportCta domain={report.domain} />
+          <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter results">
             {(["all", "website", "email", "dns"] as Filter[]).map((key) => {
               const count = key === "all" ? report.findings.length : report.findings.filter((f) => f.category === key).length;
               const Icon = key === "all" ? ShieldCheck : CATEGORY[key].icon;
@@ -274,8 +269,7 @@ export function InstantSecurityCheck({
                 <button
                   key={key}
                   type="button"
-                  role="tab"
-                  aria-selected={filter === key}
+                  aria-pressed={filter === key}
                   onClick={() => setFilter(key)}
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-colors",
@@ -354,18 +348,18 @@ export function InstantSecurityCheck({
           {/* Next steps placed right after the findings & copy-paste fixes, when trust and intent peak */}
           <div className="mt-7 space-y-3 border-t border-white/[0.08] pt-6">
             <FullScanCta domain={report.domain} />
-            <SaveReportCta domain={report.domain} />
             <SecurityBadgeEmbed domain={report.domain} grade={report.grade} score={report.score} />
           </div>
         </div>
       ) : null}
 
       {!report && !loading && sample ? (
-        <div className="mt-8 rounded-3xl border border-white/[0.08] bg-surface/85 p-5 sm:p-7">
+        <div className="check-example mt-8 rounded-3xl border border-white/[0.08] bg-surface/85 p-5 sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div
                 className={cn("flex h-16 w-16 flex-none flex-col items-center justify-center rounded-2xl border", GRADE_STYLE[sample.grade])}
+                role="img"
                 aria-label={`Sample grade ${sample.grade}, score ${sample.score} out of 100`}
               >
                 <span className="text-3xl font-semibold leading-none">{sample.grade}</span>
@@ -373,16 +367,16 @@ export function InstantSecurityCheck({
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">
-                  Sanitized example output · RFC 2606
+                  Example only · no scan performed
                 </p>
                 <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">
-                  Sample report preview: {sample.domain}
+                  {sample.domain}
                 </h2>
                 <p className="mt-1 text-xs text-muted sm:text-sm">{sample.summary}</p>
               </div>
             </div>
             <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-muted-2">
-              Illustration only · enter your domain above for live checks
+              Enter your domain above to see your results
             </span>
           </div>
 
@@ -442,11 +436,11 @@ export function InstantSecurityCheck({
 /** The small first step: keep this result. It needs an account, but no proof that the site is yours. */
 function SaveReportCta({ domain, className }: { domain: string; className?: string }) {
   return (
-    <div className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-4 rounded-2xl border border-white/[0.1] bg-white/[0.03] p-5", className)}>
+    <div className={cn("save-result", className)}>
       <div className="min-w-0 flex-1 basis-64">
-        <p className="text-[15px] font-semibold text-foreground">Track {domain} &amp; unlock your free BugSnaps account</p>
+        <p className="text-[15px] font-semibold text-foreground">Keep a baseline for {domain}</p>
         <p className="mt-1 text-sm leading-relaxed text-muted">
-          1-click Google, GitHub or email sign-in. Save up to 5 sites with before/after fix diffs, get 1 free MyPentest active scan, and 3 monthly Windows PC checks. No card and no DNS proof required to save.
+          Sign in with Google, GitHub or email. Save up to 5 sites for free, then recheck after a fix to see what changed.
         </p>
       </div>
       <a
@@ -456,9 +450,9 @@ function SaveReportCta({ domain, className }: { domain: string; className?: stri
           try { sessionStorage.setItem(SAVE_SITE_KEY, domain); } catch { /* It is filled in there instead. */ }
           trackEvent("security_check_save_click", {});
         }}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-zinc-900 hover:bg-zinc-100 max-sm:w-full"
+        className="site-button site-button-primary min-h-12 px-5 text-sm max-sm:w-full"
       >
-        <BookmarkPlus className="h-4 w-4" aria-hidden="true" /> Save my report free
+        <BookmarkPlus className="h-4 w-4" aria-hidden="true" /> Sign in &amp; save report
       </a>
     </div>
   );
@@ -480,7 +474,7 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
         >
           Run 1 free pentest (no card) <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
-        <a href="/mypentest/app/billing" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#ffd02e]/60 bg-[#93c4ff]/10 px-4 text-sm font-medium text-blue-300 hover:bg-[#93c4ff] hover:text-[#0b1020]">
+        <a href="/mypentest/app/billing" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-blue-400/30 bg-[#93c4ff]/10 px-4 text-sm font-medium text-blue-300 hover:bg-[#93c4ff] hover:text-[#0b1020]">
           Start 3-day full trial (2 scans)
         </a>
         <a href={routes.exampleReport} className="text-sm text-accent hover:underline">

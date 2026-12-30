@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "@/components/site/content-link";
+import { ReadingTools } from "./reading-tools";
+import { SiteFinder } from "./site-finder";
 import { Logo } from "@/components/site/logo";
 import { trackEvent } from "@/lib/analytics";
 import { newAssessmentUrl, routes } from "@/lib/mypentest";
@@ -18,6 +20,7 @@ const products = [
   { href: MYOSINT_ANDROID_PAGE, label: "MyRecon", description: "Digital footprint research on Android", id: "myrecon_android" },
   { href: "/wifi-device-checker", label: "Wi-Fi Device Checker", description: "Compare device lists for free", id: "wifi" },
   { href: "/my-sites", label: "My websites", description: "Save sites and see what changed", id: "my_sites" },
+  { href: "/email-breach-check", label: "Email breach check", description: "Review known data breaches" },
   { href: "/products", label: "All products" },
 ];
 
@@ -30,7 +33,7 @@ const links = [
 ];
 
 const focusStyle = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-const navItem = "flex min-h-11 w-full items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-left text-sm font-medium text-[#cad5eb] transition-colors hover:bg-white/[0.05] hover:text-foreground aria-[current=page]:text-foreground lg:w-auto lg:px-2.5";
+const navItem = "flex min-h-11 w-full items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-left text-sm font-medium text-muted transition-colors hover:bg-white/[0.05] hover:text-foreground aria-[current=page]:text-foreground lg:w-auto lg:px-2.5";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -93,10 +96,15 @@ export function Navbar() {
     setProductsOpen(false);
   }
 
+  const account = pathname.startsWith("/mypentest") ? routes.app
+    : pathname.startsWith("/endpointradar") ? "/endpointradar/managed"
+    : pathname.startsWith("/phishing-detector") ? "/phishing-detector/team" : "/my-sites";
+  const accountEntry = () => trackEvent("account_entry_click", { placement: "header" });
   const productActive = products.some(({ href }) => pathname === href || pathname.startsWith(href + "/"));
 
   return (
-    <header ref={header} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background/95 backdrop-blur-xl">
+    <>
+    <header ref={header} className="site-nav fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background/95 backdrop-blur-xl">
       <nav
         aria-label="Main"
         onBlur={(event) => {
@@ -165,14 +173,15 @@ export function Navbar() {
             </li>
           ))}
           {/* The smallest phones have no room for it in the bar. */}
-          <li className="min-[360px]:hidden">
-            <a href={routes.app} className={cn(navItem, focusStyle)}>Sign in</a>
+          <li className="min-[431px]:hidden">
+            <a href={account} onClick={accountEntry} className={cn(navItem, focusStyle)}>Sign in</a>
           </li>
         </ul>
 
         {/* Signed-in pages need their own document (different CSP), so these are plain links. */}
         <div className="flex shrink-0 items-center gap-1 max-sm:gap-0.5 sm:gap-2">
-          <a href={routes.app} className={cn(navItem, focusStyle, "max-lg:w-auto max-lg:px-2 max-lg:text-foreground max-[359px]:hidden")}>Sign in</a>
+          <SiteFinder />
+          <a href={account} onClick={accountEntry} className={cn(navItem, focusStyle, "max-lg:w-auto max-lg:px-2 max-lg:text-foreground max-[430px]:hidden")}>Sign in</a>
           <a
             href={newAssessmentUrl()}
             onClick={() => {
@@ -182,7 +191,7 @@ export function Navbar() {
             className={cn("site-button site-button-primary rounded-[10px] min-h-10 shrink-0 px-3 text-sm min-[480px]:px-4", focusStyle)}
           >
             <span className="min-[480px]:hidden">Free scan</span>
-            <span className="max-[479px]:hidden">Start free scan</span>
+            <span className="max-[479px]:hidden">Free pentest</span>
             <ArrowRight className="hidden size-4 sm:block" aria-hidden="true" />
           </a>
           <button
@@ -202,5 +211,7 @@ export function Navbar() {
         </div>
       </nav>
     </header>
+    <ReadingTools key={pathname} />
+    </>
   );
 }

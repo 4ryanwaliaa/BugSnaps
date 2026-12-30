@@ -35,7 +35,7 @@ export const firebaseConfig = {
 let appPromise: Promise<FirebaseApp> | null = null;
 let authPromise: Promise<Auth> | null = null;
 let githubAuthPromise: Promise<Auth> | null = null;
-let providerPreparation: Promise<void> | null = null;
+
 
 export function loadApp(): Promise<FirebaseApp> {
   appPromise ??= (async () => {
@@ -137,18 +137,10 @@ export async function signUpEmail(email: string, password: string): Promise<User
  * instead of silently reviving the first-click bug. Popup avoids redirect's
  * third-party-storage requirement on Vercel.
  */
-export function prepareProviderSignIn(): Promise<void> {
-  providerPreparation ??= Promise.all([
-    loadAuth().then(prepareHelper),
-    // GitHub's helper is on another address. If that is blocked, Google still works.
-    loadGitHubAuth().then(prepareHelper).catch(() => undefined),
-  ])
-    .then(() => undefined)
-    .catch((error: unknown) => {
-      providerPreparation = null;
-      throw error;
-    });
-  return providerPreparation;
+export function prepareProviderSignIn(provider: "google" | "github" = "google"): Promise<void> {
+  // The SDK memoizes initialization per auth instance. A slow or blocked
+  // GitHub iframe must never prevent a ready Google popup, or vice versa.
+  return (provider === "github" ? loadGitHubAuth() : loadAuth()).then(prepareHelper);
 }
 
 async function prepareHelper(auth: Auth): Promise<void> {

@@ -108,7 +108,7 @@ export default async function PhishingDetectorPage({
           <p className="mt-3 text-sm text-zinc-400">
             Already on a team?{" "}
             {/* The team page needs its own document security policy for Firebase. */}
-            <a href="/phishing-detector/team" className="inline-flex min-h-11 items-center gap-1.5 font-medium text-cyan-200 hover:underline">
+            <a href="/phishing-detector/team" className="inline-flex min-h-11 items-center gap-1.5 font-medium text-accent hover:underline">
               Open team inbox <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </p>

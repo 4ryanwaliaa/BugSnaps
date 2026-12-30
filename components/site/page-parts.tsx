@@ -2,6 +2,7 @@ import Link from "@/components/site/content-link";
 import type { ReactNode } from "react";
 import { ArrowRight, ChevronRight, ShieldCheck, ScanSearch, Radar, Link2, Globe2, Mail, Fingerprint, BookOpen, CodeXml, ChartNoAxesCombined, Headset, Layers3, CreditCard, LockKeyhole } from "lucide-react";
 import { TrustRow } from "@/components/site/trust-row";
+import { SignalField } from "./signal-field";
 import { Navbar } from "@/components/site/navbar";
 import { Footer, type FooterBrand } from "@/components/site/footer";
 import { breadcrumbJsonLd } from "@/lib/site";
@@ -116,6 +117,7 @@ export function PageHeader({
   const SymbolIcon = topics[crumbs.at(-1)?.path.split("/")[1] ?? ""] ?? symbols[tone];
   return (
     <header className="page-top">
+      <SignalField compact />
       <Container>
         <div className="page-top-grid" data-wide={aside ? "" : undefined}>
           <div className="min-w-0">
@@ -126,9 +128,12 @@ export function PageHeader({
             {children && <div className="mt-8">{children}</div>}
           </div>
           {aside ?? (
-            <div aria-hidden="true" className="topic-art">
-              <span><SymbolIcon size={76} strokeWidth={1.25} /></span>
-            </div>
+            <nav aria-label="Security shortcuts" className="topic-art">
+              <span><SymbolIcon size={64} strokeWidth={1.35} aria-hidden /></span>
+              <Link href="/free-website-security-check"><ScanSearch size={21} /> Free check</Link>
+              <Link href="/mypentest/example-report"><BookOpen size={20} /> Sample report</Link>
+              <Link href="/contact"><Headset size={19} /> Talk to us</Link>
+            </nav>
           )}
         </div>
       </Container>
@@ -220,7 +225,7 @@ export function CtaBand({
   return (
     <section aria-labelledby="cta-title" className="py-16 sm:py-24">
       <Container>
-        <div className="cta-poster">
+        <div className="cta-poster ink">
           <h2 id="cta-title">{title}</h2>
           <p>{lead}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { ArrowRight, ArrowUpRight, ScanLine, Globe2, Laptop, Link2, Mail, Wifi, ShieldCheck, MessagesSquare, FileCheck2, ScanSearch } from "lucide-react";
+import { Launchpad } from "@/components/home/launchpad";
+import { TOOL_PAGES } from "@/lib/security-check-pages";
+import { ArrowRight, ArrowUpRight, Globe2, Laptop, Link2, Mail, Wifi, ShieldCheck, MessagesSquare, FileCheck2, ScanSearch } from "lucide-react";
 import Link from "@/components/site/content-link";
 import { Container, JsonLd, Section, SiteShell } from "@/components/site/page-parts";
-import { ScanForm } from "@/components/mypentest/scan-form";
 import { ProductPreview } from "@/components/mypentest/product-preview";
 import { TutorialVideo } from "@/components/site/tutorial-video";
 import { HomeResearch } from "@/components/home/research";
@@ -54,20 +54,7 @@ export default function Home() {
         itemListElement: [["MyPentest","/mypentest"],["EndpointRadar","/endpointradar"],["PhishLens","/phishing-detector"],["MyOSINT","/myrecon"],["MyRecon",MYOSINT_ANDROID_PAGE],["Email Breach Check","/email-breach-check"]]
           .map(([name,path],i)=>({"@type":"ListItem",position:i+1,name,url:absoluteUrl(path)}))
       }} />
-      <section className="prism">
-        <Container className="prism-layout">
-          <div className="prism-copy">
-            <p className="eyebrow"><ScanLine size={18} aria-hidden /> Website security scanner</p>
-            <h1>Find security gaps.<br /><span>Fix them faster.</span></h1>
-            <p data-ai-summary="lead" className="prism-lead">Get a free website security grade in seconds, clear steps to fix issues, and expert help when you need it.</p>
-            <ScanForm mode="instant" />
-          </div>
-          <div aria-hidden className="prism-art">
-            <Image src="/bugsnaps-prism.webp" alt="" width={1457} height={1080} unoptimized preload />
-            <div className="reticle"><i /><i /><i /><i /></div>
-          </div>
-        </Container>
-      </section>
+      <Launchpad samples={Object.fromEntries(TOOL_PAGES.map(({path, sample}) => [path, sample]))} />
 
       <nav className="quick-tools" aria-label="Free security tools">
         <Container>
@@ -100,7 +87,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section labelledBy="report-title" className="home-evidence">
+      <Section labelledBy="report-title" className="home-evidence ink">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow"><ShieldCheck size={18} aria-hidden /> Testing and evidence</p>

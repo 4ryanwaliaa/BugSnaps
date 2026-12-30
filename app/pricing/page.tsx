@@ -1,3 +1,4 @@
+import { PlanGuide } from "@/components/pricing/plan-guide";
 import { FREE_CHECKS_PER_MONTH } from "@/lib/endpointradar/pc-check-limits";
 import type { Metadata } from "next";
 import Link from "@/components/site/content-link";
@@ -313,6 +314,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       <PageHeader
         crumbs={[{ name: "Pricing", path: "/pricing" }]}
         title="BugSnaps plans and pricing"
+        aside={<PlanGuide pack={pack} monthly={monthly} />}
         lead={`Your first MyPentest scan is free, with no card. After that, pay ${pack} once for 2 full scans, or ${monthly} a month if you scan often.`}
       >
         <div className="flex flex-wrap items-center gap-3 text-sm font-medium">

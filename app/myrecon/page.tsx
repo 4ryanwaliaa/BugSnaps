@@ -102,7 +102,7 @@ export default function MyReconPage() {
                 <Check className="mt-0.5 h-4 w-4 flex-none text-accent" aria-hidden="true" />
                 <span>
                   <strong className="text-foreground">Separate product:</strong> MyOSINT subscriptions, accounts, and tools are managed exclusively at{" "}
-                  <a href={MYOSINT_HOME_REF} className="text-accent hover:underline">
+                  <a href={MYOSINT_HOME_REF} className="text-accent underline underline-offset-2">
                     www.myosintapp.com
                   </a>
                   , not inside BugSnaps plans.
@@ -118,7 +118,7 @@ export default function MyReconPage() {
                 <Check className="mt-0.5 h-4 w-4 flex-none text-accent" aria-hidden="true" />
                 <span>
                   <strong className="text-foreground">Need web application penetration testing instead?</strong> Launch an authorized scan separately in{" "}
-                  <a href={newAssessmentUrl()} className="text-accent hover:underline">
+                  <a href={newAssessmentUrl()} className="text-accent underline underline-offset-2">
                     MyPentest
                   </a>{" "}
                   after completing account-bound domain verification.

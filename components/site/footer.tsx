@@ -227,7 +227,7 @@ function Brand({ brand, hardLinks }: { brand: FooterBrand; hardLinks: boolean })
 
 export function Footer({ brand = "bugsnaps", hardLinks = false }: { brand?: FooterBrand; hardLinks?: boolean }) {
   return (
-    <footer className="border-t border-white/10 bg-background px-6 pb-8 pt-14 sm:pt-20">
+    <footer className="ink border-t border-white/10 bg-background px-6 pb-8 pt-14 sm:pt-20">
       <div className="mx-auto w-full max-w-[1184px]">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 xl:grid-cols-[minmax(15rem,1.5fr)_repeat(5,minmax(0,1fr))] xl:gap-x-0 xl:gap-y-0">
           <div className="col-span-2 flex flex-col justify-between gap-8 sm:col-span-3 xl:col-span-1 xl:pr-8">

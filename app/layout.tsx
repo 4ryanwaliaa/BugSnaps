@@ -8,6 +8,7 @@ import { SITE_URL, organizationJsonLd } from "@/lib/site";
 import { ADSENSE_CLIENT } from "@/lib/adsense";
 import "./globals.css";
 import "./theme.css";
+import "./workspace.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050914",
+  themeColor: "#ffffff",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
