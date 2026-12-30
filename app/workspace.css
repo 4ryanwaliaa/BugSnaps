@@ -106,6 +106,7 @@ body:has(.finder[open]) { overflow:hidden }
 }
 .public-site [class*="bg-black/"] { background-color:#121f37 }
 .public-site :is(.ink,.tool-panel) [class*="bg-white/["] { background-color:#ffffff08 }
+.public-site .scan-box input { background:transparent }
 .public-site .scan-box input:disabled { cursor:wait }
 @media(max-width:1200px) { .finder-trigger kbd { display:none } }
 @media(max-width:1080px) { .site-nav nav { gap:4px } .site-nav nav>ul>li>:is(a,button) { padding-inline:8px } }
@@ -222,7 +223,7 @@ body:has(#cookie-consent-title) .reading-tools { display:none }
 @media print { .reading-tools:not([hidden]),.reading-progress {display:none} }
 
 .public-site.wifi-main { background:var(--color-background); color:var(--color-foreground) }
-.public-site li>a:not([class]),.public-site p a:not(.site-button):not(.inline-flex) { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
+.public-site li>a:not([class]):not(:has(*)),.public-site p a:not(.site-button):not(.inline-flex) { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
 
 .public-site .suite-kicker { color:#1558bd }
 .public-site a.bg-teal-300 { background-color:#64ebcf; color:#051a20 }
