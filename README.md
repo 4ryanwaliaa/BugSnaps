@@ -1,6 +1,6 @@
 # BugSnaps - Find. Fix. Fortify.
 
-The BugSnaps platform and website (`bugsnaps.in`), spanning four core security products—**MyPentest** (flagship automated web and API penetration testing at `/mypentest`), **PhishLens** (local phishing URL inspection at `/phishing-detector`), **EndpointRadar (EDR)** (endpoint detection, telemetry, and Windows posture assessment at `/endpointradar`), and **MyRecon** (OSINT and digital footprint reconnaissance at `/myrecon` and `myrecon.xyz`)—alongside expert-led security assessments and local **Apache-2.0** open-source and community tooling.
+The BugSnaps platform and website (`bugsnaps.in`), spanning four core security products—**MyPentest** (flagship automated web and API penetration testing at `/mypentest`), **PhishLens** (local phishing URL inspection at `/phishing-detector`), **EndpointRadar (EDR)** (endpoint detection, telemetry, and Windows posture assessment at `/endpointradar`), and **MyOSINT (formerly MyRecon)** (OSINT and digital footprint reconnaissance at [myosintapp.com](https://www.myosintapp.com/), summarized at `/myrecon`)—alongside expert-led security assessments and local **Apache-2.0** open-source and community tooling.
 
 > **Local-only repository state (R6):** All open-source packages, community tools, documentation, and site changes in this workspace are prepared strictly locally. No packages have been published to PyPI or npm, and no changes have been pushed to external git remotes or live production deployments.
 
@@ -9,7 +9,7 @@ The BugSnaps platform and website (`bugsnaps.in`), spanning four core security p
 1. **MyPentest (`/mypentest`)** — Flagship automated web application and API penetration testing engine with 56 checks (32 passive + 24 safe-active), account-bound DNS TXT authorization, CVSS 3.1 reporting, and JSON/Markdown/HTML/SARIF 2.1.0 report exports.
 2. **PhishLens (`/phishing-detector`)** — Browser-local phishing link inspector that checks defanged URLs, Punycode/IDN labels, homoglyphs, brand lookalikes, embedded redirects, and message mismatch without connecting to the submitted destination.
 3. **EndpointRadar (EDR) (`/endpointradar`)** — Windows endpoint posture scanner, local browser workspace (`/endpointradar/app`), and local open-source Python EDR telemetry engine (`open-source/endpointradar-edr/`) covering process command-line LOLBin rules, listening sockets, persistence checks, file integrity monitoring, and OS security posture.
-4. **MyRecon (`/myrecon`)** — OSINT and digital footprint research platform (`myrecon.xyz` and Android) for domain, DNS, WHOIS, IP, and exposure investigations within authorized scope.
+4. **MyOSINT (formerly MyRecon) (`/myrecon`)** — OSINT and digital footprint research platform hosted on [myosintapp.com](https://www.myosintapp.com/) and Android for public username, breach exposure, domain, DNS, WHOIS, and IP investigations within authorized scope.
 
 ## Open-source & community tooling (`Apache-2.0`, strictly local)
 
