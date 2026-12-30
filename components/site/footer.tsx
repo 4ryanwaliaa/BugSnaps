@@ -210,12 +210,12 @@ function Brand({ brand, hardLinks }: { brand: FooterBrand; hardLinks: boolean })
   return (
     <>
       {hardLinks ? (
-        <a href={routes.product} aria-label="MyPentest by BugSnaps overview" className="inline-flex">
-          {mark}
+        <a href={routes.product} className="inline-flex">
+          {mark}<span className="sr-only"> overview</span>
         </a>
       ) : (
-        <Link href={routes.product} aria-label="MyPentest by BugSnaps overview" className="inline-flex">
-          {mark}
+        <Link href={routes.product} className="inline-flex">
+          {mark}<span className="sr-only"> overview</span>
         </Link>
       )}
       <p className="mt-4 max-w-[15rem] text-sm leading-relaxed text-muted">
