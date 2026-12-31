@@ -97,7 +97,7 @@ export function ExposureDashboard({ email, summary, breaches }: { email: string;
     <motion.section
       aria-label="Exposure summary"
       initial={reduce ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}
-      className={`relative overflow-hidden rounded-3xl border ${style.border} bg-[#0a1015]`}
+      className={`relative overflow-hidden rounded-3xl border ${style.border} bg-surface`}
     >
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-50" />
 
@@ -123,7 +123,7 @@ export function ExposureDashboard({ email, summary, breaches }: { email: string;
         </div>
         <div className="min-w-0">
           <p className="flex items-baseline gap-3">
-            <CountUp value={summary.breachCount} className={`text-6xl font-semibold tracking-[-.05em] tabular-nums sm:text-7xl ${summary.breachCount ? "text-white" : "text-emerald-300"}`} />
+            <CountUp value={summary.breachCount} className={`text-6xl font-semibold tracking-[-.05em] tabular-nums sm:text-7xl ${summary.breachCount ? "text-foreground" : "text-emerald-300"}`} />
             <span className="text-base text-zinc-400 sm:text-lg">{summary.breachCount === 1 ? "breach includes" : "breaches include"} this email</span>
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 sm:text-[15px]">{summary.reason}</p>
@@ -175,11 +175,11 @@ export function LeakTimeline({ breaches }: { breaches: Breach[] }) {
   if (years.length < 2) return null;
   const label = (y: number, i: number) => i === 0 || i === years.length - 1 || y % 5 === 0;
   return (
-    <section aria-labelledby="timeline-title" className="rounded-3xl border border-white/[.08] bg-[#0a1015] p-5 sm:p-7">
+    <section aria-labelledby="timeline-title" className="rounded-3xl border border-white/[.08] bg-surface p-5 sm:p-7">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[.18em] text-zinc-500">Leak timeline</p>
-          <h3 id="timeline-title" className="mt-2 text-lg font-semibold text-white">When this email leaked, year by year</h3>
+          <h3 id="timeline-title" className="mt-2 text-lg font-semibold text-foreground">When this email leaked, year by year</h3>
         </div>
         {peak && <p className="text-sm text-zinc-400">Worst year: <span className="font-semibold text-rose-300">{peak.year}</span> with {peak.count} {peak.count === 1 ? "breach" : "breaches"}</p>}
       </div>
@@ -189,7 +189,7 @@ export function LeakTimeline({ breaches }: { breaches: Breach[] }) {
           const hot = peak && y === peak.year;
           return (
             <div key={y} className="group relative flex h-full min-w-0 flex-1 flex-col justify-end">
-              {count > 0 && <span className="pointer-events-none absolute -top-1 left-1/2 z-10 hidden -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-white/10 bg-[#0d1419] px-2 py-1 font-mono text-[10px] text-zinc-200 group-hover:block">{y}: {count}</span>}
+              {count > 0 && <span className="pointer-events-none absolute -top-1 left-1/2 z-10 hidden -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-white/10 bg-surface px-2 py-1 font-mono text-[10px] text-zinc-200 group-hover:block">{y}: {count}</span>}
               <motion.div
                 initial={reduce ? false : { height: 0 }} animate={inView || reduce ? { height: `${height}%` } : { height: 0 }} transition={{ duration: 0.9, ease: EASE, delay: reduce ? 0 : i * 0.035 }}
                 style={reduce ? { height: `${height}%` } : undefined}
@@ -226,9 +226,9 @@ export function DataTypeGrid({ dataTypes }: { dataTypes: { name: string; count: 
   const order = { high: 0, medium: 1, low: 2 } as const;
   const sorted = [...dataTypes].sort((a, b) => order[riskFor(a.name)] - order[riskFor(b.name)]);
   return (
-    <section aria-labelledby="types-title" className="rounded-3xl border border-white/[.08] bg-[#0a1015] p-5 sm:p-7">
+    <section aria-labelledby="types-title" className="rounded-3xl border border-white/[.08] bg-surface p-5 sm:p-7">
       <p className="font-mono text-[10px] uppercase tracking-[.18em] text-zinc-500">What leaked</p>
-      <h3 id="types-title" className="mt-2 text-lg font-semibold text-white">{sorted.length} kinds of your data are out there</h3>
+      <h3 id="types-title" className="mt-2 text-lg font-semibold text-foreground">{sorted.length} kinds of your data are out there</h3>
       <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
         {sorted.map((t, i) => {
           const risk = riskFor(t.name);
@@ -283,18 +283,18 @@ export function BreachInbox({ breaches }: { breaches: Breach[] }) {
   const newCount = breaches.filter((b) => isRecent(b.breachDate)).length;
   if (!breaches.length) return null;
   return (
-    <section aria-labelledby="inbox-title" className="overflow-hidden rounded-3xl border border-white/[.08] bg-[#0a1015]">
+    <section aria-labelledby="inbox-title" className="overflow-hidden rounded-3xl border border-white/[.08] bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[.07] bg-white/[.02] px-4 py-3.5 sm:px-6">
         <div className="flex items-center gap-2.5">
           <Inbox className="h-5 w-5 text-cyan-300" aria-hidden="true" />
-          <h3 id="inbox-title" className="text-base font-semibold text-white">Breach inbox</h3>
+          <h3 id="inbox-title" className="text-base font-semibold text-foreground">Breach inbox</h3>
           <span className="rounded-full bg-rose-600 px-2 py-0.5 font-mono text-[11px] font-semibold text-white">{breaches.length}</span>
           {newCount > 0 && <span className="hidden rounded-full border border-amber-400/30 px-2 py-0.5 font-mono text-[10px] text-amber-300 sm:inline">{newCount} recent</span>}
         </div>
         <label className="relative w-full sm:w-64">
           <span className="sr-only">Filter breaches</span>
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search breaches" className="h-10 w-full rounded-xl border border-white/10 bg-black/30 pl-9 pr-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-cyan-300/50 focus:outline-none" />
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search breaches" className="h-10 w-full rounded-xl border border-white/10 bg-surface-2 pl-9 pr-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-cyan-300/50 focus:outline-none" />
         </label>
       </div>
       <ul className="divide-y divide-white/[.05]">
@@ -310,7 +310,7 @@ export function BreachInbox({ breaches }: { breaches: Breach[] }) {
               <span aria-hidden="true" className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${avatarTone(b.name)} text-sm font-bold text-white shadow-lg`}>{b.title.replace(/^[^a-z0-9]+/i, "").slice(0, 1).toUpperCase() || "?"}</span>
               <div className="min-w-0 flex-1">
                 <p className="flex min-w-0 items-baseline gap-2">
-                  <span className={`truncate text-sm ${fresh ? "font-semibold text-white" : "font-medium text-zinc-200"}`}>{b.title}</span>
+                  <span className={`truncate text-sm ${fresh ? "font-semibold text-foreground" : "font-medium text-zinc-200"}`}>{b.title}</span>
                   {fresh && <span className="shrink-0 rounded bg-cyan-300/15 px-1.5 font-mono text-[9px] uppercase tracking-wider text-cyan-200">Recent</span>}
                   {b.stealerLog && <span className="shrink-0 rounded bg-rose-400/15 px-1.5 font-mono text-[9px] uppercase tracking-wider text-rose-200">Stealer log</span>}
                   {b.spamList && <span className="shrink-0 rounded bg-white/10 px-1.5 font-mono text-[9px] uppercase tracking-wider text-zinc-300">Combined list</span>}

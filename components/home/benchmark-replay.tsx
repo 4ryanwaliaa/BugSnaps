@@ -44,7 +44,7 @@ export function BenchmarkReplay({ cases }: { cases: readonly FlawResult[] }) {
             const Icon = hit ? Check : Minus;
             return (
               <button type="button" key={label} aria-pressed={selected === i}
-                aria-label={`Site ${i + 1}, ${hit ? "caught" : "missed"}, ${label}`}
+                aria-label={`Site ${String(i + 1).padStart(2, "0")}, ${hit ? "caught" : "missed"}, ${label}`}
                 data-hit={hit} onClick={() => select(i)}>
                 <span key={run} className={run ? "reveal-case" : undefined} style={{ animationDelay: i * 65 + "ms" }}>
                   {String(i + 1).padStart(2, "0")}<Icon size={17} aria-hidden />

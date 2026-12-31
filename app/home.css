@@ -77,7 +77,7 @@
 .business-paths p,.home-evidence p:not(.eyebrow) { line-height:1.65; color:var(--color-muted) }
 .business-paths span { margin-top:auto; padding-top:12px }
 .business-links { display:flex; gap:16px 28px; flex-wrap:wrap; margin-top:28px }
-.home-evidence { background:radial-gradient(circle at 80%,#153375,#080f20 62%) }
+.home-evidence { background:linear-gradient(110deg,#fff,#f2f6ff) }
 .home-evidence p:not(.eyebrow) { max-width:480px; margin-top:20px }
 .home-evidence .site-button { margin-top:26px }
 .home-evidence p:last-child { font-size:14px }

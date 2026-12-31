@@ -20,7 +20,7 @@ export function FilmPlayer({ film, placement, className }: { film: ToolFilm; pla
   }
 
   return (
-    <div className={cn("ink relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black", className)}>
+    <div className={cn("ink relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-surface", className)}>
       {playing ? (
         <video
           ref={(node) => node?.focus({ preventScroll: true })}
@@ -55,10 +55,10 @@ export function FilmPlayer({ film, placement, className }: { film: ToolFilm; pla
           {/* Bottom left keeps the headline, the characters and the "illustration" label in view. */}
           <span
             aria-hidden="true"
-            className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-black/85 py-2 pl-3 pr-3.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/25 transition-colors group-hover/film:bg-primary"
+            className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-primary py-2 pl-3 pr-3.5 text-sm font-semibold text-white shadow-lg ring-1 ring-white/25 transition-colors group-hover/film:bg-blue-700"
           >
             <Play className="h-4 w-4 fill-current" />
-            Play <span className="font-normal tabular-nums text-white/85">{filmLength(film.seconds)}</span>
+            Play <span className="font-normal tabular-nums text-white">{filmLength(film.seconds)}</span>
           </span>
         </button>
       )}

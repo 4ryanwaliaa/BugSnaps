@@ -119,7 +119,7 @@ function Welcome({ domain }: { domain: string | null }) {
             { icon: ShieldCheck, text: "Only publicly visible settings are checked." },
           ].map(({ icon: Icon, text }) => (
             <li key={text} className="flex items-center gap-3 text-[15px] text-foreground">
-              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-white/15 bg-[#93c4ff] text-[#0b1020]"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-white/15 bg-primary text-white"><Icon className="h-[18px] w-[18px]" aria-hidden="true" /></span>
               {text}
             </li>
           ))}
@@ -231,24 +231,24 @@ function Sites({ suggested }: { suggested: string | null }) {
         </ul>
       )}
 
-      <aside className="mt-10 rounded-2xl border border-white/15 bg-[#102448] p-6 text-white sm:p-7">
+      <aside className="mt-10 rounded-2xl border border-white/15 bg-surface p-6 text-foreground sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-5">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-1.5 rounded-md bg-[#93c4ff] px-2.5 py-0.5 text-xs font-bold text-[#0b1020]">
+            <p className="inline-flex items-center gap-1.5 rounded-md bg-primary px-2.5 py-0.5 text-xs font-bold text-white">
               Go deeper
             </p>
             <h2 className="mt-3 text-xl font-bold tracking-tight sm:text-2xl">
               Want your logins and APIs tested every month too?
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/90">
+            <p className="mt-2 text-sm leading-relaxed text-muted">
               The grades above cover what anyone can see from outside: headers, certificates and DNS. MyPentest Monthly adds 10 full scans a month that also test logins and APIs on sites you prove are yours.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href="/mypentest/app/billing" className="inline-flex h-11 items-center gap-2 rounded-xl bg-[#93c4ff] px-5 text-sm font-bold text-[#0b1020] hover:bg-[#c2e0ff]">
+            <a href="/mypentest/app/billing" className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-blue-700">
               Start 3-day free trial <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <a href="/pricing" className="inline-flex h-11 items-center gap-2 rounded-xl border-2 border-white px-5 text-sm font-semibold text-white hover:bg-white hover:text-[#0b1020]">
+            <a href="/pricing" className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-300/30 px-5 text-sm font-semibold text-foreground hover:bg-surface-2 hover:text-accent">
               See all plans
             </a>
           </div>

@@ -103,6 +103,29 @@ async function test() {
     await first.click();
     await page.waitForURL(origin + "/guides/api-security-test-cases" + hash);
     console.log("PASS reduced motion, plan selection and mobile guide navigation");
+    // A dark OS preference must not turn individual tools into dark islands.
+    await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+    for (const path of ["/", "/mypentest/app", "/my-sites", "/phishing-detector",
+      "/email-breach-check", "/wifi-device-checker", "/endpointradar/app",
+      "/endpointradar-console/index.html", "/mypentest/example-report"]) {
+      await visit(path);
+      const layout = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const panels = [...document.querySelectorAll("body, main, header, section, article, footer, form, .panel, .tool-panel, .signin-card")];
+        const dark = panels.filter(el => {
+          if (el.offsetWidth < innerWidth * 0.65 || el.offsetHeight < 65) return false;
+          const rgb = getComputedStyle(el).backgroundColor.match(/^rgb\((\d+), (\d+), (\d+)\)$/);
+          return rgb && Math.max(...rgb.slice(1).map(Number)) < 145;
+        });
+        return {
+          scheme: getComputedStyle(document.documentElement).colorScheme,
+          overflow: document.documentElement.scrollWidth - innerWidth,
+          dark: dark.map(el => el.tagName + "." + el.className),
+        };
+      });
+      assert.deepEqual(layout, { scheme: "light", overflow: 0, dark: [] }, path);
+    }
+    console.log("PASS light panels and mobile widths with a dark OS preference");
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 }

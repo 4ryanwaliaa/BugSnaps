@@ -21,16 +21,16 @@
 }
 .er-hero .suite-actions a:first-child,
 .wifi-main .suite-btn.primary {
-  background: #62f1d1;
-  color: #051a20;
-  border-color: #91ffeb;
-  box-shadow: 0 4px 26px #2bbcaf21;
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+  box-shadow: 0 4px 26px #2265d721;
 }
 .er-demo {
   width: min(90%, 480px);
   justify-self: end;
-  background: #0b1a20;
-  border: 3px solid #0b1020;
+  background: #fff;
+  border: 1px solid var(--line);
   border-radius: 24px;
   padding: 20px 25px;
 }
@@ -43,7 +43,7 @@
 }
 .er-demo-bar {
   justify-content: space-between;
-  color: #7cf5d7;
+  color: #1655c7;
   font: 500 11px var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -54,10 +54,10 @@
   width: min(92%, 340px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid #71fad44d;
+  border: 1px solid #aac5f8;
   background:
-    repeating-radial-gradient(circle, #0000 0 calc(14% - 1px), #66fede33 14% calc(14% + 0.1px)),
-    repeating-conic-gradient(#5cf9ee33 0deg 0.18deg, transparent 0.18deg 30deg);
+    repeating-radial-gradient(circle, #0000 0 calc(14% - 1px), #adc9f499 14% calc(14% + 0.1px)),
+    repeating-conic-gradient(#a4bcf866 0deg 0.18deg, transparent 0.18deg 30deg);
 }
 .er-radar:before,
 .er-sweep {
@@ -68,11 +68,11 @@
 }
 .er-radar:before {
   inset: 4px;
-  background: repeating-conic-gradient(#58e6cd77 0 0.4deg, transparent 0.4deg 3deg);
+  background: repeating-conic-gradient(#5587d9aa 0 0.4deg, transparent 0.4deg 3deg);
   mask: radial-gradient(closest-side, transparent 96%, black 96%);
 }
 .er-sweep {
-  background: conic-gradient(transparent 0deg 285deg, #05dca52b 335deg, #42ecba66 359deg, #98ffe7 360deg);
+  background: conic-gradient(transparent 0deg 285deg, #367af126 335deg, #347df763 359deg, #2662ec 360deg);
   transform: rotate(55deg);
 }
 .er-radar button {
@@ -82,24 +82,24 @@
   translate: -50% -50%;
   width: clamp(40px, 4vw, 52px);
   aspect-ratio: 1;
-  background: #0a262e;
-  border: 1px solid #32968d;
-  color: #a0ffed;
+  background: #f0f5ff;
+  border: 1px solid #aac4f1;
+  color: #1851bb;
   display: grid;
   place-items: center;
   transition: 0.2s;
 }
 .er-radar button:hover,
 .er-radar [aria-pressed="true"] {
-  background: #64fadb;
-  color: #04161a;
+  background: #215ce3;
+  color: #fff;
   box-shadow:
-    0 0 22px #20e9c970,
-    0 0 0 6px #31fcd71a;
+    0 0 22px #2269e043,
+    0 0 0 6px #347fff18;
 }
 .er-detail {
-  background: #07151d;
-  border: 1px solid #34505c;
+  background: #f0f5ff;
+  border: 1px solid #d1dff5;
   border-radius: 13px;
   padding: 13px 17px;
   line-height: 1.45;
@@ -107,11 +107,11 @@
 }
 .er-detail p {
   font-size: 12px;
-  color: #adbed2;
+  color: #475e7e;
 }
 .er-detail code,
 .er-detail > svg {
-  color: #7bf6df;
+  color: #144dbe;
 }
 .er-detail code {
   margin-left: auto;

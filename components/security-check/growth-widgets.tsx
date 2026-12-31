@@ -68,7 +68,7 @@ export function SecurityBadgeEmbed({
         </button>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#070b17] p-3.5">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-surface p-3.5">
         {/* eslint-disable-next-line @next/next/no-img-element -- dynamic SVG badge from our own API */}
         <img
           src={`/api/badge/${encodeURIComponent(domain)}`}
@@ -86,7 +86,7 @@ export function SecurityBadgeEmbed({
               aria-pressed={format === tab}
               className={cn(
                 "rounded-md px-2.5 py-1 font-mono text-[11px] font-medium transition-colors",
-                format === tab ? "bg-[#93c4ff] text-[#0b1020]" : "border border-white/15 text-muted hover:text-foreground",
+                format === tab ? "bg-primary text-white" : "border border-white/15 text-muted hover:text-foreground",
               )}
             >
               {tab === "markdown" ? "Markdown" : "HTML"}
@@ -103,7 +103,7 @@ export function SecurityBadgeEmbed({
         </div>
       </div>
 
-      <div className="mt-2.5 flex items-start gap-2 rounded-lg bg-black/30 px-3 py-2 font-mono text-[11.5px] text-muted-2">
+      <div className="mt-2.5 flex items-start gap-2 rounded-lg bg-surface-2 px-3 py-2 font-mono text-[11.5px] text-muted-2">
         <Code2 className="mt-0.5 h-3.5 w-3.5 flex-none text-muted-2" aria-hidden="true" />
         <code className="break-all">{snippet}</code>
       </div>

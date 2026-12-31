@@ -26,7 +26,7 @@ export function PasswordCheck() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Password check</p>
-          <h2 id="password-title" className="mt-2 text-base font-semibold text-white">Has a password you use leaked?</h2>
+          <h2 id="password-title" className="mt-2 text-base font-semibold text-foreground">Has a password you use leaked?</h2>
         </div>
         <KeyRound className="h-5 w-5 text-violet-300/80" aria-hidden="true" />
       </div>
@@ -34,7 +34,7 @@ export function PasswordCheck() {
       <form onSubmit={submit} className="mt-4 flex flex-col gap-2 sm:flex-row">
         <div className="relative min-w-0 flex-1">
           <label htmlFor="pw-input" className="sr-only">Password to check</label>
-          <input id="pw-input" type={visible ? "text" : "password"} value={password} onChange={(e) => { setPassword(e.target.value); setResult(null); }} autoComplete="off" spellCheck={false} placeholder="A password you use" className="min-h-12 w-full rounded-xl border border-white/10 bg-black/30 px-4 pr-12 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-violet-300/50 focus:outline-none" />
+          <input id="pw-input" type={visible ? "text" : "password"} value={password} onChange={(e) => { setPassword(e.target.value); setResult(null); }} autoComplete="off" spellCheck={false} placeholder="A password you use" className="min-h-12 w-full rounded-xl border border-white/10 bg-surface-2 px-4 pr-12 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-violet-300/50 focus:outline-none" />
           <button type="button" onClick={() => setVisible((v) => !v)} aria-label={visible ? "Hide password" : "Show password"} className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/5 hover:text-zinc-200">{visible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}</button>
         </div>
         <button disabled={busy || !password} className="min-h-12 rounded-xl border border-violet-300/30 bg-violet-300/10 px-5 text-sm font-semibold text-violet-100 hover:bg-violet-300/15 disabled:opacity-50">{busy ? "Checking…" : "Check password"}</button>

@@ -95,13 +95,13 @@ function SignIn() {
   return (
     <section aria-labelledby="signin-title" className={`${panel} max-w-xl`}>
       <p className="font-mono text-[10px] uppercase tracking-[.16em] text-cyan-300">Step 1 · Prove it’s your email</p>
-      <h2 id="signin-title" className="mt-2 text-xl font-semibold text-white">Sign in with the email you want to check</h2>
+      <h2 id="signin-title" className="mt-2 text-xl font-semibold text-foreground">Sign in with the email you want to check</h2>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">The full report is only ever built for the address you sign in with, so nobody can pull one on someone else. It’s the same account as MyPentest.</p>
-      <button type="button" disabled={!ready || busy} onClick={() => void run(signInGoogle)} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#061015] hover:bg-zinc-200 disabled:opacity-60">Continue with Google</button>
+      <button type="button" disabled={!ready || busy} onClick={() => void run(signInGoogle)} className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60">Continue with Google</button>
       <div className="my-5 flex items-center gap-3 text-xs text-zinc-500"><span className="h-px flex-1 bg-white/10" />or with email<span className="h-px flex-1 bg-white/10" /></div>
       <form onSubmit={(e) => submit(e, false)} className="space-y-3">
-        <label className="block text-sm text-zinc-300">Email<input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1.5 min-h-12 w-full rounded-xl border border-white/10 bg-black/30 px-4 text-base text-zinc-100 focus:border-cyan-300/50 focus:outline-none sm:text-sm" /></label>
-        <label className="block text-sm text-zinc-300">Password<input type="password" required minLength={8} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1.5 min-h-12 w-full rounded-xl border border-white/10 bg-black/30 px-4 text-base text-zinc-100 focus:border-cyan-300/50 focus:outline-none sm:text-sm" /></label>
+        <label className="block text-sm text-zinc-300">Email<input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1.5 min-h-12 w-full rounded-xl border border-white/10 bg-surface-2 px-4 text-base text-zinc-100 focus:border-cyan-300/50 focus:outline-none sm:text-sm" /></label>
+        <label className="block text-sm text-zinc-300">Password<input type="password" required minLength={8} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1.5 min-h-12 w-full rounded-xl border border-white/10 bg-surface-2 px-4 text-base text-zinc-100 focus:border-cyan-300/50 focus:outline-none sm:text-sm" /></label>
         <div className="flex flex-wrap gap-2"><button disabled={busy} className="min-h-11 rounded-xl border border-cyan-300/30 bg-cyan-300/10 px-5 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/15 disabled:opacity-60">Sign in</button><button type="button" disabled={busy} onClick={(e) => submit(e, true)} className="min-h-11 rounded-xl border border-white/15 px-5 text-sm text-zinc-300 hover:bg-white/5 disabled:opacity-60">Create account</button></div>
       </form>
       {error && <p role="alert" className="mt-4 text-sm text-amber-200">{error}</p>}
@@ -120,9 +120,9 @@ function Unverified({ user, email, onDone }: { user: User; email: string; onDone
   return (
     <section className={`${panel} max-w-xl`} aria-labelledby="verify-title">
       <MailCheck className="h-6 w-6 text-cyan-300" aria-hidden="true" />
-      <h2 id="verify-title" className="mt-4 text-xl font-semibold text-white">Confirm you own {email}</h2>
+      <h2 id="verify-title" className="mt-4 text-xl font-semibold text-foreground">Confirm you own {email}</h2>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">We sent a verification link to this address. Open it, then come back and press “I’ve verified”. This is what stops anyone from opening a report on an email that isn’t theirs.</p>
-      <div className="mt-5 flex flex-wrap gap-2"><button type="button" onClick={onDone} className="min-h-11 rounded-xl bg-white px-5 text-sm font-semibold text-[#061015] hover:bg-zinc-200">I’ve verified</button><button type="button" onClick={() => void resend()} disabled={sent} className="min-h-11 rounded-xl border border-white/15 px-4 text-sm text-zinc-300 hover:bg-white/5 disabled:opacity-60">{sent ? "Link sent" : "Send the link again"}</button><SignOut /></div>
+      <div className="mt-5 flex flex-wrap gap-2"><button type="button" onClick={onDone} className="min-h-11 rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-blue-700">I’ve verified</button><button type="button" onClick={() => void resend()} disabled={sent} className="min-h-11 rounded-xl border border-white/15 px-4 text-sm text-zinc-300 hover:bg-white/5 disabled:opacity-60">{sent ? "Link sent" : "Send the link again"}</button><SignOut /></div>
       {error && <p role="alert" className="mt-3 text-sm text-amber-200">{error}</p>}
     </section>
   );
@@ -158,10 +158,10 @@ function Locked({ access, onRefresh }: { access: AccessState; onRefresh: () => v
     <section className="max-w-2xl overflow-hidden rounded-2xl border border-cyan-300/25 bg-cyan-300/[.08] p-5 sm:p-7" aria-labelledby="locked-title">
       <Lock className="h-6 w-6 text-cyan-200" aria-hidden="true" />
       <p className="mt-4 font-mono text-[10px] uppercase tracking-[.16em] text-cyan-300">Signed in as <span className="normal-case tracking-normal">{access.email}</span> · verified</p>
-      <h2 id="locked-title" className="mt-2 text-xl font-semibold text-white">Open your full report: {price} for 30 days</h2>
+      <h2 id="locked-title" className="mt-2 text-xl font-semibold text-foreground">Open your full report: {price} for 30 days</h2>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">{access.reason} One payment gives you {EMAIL_EXPOSURE_PERIOD_DAYS} days of full reports for this email. It doesn’t renew on its own, and it’s separate from MyPentest plans.</p>
       <div className="mt-5 flex flex-wrap gap-2">
-        <button type="button" onClick={() => void buy()} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold text-[#061015] hover:bg-zinc-200 disabled:opacity-60"><CreditCard className="h-4 w-4" aria-hidden="true" /> {busy ? "Opening checkout…" : `Pay ${price}`}</button>
+        <button type="button" onClick={() => void buy()} disabled={busy} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"><CreditCard className="h-4 w-4" aria-hidden="true" /> {busy ? "Opening checkout…" : `Pay ${price}`}</button>
         <button type="button" onClick={onRefresh} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-4 text-sm text-zinc-300 hover:bg-white/5"><RefreshCw className="h-4 w-4" aria-hidden="true" /> I’ve already paid</button>
         <SignOut />
       </div>
@@ -191,7 +191,7 @@ function ActionPlan({ actions, uid }: { actions: ActionItem[]; uid: string }) {
   return (
     <section aria-labelledby="plan-title" className={panel}>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Your fix list</p><h3 id="plan-title" className="mt-2 text-lg font-semibold text-white">What to do, in order</h3></div>
+        <div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Your fix list</p><h3 id="plan-title" className="mt-2 text-lg font-semibold text-foreground">What to do, in order</h3></div>
         <span className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-300">{completed}/{actions.length} done</span>
       </div>
       {actions.length ? (
@@ -223,7 +223,7 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3 print:hidden">
-        <div><p className="font-mono text-[10px] uppercase tracking-[.18em] text-cyan-300">Full report · {new Date(report.checkedAt).toLocaleString("en-US")}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-white">Your email exposure report</h2></div>
+        <div><p className="font-mono text-[10px] uppercase tracking-[.18em] text-cyan-300">Full report · {new Date(report.checkedAt).toLocaleString("en-US")}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">Your email exposure report</h2></div>
         <div className="flex flex-wrap gap-2"><button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/15 px-4 text-sm text-zinc-200 hover:bg-white/5"><Printer className="h-4 w-4" aria-hidden="true" /> Print or save PDF</button><SignOut /></div>
       </div>
       <ExposureDashboard email={report.email} summary={report.summary} breaches={report.breaches} />
@@ -233,7 +233,7 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
       {report.summary.dataTypes.length > 0 && (
         <section aria-labelledby="leaked-title" className={panel}>
           <p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">What leaked</p>
-          <h3 id="leaked-title" className="mt-2 text-lg font-semibold text-white">What leaked with your email, and what it means</h3>
+          <h3 id="leaked-title" className="mt-2 text-lg font-semibold text-foreground">What leaked with your email, and what it means</h3>
           <ul className="mt-4 space-y-2">
             {report.summary.dataTypes.map((t) => <li key={t.name} className="flex flex-col gap-1 text-sm leading-relaxed text-zinc-300 sm:flex-row sm:items-start sm:gap-3"><DataChip name={t.name} count={t.count} /><span className="sm:pt-0.5">{guidanceFor(t.name).meaning}</span></li>)}
           </ul>
@@ -244,7 +244,7 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
       {report.breaches.length > 0 && (
         <section aria-labelledby="detail-title" className={panel}>
           <p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Breach by breach · newest first</p>
-          <h3 id="detail-title" className="mt-2 text-lg font-semibold text-white">Every breach that includes your email ({report.breaches.length})</h3>
+          <h3 id="detail-title" className="mt-2 text-lg font-semibold text-foreground">Every breach that includes your email ({report.breaches.length})</h3>
           <ul className="mt-4 space-y-3">
             {report.breaches.map((b) => (
               <li key={b.name} className="rounded-xl border border-white/[.07] bg-white/[.02] p-4 sm:p-5">
@@ -262,13 +262,13 @@ function ReportView({ report, uid }: { report: Report; uid: string }) {
 
       <div className={`grid gap-5 ${report.pastes === null ? "" : "lg:grid-cols-2"}`}>
         {report.pastes !== null && <section aria-labelledby="paste-title" className={panel}>
-          <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Pastes</p><h3 id="paste-title" className="mt-2 text-base font-semibold text-white">Public dumps that list your email</h3></div><FileWarning className="h-5 w-5 text-amber-300/80" aria-hidden="true" /></div>
+          <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Pastes</p><h3 id="paste-title" className="mt-2 text-base font-semibold text-foreground">Public dumps that list your email</h3></div><FileWarning className="h-5 w-5 text-amber-300/80" aria-hidden="true" /></div>
           {report.pastes.length === 0 ? <p className="mt-3 flex gap-2 text-sm text-zinc-300"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" /> No known pastes include your email.</p>
               : <ul className="mt-3 divide-y divide-white/[.06]">{report.pastes.map((p) => <li key={`${p.source}-${p.id}`} className="py-2.5 text-sm"><p className="text-zinc-200">{p.title ?? "Untitled paste"}</p><p className="mt-0.5 text-xs text-zinc-500">{p.source} · {p.date ? formatDate(p.date) : "date unknown"} · {p.emailCount.toLocaleString("en-US")} emails</p></li>)}</ul>}
         </section>}
 
         <section aria-labelledby="profile-title" className={panel}>
-          <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Public profile</p><h3 id="profile-title" className="mt-2 text-base font-semibold text-white">What a stranger sees on Gravatar</h3></div><UserRound className="h-5 w-5 text-violet-300/80" aria-hidden="true" /></div>
+          <div className="flex items-start justify-between gap-3"><div><p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Public profile</p><h3 id="profile-title" className="mt-2 text-base font-semibold text-foreground">What a stranger sees on Gravatar</h3></div><UserRound className="h-5 w-5 text-violet-300/80" aria-hidden="true" /></div>
           {profile.unavailable ? <p className="mt-3 text-sm text-zinc-400">Gravatar didn’t answer this time.</p>
             : !profile.found ? <p className="mt-3 text-sm leading-relaxed text-zinc-300">{profile.hasAvatar ? "No public profile, but a profile picture is linked to your email. Anyone with your address can see it." : "No public Gravatar profile or picture is linked to your email."}</p>
               : (

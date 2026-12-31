@@ -301,7 +301,7 @@ export function InstantSecurityCheck({
                   <div className="mt-3 space-y-3 pl-1 text-sm leading-relaxed text-muted">
                     <p>{finding.detail}</p>
                     {finding.evidence ? (
-                      <p className="break-words rounded-lg bg-black/30 px-3 py-2 font-mono text-[12.5px] text-muted-2">{finding.evidence}</p>
+                      <p className="break-words rounded-lg bg-surface-2 px-3 py-2 font-mono text-[12.5px] text-muted-2">{finding.evidence}</p>
                     ) : null}
                     {finding.remediation ? (
                       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -387,7 +387,7 @@ export function InstantSecurityCheck({
                   <SeverityPill severity={finding.severity} className="mt-0.5" />
                   <p className="min-w-0 flex-1 text-sm font-medium text-foreground">{finding.title}</p>
                 </div>
-                <p className="mt-2.5 break-words rounded-lg bg-black/30 px-3 py-1.5 font-mono text-[12px] text-muted-2">
+                <p className="mt-2.5 break-words rounded-lg bg-surface-2 px-3 py-1.5 font-mono text-[12px] text-muted-2">
                   {finding.evidence}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-muted sm:text-[13px]">
@@ -422,7 +422,7 @@ export function InstantSecurityCheck({
               </div>
               <CopySnippetButton text={sample.remediationSnippet.code} label="Copy snippet" />
             </div>
-            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.06] bg-black/40 p-3.5 font-mono text-[12px] leading-relaxed text-zinc-200">
+            <pre className="mt-3 overflow-x-auto rounded-xl border border-white/[0.06] bg-surface-2 p-3.5 font-mono text-[12px] leading-relaxed text-zinc-200">
               <code>{sample.remediationSnippet.code}</code>
             </pre>
             <p className="mt-2.5 text-xs leading-relaxed text-muted-2">{sample.remediationSnippet.note}</p>
@@ -474,7 +474,7 @@ export function FullScanCta({ domain, className }: { domain: string; className?:
         >
           Run 1 free pentest (no card) <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </a>
-        <a href="/mypentest/app/billing" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-blue-400/30 bg-[#93c4ff]/10 px-4 text-sm font-medium text-blue-300 hover:bg-[#93c4ff] hover:text-[#0b1020]">
+        <a href="/mypentest/app/billing" className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-blue-400/30 bg-primary/10 px-4 text-sm font-medium text-blue-300 hover:bg-primary hover:text-white">
           Start 3-day full trial (2 scans)
         </a>
         <a href={routes.exampleReport} className="text-sm text-accent hover:underline">

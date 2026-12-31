@@ -66,8 +66,8 @@ export default function EmailBreachCheckPage() {
         <h2 id="tiers-title" className="mt-4 max-w-xl text-3xl font-semibold tracking-tight sm:text-4xl">Find out what leaked. Then fix it.</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {tiers.map(({ icon: Icon, title, detail, tone }, i) => (
-            <article key={title} className={`group relative overflow-hidden rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7 ${i === 2 ? "ebc-ring bg-[#0b1318]" : "border border-white/[.08] bg-surface hover:border-white/[.16]"}`}>
-              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-6 font-mono text-[7rem] font-bold leading-none text-white/[.035] transition-colors group-hover:text-white/[.06]">{i + 1}</span>
+            <article key={title} className={`group relative overflow-hidden rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7 ${i === 2 ? "ebc-ring bg-surface" : "border border-white/[.08] bg-surface hover:border-white/[.16]"}`}>
+              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-6 font-mono text-[7rem] font-bold leading-none text-white/[.035] transition-colors group-hover:text-accent/[.06]">{i + 1}</span>
               <span className={`relative inline-flex h-11 w-11 items-center justify-center rounded-xl border ${tone}`}><Icon className="h-5 w-5" aria-hidden="true" /></span>
               <h3 className="relative mt-6 text-lg font-semibold">{title}</h3>
               <p className="relative mt-3 text-sm leading-relaxed text-zinc-400">{detail}</p>

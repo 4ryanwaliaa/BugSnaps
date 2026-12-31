@@ -73,7 +73,7 @@ export function PcResultView({ result, sample, onAgain }: { result: PcResult; sa
             <li key={check.name} style={{ animationDelay: `${index * 70}ms` }} className="er-rise flex gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
               <status.Icon className={cn("mt-0.5 h-5 w-5 flex-none", status.className)} aria-hidden="true" />
               <span className="min-w-0 text-sm">
-                <span className="font-medium text-white">{check.name}</span>
+                <span className="font-medium text-foreground">{check.name}</span>
                 <span className="sr-only">: {status.label}.</span>
                 <span className="mt-0.5 block leading-relaxed text-slate-400">{check.detail}</span>
               </span>
@@ -96,7 +96,7 @@ export function PcResultView({ result, sample, onAgain }: { result: PcResult; sa
               const key = keyOf(finding, index);
               const ticked = done.includes(key);
               return (
-                <li key={key} className={cn("rounded-2xl border bg-[#0a141d] transition-colors", ticked ? "border-teal-300/40" : "border-white/10")}>
+                <li key={key} className={cn("rounded-2xl border bg-surface transition-colors", ticked ? "border-teal-300/40" : "border-white/10")}>
                   <details open={index === 0} className="group">
                     <summary className="flex cursor-pointer list-none items-start gap-3 px-4 py-4 sm:px-5 [&::-webkit-details-marker]:hidden">
                       <span className="min-w-0 flex-1">
@@ -107,9 +107,9 @@ export function PcResultView({ result, sample, onAgain }: { result: PcResult; sa
                     </summary>
                     <div className="space-y-3 border-t border-white/10 px-4 py-4 text-sm leading-relaxed text-slate-300 sm:px-5">
                       {finding.note && <p className="rounded-lg border border-sky-400/25 bg-sky-400/[0.07] px-3 py-2 text-sky-100">{finding.note}</p>}
-                      <p><strong className="font-semibold text-white">What it means.</strong> {finding.why}</p>
-                      <p><strong className="font-semibold text-white">What to do.</strong> {finding.fix}</p>
-                      <dl className="space-y-1.5 rounded-lg bg-black/30 p-3 text-xs">
+                      <p><strong className="font-semibold text-foreground">What it means.</strong> {finding.why}</p>
+                      <p><strong className="font-semibold text-foreground">What to do.</strong> {finding.fix}</p>
+                      <dl className="space-y-1.5 rounded-lg bg-surface-2 p-3 text-xs">
                         {finding.evidence.map((item) => (
                           <div key={item.label} className="sm:flex sm:gap-3">
                             <dt className="text-slate-400 sm:w-20 sm:flex-none">{item.label}</dt>
@@ -120,7 +120,7 @@ export function PcResultView({ result, sample, onAgain }: { result: PcResult; sa
                       <p className="text-xs text-slate-400">For your IT person: rule {finding.id}, MITRE ATT&amp;CK {finding.mitre}</p>
                     </div>
                   </details>
-                  <label className="flex min-h-11 cursor-pointer items-center gap-3 border-t border-white/10 px-4 py-2.5 text-sm text-slate-300 hover:text-white sm:px-5">
+                  <label className="flex min-h-11 cursor-pointer items-center gap-3 border-t border-white/10 px-4 py-2.5 text-sm text-slate-300 hover:text-accent sm:px-5">
                     <input
                       type="checkbox"
                       className="h-4 w-4 flex-none accent-teal-300"
@@ -144,7 +144,7 @@ export function PcResultView({ result, sample, onAgain }: { result: PcResult; sa
       {result.notes.length > 0 && (
         <details className="mt-4 rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3.5 text-sm text-slate-300 sm:px-5">
           <summary className="cursor-pointer font-medium text-slate-200">Normal things we also saw ({result.notes.length})</summary>
-          {result.notes.map((note) => <p key={note.id} className="mt-3 leading-relaxed"><strong className="font-semibold text-white">{note.title}.</strong> {note.why} {note.fix}</p>)}
+          {result.notes.map((note) => <p key={note.id} className="mt-3 leading-relaxed"><strong className="font-semibold text-foreground">{note.title}.</strong> {note.why} {note.fix}</p>)}
         </details>
       )}
 

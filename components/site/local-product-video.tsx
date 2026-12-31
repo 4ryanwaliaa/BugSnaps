@@ -23,8 +23,8 @@ export function LocalProductVideo({
   const videoTitle = title ?? asset.title;
   const containerClass =
     asset.aspectRatio === "9:16"
-      ? "ink mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-2xl border border-white/10 bg-black"
-      : "ink aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black";
+      ? "ink mx-auto aspect-[9/16] w-full max-w-[340px] overflow-hidden rounded-2xl border border-white/10 bg-surface"
+      : "ink aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-surface";
 
   return (
     <div className={cn("relative w-full", className)}>

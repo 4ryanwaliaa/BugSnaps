@@ -10,8 +10,8 @@ import { api } from "@/lib/mypentest/api";
 import type { Region } from "@/lib/plans";
 import { createTeam, deleteReview, getTeam, setMember, submitReview, updateReview, type Review, type ReviewStatus, type Team, type TeamRole } from "@/lib/phishlens-team";
 
-const field = "mt-2 w-full rounded-xl border border-white/10 bg-background px-4 py-3 text-sm text-white placeholder:text-zinc-600 focus:border-cyan-300/60 focus:outline-none";
-const button = "rounded-xl bg-[#93c4ff] px-4 py-3 text-sm font-bold text-[#0b1020] hover:bg-[#c2e0ff] disabled:opacity-50";
+const field = "mt-2 w-full rounded-xl border border-white/10 bg-background px-4 py-3 text-sm text-foreground placeholder:text-zinc-600 focus:border-cyan-300/60 focus:outline-none";
+const button = "rounded-xl bg-primary px-4 py-3 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50";
 const panel = "rounded-2xl border border-white/10 bg-surface p-5";
 function errorText(error: unknown): string {
   const code = (error as { code?: string })?.code;
@@ -27,7 +27,7 @@ function ReviewCard({ review, admin, onSave, onDelete }: { review: Review; admin
   const analysis = useMemo(() => analyzePhishingMessage({ url: review.url, displayedLink: review.displayed, messageText: review.message }), [review.url, review.displayed, review.message]);
   useEffect(() => { setStatus(review.status); setNotes(review.notes); }, [review.status, review.notes]);
   return <article className={panel}>
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="break-all text-sm font-semibold text-white">{review.hostname}</p><p className="mt-1 text-xs text-zinc-400">Submitted {new Date(review.submittedAt).toLocaleString()} · {review.status}</p></div><span className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-300">{review.status}</span></div>
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="break-all text-sm font-semibold text-foreground">{review.hostname}</p><p className="mt-1 text-xs text-zinc-400">Submitted {new Date(review.submittedAt).toLocaleString()} · {review.status}</p></div><span className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-300">{review.status}</span></div>
     <dl className="mt-4 space-y-2 text-sm text-zinc-300"><div><dt className="text-xs text-zinc-500">Link destination</dt><dd className="break-all">{review.url}</dd></div>{review.displayed && <div><dt className="text-xs text-zinc-500">Displayed address</dt><dd className="break-all">{review.displayed}</dd></div>}{review.sender && <div><dt className="text-xs text-zinc-500">Sender</dt><dd className="break-all">{review.sender}</dd></div>}{review.message && <div><dt className="text-xs text-zinc-500">Message text</dt><dd className="whitespace-pre-wrap break-words">{review.message}</dd></div>}</dl>
     {analysis.ok && <div className="mt-4 rounded-xl border border-cyan-300/10 bg-cyan-300/[.035] p-3"><p className="text-xs font-semibold text-cyan-200">Local warning signs</p>{analysis.findings.length ? <ul className="mt-2 space-y-2">{analysis.findings.map((finding) => <li key={finding.id} className="text-xs leading-relaxed text-zinc-300"><strong>{finding.title}:</strong> {finding.detail}</li>)}</ul> : <p className="mt-2 text-xs text-zinc-400">No listed patterns found. This does not mean the message is safe.</p>}</div>}
     <p className="mt-4 text-xs text-zinc-500">Last updated {new Date(review.updatedAt).toLocaleString()} · User ID {review.updatedBy}</p>
@@ -85,7 +85,7 @@ export function PhishLensTeam({ region = "intl" }: { region?: Region }) {
     if (nextTeam?.owner && nextTeam.owner !== user?.uid) void api.refreshToolOwner("phishlens", nextTeam.owner).catch(() => undefined);
     if (version === sessionVersion.current) { setTeam(nextTeam); setTeamId(id); }
   }
-  return <div className="mx-auto max-w-5xl px-5 pb-20 pt-10 text-white">
+  return <div className="mx-auto max-w-5xl px-5 pb-20 pt-10 text-foreground">
     <a href="/phishing-detector" className="text-sm text-cyan-300 hover:underline">← Back to PhishLens</a>
     {(error || notice) && <p role={error ? "alert" : "status"} className={`mt-5 rounded-xl border p-4 text-sm ${error ? "border-rose-400/30 text-rose-200" : "border-emerald-400/30 text-emerald-200"}`}>{error || notice}</p>}
     {!ready ? <p className="mt-8 text-zinc-400">Loading sign-in…</p> : !user ? <BugSnapsSignIn place="phishlens" product="PhishLens Team" note="Your team admin adds you by the user ID shown after you sign in." initialMode="signup" className="mt-8" /> : <>

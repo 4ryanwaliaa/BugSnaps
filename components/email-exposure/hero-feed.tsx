@@ -25,7 +25,7 @@ const TONES = ["from-cyan-400 to-blue-500", "from-violet-400 to-fuchsia-500", "f
 
 function Row({ name, date, i }: { name: string; date: string; i: number }) {
   return (
-    <li className="flex items-center gap-3 rounded-2xl border border-white/[.07] bg-[#0d151b]/90 p-3 ">
+    <li className="flex items-center gap-3 rounded-2xl border border-white/[.07] bg-surface p-3 ">
       <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${TONES[i % TONES.length]} text-sm font-bold text-white`}>{name.slice(0, 1)}</span>
       <div className="min-w-0 flex-1">
         <p className="flex items-center justify-between gap-2"><span className="truncate text-sm font-semibold text-zinc-100">{name}</span><span className="shrink-0 font-mono text-[10px] text-zinc-500">{date}</span></p>
@@ -39,7 +39,7 @@ function Row({ name, date, i }: { name: string; date: string; i: number }) {
 export function HeroFeed() {
   return (
     <div aria-hidden="true" className="ebc-float relative hidden lg:block">
-      <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0a1116]/90 backdrop-blur">
+      <div className="relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-surface backdrop-blur">
         <div className="flex items-center justify-between border-b border-white/[.07] px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2.5 w-2.5"><span className="ebc-ping absolute inline-flex h-full w-full rounded-full bg-rose-400" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-400" /></span>

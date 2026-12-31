@@ -85,17 +85,17 @@ export function ExposureChecker({ aside }: { aside?: ReactNode }) {
     <div>
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center lg:gap-14 xl:grid-cols-[minmax(0,1fr)_420px]">
         <div className="min-w-0">
-          <form onSubmit={submit} className="ebc-ring rounded-3xl bg-[#0b1318]/95 p-4 sm:p-5">
+          <form onSubmit={submit} className="ebc-ring rounded-3xl bg-surface p-4 sm:p-5">
             <label htmlFor="exposure-email" className="flex items-center justify-between gap-2 px-1 text-sm font-medium text-zinc-200">
               <span className="flex items-center gap-2"><Mail className="h-4 w-4 text-cyan-300" aria-hidden="true" /> Your email address</span>
-              <span className="font-mono text-[10px] uppercase tracking-[.16em] text-emerald-300/80">Free · no sign-up</span>
+              <span className="font-mono text-[10px] uppercase tracking-[.16em] text-emerald-300">Free · no sign-up</span>
             </label>
             <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
               <div className="relative min-w-0 flex-1">
-                <input id="exposure-email" type="email" inputMode="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@gmail.com" className="h-14 w-full rounded-2xl border border-white/10 bg-black/40 px-4 font-mono text-base text-zinc-100 placeholder:font-sans placeholder:text-zinc-600 focus:border-cyan-300/60 focus:outline-none focus:ring-4 focus:ring-cyan-300/10" />
+                <input id="exposure-email" type="email" inputMode="email" autoComplete="email" required maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@gmail.com" className="h-14 w-full rounded-2xl border border-white/10 bg-surface-2 px-4 font-mono text-base text-zinc-100 placeholder:font-sans placeholder:text-zinc-600 focus:border-cyan-300/60 focus:outline-none focus:ring-4 focus:ring-cyan-300/10" />
                 {busy && <span aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"><span className="ebc-beam absolute inset-y-0 w-1/3 bg-white/10" /></span>}
               </div>
-              <button disabled={busy} className="group relative inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-cyan-300 px-6 text-sm font-bold text-[#061015] transition-transform hover:scale-[1.02] active:scale-[.98] disabled:opacity-70 disabled:hover:scale-100">
+              <button disabled={busy} className="group relative inline-flex h-14 items-center justify-center gap-2 overflow-hidden rounded-2xl bg-primary px-6 text-sm font-bold text-white transition-transform hover:scale-[1.02] active:scale-[.98] disabled:opacity-70 disabled:hover:scale-100">
                 {busy ? <><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Scanning…</> : <>Scan my email <ScanSearch className="h-4 w-4 transition-transform group-hover:rotate-12" aria-hidden="true" /></>}
               </button>
             </div>
@@ -104,7 +104,7 @@ export function ExposureChecker({ aside }: { aside?: ReactNode }) {
             <AnimatePresence initial={false}>
               {busy && (
                 <motion.div key="steps" initial={reduce ? false : { height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden" aria-live="polite">
-                  <ol className="mt-4 space-y-2 rounded-2xl border border-white/[.07] bg-black/30 p-4">
+                  <ol className="mt-4 space-y-2 rounded-2xl border border-white/[.07] bg-surface-2 p-4">
                     {STEPS.map((step, i) => (
                       <motion.li key={step} initial={reduce ? false : { opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.22 }} className="flex items-center gap-2.5 text-xs text-zinc-300">
                         <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-cyan-300" aria-hidden="true" /> {step}
@@ -132,7 +132,7 @@ export function ExposureChecker({ aside }: { aside?: ReactNode }) {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[.2em] text-cyan-300">Scan complete</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">What we found</h2>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">What we found</h2>
             </div>
             <button type="button" onClick={reset} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-white/10 px-3 text-sm text-zinc-300 hover:bg-white/5"><RotateCcw className="h-4 w-4" aria-hidden="true" /> Check another email</button>
           </div>
@@ -157,18 +157,18 @@ export function ExposureChecker({ aside }: { aside?: ReactNode }) {
 
 function Upsell() {
   return (
-    <section aria-labelledby="upsell-title" className="ebc-ring relative overflow-hidden rounded-3xl bg-[#0a1015]">
+    <section aria-labelledby="upsell-title" className="ebc-ring relative overflow-hidden rounded-3xl bg-surface">
       <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-center lg:gap-12">
         <div>
           <p className="inline-flex items-center gap-1.5 rounded-full border border-violet-300/25 bg-violet-300/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[.16em] text-violet-200"><Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Full report</p>
-          <h3 id="upsell-title" className="mt-4 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Is this your email? <span className="ebc-shimmer-text">Get the whole picture.</span></h3>
-          <p className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-tight text-white">{PRICE}</span><span className="text-sm text-zinc-400">for {EMAIL_EXPOSURE_PERIOD_DAYS} days · one-time, doesn’t renew</span></p>
+          <h3 id="upsell-title" className="mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Is this your email? <span className="ebc-shimmer-text">Get the whole picture.</span></h3>
+          <p className="mt-4 flex items-baseline gap-2"><span className="text-5xl font-semibold tracking-tight text-foreground">{PRICE}</span><span className="text-sm text-zinc-400">for {EMAIL_EXPOSURE_PERIOD_DAYS} days · one-time, doesn’t renew</span></p>
           <ul className="mt-5 space-y-2.5">{premium.map((item) => <li key={item} className="flex gap-2.5 text-sm leading-relaxed text-zinc-300"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />{item}</li>)}</ul>
           {/* A full page load: the report page needs its own security policy for sign-in. */}
-          <a href={REPORT_PATH} className="group mt-6 inline-flex h-12 items-center gap-2 rounded-2xl bg-white px-6 text-sm font-bold text-[#061015] transition-transform hover:scale-[1.02]"><FileText className="h-4 w-4" aria-hidden="true" /> Open my full report <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
+          <a href={REPORT_PATH} className="group mt-6 inline-flex h-12 items-center gap-2 rounded-2xl bg-primary px-6 text-sm font-bold text-white transition-transform hover:scale-[1.02]"><FileText className="h-4 w-4" aria-hidden="true" /> Open my full report <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></a>
           <p className="mt-4 max-w-xl text-xs leading-relaxed text-zinc-500">The full report only opens for the email you sign in with, so nobody can pull one on someone else. Sign in with Google or verify your email to prove it’s yours.</p>
         </div>
-        <div aria-hidden="true" className="relative rounded-2xl border border-white/10 bg-black/40 p-4">
+        <div aria-hidden="true" className="relative rounded-2xl border border-white/10 bg-surface-2 p-4">
           <div className="flex items-center justify-between"><p className="text-sm font-semibold text-zinc-200">Your fix list</p><span className="rounded-md border border-amber-300/40 px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest text-amber-200">Sample</span></div>
           <ul className="mt-3 space-y-2">
             {SAMPLE_FIXES.map((fix, i) => (
@@ -179,8 +179,8 @@ function Upsell() {
               </li>
             ))}
           </ul>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-28 items-end justify-center rounded-b-2xl bg-gradient-to-t from-[#0a1015] via-[#0a1015]/80 to-transparent pb-4">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-3 py-1.5 text-xs text-zinc-200"><Lock className="h-3.5 w-3.5" aria-hidden="true" /> Unlocks with the full report</span>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-28 items-end justify-center rounded-b-2xl bg-gradient-to-t from-white via-white/90 to-transparent pb-4">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-surface-2 px-3 py-1.5 text-xs text-zinc-200"><Lock className="h-3.5 w-3.5" aria-hidden="true" /> Unlocks with the full report</span>
           </div>
         </div>
       </div>

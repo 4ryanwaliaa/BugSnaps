@@ -206,7 +206,7 @@ export function PcCheck({ region }: { region: Region }) {
           <p className="flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-slate-400">
             <span className="max-w-[14rem] truncate">{user.email ?? "Signed in"}</span>
             <a href="/endpointradar/managed" className="text-teal-200 hover:underline">Plan</a>
-            <button type="button" onClick={() => void signOutUser()} className="hover:text-white">Sign out</button>
+            <button type="button" onClick={() => void signOutUser()} className="hover:text-accent">Sign out</button>
           </p>
         )}
       </div>
@@ -217,13 +217,13 @@ export function PcCheck({ region }: { region: Region }) {
         </p>
       )}
 
-      <div className="mt-3 rounded-3xl border border-white/10 bg-[#081019] p-4 sm:p-7">
+      <div className="mt-3 rounded-3xl border border-white/10 bg-surface p-4 sm:p-7">
         {view.name === "steps" && (
           <>
             <OnAPhone />
             <ol className="space-y-7">
               <Step number={1} now={step} title="Copy this line">
-                <div className="mt-3 rounded-xl border border-white/10 bg-black/40 p-3">
+                <div className="mt-3 rounded-xl border border-white/10 bg-surface-2 p-3">
                   <code className="block max-h-24 overflow-y-auto whitespace-pre-wrap break-all text-xs leading-5 text-teal-50/80" tabIndex={0} aria-label="The line to copy">{COLLECTOR_COMMAND}</code>
                 </div>
                 <CopyButton
@@ -251,7 +251,7 @@ export function PcCheck({ region }: { region: Region }) {
               </Step>
               <Step number={2} now={step} title="Run it in PowerShell">
                 <p className="mt-1 text-sm leading-relaxed text-slate-300">
-                  Open the Start menu, type <strong className="font-semibold text-white">PowerShell</strong> and open it. Press <kbd>Ctrl</kbd> <kbd>V</kbd>, then <kbd>Enter</kbd>. After a few seconds it says <strong className="font-semibold text-white">Done</strong>.
+                  Open the Start menu, type <strong className="font-semibold text-foreground">PowerShell</strong> and open it. Press <kbd>Ctrl</kbd> <kbd>V</kbd>, then <kbd>Enter</kbd>. After a few seconds it says <strong className="font-semibold text-foreground">Done</strong>.
                 </p>
               </Step>
               <Step number={3} now={step} title="Paste the result here">
@@ -271,7 +271,7 @@ export function PcCheck({ region }: { region: Region }) {
                     }}
                     spellCheck={false}
                     autoComplete="off"
-                    className="mt-2 block h-16 w-full resize-none rounded-xl border border-white/15 bg-black/40 p-3 font-mono text-base text-slate-200 outline-none transition-colors focus:border-teal-300/60 sm:text-xs"
+                    className="mt-2 block h-16 w-full resize-none rounded-xl border border-white/15 bg-surface-2 p-3 font-mono text-base text-slate-200 outline-none transition-colors focus:border-teal-300/60 sm:text-xs"
                   />
                 </label>
                 <div className="mt-3 flex flex-wrap gap-3">
@@ -317,7 +317,7 @@ function Step({ number, now, title, children }: { number: number; now: number; t
       <span
         className={cn(
           "flex h-8 w-8 flex-none items-center justify-center rounded-full border text-sm font-semibold transition-colors duration-300",
-          done ? "border-teal-300 bg-teal-300 text-[#051a20]" : number === now ? "border-teal-300/70 bg-teal-300/15 text-teal-100" : "border-white/15 bg-white/[0.03] text-slate-400",
+          done ? "border-teal-300 bg-primary text-white" : number === now ? "border-teal-300/70 bg-teal-300/15 text-teal-100" : "border-white/15 bg-white/[0.03] text-slate-400",
         )}
       >
         {done ? <><Check className="h-4 w-4" aria-hidden="true" /><span className="sr-only">Step {number}, done</span></> : number}
@@ -362,7 +362,7 @@ function NextCheck({ allowance, onNext }: { allowance: CheckAllowance; onNext: (
   const left = allowance.remaining ?? 0;
   return (
     <aside className="mt-7 rounded-2xl border border-teal-300/35 bg-teal-300/[0.08] p-5 text-sm leading-relaxed text-slate-200">
-      <p className="text-base font-semibold text-white">
+      <p className="text-base font-semibold text-foreground">
         {guest ? "Unlock 3 free PC checks every month — 1-click Google sign-in" : left ? `${left} free ${left === 1 ? "check" : "checks"} left this month` : "That was your last free check this month"}
       </p>
       <p className="mt-1.5 text-slate-300">
@@ -378,7 +378,7 @@ function NextCheck({ allowance, onNext }: { allowance: CheckAllowance; onNext: (
             {guest ? "Continue free with Google or email" : "Start 3-day trial or 7-day pass"}
           </button>
         )}
-        <Link href="/compare/windows-edr-posture-tools" className="text-xs font-medium text-teal-200 underline underline-offset-2 hover:text-white">
+        <Link href="/compare/windows-edr-posture-tools" className="text-xs font-medium text-teal-200 underline underline-offset-2 hover:text-accent">
           Compare EndpointRadar vs Wazuh, Fibratus &amp; Sysmon →
         </Link>
       </div>

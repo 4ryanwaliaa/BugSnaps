@@ -56,7 +56,7 @@ export function Enrollment() {
         device ID column, one ID per line without headings. Use the same capitalization. Both lists stay in this
         tab.
       </p>
-      <div className="mt-7 rounded-2xl border border-teal-300/20 bg-[#09161e] p-5 sm:p-7">
+      <div className="mt-7 rounded-2xl border border-teal-300/20 bg-surface p-5 sm:p-7">
         <div className="grid gap-5 sm:grid-cols-2">
           {["In-scope device IDs", "EDR enrollment IDs"].map((label, i) => (
             <label className="text-sm font-medium" key={label}>
@@ -71,7 +71,7 @@ export function Enrollment() {
                 placeholder={example[i]}
                 autoComplete="off"
                 spellCheck={false}
-                className="mt-3 block w-full rounded-xl border border-white/15 bg-[#040d15] p-4 font-mono text-sm leading-relaxed"
+                className="mt-3 block w-full rounded-xl border border-white/15 bg-surface p-4 font-mono text-sm leading-relaxed"
               />
             </label>
           ))}
@@ -126,7 +126,7 @@ export function Enrollment() {
                   </h3>
                   <pre
                     tabIndex={0}
-                    className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-black/25 p-3 text-sm"
+                    className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap break-all rounded-lg bg-surface-2 p-3 text-sm"
                   >
                     {list.join("\n") || "None"}
                   </pre>

@@ -26,15 +26,15 @@ export function PcCheckSteps({ lastStep, className }: { lastStep: ReactNode; cla
           <div className="min-w-0">
             <h3 className="font-semibold">Download the check</h3>
             <p className="mt-1 text-sm leading-relaxed text-slate-300">
-              One small file. It reads your settings, changes nothing and sends nothing. If your browser warns about it, choose Keep.
+              The PowerShell script reads your settings without changing them or uploading data. Review the code before running it.
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
                 href={PC_CHECK_FILE}
                 download="check-my-pc.ps1"
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-teal-300 px-5 text-sm font-semibold text-[#051a20] transition-colors hover:bg-teal-200"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
               >
-                <Download size={17} aria-hidden="true" /> Download check-my-pc.ps1
+                <Download size={17} aria-hidden="true" /> <span>Download <span className="max-sm:hidden">check-my-pc.ps1</span><span className="sm:hidden">script</span></span>
               </a>
               <a href={PC_CHECK_SOURCE} target="_blank" rel="noopener noreferrer" className="text-sm text-teal-200 hover:underline">
                 Read the code first
@@ -47,7 +47,7 @@ export function PcCheckSteps({ lastStep, className }: { lastStep: ReactNode; cla
           <div className="min-w-0">
             <h3 className="font-semibold">Run it in PowerShell</h3>
             <p className="mt-1 text-sm leading-relaxed text-slate-300">
-              Open the Start menu, type <strong className="font-semibold text-white">PowerShell</strong> and open it. Paste this line and press Enter:
+              Open the Start menu, type <strong className="font-semibold text-foreground">PowerShell</strong> and open it. Paste this line and press Enter:
             </p>
             <CopyLine label="the line that runs the check" value={PC_CHECK_COMMAND} />
             <p className="mt-2 text-sm leading-relaxed text-slate-300">

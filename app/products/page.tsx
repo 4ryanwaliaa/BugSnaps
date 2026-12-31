@@ -143,11 +143,11 @@ export default function ProductsPage() {
                           {product.openSourceHref === "/open-source" ? "Open-source EDR" : "Community CLI"}
                         </Link>
                         {id === "endpointradar" && <><a href="/endpointradar/scan" className="inline-flex min-h-10 items-center text-sm text-teal-300">Check my PC free</a><Link href="/wifi-device-checker" className="inline-flex min-h-10 items-center text-sm text-teal-300">Free Wi-Fi device checker</Link></>}
-                        {id === "myrecon" && <><a href={MYOSINT_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">Website <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href={MYOSINT_ANDROID_PAGE} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-white">MyRecon for Android <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></>}
+                        {id === "myrecon" && <><a href={MYOSINT_URL} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-accent">Website <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a><a href={MYOSINT_ANDROID_PAGE} className="inline-flex min-h-10 items-center gap-1 text-sm text-muted hover:text-accent">MyRecon for Android <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a></>}
                       </div>
                       <p className="mt-5 max-w-lg text-xs leading-relaxed text-muted-2">{note}</p>
                     </div>
-                    <div className={`relative overflow-hidden rounded-[24px] border ${border} bg-[#0c0e13] p-5 sm:p-7 ${index % 2 ? "lg:order-1" : ""}`}>
+                    <div className={`relative overflow-hidden rounded-[24px] border ${border} bg-surface p-5 sm:p-7 ${index % 2 ? "lg:order-1" : ""}`}>
                       <LocalProductVideo productId={id} />
                     </div>
                   </div>

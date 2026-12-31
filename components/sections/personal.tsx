@@ -91,7 +91,7 @@ function FootprintVisual() {
       className="relative mx-auto w-full max-w-[420px]"
       aria-hidden="true"
     >
-      <div className="ink rounded-[20px] border border-white/15 bg-[#0f1629] p-5">
+      <div className="ink rounded-[20px] border border-white/15 bg-surface p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Fingerprint className="h-4 w-4 text-accent" />
@@ -127,7 +127,7 @@ function FootprintVisual() {
               key={item.handle}
               initial={reduceMotion ? false : { opacity: 0, x: 14 }}
               animate={{
-                opacity: removed ? 0.4 : 1,
+                opacity: 1,
                 x: 0,
               }}
               transition={{ duration: 0.5, delay: reduceMotion ? 0 : 0.6 + i * 0.14, ease: EASE }}

@@ -50,7 +50,7 @@ export function VerifyEmail({ email, reason, onVerified }: { email: string; reas
   return (
     <section aria-label="Confirm your email" className="rounded-xl border border-amber-400/25 bg-amber-500/[0.07] p-4 text-sm sm:p-5">
       <p className="flex items-center gap-2 font-semibold text-amber-100"><MailCheck className="h-4 w-4 flex-none" aria-hidden="true" />Confirm your email first</p>
-      <p className="mt-1.5 leading-relaxed text-zinc-300">{reason} We sent a link to <span className="break-all text-white">{email}</span> when you signed up.</p>
+      <p className="mt-1.5 leading-relaxed text-zinc-300">{reason} We sent a link to <span className="break-all text-foreground">{email}</span> when you signed up.</p>
       <div className="mt-3 flex flex-wrap gap-2.5">
         <button type="button" onClick={() => void check()} disabled={busy !== null} className={button}>
           {busy === "check" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}I&apos;ve confirmed it

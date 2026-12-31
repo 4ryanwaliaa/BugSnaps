@@ -13,7 +13,7 @@ export function TutorialVideo() {
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
         Get to know MyPentest, BugSnaps&apos; web application security assessment tool, in this quick video.
       </p>
-      <div className="ink mt-8 aspect-video overflow-hidden rounded-2xl border border-white/10 bg-surface">
+      <div className={`mt-8 overflow-hidden rounded-2xl border border-white/10 bg-surface ${loaded ? "aspect-video" : "h-64"}`}>
         {loaded ? (
           <iframe
             src="https://www.youtube-nocookie.com/embed/wZM29H-GTvU?autoplay=1"
@@ -27,7 +27,7 @@ export function TutorialVideo() {
           <button
             type="button"
             onClick={() => setLoaded(true)}
-            className="flex h-full w-full flex-col items-center justify-center gap-4 bg-primary/20 px-6 text-center transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
+            className="flex h-full w-full flex-col items-center justify-center gap-4 bg-surface px-6 text-center transition-colors hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-accent"
           >
             <span className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-white"><Play className="h-7 w-7" aria-hidden="true" /></span>
             <span className="text-lg font-semibold sm:text-2xl">Watch the MyPentest walkthrough</span>

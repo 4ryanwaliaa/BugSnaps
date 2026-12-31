@@ -20,7 +20,7 @@ export function Planner() {
   return (
     <div
       id="estimate"
-      className="mt-9 grid gap-6 rounded-2xl border border-blue-200/15 bg-[#0c1421] p-5 sm:p-8 lg:grid-cols-[1.3fr_1fr]"
+      className="mt-9 grid gap-6 rounded-2xl border border-blue-200/15 bg-surface p-5 sm:p-8 lg:grid-cols-[1.3fr_1fr]"
     >
       <fieldset disabled={!ready} aria-busy={!ready}>
         <legend className="mb-3 text-lg font-semibold">Which paid features would you use?</legend>

@@ -93,8 +93,8 @@
   justify-content: center;
   align-items: center;
   gap: 10px;
-  background: #101728;
-  border: 1px solid #343e52;
+  background: var(--color-surface);
+  border: 1px solid #c4d4ed;
   border-radius: 10px;
   transition: 0.2s;
   cursor: pointer;

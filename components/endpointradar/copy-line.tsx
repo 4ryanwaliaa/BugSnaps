@@ -6,7 +6,7 @@ import { useState } from "react";
 export function CopyLine({ label, value }: { label: string; value: string }) {
   const [copied, setCopied] = useState(false);
   return (
-    <div className="mt-2 flex items-start gap-3 rounded-lg border border-white/10 bg-black/40 p-3">
+    <div className="mt-2 flex items-start gap-3 rounded-lg border border-white/10 bg-surface-2 p-3">
       <code className="min-w-0 flex-1 whitespace-pre-wrap break-all text-xs leading-5 text-blue-100">{value}</code>
       <button
         type="button"

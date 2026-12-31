@@ -1,5 +1,5 @@
 .wifi-main {
-  background: radial-gradient(ellipse 75% 530px at 50% 0, #092638, transparent), #060912;
+  background: radial-gradient(ellipse 75% 530px at 50% 0, #f5f9ff, transparent), #f7f9fd;
 }
 .wifi-width {
   width: min(89%, 850px);
@@ -19,12 +19,12 @@
   background-clip: text;
 }
 .wifi-box {
-  background: #0c1421;
-  border: 1px solid #28384a;
+  background: #fff;
+  border: 1px solid #d7e1f2;
   border-radius: 20px;
   margin-top: 32px;
   overflow: hidden;
-  box-shadow: 0 30px 80px #0003;
+  box-shadow: 0 30px 80px #24447212;
 }
 .wifi-tabs,
 .wifi-actions,
@@ -37,27 +37,27 @@
   flex-wrap: wrap;
 }
 .wifi-tabs {
-  background: #080f1b;
+  background: #f7faff;
   padding: 14px 22px;
-  border-bottom: 1px solid #243041;
+  border-bottom: 1px solid #d6e3f3;
   gap: 4px;
 }
 .wifi-tabs button,
 .wifi-code button {
   font-size: 14px;
   font-weight: 520;
-  color: #b2c1d5;
+  color: #354d6f;
   padding: 11px 16px;
   border-radius: 10px;
 }
 .wifi-tabs button:last-child {
   margin-left: auto;
-  color: #7af5d8;
+  color: #164aab;
 }
 .wifi-tabs button:hover,
 .wifi-tabs [aria-pressed="true"] {
-  background: #173043;
-  color: #a6fff0;
+  background: #dfeaff;
+  color: #1747aa;
 }
 .wifi-main button {
   cursor: pointer;
@@ -98,9 +98,9 @@
 .wifi-body textarea,
 .wifi-body input[type="search"],
 .wifi-code {
-  border: 1px solid #324358;
+  border: 1px solid #b4c4dd;
   border-radius: 11px;
-  background: #060d17;
+  background: #f6f9ff;
   padding: 14px;
   width: 100%;
   font-size: 14px;
@@ -113,7 +113,7 @@
 .wifi-actions span {
   margin-left: auto;
   font-size: 13px;
-  color: #b3c4d6;
+  color: #425674;
 }
 .wifi-code {
   display: flex;
@@ -121,16 +121,16 @@
   align-items: center;
   overflow-wrap: anywhere;
   font-size: 13px;
-  color: #aff7e8;
+  color: #144baf;
 }
 .wifi-code button {
   flex: none;
   font-size: 13px;
-  background: #152437;
+  background: #ecf3ff;
   padding: 9px;
 }
 .wifi-output {
-  border-top: 1px solid #34485e;
+  border-top: 1px solid #c1d2ed;
   scroll-margin-top: 90px;
 }
 .wifi-output input[type="search"] {
@@ -145,26 +145,26 @@
   align-items: center;
   gap: 12px;
   padding: 16px 0;
-  border-top: 1px solid #223142;
+  border-top: 1px solid #dce4f1;
   font-size: 14px;
   overflow-wrap: anywhere;
 }
 .wifi-output small {
   display: block;
   font-size: 12px;
-  color: #99aec7;
+  color: #425777;
   line-height: 1.6;
 }
 .wifi-output li span {
   font-size: 13px;
-  color: #b2c6de;
+  color: #445372;
 }
 .wifi-output [data-change="Added"] {
-  color: #76f8d6;
+  color: #056749;
 }
 .wifi-output [data-change="Changed"],
 .wifi-output [data-change="Missing"] {
-  color: #ffcc8d;
+  color: #92410b;
 }
 .wifi-faq {
   margin-top: 64px;

@@ -70,12 +70,12 @@ export default function ClientReport({ scans, isDemo = false, baseline = null }:
     } catch (error) { setDownloadError(error instanceof Error ? error.message : "Could not generate the PDF."); }
     finally { setDownloading(false); }
   };
-  return <section className="rounded-2xl border border-white/[0.08] bg-[#10141d] p-5">
+  return <section className="rounded-2xl border border-white/[0.08] bg-surface p-5">
     <h2 className="text-sm font-semibold">Client report</h2>
     <p className="mt-2 text-xs leading-5 text-zinc-400">Prepare a printable report from the scans in this browser. Choose “Save as PDF” in the print dialog.</p>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
-      <label className="text-xs text-zinc-400">Client name<input value={client} onChange={event => setClient(event.target.value)} maxLength={100} placeholder="Client name" className="mt-1 w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-white" /></label>
-      <label className="text-xs text-zinc-400">Prepared by (optional)<input value={consultant} onChange={event => setConsultant(event.target.value)} maxLength={100} placeholder="Your business" className="mt-1 w-full rounded-xl border border-white/10 bg-black/20 px-3 py-2.5 text-sm text-white" /></label>
+      <label className="text-xs text-zinc-400">Client name<input value={client} onChange={event => setClient(event.target.value)} maxLength={100} placeholder="Client name" className="mt-1 w-full rounded-xl border border-white/10 bg-surface-2 px-3 py-2.5 text-sm text-foreground" /></label>
+      <label className="text-xs text-zinc-400">Prepared by (optional)<input value={consultant} onChange={event => setConsultant(event.target.value)} maxLength={100} placeholder="Your business" className="mt-1 w-full rounded-xl border border-white/10 bg-surface-2 px-3 py-2.5 text-sm text-foreground" /></label>
     </div>
     <button type="button" onClick={download} disabled={!report.length || downloading} className="mt-4 mr-2 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-50"><FileDown size={16} /> {downloading ? "Preparing PDF…" : "Download PDF"}</button><button type="button" onClick={() => window.print()} disabled={!report.length} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-blue-400/20 bg-blue-500/10 px-4 py-2.5 text-sm font-semibold text-blue-200 hover:bg-blue-500/20 disabled:opacity-50"><FileDown size={16} /> Print / save PDF</button>
     {downloadError && <p role="alert" className="mt-3 text-sm text-amber-200">{downloadError}</p>}

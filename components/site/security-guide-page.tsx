@@ -148,16 +148,16 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
             </section>
 
             {isEndpoint && /^(windows|defender)-/.test(guide.slug) ? (
-              <aside className="mt-6 max-w-3xl rounded-2xl border border-white/15 bg-[#102448] p-5 text-white">
+              <aside className="mt-6 max-w-3xl rounded-2xl border border-white/15 bg-surface p-5 text-foreground">
                 <p className="text-sm font-bold text-blue-300">Check your own Windows PC in 60 seconds (Free)</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-white/95">
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">
                   Run our read-only browser PC check to inspect Defender status, startup programs, open ports, and firewall profiles with plain-language fixes. No install and no account needed to start.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <a href="/endpointradar/scan" className="inline-flex min-h-10 items-center rounded-xl bg-[#93c4ff] px-4 text-sm font-bold text-[#0b1020] hover:bg-[#c2e0ff]">
+                  <a href="/endpointradar/scan" className="inline-flex min-h-10 items-center rounded-xl bg-primary px-4 text-sm font-bold text-white hover:bg-blue-700">
                     Check my Windows PC free
                   </a>
-                  <a href="/endpointradar#check-my-pc" className="inline-flex min-h-10 items-center rounded-xl border-2 border-white px-4 text-sm font-semibold text-white hover:bg-white hover:text-[#0b1020]">
+                  <a href="/endpointradar#check-my-pc" className="inline-flex min-h-10 items-center rounded-xl border border-slate-300/30 px-4 text-sm font-semibold text-foreground hover:bg-surface-2 hover:text-accent">
                     Open-source EDR scanner
                   </a>
                 </div>
@@ -184,7 +184,7 @@ export function SecurityGuidePage({ guide }: { guide: SecurityGuide }) {
                   </div>
                   <Link
                     href={isPhishing ? "/phishing-detector" : isRecon ? "/email-breach-check" : "/free-website-security-check"}
-                    className="mt-3 inline-flex min-h-10 flex-none items-center justify-center rounded-xl border border-white/15 bg-[#93c4ff] px-4 text-xs font-bold text-[#0b1020] hover:bg-[#c2e0ff] sm:mt-0"
+                    className="mt-3 inline-flex min-h-10 flex-none items-center justify-center rounded-xl border border-white/15 bg-primary px-4 text-xs font-bold text-white hover:bg-blue-700 sm:mt-0"
                   >
                     {isPhishing ? "Check link free" : isRecon ? "Check email free" : "Check my site free"}
                   </Link>

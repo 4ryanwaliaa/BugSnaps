@@ -19,7 +19,7 @@ const PhishLensWorkspace = dynamic(
   () => import("@/components/phishing-detector/workspace").then((m) => m.PhishLensWorkspace),
   {
     loading: () => (
-      <div className="min-h-[340px] rounded-3xl border border-white/10 bg-[#0d1419]/80 p-6 text-sm text-zinc-400">
+      <div className="min-h-[340px] rounded-3xl border border-white/10 bg-surface p-6 text-sm text-zinc-400">
         Loading interactive URL inspector…
       </div>
     ),
@@ -139,7 +139,7 @@ export default async function PhishingDetectorPage({
               <Link href="/community" className="text-emerald-300 hover:underline">
                 PhishLens Community CLI (.eml &amp; offline URLs)
               </Link>
-              <Link href="/open-source" className="text-zinc-300 hover:text-white">
+              <Link href="/open-source" className="text-zinc-300 hover:text-accent">
                 Explore Apache-2.0 source
               </Link>
             </div>

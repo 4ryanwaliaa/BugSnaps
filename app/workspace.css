@@ -1,22 +1,6 @@
-/* Marketing pages and forms use daylight surfaces. Previews, media, and
-   specialist workspaces retain the dark palette their data was designed for. */
-.site-nav,.public-site,.trust-row,.signin-card,.finder,.account-intro {
+:root {
   color-scheme:light;
-  --color-background:#f7f9fd;
-  --color-surface:#fff;
-  --color-surface-2:#edf3fd;
-  --color-foreground:#101c36;
-  --color-muted:#455772;
-  --color-muted-2:#536582;
-  --color-accent:#1852c7;
-  --color-primary:#1c5fe3;
-  --color-success:#067454;
-  --color-critical:#c4263a;
-  --color-high:#a8490d;
-  --color-medium:#875300;
-  --color-low:#2257c6;
-  --color-info:#475d78;
-  --color-coral:#1a55c8;
+  /* Older screens use Tailwind shade names for text. Keep them legible in daylight. */
   --color-zinc-200:#293952; --color-zinc-300:#35465d; --color-zinc-400:#50607b; --color-zinc-500:#516282;
   --color-slate-200:#283953; --color-slate-300:#455b78; --color-slate-400:#556480;
   --color-blue-200:#1845a6; --color-blue-300:#164ebf; --color-blue-400:#184ebb; --color-sky-300:#03609b; --color-indigo-300:#433cbd;
@@ -24,12 +8,22 @@
   --color-violet-300:#6631b8; --color-cyan-300:#0c668c; --color-cyan-400:#076e8b; --color-teal-200:#00665a; --color-teal-300:#0b675b; --color-cyan-200:#076388; --color-sky-200:#125e93; --color-green-200:#116337; --color-emerald-200:#086550; --color-purple-300:#6632b1; --color-orange-300:#974012;
   --color-amber-300:#945005; --color-amber-200:#924a08; --color-rose-300:#ae2745; --color-red-300:#be2437;
   --line:#dce4f1;
-  color:var(--color-foreground);
+  --color-zinc-100:#1b2d48; --color-zinc-600:#435673;
+  --color-slate-100:#203452; --color-slate-500:#4e607a;
+  --color-gray-100:#142744; --color-gray-200:#283a53; --color-gray-300:#3d526d; --color-gray-400:#50637d;
+  --color-red-200:#b5253c; --color-rose-200:#af243e; --color-amber-400:#8b5204;
+  --color-yellow-300:#80530c; --color-orange-400:#a14011; --color-sky-400:#096395;
+  --color-teal-400:#036b61; --color-indigo-400:#4437b8; --color-violet-400:#5d37b3;
+  --color-teal-50:#084c4d; --color-sky-50:#0c4261;
+  --color-teal-100:#074e47; --color-sky-100:#0b4c7b; --color-blue-100:#103e83;
+  --color-amber-100:#754000; --color-rose-100:#8f1e42; --color-emerald-100:#00553c;
+  --color-violet-100:#472881; --color-violet-200:#54319b; --color-cyan-100:#104e6a;
+  --color-yellow-200:#6e4906; --color-orange-200:#89360d;
 }
 .public-site { background:var(--color-background); min-height:70vh }
-.public-site > section:not(.ink):nth-of-type(even) { background-color:white }
-.public-site :where(.border,.border-y,.border-t,.border-b,.border-l,.border-r)[class*="border-white/"],.site-nav [class*="border-white/"],.signin-card [class*="border-white/"] { border-color:var(--line) }
-.public-site :where(.divide-y,.divide-x)[class*="divide-white/"]>* { border-color:var(--line) }
+.public-site > section:nth-of-type(even) { background-color:white }
+:where(body) :where(.border,.border-2,.border-y,.border-t,.border-b,.border-l,.border-r)[class*="border-white/"],.site-nav [class*="border-white/"],.signin-card [class*="border-white/"] { border-color:var(--line) }
+:where(body) :where(.divide-y,.divide-x)[class*="divide-white/"]>* { border-color:var(--line) }
 .public-site :where(article,aside,li,div,a,details,section)[class*="bg-white/["] { background-color:var(--color-surface) }
 .public-site :where(input,textarea,select)[class*="bg-white/"] { background-color:var(--color-surface-2) }
 .public-site :where(select) { color-scheme:inherit }
@@ -91,26 +85,11 @@ body:has(.finder[open]) { overflow:hidden }
 .finder-results small { width:85px; color:#526483; flex:none; font-weight:450 }
 .finder-results p { padding:28px; color:#536582 }
 .finder-results svg { margin-left:auto; flex:none; color:#5e7395 }
-:is(.ink,.tool-panel,.wifi-box,.trial-steps,.trial-ask,.er-demo,.er-radar,.dark-panel,.public-site [class*="bg-[#0"],.public-site [class*="bg-[#10"],.public-site [class*="bg-black/"]) {
-  color-scheme:dark;
-  --line:#a4c4ff26;
-  --color-background:#070e20; --color-surface:#101c33; --color-surface-2:#192946;
-  --color-foreground:#f7fbff; --color-muted:#bfcee8; --color-muted-2:#a4b4d1; --color-accent:#8bbcff;
-  --color-success:#5de0a8; --color-critical:#ff909a; --color-high:#ffae64; --color-medium:#ffd364; --color-low:#8dbfff; --color-info:#b8c7e1;
-  --color-zinc-200:#e8eeff; --color-zinc-300:#ccd7ee; --color-zinc-400:#a9bad9; --color-zinc-500:#9daec9;
-  --color-slate-200:#e0ebff; --color-slate-300:#cfdbf3; --color-slate-400:#a8bad8;
-  --color-sky-300:#85d5ff; --color-indigo-300:#b3baff; --color-amber-300:#ffd45e; --color-amber-200:#ffe18c; --color-green-300:#7dfab5;
-  --color-blue-200:#bedbff; --color-blue-300:#91c3ff; --color-blue-400:#72afff; --color-emerald-300:#65e7c1; --color-emerald-400:#5be7b8;
-  --color-violet-300:#c3aeff; --color-teal-200:#96f7e4; --color-teal-300:#5ce8d7; --color-cyan-200:#a2f4fd; --color-sky-200:#bfe8ff; --color-green-200:#afffcd; --color-emerald-200:#a1f5d5; --color-purple-300:#d6b4fc; --color-orange-300:#ffb86a; --color-cyan-300:#83f4ff; --color-cyan-400:#31d7ec; --color-rose-300:#ffa5c1; --color-red-300:#ff9595;
-  color:var(--color-foreground);
-}
-.public-site [class*="bg-black/"] { background-color:#121f37 }
-.public-site :is(.ink,.tool-panel) [class*="bg-white/["] { background-color:#ffffff08 }
 .public-site .scan-box input { background:transparent }
 .public-site .scan-box input:disabled { cursor:wait }
 @media(max-width:1200px) { .finder-trigger kbd { display:none } }
 @media(max-width:1080px) { .site-nav nav { gap:4px } .site-nav nav>ul>li>:is(a,button) { padding-inline:8px } }
-@media(max-width:1023px) { .topic-art { display:none } .site-nav nav>ul { background:white } }
+@media(max-width:1023px) { .page-top .signal-field { opacity:.22 } .topic-art { display:none } .site-nav nav>ul { background:white } }
 @media(max-width:639px) {
   .motion-switch { right:8px; bottom:8px; width:28px; height:28px }
   .finder-results a { gap:8px; padding:12px 6px }
@@ -226,5 +205,13 @@ body:has(#cookie-consent-title) .reading-tools { display:none }
 .public-site li>a:not([class]):not(:has(*)),.public-site p a:not(.site-button):not(.inline-flex) { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
 
 .public-site .suite-kicker { color:#1558bd }
-.public-site a.bg-teal-300 { background-color:#64ebcf; color:#051a20 }
-.public-site a.bg-teal-300:hover { background-color:#7cf4d8 }
+
+/* Use the same border and focus treatment on signed-in and public forms. */
+:where(input,textarea,select)[class*="border-white/"] { border-color:#b7c9e5 }
+:where(input,textarea,select)::placeholder { color:#596c88 }
+:where(input,textarea,select):focus-visible { outline:2px solid #2865e1; outline-offset:2px }
+:where(button,a)[class*="hover:bg-white/"]:hover { background-color:#eaf1fe }
+:where(button,a)[class*="hover:border-white/"]:hover { border-color:#94afe1 }
+:where(.public-site,.pentest-workspace) .bg-surface.border { box-shadow:0 3px 12px #12366b06 }
+.public-site .tool-panel,.public-site #checker.bg-surface,.public-site .wifi-box,.er-demo { box-shadow:0 12px 34px #1f458310 }
+footer.ink { background:#f5f8fd; border-color:var(--line) }

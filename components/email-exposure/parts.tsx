@@ -87,7 +87,7 @@ export function DomainCard({ facts }: { facts: DomainFacts }) {
   return (
     <section aria-labelledby="domain-title" className={panel}>
       <p className="font-mono text-[10px] uppercase tracking-[.16em] text-zinc-500">Email domain</p>
-      <h3 id="domain-title" className="mt-2 text-base font-semibold text-white">Can someone fake mail from <span className="break-all font-mono text-cyan-200">{facts.domain}</span>?</h3>
+      <h3 id="domain-title" className="mt-2 text-base font-semibold text-foreground">Can someone fake mail from <span className="break-all font-mono text-cyan-200">{facts.domain}</span>?</h3>
       <p className="mt-2 text-sm leading-relaxed text-zinc-400">{mailbox} {facts.freeProvider ? "Big providers protect their own domain, so this mostly matters for custom domains." : ""}</p>
       <ul className="mt-4 space-y-2">
         <Check state={facts.mx.state} title="Receives email (MX)" detail={facts.mx.state === "pass" ? `Mail servers: ${facts.mx.hosts.slice(0, 3).join(", ")}${facts.mx.hosts.length > 3 ? "…" : ""}` : facts.mx.state === "fail" ? "No mail servers are listed, so this address probably can’t receive email." : "The DNS lookup didn’t answer."} />
