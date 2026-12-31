@@ -128,3 +128,38 @@
   .flyer { width:38px }
   .account-link>svg { display:none }
 }
+
+/* Published benchmark replay */
+.test-story { display:grid; gap:clamp(32px,6vw,92px); grid-template-columns:1fr 1.1fr; align-items:center }
+.test-story h2 { margin-top:16px; letter-spacing:-.045em }
+.test-story em { color:var(--color-accent); font-style:normal }
+.test-story p:not(.eyebrow) { margin-top:16px; line-height:1.65; color:var(--color-muted) }
+.test-story a,.test-key,.test-key span,.test-key button,.test-cells span { display:flex; align-items:center; gap:6px }
+.test-story a { margin-top:22px; font-weight:600; color:var(--color-accent); width:fit-content }
+.test-story a:hover { text-decoration:underline }
+.test-board { background:white; border-radius:24px; padding:clamp(14px,2vw,28px); box-shadow:0 18px 52px -25px #204bad3d; border:1px solid var(--line); min-width:0 }
+.test-key { flex-wrap:wrap; gap:16px; font-size:14px; font-weight:600 }
+.test-key span:first-child { color:#04654e }
+.test-key span:nth-child(2) { color:#954409 }
+.test-key button { margin-left:auto; color:var(--color-accent); min-height:36px }
+.test-cells { margin:14px 0 20px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:9px }
+.test-cells button { border-radius:10px; background:#f2f5fb }
+.test-cells button:is(:hover,[aria-pressed=true]) { outline:2px solid #2762ee; outline-offset:2px }
+.test-cells span { justify-content:center; border-radius:inherit; height:46px; font:600 14px var(--font-mono),monospace; background:#fff0de; color:#904307 }
+.test-cells [data-hit=true] span { background:#dcf8ef; color:#01644f }
+.test-detail { background:#f2f6ff; padding:14px 16px; border-radius:14px; font-size:15px; min-height:96px }
+.test-detail small { color:#40577e; font-weight:500 }
+.test-detail strong { display:block; margin-top:3px; font-weight:600 }
+@media(prefers-reduced-motion:no-preference) {
+  .test-cells .reveal-case { animation:show-result .32s backwards ease-out }
+  .test-cells button:is(:hover,:focus-visible) span { animation:none }
+  @keyframes show-result { from { opacity:.08; transform:translateY(5px) scale(.87) } }
+}
+@media(max-width:920px) { .test-story { grid-template-columns:1fr } }
+@media(max-width:540px) {
+  .test-cells { gap:7px }
+  .test-cells span { flex-direction:column; gap:0; font-size:12px }
+  .test-key { font-size:12px; gap:7px }
+  .test-key span,.test-key button { gap:3px }
+  .test-detail { min-height:120px }
+}

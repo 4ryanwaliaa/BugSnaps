@@ -9,6 +9,7 @@ import { TutorialVideo } from "@/components/site/tutorial-video";
 import { HomeResearch } from "@/components/home/research";
 import { LegacyHashRedirect } from "@/components/home/legacy-hash-redirect";
 import { absoluteUrl, MYOSINT_ANDROID_PAGE, pageMetadata } from "@/lib/site";
+import { BenchmarkReplay } from "@/components/home/benchmark-replay";
 import { UNSEEN_FLAWS } from "@/lib/benchmark-results";
 import "./home.css";
 
@@ -43,7 +44,6 @@ const resources = [
   ["/compare/windows-edr-posture-tools", "Compare Windows security tools"],
 ];
 
-const caught = UNSEEN_FLAWS.filter(([, , found]) => found).length;
 
 export default function Home() {
   return (
@@ -68,6 +68,10 @@ export default function Home() {
           ))}</ul>
         </Container>
       </nav>
+
+      <Section id="benchmark" labelledBy="benchmark-title" className="scroll-mt-16">
+        <BenchmarkReplay cases={UNSEEN_FLAWS} />
+      </Section>
 
       <Section labelledBy="business-title">
         <div className="quick-head">
@@ -94,7 +98,6 @@ export default function Home() {
             <h2 id="report-title">See what a full scan finds</h2>
             <p>The free check looks at public settings. For deeper testing, MyPentest requires proof of domain ownership. Explore a report from our test application before you sign up.</p>
             <Link href="/mypentest/example-report" className="site-button site-button-primary min-h-12 px-5 text-sm">View example report <ArrowRight size={16} aria-hidden /></Link>
-            <p>In our own benchmark, MyPentest detected {caught} of {UNSEEN_FLAWS.length} planted flaws on previously unseen sites. <Link href="/benchmarks#results-title">Review the results and misses</Link></p>
           </div>
           <ProductPreview />
         </div>
